@@ -1,0 +1,152 @@
+Avery Climate Memory V5.3 — desktop layout hotfix
+Date: 2026-12-07
+Base: a1683e14124f2e78ea45d5066f41683df7e3bc4e (merged V5.1/V5.2)
+Branch: hotfix/v5-3-desktop-layout
+
+SCOPE
+
+Restore the existing desktop viewport/sidebar arrangement. No interface redesign,
+new analysis feature, backend or build system. Keep V5.1 playback and V5.2 history.
+
+REPRODUCTION / CAUSES
+
+1. The old max-width:850px media query used CSS viewport width alone. Actual
+   Chrome page zoom reduces that width: a 1366 x 768 content area at 175% is
+   approximately 780 x 439 CSS pixels. The old rule stacked the sidebar at
+   y=340 instead of keeping it on the right. Its bottom extended to y=2619.
+
+2. renderer.setSize(width,height,false) sets drawing-buffer attributes without
+   styling the canvas. The canvas had no explicit CSS width/height, so at DPR 2
+   a 1050 x 900 viewer contained a 2100 x 1800 CSS-pixel canvas. This doubled
+   the displayed render, cropped the building and overflowed the document.
+
+3. DPR was read only when creating the renderer. Changing browser zoom or
+   moving between pixel ratios did not consistently refresh the drawing buffer.
+   ResizeObserver only updated size/aspect and did not refit the camera.
+   A changed aspect could clip a previously framed building. The old fit also
+   did not reserve the region occupied by the playback timeline.
+
+FIX
+
+- Explicit two-area Grid with a minmax(0,1fr) row and bounded viewport height
+  (100vh fallback, 100dvh). Main and sidebar have zero automatic minimum size;
+  desktop document scrolling is disabled. The sidebar scrolls independently.
+- Sidebar is 390 CSS px at normal desktop widths. Only in a heavily zoomed or
+  very narrow desktop viewport below 780 CSS px does it shrink to half the
+  viewport, keeping a usable left viewer instead of stacking the interface.
+- Only a touch/coarse-pointer, non-hovering viewport <=600 CSS px stacks.
+  Narrow desktop windows and desktop page zoom retain the two-column layout.
+- Canvas CSS width/height are explicitly 100% of #view. The existing DPR cap of
+  2 applies only to the drawing buffer, independently of the canvas CSS size.
+- Coalesce ResizeObserver/window notifications into one animation-frame resize.
+  Observe the host and timeline. Update buffers only when size/DPR changes.
+  The existing render loop also notices DPR-only changes; some transitions emit
+  no size notification. Test waits for the buffer update, not a fixed sleep.
+- Refit after a real size change, preserving the current orbit direction while
+  centering the building. Include the visible reference roof/details in bounds.
+  Fit above the existing timeline with a camera projection offset. Geometry and
+  registration coordinates are untouched. Orbit/zoom/pan continue normally;
+  resizing deliberately recenters/refits, rather than retaining a cropped zoom.
+- Disconnect the layout observer/listener on the existing pagehide boundary.
+
+LAYOUT TESTS ACTUALLY PERFORMED
+
+tests/layout.cjs uses external Playwright + Chrome software WebGL. It opens
+Chrome's actual chrome://settings/appearance page and selects Page zoom. These
+are real browser zoom settings, not CSS zoom, pinch zoom or resized screenshots.
+Browser window bounds are adjusted to the listed content resolutions at 100%.
+All subsequent CSS viewport and element dimensions are measured and recorded.
+
+30 actual browser-zoom cases:
+  Content resolutions: 1024x768, 1280x720, 1366x768, 1440x900, 1920x1080.
+  Page zoom at each: 80%, 100%, 125%, 150%, 175%, 200%.
+
+Additional measured cases:
+  DPR 1, 1.5, 2 and 3 at 1440x900 (drawing buffer capped at DPR 2).
+  Live DPR 1 -> 2 without changing CSS dimensions.
+  Desktop resize to 800x650; stable geometry count and preserved orbit direction.
+  Narrow mobile/touch layouts at 375x812, 390x844 and 600x900.
+
+39 hotfix cases passed with no errors. 29 of 34 baseline cases reproduced a
+layout, DPR or framing failure. Baseline runs record the old failures separately in
+baseline.json. measurements.json contains final rectangles, scroll dimensions,
+buffer dimensions, actual DPR, camera aspect, projected bounds and failures.
+
+Assertions inspect actual positions and dimensions:
+  - sidebar.y=0; sidebar.x=main.right; expected sidebar width; both desktop
+    panels fit viewport height; independent sidebar scrollTop changes.
+  - desktop document scrollWidth/scrollHeight fit the viewport (1 CSS px rounding
+    tolerance). window.scrollTo does not move the desktop page.
+  - canvas CSS rectangle equals host rectangle, and drawing-buffer dimensions
+    equal floor(host client size x min(DPR,2)).
+  - timeline rectangle stays inside the left viewer at its bottom.
+  - project every displayed analysis/reference vertex through the real camera
+    into actual canvas CSS coordinates; building stays inside the viewer and
+    above the timeline. Its bounding-box center is horizontally centered.
+  - resize preserves orbit direction and does not add renderer geometries.
+  - narrow touch screens stack; no uncaught JS or ResizeObserver-loop errors.
+
+Screenshots use Chrome DevTools Page.captureScreenshot on the full compositor
+surface. This avoids cropping the screenshot itself at actual page zoom.
+Screenshots are evidence; coordinate assertions determine the pass/fail result.
+
+FUNCTIONAL / SCIENTIFIC CHECKS
+
+The existing tests/browser.cjs regression suite passed against the hotfix:
+all playback speeds, pause/restart/scrubbing, leap-day playback, parameters,
+actual face picking, both sites, annual chart click/keyboard controls, all 20
+existing visualization modes, fixed priority, orbit/zoom/pan, layer toggles and
+stable renderer resources. Auto JSON loading under /avery-climate-memory/
+returned HTTP 200. Full run details are included in functional-results.json.
+
+Three focused scientific regressions passed:
+  node --test --test-name-pattern='V4 spatial|Grasshopper reference|selected-face history' tests/simulation.test.cjs
+They check immutable data/IDs, every Grasshopper target, and full daily curves
+plus annual statistics for both sites and four reference faces.
+
+ACCESS-CM2 / ssp585 / 2046-10-03 / Seasonal V2.1 / 0.15 / 0.20 / 0.40:
+  area-weighted daily mean  0.276187687557  -> expected 0.276188
+  face-average daily mean   0.258359880897  -> expected 0.258360
+  minimum                   0
+  maximum                   0.466405570507  -> expected 0.466406
+  face 23308                0.344047248363  -> expected 0.344047
+  face 3359                 0.344928592443  -> expected 0.344929
+  faces 21876 / 28342        0 / 0
+  imported priority mean   37.511797570326  -> expected 37.511798
+Every target still agrees at six decimals; largest absolute rounded-reference
+residual remains 4.29674e-7. No scientific formulas or results were changed.
+
+PRESERVATION
+
+avery_spatial_data.json remains byte-for-byte unchanged (29,468 face IDs).
+SHA-256 c6579a0e9a38ee9a709a7eec04e297066eca7f8faaf43822afe1d3fd00a9f7ad
+Embedded geometry remains unchanged:
+7ab418a2ce228bc2fff3f5e326df7f322ab69130d02fdd4bbe43e5176da2d267
+All six embedded climate datasets remain unchanged:
+22c1ac1b5a6a57de0a107cf53e090b4b00cf127f57bd1a41e6b4754f0865f8d8
+The entire scientific worker is byte-for-byte unchanged from merged V5.1/V5.2:
+121d184d06a413fd6212b6558c0de222883da0468c235a8173b6bc6d60d4baf6
+Registration, reference/context construction, ground fixes, spatial validation,
+face-picking logic and all scientific functions remain intact.
+
+REPRODUCTION
+
+Serve this checkout under its repository subpath using a static server:
+  python3 -m http.server 8765 --directory <parent containing avery-climate-memory>
+With an external Playwright installation:
+  PLAYWRIGHT_MODULE=<absolute module path> node tests/layout.cjs
+  PLAYWRIGHT_MODULE=<absolute module path> node tests/browser.cjs
+BASE_URL, CHROME_PATH and LAYOUT_OUTPUT optionally select the test environment.
+LAYOUT_BASELINE_HTML can point to index.html saved from the base revision for
+before screenshots/known-failure recording. No test globals enter production;
+the tests inject read-only diagnostics into their own local HTML responses.
+
+LIMITATIONS
+
+Validated in headless Chrome with software WebGL, including actual Chrome page
+zoom and emulated DPR/mobile input. Safari/Firefox, physical mobile devices,
+physical monitor swapping and every OS display-scaling combination were not
+manually tested. The DPR-only transition is an automated browser emulation.
+The scientific comparison uses the supplied targets; Grasshopper was not run.
+GitHub Pages subpath behavior was tested locally; the production deployment
+was not changed. The PR is for review and must not be merged automatically.
