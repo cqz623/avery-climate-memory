@@ -2,22 +2,25 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Avery Hall | Climate Memory</title>
 <style>
 :root{--bg:#F5F3EE;--panel:#FBFAF7;--ink:#22252A;--muted:#6B6A66;--faint:#9A978F;--line:#E2DED5;--chip:#EFECE5;--accent:#3A6E94;--font:"Helvetica Neue",Helvetica,Arial,sans-serif}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.5 var(--font);-webkit-font-smoothing:antialiased}body{overflow:hidden}.wrap{display:grid;grid-template-columns:minmax(0,1fr) 390px;height:100dvh}main{position:relative;min-width:0;min-height:0}#view{position:absolute;inset:0}canvas{display:block;outline:none}aside{background:var(--panel);border-left:1px solid var(--line);padding:25px 23px 38px;overflow-y:auto;overscroll-behavior:contain;min-width:0}.eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 8px}h1{font-size:25px;font-weight:500;line-height:1.12;letter-spacing:-.035em;margin:0 0 10px}h2{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;border-top:1px solid var(--line);padding-top:15px;margin:23px 0 10px}p{margin:0 0 9px}.small,.lede{color:var(--muted);font-size:12px}.ctl{margin:10px 0}.ctl label{display:flex;justify-content:space-between;align-items:baseline;font-weight:500;gap:10px}.val{color:var(--accent);font-variant-numeric:tabular-nums}select,button,input{font:inherit}select,button,.filelabel{border:1px solid var(--line);background:var(--panel);border-radius:3px;color:var(--ink);padding:7px 9px}select{width:100%;margin-top:5px}button,.filelabel{cursor:pointer}button:hover,.filelabel:hover{background:var(--chip)}button:disabled,select:disabled,input:disabled{opacity:.45;cursor:default}input[type=range]{width:100%;margin:8px 0 0;accent-color:var(--accent)}input[type=checkbox]{accent-color:var(--accent)}.ends{display:flex;justify-content:space-between;color:var(--faint);font-size:10px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions{display:flex;gap:6px;flex-wrap:wrap}.primary{background:#315B76;color:white;border-color:#315B76;width:100%;margin-top:7px}.primary:hover{background:#24475E}.primary:disabled{background:#315B76}.status{padding:10px 11px;border:1px solid var(--line);background:#F4F1EA;border-radius:3px;font-size:11.5px;overflow-wrap:anywhere;margin:8px 0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden}.stat{background:var(--panel);padding:10px 11px;min-width:0}.stat.mainstat{grid-column:1/-1;background:var(--chip)}.stat .k{font-size:10.5px;color:var(--muted)}.stat .v{font-size:17px;font-variant-numeric:tabular-nums;font-weight:500}.mainstat .v{font-size:25px;letter-spacing:-.03em}.bar{height:9px;border-radius:1px;margin:6px 0 2px}.hidden,[hidden]{display:none!important}details{border-top:1px solid var(--line);padding-top:12px;margin-top:18px}summary{font-size:12px;font-weight:500;cursor:pointer}details p{margin:9px 0;color:var(--muted);font-size:12px}#faceInfo{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:11.5px;font-variant-numeric:tabular-nums}td{border-bottom:1px solid var(--line);padding:5px 0}td:last-child{text-align:right}.note{font-size:11px;color:var(--muted)}#error{color:#8E2C48}#viewError{position:absolute;inset:0;display:grid;place-items:center;padding:20px;color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}#chart{display:block;width:100%;height:90px}#chart text{font:10px var(--font);fill:var(--muted)}@media(max-width:850px){body{overflow:auto}.wrap{height:auto;grid-template-columns:1fr}main{height:65dvh;min-height:340px}aside{border-left:0;border-top:1px solid var(--line);overflow:visible;padding:20px 18px 35px}} 
-</style></head><body><div class="wrap"><main aria-label="Interactive 3D building viewer"><div id="view"></div><div id="viewError" hidden></div></main><aside>
+
+/* V5.1 timeline / V5.2 selected-face history: extend the existing viewer. */
+.timeline{position:absolute;bottom:16px;left:16px;right:16px;max-width:620px;margin:auto;padding:10px 12px;background:rgba(251,250,247,.96);border:1px solid var(--line);border-radius:3px;box-shadow:0 2px 12px #22252a0a}.timeline-head,.timeline-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.timeline-head{justify-content:space-between;font-size:11px}.timeline-head output{font-variant-numeric:tabular-nums;color:var(--accent)}.timeline-controls button{padding:4px 9px}.timeline-controls select{width:auto;margin:0;padding:4px}.timeline-controls label{margin-left:auto;font-size:10px;color:var(--muted)}.timeline .note{margin:5px 0 0;font-size:10px}#timelineDay{margin:7px 0}.version{font-size:10px;letter-spacing:.08em;color:var(--faint)}#moistureHistory{margin:14px 0;border-top:1px solid var(--line);padding-top:12px}#moistureHistory h3{font-size:12px;font-weight:500;margin:0 0 5px}#moistureChart{display:block;width:100%;height:auto;cursor:crosshair;touch-action:pan-y}#moistureChart:focus-visible{outline:2px solid var(--accent)}#moistureChart text{font:10px var(--font);fill:var(--muted)}#historyStats{margin:6px 0}#fixedNote{padding:7px 9px;background:var(--chip);border-left:2px solid #b18a56;margin:9px 0}@media(max-width:450px){.timeline{left:8px;right:8px;bottom:8px}.timeline-controls label{margin-left:0}}
+</style></head><body><div class="wrap"><main aria-label="Interactive 3D building viewer"><div id="view"></div><section class="timeline" aria-label="Daily simulation timeline"><div class="timeline-head"><span>Daily timeline <span class="version">V5.1 / V5.2</span></span><output id="timelineDate" for="timelineDay">—</output></div><input id="timelineDay" type="range" min="1" max="365" value="276" step="1" aria-label="Simulation date" disabled><div class="timeline-controls"><button id="play" disabled>Play</button><button id="pause" disabled>Pause</button><button id="restart" disabled>Restart</button><label for="speed">Days / second</label><select id="speed" disabled><option value="1">1</option><option value="5">5</option><option value="10">10</option></select></div><p id="timelineNote" class="note">Load spatial data to enable daily playback.</p></section><div id="viewError" hidden></div></main><aside>
 <p class="eyebrow">Tropicalizing Avery Hall · GSAPP</p><h1>Avery Hall<br>Climate Memory</h1><p class="lede">Explore how climate exposure and seasonal solar transfer influence modeled moisture persistence and candidate monitoring locations on the historic building envelope.</p>
 <div id="status" class="status" role="status">Reference geometry · Load the Grasshopper spatial export to activate analysis.</div><div id="error" role="alert" class="small"></div><div class="actions" style="margin-top:8px"><label class="filelabel" for="file" tabindex="0">Load spatial JSON</label><input id="file" class="sr-only" type="file" accept=".json,application/json"></div>
 <h2>01 / View</h2><p class="small">Drag to orbit · Scroll to zoom · Right-drag to pan · Click a surface to inspect its face ID.</p><div class="actions"><button id="reset">Reset view</button><button id="top">Top view</button><button id="elevation">Elevation</button></div><div class="ctl"><label><span>Reference building (roof &amp; details)</span><input id="referenceLayer" type="checkbox" checked></label><label><span>Analysis surfaces</span><input id="analysisLayer" type="checkbox" checked disabled></label><label><span>Surrounding buildings</span><input id="context" type="checkbox" checked></label><label><span>Monitoring sites</span><input id="sites" type="checkbox" checked disabled></label><label><span>Analysis mesh edges</span><input id="edges" type="checkbox" disabled></label></div><p id="alignmentNote" class="note">Reference geometry is shown before spatial data is loaded.</p>
 <h2>02 / Visualization</h2><div class="ctl"><label for="metric">Display metric</label><select id="metric" disabled>
 <optgroup label="Spatial exposure"><option value="priority">Monitoring priority</option><option value="wdr">Baseline WDR proxy</option><option value="sr">Annual solar radiation</option><option value="k">Seasonal solar transfer</option><option value="orientation">Surface orientation group</option></optgroup>
 <optgroup label="Daily climate memory"><option value="0">Daily moisture index</option><option value="1">Mean moisture index</option><option value="2">Wetness persistence</option><option value="3">Longest wet period</option><option value="4">Wetting events</option><option value="5">Peak moisture index</option><option value="6">Wetness persistence change vs 2026</option><option value="7">Daily surface solar radiation</option><option value="8">Daily moisture difference</option><option value="9">Annual persistence difference</option><option value="10">Climate change response difference</option></optgroup>
-<optgroup label="Six climate experiments · 2046"><option value="abs">Mean absolute sensitivity</option><option value="signed">Mean signed difference</option><option value="spread">Climate variability (population SD)</option><option value="robust">Experiments with |difference| ≥ 1 pp</option></optgroup></select></div><div id="legend" hidden><p id="legendTitle" style="font-weight:500;margin:0"></p><div id="bar" class="bar"></div><div class="ends"><span id="lo"></span><span id="mid"></span><span id="hi"></span></div><p id="legendNote" class="note" style="margin-top:6px"></p></div>
+<optgroup label="Six climate experiments · 2046"><option value="abs">Mean absolute sensitivity</option><option value="signed">Mean signed difference</option><option value="spread">Climate variability (population SD)</option><option value="robust">Experiments with |difference| ≥ 1 pp</option></optgroup></select></div><p id="fixedNote" class="note" hidden></p><div id="legend" hidden><p id="legendTitle" style="font-weight:500;margin:0"></p><div id="bar" class="bar"></div><div class="ends"><span id="lo"></span><span id="mid"></span><span id="hi"></span></div><p id="legendNote" class="note" style="margin-top:6px"></p></div>
 <h2>03 / Climate & time</h2><div class="pair"><div class="ctl"><label for="model">Climate model</label><select id="model"><option>ACCESS-CM2</option><option>MRI-ESM2-0</option><option>MIROC6</option></select></div><div class="ctl"><label for="scenario">Scenario</label><select id="scenario"><option value="ssp245">SSP2-4.5</option><option value="ssp585" selected>SSP5-8.5</option></select></div></div>
 <div class="ctl"><label for="year">Year <span class="val" id="yearVal">2046</span></label><input id="year" type="range" min="2026" max="2046" value="2046" step="1"><div class="ends"><span>2026</span><span>2046</span></div></div><div class="ctl"><label for="day">Day <span class="val" id="dayVal"></span></label><input id="day" type="range" min="1" max="365" value="276" step="1"><div class="ends"><span>Jan 1</span><span>Dec 31</span></div></div>
 <div class="ctl"><label for="solar">Solar transfer</label><select id="solar"><option value="0">Annual (V1)</option><option value="1" selected>Seasonal (V2.1)</option></select></div><details><summary>Simulation parameters</summary><div class="ctl"><label for="alpha">Wetting rate <span id="alphaVal" class="val">0.15</span></label><input id="alpha" type="range" min="0" max="0.5" step="0.01" value="0.15"></div><div class="ctl"><label for="beta">Drying rate <span id="betaVal" class="val">0.20</span></label><input id="beta" type="range" min="0" max="0.5" step="0.01" value="0.20"></div><div class="ctl"><label for="threshold">Wetness threshold <span id="thresholdVal" class="val">0.40</span></label><input id="threshold" type="range" min="0.05" max="0.95" step="0.01" value="0.4"></div><p>Fixed priority and six-experiment maps use the original 0.15 / 0.20 / 0.40 parameters and 2046 comparison year.</p></details><button class="primary" id="run" disabled>Run selected analysis</button><p class="note" id="runNote">Load spatial data first. Climate records are already included.</p>
 <h2>04 / Results</h2><div class="stats"><div class="stat mainstat"><div class="k" id="statLabel">Area-weighted mean</div><div class="v" id="mean">—</div></div><div class="stat"><div class="k">Minimum</div><div class="v" id="min">—</div></div><div class="stat"><div class="k">Maximum</div><div class="v" id="max">—</div></div><div class="stat"><div class="k">Analysis faces</div><div class="v" id="faces">—</div></div><div class="stat"><div class="k" id="areaLabel">High priority area</div><div class="v" id="areaStat">—</div></div></div><p class="note" id="resultContext" style="margin-top:8px">No spatial results loaded.</p>
-<h2>05 / Selected surface</h2><div id="faceInfo" class="small">Click a face on the analysis mesh to see its values.</div><div id="siteList"></div>
+<h2>05 / Selected surface</h2><div id="faceInfo" class="small">Click a face on the analysis mesh to see its values.</div><div id="siteList"></div><section id="moistureHistory" hidden aria-label="Selected face annual moisture history"><h3>Annual moisture history <span class="version">V5.2</span></h3><p id="historyContext" class="note"></p><p id="historyStatus" class="note" role="status"></p><svg id="moistureChart" viewBox="0 0 340 155" role="slider" tabindex="0" aria-label="Selected face simulated daily moisture; click or use arrow keys to change date" aria-valuemin="1" aria-valuemax="365" hidden></svg><table id="historyStats"><tbody></tbody></table><p class="note">Dynamic simulation for the selected settings. Dashed line = wetness threshold; vertical line = selected date. Click the chart or use arrow keys to select a day. Annual statistics retain the original recurrence and event-count convention.</p></section>
 <h2>06 / Daily climate input</h2><p class="small" id="climateDate"></p><table><tbody id="climateTable"></tbody></table><p class="note" style="margin-top:7px">Daily precipitation · selected climate year (mm/day)</p><svg id="chart" viewBox="0 0 340 90" role="img" aria-label="Daily precipitation for selected climate year"></svg>
 <h2>07 / Data</h2><p class="note" style="margin-top:9px">Choose <b>avery_spatial_data.json</b> from Grasshopper. When hosted, the page also checks for this file in the same directory or in Website_Data/.</p><p class="note">Reference building and context are embedded from the supplied PV viewer. They are not the analysis mesh. Reference geometry and analysis surfaces can be shown separately or together. The reference model is illustrative. The analysis layer and monitoring markers use a display-only rigid registration fitted to the principal wall planes. Local details may still differ. Context is hidden on import until you choose to show it.</p>
-<details><summary>Method & limitations</summary><p>CMIP6: ACCESS-CM2, MRI-ESM2-0 and MIROC6; SSP2-4.5 and SSP5-8.5; daily 2021–2051 records. Each experiment is normalized to its own 2021–2031 mean rain-wind, horizontal solar and vapor pressure deficit.</p><p>V2.1 recurrence: wetting = 1 − (1 − M) exp(−αR); drying = wetting × exp[−(0.03 + β(0.5 SR + 0.5 VPD))]. Each target year has one prior warm-up year. Seasonal solar transfer uses four EPW-derived coefficients and the fixed annual maximum.</p><p>Mode 10 compares the 2046 minus 2026 wetness persistence change under seasonal versus annual solar transfer. Six-experiment maps are recomputed from the same recurrence with fixed original parameters; spread is population standard deviation. Monitoring priority is imported, not recomputed.</p><p>Moisture is a dimensionless uncalibrated index, not material moisture content or damage risk. Daily rain × wind is a proxy, not directional hourly WDR. Zero WDR faces cannot wet in this model. A single-year comparison does not establish a climate trend. Priority scores and 1 pp sensitivity thresholds are descriptive.</p></details><p class="note" style="margin-top:15px">Geometry: supplied Avery Hall PV viewer and Grasshopper analysis export. Climate: supplied NASA GDDP-CMIP6 CSVs. Browser simulation: port of Avery Spatial Climate Memory V2.1.</p></aside></div>
+<details><summary>Method & limitations</summary><p>CMIP6: ACCESS-CM2, MRI-ESM2-0 and MIROC6; SSP2-4.5 and SSP5-8.5; daily 2021–2051 records. Each experiment is normalized to its own 2021–2031 mean rain-wind, horizontal solar and vapor pressure deficit.</p><p>V2.1 recurrence: wetting = 1 − (1 − M) exp(−αR); drying = wetting × exp[−(0.03 + β(0.5 SR + 0.5 VPD))]. Each target year has one prior warm-up year. Seasonal solar transfer uses four EPW-derived coefficients and the fixed annual maximum.</p><p>Mode 10 compares the 2046 minus 2026 wetness persistence change under seasonal versus annual solar transfer. Six-experiment sensitivity maps are calculated from the same recurrence with fixed original parameters; spread is population standard deviation. Monitoring priority is imported from the fixed six-experiment study, not recomputed. The timeline and annual history are dynamic simulations and do not update that priority map.</p><p>Moisture is a dimensionless uncalibrated index, not material moisture content or damage risk. Daily rain × wind is a proxy, not directional hourly WDR. Zero WDR faces cannot wet in this model. A single-year comparison does not establish a climate trend. Priority scores and 1 pp sensitivity thresholds are descriptive.</p></details><p class="note" style="margin-top:15px">Geometry: supplied Avery Hall PV viewer and Grasshopper analysis export. Climate: supplied NASA GDDP-CMIP6 CSVs. Browser simulation: port of Avery Spatial Climate Memory V2.1.</p></aside></div>
 <script>/**
  * @license
  * Copyright 2010-2021 Three.js Authors
@@ -1080,11 +1083,11 @@ const max=a=>a.reduce((m,x)=>Math.max(m,x),0);
 function climate(key){const raw=climates[key];if(!raw)throw Error('Climate record unavailable');const count=raw.length/5,R=new Float64Array(count),S=new Float64Array(count),V=new Float64Array(count);let rr=0,sr=0,vr=0;for(let i=0;i<count;i++){let p=i*5;R[i]=raw[p]*raw[p+1];S[i]=raw[p+2];let t=raw[p+3];V[i]=.6108*Math.exp(17.27*t/(t+237.3))*(1-raw[p+4]/100);if(i<4017){rr+=R[i];sr+=S[i];vr+=V[i]}}return {R,S,V,rr:rr/4017,sr:sr/4017,vr:vr/4017};}
 function simulate(key,y,method,a,b,th,history){const id=[key,y,method,a,b,th].join('|');let old=cache.get(id);if(old&&(!history||old.history)){cache.delete(id);cache.set(id,old);return old}let c=climate(key),from=idx(y-1),first=idx(y),end=idx(y+1),days=end-first;const M=new Float64Array(N),sum=new Float64Array(N),peak=new Float64Array(N),wet=new Uint16Array(N),run=new Uint16Array(N),longest=new Uint16Array(N),events=new Uint16Array(N),prev=new Uint8Array(N),hist=history?new Float32Array(days*N):null;
 for(let j=from;j<end;j++){let r=a*c.R[j]/c.rr, s=.5*b*c.S[j]/c.sr, d=.03+.5*b*c.V[j]/c.vr, k=method?F.K[season(j)]:F.S, record=j>=first, offset=(j-first)*N;for(let i=0;i<N;i++){let m=(1-(1-M[i])*Math.exp(-r*F.W[i]))*Math.exp(-(d+s*k[i]));M[i]=m;if(record){if(hist)hist[offset+i]=m;sum[i]+=m;if(m>peak[i])peak[i]=m;let w=m>=th;if(w){wet[i]++;run[i]++;if(run[i]>longest[i])longest[i]=run[i];if(j>first&&!prev[i])events[i]++}else run[i]=0;prev[i]=w?1:0}}}
-const persistence=new Float64Array(N);for(let i=0;i<N;i++){sum[i]/=days;persistence[i]=wet[i]/days*100}const result={history:hist,mean:sum,peak,persistence,longest,events,days};cache.set(id,result);while(cache.size>6)cache.delete(cache.keys().next().value);let histories=[...cache].filter(x=>x[1].history);while(histories.length>2){let [k,v]=histories.shift();v.history=null}return result;}
+const persistence=new Float64Array(N);for(let i=0;i<N;i++){sum[i]/=days;persistence[i]=wet[i]/days*100}const result={history:hist,mean:sum,peak,persistence,longest,events,days};cache.delete(id);cache.set(id,result);while(cache.size>6)cache.delete(cache.keys().next().value);let histories=[...cache].filter(x=>x[1].history);while(histories.length>2){let [k,v]=histories.shift();v.history=null}return result;}
 function diff(a,b){return Float64Array.from(a,(v,i)=>v-b[i])}
 function response(key,y,a,b,th){let s=simulate(key,y,1,a,b,th,false),sb=simulate(key,2026,1,a,b,th,false),u=simulate(key,y,0,a,b,th,false),ub=simulate(key,2026,0,a,b,th,false);return Float64Array.from(s.persistence,(v,i)=>(v-sb.persistence[i])-(u.persistence[i]-ub.persistence[i]));}
 function multi(id){if(ensemble)return ensemble;const all=[];let keys=Object.keys(climates);for(let j=0;j<keys.length;j++){postMessage({id,progress:`Computing experiment ${j+1} / ${keys.length} · ${keys[j]}`});all.push(response(keys[j],2046,.15,.20,.4))}let abs=new Float64Array(N),signed=new Float64Array(N),spread=new Float64Array(N),robust=new Float64Array(N);for(let i=0;i<N;i++){let m=0,ab=0,k=0;for(let a of all){m+=a[i];ab+=Math.abs(a[i]);if(Math.abs(a[i])>=1-1e-6)k++}m/=all.length;signed[i]=m;abs[i]=ab/all.length;robust[i]=k;spread[i]=Math.sqrt(all.reduce((v,a)=>v+(a[i]-m)**2,0)/all.length)}return ensemble={abs,signed,spread,robust};}
-onmessage=({data:q})=>{try{if(q.type==='init'){N=q.face.wdr_base.length;let f=q.face,wmax=max(f.wdr_base),smax=max(f.sr_base),kmax=max(f.k_annual);F={W:Float64Array.from(f.wdr_base,x=>x/wmax),S:Float64Array.from(f.sr_base,x=>x/smax),K:['k_annual','k_spring','k_summer','k_autumn','k_winter'].map(k=>Float64Array.from(f[k],x=>x/kmax))};climates=q.climates;cache.clear();ensemble=null;return}let {id,key,year:y,day,method,a,b,th,mode}=q;let values;let args=[key,y,method,a,b,th];if(['abs','signed','spread','robust'].includes(mode))values=multi(id)[mode];else if(mode==='10')values=response(key,y,a,b,th);else if(mode==='8'||mode==='9'){let h=mode==='8',u=simulate(key,y,0,a,b,th,h),s=simulate(key,y,1,a,b,th,h);values=h?diff(s.history.subarray((day-1)*N,day*N),u.history.subarray((day-1)*N,day*N)):diff(s.persistence,u.persistence)}else{let r=simulate(...args,mode==='0');switch(mode){case '0':values=r.history.subarray((day-1)*N,day*N);break;case '1':values=r.mean;break;case '2':values=r.persistence;break;case '3':values=r.longest;break;case '4':values=r.events;break;case '5':values=r.peak;break;case '6':values=diff(r.persistence,simulate(key,2026,method,a,b,th,false).persistence);break;default:throw Error('Unknown mode')}}let out=Float64Array.from(values);postMessage({id,values:out},[out.buffer]);}catch(e){postMessage({id:q.id,error:String(e.message||e)})}};
+onmessage=({data:q})=>{try{if(q.type==='init'){N=q.face.wdr_base.length;let f=q.face,wmax=max(f.wdr_base),smax=max(f.sr_base),kmax=max(f.k_annual);F={W:Float64Array.from(f.wdr_base,x=>x/wmax),S:Float64Array.from(f.sr_base,x=>x/smax),K:['k_annual','k_spring','k_summer','k_autumn','k_winter'].map(k=>Float64Array.from(f[k],x=>x/kmax))};climates=q.climates;cache.clear();ensemble=null;return}if(q.type==='history'){const r=simulate(q.key,q.year,q.method,q.a,q.b,q.th,true),series=Float32Array.from({length:r.days},(_,d)=>r.history[d*N+q.face]);postMessage({type:'history',id:q.id,face:q.face,series,days:r.days,mean:r.mean[q.face],peak:r.peak[q.face],wetDays:Math.round(r.persistence[q.face]*r.days/100),longest:r.longest[q.face],events:r.events[q.face]},[series.buffer]);return}let {id,key,year:y,day,method,a,b,th,mode}=q;let values;let args=[key,y,method,a,b,th];if(['abs','signed','spread','robust'].includes(mode))values=multi(id)[mode];else if(mode==='10')values=response(key,y,a,b,th);else if(mode==='8'||mode==='9'){let h=mode==='8',u=simulate(key,y,0,a,b,th,h),s=simulate(key,y,1,a,b,th,h);values=h?diff(s.history.subarray((day-1)*N,day*N),u.history.subarray((day-1)*N,day*N)):diff(s.persistence,u.persistence)}else{let r=simulate(...args,mode==='0'||q.withHistory);switch(mode){case '0':values=r.history.subarray((day-1)*N,day*N);break;case '1':values=r.mean;break;case '2':values=r.persistence;break;case '3':values=r.longest;break;case '4':values=r.events;break;case '5':values=r.peak;break;case '6':values=diff(r.persistence,simulate(key,2026,method,a,b,th,false).persistence);break;default:throw Error('Unknown mode')}}let out=Float64Array.from(values);postMessage({id,values:out},[out.buffer]);}catch(e){postMessage({id:q.id,error:String(e.message||e)})}};
 </script>
 <script>(()=>{'use strict';
 const $=id=>document.getElementById(id), set=(id,t)=>$(id).textContent=t, fmt=(v,d=3)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -1097,6 +1100,9 @@ const blue=['#EBEEF1','#B5D5EB','#6BAED6','#3169BE','#0F2A64'],solar=['#F5F1E6',
 const configs={priority:['Monitoring priority',0,100,'score',priority],wdr:['Baseline WDR proxy',0,3540,'proxy',blue],sr:['Annual solar radiation',0,1250,'kWh/m²',solar],k:['Seasonal solar transfer',0,1.4,'K',solar],orientation:['Surface orientation',0,9,'group',categorical],0:['Daily moisture index',0,1,'index',blue],1:['Mean moisture index',0,1,'index',blue],2:['Wetness persistence',0,100,'%',blue],3:['Longest wet period',0,60,'days',blue],4:['Wetting events',0,60,'events',blue],5:['Peak moisture index',0,1,'index',blue],6:['Wetness persistence change',-20,20,'pp',div],7:['Daily surface solar radiation',0,10,'kWh/m²/day',solar],8:['Daily moisture difference',-.05,.05,'index',div],9:['Annual persistence difference',-10,10,'pp',div],10:['Climate change response difference',-5,5,'pp',div],abs:['Mean absolute sensitivity',0,2,'pp',priority],signed:['Mean signed difference',-2,2,'pp',div],spread:['Climate variability',0,2,'pp',priority],robust:['Experiments with |difference| ≥ 1 pp',0,6,'of 6',priority]};
 const staticModes=['priority','wdr','sr','k','orientation','7'],multiModes=['abs','signed','spread','robust'];
 let data=null,mesh=null,edgeMesh=null,siteGroup=null,selected=-1,selectedMark=null,values=null,shownMode=null,shownConfig=null,worker=null,job=0,busy=false,dirty=false,lastRun=null,offset=G.origin.slice(),scene,renderer,camera,controls,reference,context,ground;
+const dailyModes=['0','7','8'];
+let playing=false,playbackLast=0,playbackCarry=0,revision=0,lastRevision=0,queuedRun=null,activeTask=null;
+let historyWant=null,historyRequest=null,historyData=null,historyJob=0,faceColors=null;
 const host=$('view');
 try{renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputEncoding=THREE.LinearEncoding;host.appendChild(renderer.domElement);scene=new THREE.Scene();scene.background=new THREE.Color('#F5F3EE');camera=new THREE.PerspectiveCamera(32,1,1,5000);camera.up.set(0,0,1);controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.1;scene.add(new THREE.HemisphereLight(0xfffdf8,0xc9c1b2,.9));const light=new THREE.DirectionalLight(0xfff8ee,.65);light.position.set(-200,-300,500);scene.add(light);
 function refMesh(p,color,removeGrade=false){let q=b64(p.v,Int16Array),f=b64(p.f,Uint32Array),pos=Float32Array.from(q,v=>v*G.quant_ft);
@@ -1105,7 +1111,7 @@ function refMesh(p,color,removeGrade=false){let q=b64(p.v,Int16Array),f=b64(p.f,
 if(removeGrade){const keep=[];for(let i=0;i<f.length;i+=3){const a=f[i],b=f[i+1],c=f[i+2];if(q[a*3+2]===0&&q[b*3+2]===0&&q[c*3+2]===0)continue;keep.push(a,b,c)}f=Uint32Array.from(keep)}
 let geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setIndex(new THREE.BufferAttribute(f,1));geo.computeVertexNormals();return new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color,flatShading:true,side:THREE.DoubleSide,roughness:.95}));}
 reference=new THREE.Group();reference.add(refMesh(G.avery,0xd8d0c2),refMesh(G.details,0xc8c2b8));scene.add(reference);context=new THREE.Group();const cm=refMesh(G.context,0x999791,true);context.add(cm,new THREE.LineSegments(new THREE.EdgesGeometry(cm.geometry,25),new THREE.LineBasicMaterial({color:0x77756f,transparent:true,opacity:.35})));scene.add(context);ground=new THREE.Mesh(new THREE.CircleGeometry(1400,64),new THREE.MeshBasicMaterial({color:0xece9e1,side:THREE.DoubleSide}));ground.position.z=-.15;scene.add(ground);
-function resize(){let w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(host);resize();function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
+function resize(){let w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(host);resize();function animate(time){requestAnimationFrame(animate);advancePlayback(time);controls.update();renderer.render(scene,camera)}animate();
 }catch(e){$('viewError').hidden=false;set('viewError','3D viewer unavailable: '+e.message);set('error','WebGL is required. Try Chrome or Edge with hardware acceleration enabled.');return}
 // Display-only registration: fit the four principal wall planes of the
 // original Grasshopper mesh to the embedded PV reference geometry.
@@ -1138,15 +1144,328 @@ function fit(type='iso'){const box=new THREE.Box3().setFromObject(mesh||referenc
 fit();$('reset').onclick=()=>fit();$('top').onclick=()=>fit('top');$('elevation').onclick=()=>fit('elevation');$('context').onchange=updateLayers;$('referenceLayer').onchange=updateLayers;$('analysisLayer').onchange=updateLayers;$('sites').onchange=()=>{if(siteGroup)siteGroup.visible=$('sites').checked};$('edges').onchange=updateLayers;
 function validate(d){let m=d.metadata,g=d.geometry,f=d.face_data;if(!m||!g||!f)throw Error('Missing metadata, geometry or face_data');let n=m.face_count;if(n!==29468||m.mesh_id!==expected)throw Error('Mesh ID or face count does not match the six Grasshopper experiments');if(m.coordinate_system!=='Rhino Z-up')throw Error('Expected Rhino Z-up coordinates');let finite=a=>Array.isArray(a)&&a.every(Number.isFinite);for(let k of ['vertices','triangles','triangle_face_ids','face_centers','face_areas'])if(!finite(g[k]))throw Error('Invalid geometry: '+k);if(g.vertices.length!==3*m.vertex_count||g.triangles.length!==3*m.triangle_count||g.triangle_face_ids.length!==m.triangle_count||g.face_centers.length!==3*n||g.face_areas.length!==n||g.face_areas.some(v=>v<=0))throw Error('Geometry array size mismatch');let seen=new Uint8Array(n);for(let j=0;j<g.triangle_face_ids.length;j++){let id=g.triangle_face_ids[j];if(!Number.isInteger(id)||id<0||id>=n||++seen[id]>2)throw Error('Invalid triangle-to-face mapping');if(j&&id<g.triangle_face_ids[j-1])throw Error('Face IDs not in original order')}if(seen.some(x=>x===0))throw Error('Missing face IDs');if(g.triangles.some(x=>!Number.isInteger(x)||x<0||x>=m.vertex_count))throw Error('Invalid vertex index');let area=g.face_areas.reduce((s,v)=>s+v,0);if(Math.abs(area-46502.7031)>.02)throw Error('Unexpected analysis area');for(let k of ['wdr_base','sr_base','k_annual','k_spring','k_summer','k_autumn','k_winter','orientation_ids','monitoring_priority'])if(!finite(f[k])||f[k].length!==n||f[k].some(x=>x<0))throw Error('Invalid face data: '+k);if(f.monitoring_priority.some(x=>x>100.000001)||f.orientation_ids.some(x=>!Number.isInteger(x)||x>9))throw Error('Invalid priority or orientation');let wm=Math.max(...f.wdr_base),sm=Math.max(...f.sr_base),km=Math.max(...f.k_annual);if(Math.min(wm,sm,km)<=0||f.k_annual.some((v,i)=>Math.abs(v/km-f.sr_base[i]/sm)>1e-6+1e-5*Math.abs(f.sr_base[i]/sm)))throw Error('Annual K and solar reference mismatch');if(!Array.isArray(d.monitoring_sites)||d.monitoring_sites.some(s=>!Number.isInteger(s.face_id)||s.face_id<0||s.face_id>=n||!finite(s.position)||s.position.length!==3))throw Error('Invalid monitoring sites');return d}
 function dispose(obj){if(!obj)return;scene.remove(obj);obj.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()})}
-function load(d){validate(d);if(worker)worker.terminate();busy=false;job++;dispose(mesh);dispose(edgeMesh);dispose(siteGroup);dispose(selectedMark);selectedMark=null;selected=-1;values=null;shownMode=null;data=d;const g=d.geometry;let isFeet=/feet|foot|ft/i.test(d.metadata.model_units);offset=isFeet?G.origin.slice():[0,0,0];const p=new Float32Array(g.triangles.length*3);for(let i=0;i<g.triangles.length;i++){let j=g.triangles[i]*3;const xyz=displayPoint(g.vertices[j],g.vertices[j+1],g.vertices[j+2]);p.set(xyz,i*3)};let geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(p,3));geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(p.length),3));geo.computeVertexNormals();mesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));scene.add(mesh);edgeMesh=new THREE.LineSegments(new THREE.WireframeGeometry(geo),new THREE.LineBasicMaterial({color:0x5c5954,transparent:true,opacity:.18}));edgeMesh.visible=$('edges').checked;scene.add(edgeMesh);const plausible=isFeet&&checkReferenceBounds(new THREE.Box3().setFromObject(mesh));$('referenceLayer').disabled=!isFeet;$('referenceLayer').checked=plausible;$('analysisLayer').disabled=false;$('analysisLayer').checked=true;$('context').checked=false;$('context').disabled=!isFeet;set('alignmentNote',!isFeet?'Reference and context use feet; hidden because the analysis units differ.':plausible?'Registered to reference: +0.832° about Z; translation (−6.971, +0.010, +0.083) ft. Main wall planes fitted; verify local details visually.':'Reference alignment is uncertain; hidden initially. Enable the reference layer to compare.');updateLayers();siteGroup=new THREE.Group();let box=new THREE.Box3().setFromObject(mesh),radius=box.getSize(new THREE.Vector3()).length()*.004;for(const s of d.monitoring_sites){let point=new THREE.Mesh(new THREE.SphereGeometry(radius,12,8),new THREE.MeshBasicMaterial({color:0x8e2c48}));point.position.set(...displayPoint(...s.position));point.userData.face=s.face_id;siteGroup.add(point)}siteGroup.visible=$('sites').checked;scene.add(siteGroup);$('sites').disabled=false;$('edges').disabled=false;$('metric').disabled=false;$('run').disabled=false;set('status','Analysis mesh loaded · 29,468 original faces · 6 climate datasets available.');set('error','');set('faces',d.metadata.face_count.toLocaleString());$('siteList').replaceChildren();if(d.monitoring_sites.length){let label=document.createElement('label');label.textContent='Candidate monitoring site';let select=document.createElement('select');select.setAttribute('aria-label','Candidate monitoring site');let empty=new Option('Select a monitoring site','');select.append(empty);for(let s of d.monitoring_sites)select.append(new Option(String(s.label)+' · face '+s.face_id,s.face_id));select.onchange=()=>{if(select.value!=='')inspect(+select.value,true)};$('siteList').append(label,select)};let blob=new Blob([$('workerCode').textContent],{type:'text/javascript'}),url=URL.createObjectURL(blob);worker=new Worker(url);URL.revokeObjectURL(url);worker.onmessage=onWorker;worker.onerror=e=>{busy=false;$('run').disabled=false;set('error','Simulation worker: '+e.message)};worker.postMessage({type:'init',face:d.face_data,climates});$('metric').value='priority';fit();run();}
+function load(d){validate(d);pausePlayback();revision++;queuedRun=null;activeTask=null;historyWant=null;historyRequest=null;historyData=null;$('moistureHistory').hidden=true;if(worker)worker.terminate();busy=false;job++;dispose(mesh);dispose(edgeMesh);dispose(siteGroup);dispose(selectedMark);selectedMark=null;selected=-1;set('faceInfo','Click a face on the analysis mesh to see its values.');values=null;shownMode=null;data=d;faceColors=new Float32Array(d.metadata.face_count*3);const g=d.geometry;let isFeet=/feet|foot|ft/i.test(d.metadata.model_units);offset=isFeet?G.origin.slice():[0,0,0];const p=new Float32Array(g.triangles.length*3);for(let i=0;i<g.triangles.length;i++){let j=g.triangles[i]*3;const xyz=displayPoint(g.vertices[j],g.vertices[j+1],g.vertices[j+2]);p.set(xyz,i*3)};let geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(p,3));geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(p.length),3));geo.computeVertexNormals();mesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));scene.add(mesh);edgeMesh=new THREE.LineSegments(new THREE.WireframeGeometry(geo),new THREE.LineBasicMaterial({color:0x5c5954,transparent:true,opacity:.18}));edgeMesh.visible=$('edges').checked;scene.add(edgeMesh);const plausible=isFeet&&checkReferenceBounds(new THREE.Box3().setFromObject(mesh));$('referenceLayer').disabled=!isFeet;$('referenceLayer').checked=plausible;$('analysisLayer').disabled=false;$('analysisLayer').checked=true;$('context').checked=false;$('context').disabled=!isFeet;set('alignmentNote',!isFeet?'Reference and context use feet; hidden because the analysis units differ.':plausible?'Registered to reference: +0.832° about Z; translation (−6.971, +0.010, +0.083) ft. Main wall planes fitted; verify local details visually.':'Reference alignment is uncertain; hidden initially. Enable the reference layer to compare.');updateLayers();siteGroup=new THREE.Group();let box=new THREE.Box3().setFromObject(mesh),radius=box.getSize(new THREE.Vector3()).length()*.004;for(const s of d.monitoring_sites){let point=new THREE.Mesh(new THREE.SphereGeometry(radius,12,8),new THREE.MeshBasicMaterial({color:0x8e2c48}));point.position.set(...displayPoint(...s.position));point.userData.face=s.face_id;siteGroup.add(point)}siteGroup.visible=$('sites').checked;scene.add(siteGroup);$('sites').disabled=false;$('edges').disabled=false;$('metric').disabled=false;$('run').disabled=false;set('status','Analysis mesh loaded · 29,468 original faces · 6 climate datasets available.');set('error','');set('faces',d.metadata.face_count.toLocaleString());$('siteList').replaceChildren();if(d.monitoring_sites.length){let label=document.createElement('label');label.textContent='Candidate monitoring site';let select=document.createElement('select');select.setAttribute('aria-label','Candidate monitoring site');let empty=new Option('Select a monitoring site','');select.append(empty);for(let s of d.monitoring_sites)select.append(new Option(String(s.label)+' · face '+s.face_id,s.face_id));select.onchange=()=>{if(select.value!=='')inspect(+select.value,true)};$('siteList').append(label,select)};let blob=new Blob([$('workerCode').textContent],{type:'text/javascript'}),url=URL.createObjectURL(blob);worker=new Worker(url);URL.revokeObjectURL(url);worker.onmessage=onWorker;worker.onerror=e=>{busy=false;activeTask=null;queuedRun=null;historyWant=null;pausePlayback();$('run').disabled=false;set('error','Simulation worker: '+e.message);set('historyStatus','History unavailable: worker failed.');syncTimeline()};worker.postMessage({type:'init',face:d.face_data,climates});$('metric').value='priority';fit();run();}
 function current(){return {key:$('model').value+'|'+$('scenario').value,year:+$('year').value,day:+$('day').value,method:+$('solar').value,a:+$('alpha').value,b:+$('beta').value,th:+$('threshold').value,mode:$('metric').value}}
-function updateClock(){let y=+$('year').value,days=idx(y+1)-idx(y);$('day').max=days;if(+$('day').value>days)$('day').value=days;set('yearVal',y);let q=current(),date=dateAt(idx(y)+q.day-1);set('dayVal',date.toISOString().slice(0,10));for(let k of ['alpha','beta','threshold'])set(k+'Val',(+$(k).value).toFixed(2));let raw=climates[q.key],i=(idx(y)+q.day-1)*5;set('climateDate',q.key.replace('|',' · ')+' · '+date.toISOString().slice(0,10));let rows=[['Precipitation',fmt(raw[i],2)+' mm/day'],['Wind speed',fmt(raw[i+1],2)+' m/s'],['Horizontal solar',fmt(raw[i+2],2)+' kWh/m²/day'],['Air temperature',fmt(raw[i+3],1)+' °C'],['Relative humidity',fmt(raw[i+4],1)+'%']];$('climateTable').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');let rain=Array.from({length:days},(_,j)=>raw[(idx(y)+j)*5]),max=Math.max(...rain,1),x=j=>6+j/(days-1)*328,yy=v=>72-v/max*61;$('chart').innerHTML=`<path d="M6 72H334" stroke="#D6D2C9" fill="none"/><path d="${rain.map((v,j)=>`M${x(j).toFixed(2)} 72V${yy(v).toFixed(2)}`).join(' ')}" stroke="#7397B2" stroke-width=".85"/><path d="M${x(q.day-1)} 7V72" stroke="#9B542E" stroke-width="1.5"/><text x="6" y="86">Jan</text><text x="334" y="86" text-anchor="end">Dec</text><text x="6" y="10">${fmt(max,0)}</text>`;}
+let rainKey='';
+function syncCalendar(){const y=+$('year').value,days=idx(y+1)-idx(y);$('day').max=days;$('day').value=Math.min(+$('day').value,days);$('timelineDay').max=days;set('yearVal',y);for(const k of ['alpha','beta','threshold'])set(k+'Val',(+$(k).value).toFixed(2));}
+function updateClock(){syncCalendar();const q=current(),date=dateAt(idx(q.year)+q.day-1).toISOString().slice(0,10),days=idx(q.year+1)-idx(q.year);$('timelineDay').value=q.day;set('timelineDate',date);set('dayVal',date);$('timelineDay').setAttribute('aria-valuetext',date);const raw=climates[q.key],i=(idx(q.year)+q.day-1)*5;set('climateDate',q.key.replace('|',' · ')+' · '+date);const rows=[['Precipitation',fmt(raw[i],2)+' mm/day'],['Wind speed',fmt(raw[i+1],2)+' m/s'],['Horizontal solar',fmt(raw[i+2],2)+' kWh/m²/day'],['Air temperature',fmt(raw[i+3],1)+' °C'],['Relative humidity',fmt(raw[i+4],1)+'%']];$('climateTable').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');const x=6+(q.day-1)/(days-1)*328,key=q.key+'|'+q.year;if(rainKey!==key){rainKey=key;const rain=Array.from({length:days},(_,j)=>raw[(idx(q.year)+j)*5]),max=Math.max(...rain,1);$('chart').innerHTML=`<path d="M6 72H334" stroke="#D6D2C9" fill="none"/><path d="${rain.map((v,j)=>`M${(6+j/(days-1)*328).toFixed(2)} 72V${(72-v/max*61).toFixed(2)}`).join(' ')}" stroke="#7397B2" stroke-width=".85"/><path id="rainDay" d="" stroke="#9B542E" stroke-width="1.5"/><text x="6" y="86">Jan</text><text x="334" y="86" text-anchor="end">Dec</text><text x="6" y="10">${fmt(max,0)}</text>`;}$('rainDay').setAttribute('d',`M${x} 7V72`);}
+
 function ramp(colors,t){t=Math.max(0,Math.min(1,t));let p=t*(colors.length-1),j=Math.min(colors.length-2,Math.floor(p));return new THREE.Color(colors[j]).lerp(new THREE.Color(colors[j+1]),p-j)}
-function paint(v,q){if(!data)return;values=v;shownMode=q.mode;shownConfig=q;const c=configs[q.mode],f=data.face_data,g=data.geometry,n=v.length,attr=mesh.geometry.attributes.color;let sum=0,area=0,min=Infinity,max=-Infinity,high=0;const colors=new Float32Array(n*3);for(let i=0;i<n;i++){let x=v[i],a=g.face_areas[i];if(!Number.isFinite(x))throw Error('Invalid computed result');sum+=x*a;area+=a;min=Math.min(min,x);max=Math.max(max,x);if(q.mode==='priority'&&x>=75||q.mode==='robust'&&x>=1||q.mode!=='priority'&&q.mode!=='robust'&&Math.abs(x)>1e-6)high+=a;let col=q.mode==='orientation'?new THREE.Color(categorical[x]):ramp(c[4],(x-c[1])/(c[2]-c[1]));if((q.mode==='priority'||multiModes.includes(q.mode))&&f.wdr_base[i]===0)col=new THREE.Color('#B5B3AE');colors.set([col.r,col.g,col.b],i*3)}for(let t=0;t<g.triangle_face_ids.length;t++){let i=g.triangle_face_ids[t]*3;for(let j=0;j<3;j++)attr.array.set(colors.subarray(i,i+3),t*9+j*3)}attr.needsUpdate=true;$('legend').hidden=false;set('legendTitle',c[0]+' · '+c[3]);$('bar').style.background=q.mode==='orientation'?`linear-gradient(to right,${categorical.map((s,i)=>`${s} ${i*10}%,${s} ${(i+1)*10}%`).join(',')})`:`linear-gradient(to right,${c[4].join(',')})`;set('lo',c[1]);set('mid',q.mode==='orientation'?'Group IDs':c[1]<0?'0':'');set('hi',c[2]);set('legendNote',q.mode==='orientation'?'Categorical groups; inspect a face for its nominal orientation.':(q.mode==='priority'||multiModes.includes(q.mode)?'Gray = zero modeled WDR. ':'')+'Fixed display range; colors clip outside it.');set('mean',q.mode==='orientation'?'—':fmt(sum/area)+' '+c[3]);set('min',q.mode==='orientation'?min:fmt(min));set('max',q.mode==='orientation'?max:fmt(max));set('areaLabel',q.mode==='priority'?'Priority ≥ 75':q.mode==='robust'?'≥ 1 experiment':q.mode==='orientation'?'Area':'Nonzero area');set('areaStat',q.mode==='orientation'?fmt(area,1):fmt(100*high/area,2)+'%');set('resultContext',q.mode==='priority'?'Imported six-experiment priority · 2046 vs 2026 · fixed original parameters.':multiModes.includes(q.mode)?'Six climate experiments · 2046 vs 2026 · fixed original parameters.':q.mode==='wdr'||q.mode==='sr'||q.mode==='orientation'?'Baseline spatial data.':q.mode==='k'?'EPW-derived '+(q.method?season(dateAt(idx(q.year)+q.day-1)):'annual')+' transfer.':`${q.key.replace('|',' · ')} · ${q.year}${['0','7','8'].includes(q.mode)?' · '+dateAt(idx(q.year)+q.day-1).toISOString().slice(0,10):''} · ${['8','9','10'].includes(q.mode)?'seasonal − annual':q.method?'seasonal solar':'annual solar'}`);if(selected>=0)inspect(selected,false);dirty=false;set('runNote','Displayed result is current.');}
-function run(){if(!data||busy)return;let q=current(),f=data.face_data;set('error','');if(staticModes.includes(q.mode)){let k=q.method?'k_'+season(dateAt(idx(q.year)+q.day-1)):'k_annual',v;switch(q.mode){case 'priority':v=f.monitoring_priority;break;case 'wdr':v=f.wdr_base;break;case 'sr':v=f.sr_base;break;case 'orientation':v=f.orientation_ids;break;case 'k':v=f[k];break;case '7':let ghi=climates[q.key][(idx(q.year)+q.day-1)*5+2];v=Float64Array.from(f[k],x=>x*ghi);break}paint(v,q);return}busy=true;dirty=false;lastRun=q;$('run').disabled=true;set('runNote','Calculating in a background worker. The 3D viewer remains interactive.');worker.postMessage({...q,id:++job,type:'run'});}
-function onWorker(e){let m=e.data;if(m.id!==job)return;if(m.progress){set('runNote',m.progress);return}busy=false;$('run').disabled=false;if(m.error){set('error',m.error);set('runNote','Simulation failed.');return}if(JSON.stringify(current())!==JSON.stringify(lastRun)){set('runNote','Settings changed during calculation. Run again for the new selection.');dirty=true;return}try{paint(m.values,lastRun)}catch(e){set('error',e.message)}}
-$('run').onclick=run;$('metric').onchange=()=>{if(busy){dirty=true;set('runNote','Settings changed; wait for current calculation.');return}run()};let debounce;for(let k of ['model','scenario','year','day','solar','alpha','beta','threshold'])$(k).addEventListener('input',()=>{updateClock();if(!data)return;if(busy){dirty=true;return}let mode=$('metric').value;if(staticModes.includes(mode)){run();return}if(multiModes.includes(mode))return;dirty=true;set('runNote','Settings changed · run selected analysis to update the map.');if(k==='day'&&['0','8'].includes(mode)){clearTimeout(debounce);debounce=setTimeout(run,180)}});updateClock();
-function inspect(i,focus){if(!data)return;selected=i;let f=data.face_data,g=data.geometry,site=data.monitoring_sites.find(s=>s.face_id===i);let rows=[['Original face ID',i],['Orientation',groups[f.orientation_ids[i]]],['Face area',fmt(g.face_areas[i],2)+' model units²'],['WDR proxy',fmt(f.wdr_base[i],2)],['Annual solar',fmt(f.sr_base[i],2)+' kWh/m²'],['Monitoring priority',fmt(f.monitoring_priority[i],2)]];if(values&&shownMode)rows.unshift([configs[shownMode][0],shownMode==='orientation'?groups[values[i]]:fmt(values[i])+' '+configs[shownMode][3]]);$('faceInfo').replaceChildren();if(site){let p=document.createElement('p');p.textContent='Monitoring site: '+site.label;$('faceInfo').append(p)}let table=document.createElement('table');for(let [a,b] of rows){let r=table.insertRow();r.insertCell().textContent=a;r.insertCell().textContent=b}$('faceInfo').append(table);if(selectedMark)dispose(selectedMark);let center=new THREE.Vector3(...displayPoint(...g.face_centers.slice(i*3,i*3+3)));let r=new THREE.Box3().setFromObject(mesh).getSize(new THREE.Vector3()).length()*.005;selectedMark=new THREE.Mesh(new THREE.SphereGeometry(r,12,8),new THREE.MeshBasicMaterial({color:0x253e53,wireframe:true,depthTest:false}));selectedMark.position.copy(center);selectedMark.visible=mesh.visible;scene.add(selectedMark);if(focus){let delta=center.clone().sub(controls.target);controls.target.copy(center);camera.position.add(delta);controls.update()}}
+function paint(v,q){if(!data)return;$('day').value=q.day;updateClock();values=v;shownMode=q.mode;shownConfig=q;const c=configs[q.mode],f=data.face_data,g=data.geometry,n=v.length,attr=mesh.geometry.attributes.color;let sum=0,area=0,min=Infinity,max=-Infinity,high=0;const colors=faceColors,stops=c[4].map(x=>new THREE.Color(x)),gray=new THREE.Color('#B5B3AE');for(let i=0;i<n;i++){let x=v[i],a=g.face_areas[i];if(!Number.isFinite(x))throw Error('Invalid computed result');sum+=x*a;area+=a;min=Math.min(min,x);max=Math.max(max,x);if(q.mode==='priority'&&x>=75||q.mode==='robust'&&x>=1||q.mode!=='priority'&&q.mode!=='robust'&&Math.abs(x)>1e-6)high+=a;let t=Math.max(0,Math.min(1,(x-c[1])/(c[2]-c[1])))*(stops.length-1),j=Math.min(stops.length-2,Math.floor(t)),h=t-j,lo=stops[j],hi=stops[j+1];if(q.mode==='orientation'){lo=hi=stops[x];h=0}if((q.mode==='priority'||multiModes.includes(q.mode))&&f.wdr_base[i]===0){lo=hi=gray;h=0}colors[i*3]=lo.r+(hi.r-lo.r)*h;colors[i*3+1]=lo.g+(hi.g-lo.g)*h;colors[i*3+2]=lo.b+(hi.b-lo.b)*h}for(let t=0;t<g.triangle_face_ids.length;t++){let i=g.triangle_face_ids[t]*3;for(let j=0;j<3;j++)for(let k=0;k<3;k++)attr.array[t*9+j*3+k]=colors[i+k]}attr.needsUpdate=true;$('legend').hidden=false;set('legendTitle',c[0]+' · '+c[3]);$('bar').style.background=q.mode==='orientation'?`linear-gradient(to right,${categorical.map((s,i)=>`${s} ${i*10}%,${s} ${(i+1)*10}%`).join(',')})`:`linear-gradient(to right,${c[4].join(',')})`;set('lo',c[1]);set('mid',q.mode==='orientation'?'Group IDs':c[1]<0?'0':'');set('hi',c[2]);set('legendNote',q.mode==='orientation'?'Categorical groups; inspect a face for its nominal orientation.':(q.mode==='priority'||multiModes.includes(q.mode)?'Gray = zero modeled WDR. ':'')+'Fixed display range; colors clip outside it.');set('mean',q.mode==='orientation'?'—':fmt(sum/area)+' '+c[3]);set('min',q.mode==='orientation'?min:fmt(min));set('max',q.mode==='orientation'?max:fmt(max));set('areaLabel',q.mode==='priority'?'Priority ≥ 75':q.mode==='robust'?'≥ 1 experiment':q.mode==='orientation'?'Area':'Nonzero area');set('areaStat',q.mode==='orientation'?fmt(area,1):fmt(100*high/area,2)+'%');set('resultContext',q.mode==='priority'?'Imported six-experiment priority · 2046 vs 2026 · fixed original parameters.':multiModes.includes(q.mode)?'Six climate experiments · 2046 vs 2026 · fixed original parameters.':q.mode==='wdr'||q.mode==='sr'||q.mode==='orientation'?'Baseline spatial data.':q.mode==='k'?'EPW-derived '+(q.method?season(dateAt(idx(q.year)+q.day-1)):'annual')+' transfer.':`${q.key.replace('|',' · ')} · ${q.year}${['0','7','8'].includes(q.mode)?' · '+dateAt(idx(q.year)+q.day-1).toISOString().slice(0,10):''} · ${['8','9','10'].includes(q.mode)?'seasonal − annual':q.method?'seasonal solar':'annual solar'}`);const fixed=q.mode==='priority'||multiModes.includes(q.mode);$('fixedNote').hidden=!fixed;set('fixedNote',q.mode==='priority'?'Imported fixed monitoring priority · six experiments · 2046 vs 2026 · 0.15 / 0.20 / 0.40. Model, date and parameter controls do not recalculate these scores.':'Fixed six-experiment sensitivity · 2046 vs 2026 · 0.15 / 0.20 / 0.40. The selected model, date and parameters do not alter this map.');if(selected>=0)inspect(selected,false);dirty=false;set('runNote',fixed?'Fixed study map displayed. Any selected-face history is a separate dynamic simulation.':'Displayed result is current.');if(playing&&q.day>=idx(q.year+1)-idx(q.year))pausePlayback();syncTimeline();}
+// One worker task at a time; rapid edits replace pending work instead of building a queue.
+function run(q = current()) {
+  if (!data) return;
+  queuedRun = { q, revision };
+  pump();
+}
+function pump() {
+  if (busy || !data) return;
+  if (queuedRun) {
+    const next = queuedRun;
+    queuedRun = null;
+    const q = next.q,
+      f = data.face_data;
+    set('error', '');
+    if (staticModes.includes(q.mode)) {
+      let k = q.method ? 'k_' + season(dateAt(idx(q.year) + q.day - 1)) : 'k_annual',
+        v;
+      switch (q.mode) {
+        case 'priority':
+          v = f.monitoring_priority;
+          break;
+        case 'wdr':
+          v = f.wdr_base;
+          break;
+        case 'sr':
+          v = f.sr_base;
+          break;
+        case 'orientation':
+          v = f.orientation_ids;
+          break;
+        case 'k':
+          v = f[k];
+          break;
+        case '7':
+          let ghi = climates[q.key][(idx(q.year) + q.day - 1) * 5 + 2];
+          v = Float64Array.from(f[k], (x) => x * ghi);
+          break;
+      }
+      paint(v, q);
+      pump();
+      return;
+    }
+    busy = true;
+    activeTask = 'map';
+    lastRun = q;
+    lastRevision = next.revision;
+    $('run').disabled = true;
+    set('runNote', 'Calculating in a background worker. The 3D viewer remains interactive.');
+    worker.postMessage({ ...q, id: ++job, type: 'run', withHistory: selected >= 0 });
+  } else if (historyWant) {
+    historyRequest = historyWant;
+    historyWant = null;
+    busy = true;
+    activeTask = 'history';
+    worker.postMessage({
+      ...historyRequest.q,
+      type: 'history',
+      id: ++historyJob,
+      face: historyRequest.face,
+    });
+  }
+  syncTimeline();
+}
+function onWorker(e) {
+  const m = e.data;
+  if (activeTask === 'history') {
+    if (m.id !== historyJob) return;
+    busy = false;
+    activeTask = null;
+    if (historyRequest.sig === historySignature()) {
+      if (m.error) {
+        set('historyStatus', 'History unavailable: ' + m.error);
+        set('error', m.error);
+        pausePlayback();
+      } else {
+        historyData = { ...m, sig: historyRequest.sig, q: historyRequest.q };
+        renderHistory();
+      }
+    }
+    historyRequest = null;
+  } else {
+    if (m.id !== job) return;
+    if (m.progress) {
+      set('runNote', m.progress);
+      return;
+    }
+    busy = false;
+    activeTask = null;
+    if (m.error) {
+      pausePlayback();
+      set('error', m.error);
+      set('runNote', 'Simulation failed.');
+    } else if (lastRevision === revision) {
+      try {
+        paint(m.values, lastRun);
+      } catch (e) {
+        pausePlayback();
+        set('error', e.message);
+      }
+    }
+  }
+  $('run').disabled = false;
+  pump();
+  syncTimeline();
+}
+function historySignature() {
+  if (!data || selected < 0) return '';
+  const q = current();
+  return [selected, q.key, q.year, q.method, q.a, q.b, q.th].join('|');
+}
+function requestHistory() {
+  if (selected < 0) return;
+  $('moistureHistory').hidden = false;
+  const sig = historySignature();
+  const q = current();
+  set(
+    'historyContext',
+    `Face ${selected} · ${q.key.replace('|', ' · ')} · ${q.year} · ${q.method ? 'Seasonal V2.1' : 'Annual V1'} · α ${q.a.toFixed(2)} / β ${q.b.toFixed(2)} / threshold ${q.th.toFixed(2)}`,
+  );
+  if (historyData && historyData.sig === sig) {
+    historyWant = null;
+    $('moistureChart').removeAttribute('hidden');
+    $('historyStats').hidden = false;
+    set('historyStatus', '');
+    updateHistoryDay();
+    return;
+  }
+  $('moistureChart').setAttribute('hidden', '');
+  $('historyStats').hidden = true;
+  set('historyStatus', 'Calculating actual daily moisture history…');
+  if ((historyRequest && historyRequest.sig === sig) || (historyWant && historyWant.sig === sig))
+    return;
+  historyWant = { sig, q, face: selected };
+  pump();
+}
+function renderHistory() {
+  const h = historyData,
+    q = h.q,
+    x = (d) => 28 + (d / (h.days - 1)) * 304,
+    y = (m) => 126 - m * 110,
+    threshold = y(q.th);
+  set('historyStatus', '');
+  $('moistureChart').removeAttribute('hidden');
+  $('historyStats').hidden = false;
+  $('moistureChart').innerHTML =
+    `<title>Face ${h.face}: simulated daily moisture in ${q.year}</title><path d="M28 14V126H332" stroke="#D6D2C9" fill="none"/><path d="M28 ${threshold}H332" stroke="#A58A64" stroke-dasharray="4 3"/><text x="30" y="${Math.max(12, threshold - 4)}">Threshold ${q.th.toFixed(2)}</text><path id="moisturePath" d="${Array.from(h.series, (m, d) => `${d ? 'L' : 'M'}${x(d).toFixed(2)} ${y(m).toFixed(2)}`).join(' ')}" fill="none" stroke="#3A6E94" stroke-width="1.4"/><path id="moistureDay" stroke="#9B542E" stroke-width="1.2"/><circle id="moistureDot" r="3" fill="#9B542E"/><text x="18" y="20" text-anchor="end">1</text><text x="18" y="129" text-anchor="end">0</text><text x="28" y="146">Jan</text><text x="332" y="146" text-anchor="end">Dec</text>`;
+  const rows = [
+    ['Original face ID', h.face],
+    ['Daily moisture', ''],
+    ['Annual mean', fmt(h.mean, 6)],
+    ['Peak moisture', fmt(h.peak, 6)],
+    ['Wetness days', h.wetDays + ' / ' + h.days],
+    ['Longest wet period', h.longest + ' days'],
+    ['Wetting events', h.events],
+  ];
+  const body = $('historyStats').tBodies[0];
+  body.replaceChildren();
+  rows.forEach(([label, value], i) => {
+    const tr = body.insertRow();
+    tr.insertCell().textContent = label;
+    const td = tr.insertCell();
+    td.textContent = value;
+    if (i === 1) td.id = 'historyDaily';
+  });
+  updateHistoryDay();
+}
+function updateHistoryDay() {
+  const h = historyData;
+  if (!h || h.sig !== historySignature()) return;
+  const day = +$('day').value,
+    x = 28 + ((day - 1) / (h.days - 1)) * 304,
+    m = h.series[day - 1],
+    date = dateAt(idx(h.q.year) + day - 1)
+      .toISOString()
+      .slice(0, 10);
+  $('moistureDay').setAttribute('d', `M${x} 14V126`);
+  $('moistureDot').setAttribute('cx', x);
+  $('moistureDot').setAttribute('cy', 126 - m * 110);
+  set('historyDaily', fmt(m, 6) + ' · ' + date);
+  $('moistureChart').setAttribute('aria-valuemax', h.days);
+  $('moistureChart').setAttribute('aria-valuenow', day);
+  $('moistureChart').setAttribute('aria-valuetext', date + '; moisture ' + fmt(m, 6));
+}
+function syncTimeline() {
+  const enabled = !!data && dailyModes.includes($('metric').value);
+  $('play').disabled = !enabled || playing;
+  $('pause').disabled = !playing;
+  $('restart').disabled = !enabled;
+  $('timelineDay').disabled = !enabled;
+  $('speed').disabled = !enabled;
+  set(
+    'timelineNote',
+    !data
+      ? 'Load spatial data to enable daily playback.'
+      : !enabled
+        ? 'Playback disabled · annual, spatial or fixed study metric. Choose a daily metric.'
+        : playing
+          ? 'Playing · continuous annual simulation; cached days reused.'
+          : busy
+            ? 'Preparing simulation · playback uses cached daily results.'
+            : 'Paused · daily simulation; imported priority scores remain fixed.',
+  );
+}
+function pausePlayback() {
+  playing = false;
+  playbackLast = 0;
+  playbackCarry = 0;
+  syncTimeline();
+}
+function advancePlayback(time) {
+  if (!playing || !Number.isFinite(time)) return;
+  if (!playbackLast) {
+    playbackLast = time;
+    return;
+  }
+  playbackCarry += Math.min(0.25, (time - playbackLast) / 1000);
+  playbackLast = time;
+  if (busy || queuedRun) {
+    playbackCarry = 0;
+    return;
+  }
+  const speed = +$('speed').value,
+    steps = Math.floor(playbackCarry * speed);
+  if (!steps) return;
+  playbackCarry -= steps / speed;
+  const q = current();
+  q.day = Math.min(idx(q.year + 1) - idx(q.year), q.day + steps);
+  run(q);
+}
+function chooseDay(day) {
+  pausePlayback();
+  clearTimeout(debounce);
+  revision++;
+  $('day').value = Math.max(1, Math.min(+$('day').max, day));
+  syncCalendar();
+  run();
+}
+$('play').onclick = () => {
+  if (!data || !dailyModes.includes(current().mode)) return;
+  clearTimeout(debounce);
+  if (+$('day').value >= +$('day').max) chooseDay(1);
+  if (dirty) run();
+  playing = true;
+  playbackLast = 0;
+  playbackCarry = 0;
+  syncTimeline();
+};
+$('pause').onclick = pausePlayback;
+$('restart').onclick = () => chooseDay(1);
+$('speed').onchange = () => {
+  playbackLast = 0;
+  playbackCarry = 0;
+};
+$('timelineDay').oninput = () => chooseDay(+$('timelineDay').value);
+$('moistureChart').onclick = (e) => {
+  if (!historyData || historyData.sig !== historySignature()) return;
+  const rect = $('moistureChart').getBoundingClientRect(),
+    x = ((e.clientX - rect.left) / rect.width) * 340;
+  chooseDay(1 + Math.round(Math.max(0, Math.min(1, (x - 28) / 304)) * (historyData.days - 1)));
+};
+$('moistureChart').onkeydown = (e) => {
+  let day = +$('day').value;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') day--;
+  else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') day++;
+  else if (e.key === 'Home') day = 1;
+  else if (e.key === 'End') day = +$('day').max;
+  else return;
+  e.preventDefault();
+  chooseDay(day);
+};
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) pausePlayback();
+});
+window.addEventListener('pagehide', () => {
+  pausePlayback();
+  if (worker) worker.terminate();
+});
+$('run').onclick = () => {
+  clearTimeout(debounce);
+  pausePlayback();
+  run();
+};
+let debounce;
+function settingsChanged(k) {
+  pausePlayback();
+  revision++;
+  queuedRun = null;
+  historyWant = null;
+  clearTimeout(debounce);
+  syncCalendar();
+  if (!data) {
+    updateClock();
+    return;
+  }
+  dirty = true;
+  if (selected >= 0) {
+    $('moistureChart').setAttribute('hidden', '');
+    $('historyStats').hidden = true;
+    set('historyStatus', 'Settings changed · updating simulation…');
+  }
+  set('runNote', 'Settings changed · updating selected analysis…');
+  if (k === 'metric' || k === 'day') {
+    run();
+  } else {
+    debounce = setTimeout(() => run(), 180);
+  }
+}
+$('metric').onchange = () => settingsChanged('metric');
+for (const k of ['model', 'scenario', 'year', 'day', 'solar', 'alpha', 'beta', 'threshold'])
+  $(k).addEventListener('input', () => settingsChanged(k));
+updateClock();
+syncTimeline();
+
+function inspect(i,focus){if(!data)return;selected=i;let f=data.face_data,g=data.geometry,site=data.monitoring_sites.find(s=>s.face_id===i);let rows=[['Original face ID',i],['Orientation',groups[f.orientation_ids[i]]],['Face area',fmt(g.face_areas[i],2)+' model units²'],['WDR proxy',fmt(f.wdr_base[i],2)],['Annual solar',fmt(f.sr_base[i],2)+' kWh/m²'],['Monitoring priority',fmt(f.monitoring_priority[i],2)]];if(values&&shownMode)rows.unshift([configs[shownMode][0],shownMode==='orientation'?groups[values[i]]:fmt(values[i])+' '+configs[shownMode][3]]);$('faceInfo').replaceChildren();if(site){let p=document.createElement('p');p.textContent='Monitoring site: '+site.label;$('faceInfo').append(p)}let table=document.createElement('table');for(let [a,b] of rows){let r=table.insertRow();r.insertCell().textContent=a;r.insertCell().textContent=b}$('faceInfo').append(table);let center=new THREE.Vector3(...displayPoint(...g.face_centers.slice(i*3,i*3+3)));let r=new THREE.Box3().setFromObject(mesh).getSize(new THREE.Vector3()).length()*.005;if(!selectedMark){selectedMark=new THREE.Mesh(new THREE.SphereGeometry(r,12,8),new THREE.MeshBasicMaterial({color:0x253e53,wireframe:true,depthTest:false}));scene.add(selectedMark)}selectedMark.position.copy(center);selectedMark.visible=mesh.visible;requestHistory();if(focus){let delta=center.clone().sub(controls.target);controls.target.copy(center);camera.position.add(delta);controls.update()}}
 let down=null;renderer.domElement.addEventListener('pointerdown',e=>{if(e.button===0)down=[e.clientX,e.clientY]});renderer.domElement.addEventListener('pointerup',e=>{if(!down||!data)return;let d=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(d>4||e.button!==0)return;let rect=renderer.domElement.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);let hits=ray.intersectObjects([...(mesh.visible?[mesh]:[]),...(siteGroup.visible?siteGroup.children:[])],false);if(hits.length){let h=hits[0];inspect(h.object===mesh?data.geometry.triangle_face_ids[h.faceIndex]:h.object.userData.face,false)}});
 $('file').onchange=async()=>{let f=$('file').files[0];if(!f)return;try{load(JSON.parse(await f.text()))}catch(e){set('error','Spatial data: '+e.message)}finally{$('file').value=''}};document.querySelector('.filelabel').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}});
 if(location.protocol==='http:'||location.protocol==='https:'){(async()=>{for(let path of ['avery_spatial_data.json','Website_Data/avery_spatial_data.json']){try{let r=await fetch(path);if(!r.ok)continue;let d=await r.json();if(!data)load(d);break}catch(e){if(data)break}}})()}
