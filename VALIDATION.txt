@@ -1,0 +1,179 @@
+Avery Climate Memory — V5.1 timeline / V5.2 annual history
+Validation date: 2026-12-07
+Base: 05a413fef746059df1c91f0cef1b1414182a35d9 (V4)
+Development branch: dev/v5-1-v5-2-timeline-history
+
+CHANGES
+
+index.html extends the existing single-page site. The left viewport / right
+sidebar, embedded Three.js and OrbitControls, original geometry, surrounding
+buildings, ground plane and grade-triangle fix, depth bias, rigid registration,
+original face picking, layers and monitoring sites remain in place.
+
+V5.1 adds a viewport-bottom daily timeline with Play, Pause, Restart, date
+scrubbing and 1 / 5 / 10 simulated days per second. Daily modes are moisture
+index (0), surface solar (7) and seasonal-minus-annual moisture difference (8).
+Annual, spatial and fixed-study metrics disable playback. Chart and sidebar
+date selection remain available for inspecting daily climate / moisture history.
+Playback stops at year end; Play at year end restarts at January 1. Parameter,
+model, scenario, year, solar-mode, metric and manual date changes pause playback.
+Hidden tabs also pause. UTC calendar indexing respects leap years.
+
+V5.2 adds actual annual daily moisture history for an original picked face or
+monitoring site, with threshold and current-day markers, click / keyboard date
+selection, face ID, daily index, annual mean, peak, wetness days, longest wet
+period and wetting events. It uses the selected model, scenario, year, solar
+transfer and parameters, independently of the currently displayed map metric.
+The SVG path reads the worker's Float32 daily history; annual summary fields
+retain the worker's Float64 calculations. Wetness and event counts use the
+original double-precision recurrence, not thresholding of rounded chart data.
+The original convention excludes a new wetting event on January 1 and measures
+longest runs inside the target calendar year. No synthetic series are generated.
+
+The imported monitoring_priority array remains fixed. Its notice explicitly
+states that model, date and parameter edits do not recalculate the scores.
+The four existing six-experiment sensitivity maps still calculate at fixed
+2046-vs-2026, 0.15 / 0.20 / 0.40 settings. They are distinct from the imported
+priority scores and the selected-face dynamic simulation.
+
+PERFORMANCE / SCIENCE PRESERVATION
+
+Continuous annual histories are reused by cache key (dataset, year, transfer,
+wetting rate, drying rate, threshold). One prior full warm-up year, climate
+normalization, wetting / drying recurrence, annual summaries, response and
+ensemble formulas are unchanged. An existing V4 cache bug was fixed: replacing
+a summary entry whose history had been dropped now refreshes its insertion
+order before eviction, preventing the just-rebuilt history from being nulled.
+This is cache bookkeeping, not a scientific formula change.
+
+At most six annual summaries and two full Float32 histories are retained in the
+worker. Two 366-day histories of 29,468 faces use 86,282,304 bytes (about 82.3 MiB),
+plus existing data / summary buffers. Chart series are small per-face copies.
+Worker messages are serialized; rapid edits replace pending work and stale
+results are rejected. Playback commits colors, date labels, daily climate and
+selected-face / history values together when a result arrives. It waits during
+uncached computation. It does not simulate a year every frame.
+
+Face-color buffers and selection-marker geometry are reused. The precipitation
+path and moisture-history path are retained during playback; date markers move.
+The existing mesh / site disposal, worker termination and Blob URL revocation
+remain in place for reimport.
+
+DATA INTEGRITY
+
+avery_spatial_data.json is unchanged, SHA-256:
+c6579a0e9a38ee9a709a7eec04e297066eca7f8faaf43822afe1d3fd00a9f7ad
+All 29,468 original face IDs remain mapped to 47,382 analysis triangles.
+Embedded geomData text is unchanged, SHA-256:
+7ab418a2ce228bc2fff3f5e326df7f322ab69130d02fdd4bbe43e5176da2d267
+Embedded climateData text (all six experiments) is unchanged, SHA-256:
+22c1ac1b5a6a57de0a107cf53e090b4b00cf127f57bd1a41e6b4754f0865f8d8
+Registration remains +0.831664 degrees about Z, translation
+[-6.97125225, 0.00972549, 0.083333333333] feet, with the original origin subtraction.
+
+GRASSHOPPER REFERENCE COMPARISON
+
+ACCESS-CM2 / ssp585 / 2046-10-03 / Seasonal V2.1
+alpha 0.15 / beta 0.20 / threshold 0.40
+
+Quantity                  Expected       Computed          Computed - expected
+Area-weighted daily mean  0.276188       0.276187687557      -3.12443e-7
+Face-average daily mean   0.258360       0.258359880897      -1.19103e-7
+Minimum                   0              0                  0
+Maximum                   0.466406       0.466405570507      -4.29493e-7
+Face 23308                0.344047       0.344047248363      +2.48363e-7
+Face 3359                 0.344929       0.344928592443      -4.07557e-7
+Face 21876                0              0                  0
+Face 28342                0              0                  0
+Imported priority mean   37.511798      37.511797570326     -4.29674e-7
+
+Every result matches when rounded to the supplied six decimal places.
+No discrepancy exceeds half of the last supplied decimal unit (0.0000005).
+These same values were obtained from V4 before editing. Daily surfaces retain
+V4's Float32 history precision; no formulas were adjusted to fit the targets.
+
+TESTS PERFORMED
+
+1. node --test tests/simulation.test.cjs: seven tests passed.
+   - Immutable spatial export, geometry block, climate block, original IDs,
+     all six 2021-2051 datasets and finite climate records.
+   - Every reference quantity above.
+   - Full-year daily curves for both monitoring sites and four reference faces,
+     checked against an independent single-face double-precision recurrence.
+     Float32 curve tolerance 3e-8; mean / peak tolerance 1e-12; exact integer
+     wetness days, longest run and event counts.
+   - Daily history agrees exactly with the selected face's daily map values at
+     sampled days including start, end, February boundary and reference date.
+   - Leap-year 2028: 366 daily values including February 29 and December 31.
+   - MRI-ESM2-0 / ssp245 / 2032 / Annual V1 with edited 0.21 / 0.27 / 0.35
+     parameters checked against the independent recurrence.
+   - Every existing worker metric (0-6, 8-10, abs, signed, spread, robust)
+     returns 29,468 finite values; daily difference equals seasonal minus annual.
+   - Cache bounds and independent transferable per-face series copies.
+
+2. tests/browser.cjs: headless desktop Chrome with software WebGL, served at
+   http://127.0.0.1:8765/avery-climate-memory/ to match the Pages subpath.
+   - Automatic unmodified spatial JSON loading returns HTTP 200 at the
+     repository-relative path; the initial priority mean is 37.512 on screen.
+   - Actual canvas picking, orbit drag, scroll zoom and right-drag pan.
+   - Both monitoring-site selections, real visible SVG chart, daily selected
+     face and chart agreement, chart click and arrow-key date selection.
+   - Play / Pause at 1, 5 and 10 days per second; synchronized climate date,
+     timeline, map and selected-face history. Restart and date scrubbing.
+   - Leap-day playback, February 28 / 29 / March 1, December 31 and clamping
+     day 366 to day 365 when moving to a non-leap year.
+   - Parameter edits stop playback; rapid edits use the latest model,
+     scenario, solar transfer and numerical parameters, with current history.
+   - All 20 existing display metrics, including direct spatial / solar modes
+     and the four fixed-study sensitivity modes; playback eligibility.
+   - Priority mean remains fixed after date / parameter edits; fixed notice.
+   - All layer toggles and ground visibility; monitoring-site switching.
+   - Renderer geometry / texture / scene-object counts remain stable during
+     playback and repeated selections. First use of the edge layer uploads
+     one existing geometry (normal lazy initialization); stability is checked
+     again after that upload.
+   - Timeline remains accessible at a 390 x 844 viewport; no uncaught JS errors.
+
+3. All executable scripts parse with Node's JavaScript parser; git diff --check
+   passes. Original reference construction, registration and validate() sections
+   were compared unchanged, and the scientific worker functions were compared
+   unchanged apart from the documented cache-order repair.
+
+REPRODUCING
+
+Scientific checks use only Node built-ins:
+  node --test tests/simulation.test.cjs
+
+Browser checks require an external Playwright installation and local Chrome;
+these are test tooling only and are not deployed or required by the site:
+  python3 -m http.server 8765 --directory <parent containing avery-climate-memory>
+  PLAYWRIGHT_MODULE=<absolute path to playwright module> node tests/browser.cjs
+Optional BASE_URL, CHROME_PATH, BROWSER_REPORT and SCREENSHOT_PATH configure
+that check. The browser test injects read-only diagnostics into its local HTML
+response; production index.html exposes no test globals.
+
+LIMITATIONS / REVIEW
+
+The supplied numerical reference was compared; Grasshopper itself was not run.
+Browser interaction testing used Chrome software WebGL. Safari, Firefox, touch
+hardware, low-memory devices, long-duration heap profiling and long soak tests
+were not performed. Stable resource counts and bounded caches are evidence
+against accumulating scene resources, not a universal memory-leak proof.
+
+First computation of an uncached climate year or the fixed six-experiment
+ensemble can be slow; it runs in the existing worker while the viewport stays
+interactive. Playback waits for ready results rather than displaying stale data.
+Date chart clicks are limited by screen pixel resolution; range / keyboard
+controls allow exact daily selection.
+
+GitHub Pages subpath behavior was tested with a local static HTTP server.
+The development branch has not replaced or deployed the production Pages site.
+No backend, API key, runtime package manager or build system is introduced.
+Review validation before merging. Do not merge automatically.
+
+CHANGED FILES
+
+index.html
+VALIDATION.txt
+tests/simulation.test.cjs
+tests/browser.cjs
