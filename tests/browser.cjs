@@ -16,10 +16,15 @@ const record = (name, detail) => {
     executablePath:
       process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
     headless: true,
-    args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+    args: process.env.NATIVE_GL === '1'
+      ? ['--no-sandbox']
+      : ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
   });
   try {
-    const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } }),
+    const page = await browser.newPage({
+      viewport: { width: 1400, height: 1000 },
+      deviceScaleFactor: Number(process.env.TEST_DPR || 1),
+    }),
       errors = [],
       requests = [];
     page.on('pageerror', (e) => errors.push(e.message));
