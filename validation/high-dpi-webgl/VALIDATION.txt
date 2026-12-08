@@ -1,0 +1,168 @@
+High-DPI WebGL viewport synchronization — candidate fix
+Date: 2026-12-08
+Base: 0083a9bfd087e47a2516c23e37d0054bee27eb05 (main, merged PR #3)
+Branch: fix/high-dpi-webgl-viewport
+
+CONFIRMATION LIMIT — READ FIRST
+
+The user's original Mac Chrome failure was not naturally reproduced on this
+machine. Original main rendered correctly in the unforced Chrome configurations
+below, including native Metal, headed Chrome and a forced platform scale of 2.
+The user reports Chrome on Mac is affected, while Windows Chrome and Mac Safari
+are normal; those reports are not substituted for tests performed here.
+
+A controlled stale-native-viewport/scissor diagnostic reproduces the exact
+failure class: a correct-size canvas and drawing buffer with rendering restricted
+to the upper-left quarter, while Three's cached viewport still reports full size.
+The candidate repairs that state and passes actual pixel assertions. This does
+not establish what caused the user's native context/compositor to enter that
+state. Confirmation on the affected Mac Chrome remains required before merging.
+Before/after images labeled controlled are diagnostic reproductions, not captures
+from the user's original failing browser session. This PR should remain a draft.
+
+MEASURED SIZE / STATE RELATIONSHIPS
+
+At a 1440x900 CSS viewport, sidebar=390, viewer/canvas CSS=1050x900:
+  DPR    Canvas attributes  Actual GL buffer  Correct GL viewport
+  1      1050x900           1050x900          [0,0,1050,900]
+  1.25   1312x1125          1312x1125         [0,0,1312,1125]
+  1.5    1575x1350          1575x1350         [0,0,1575,1350]
+  2      2100x1800          2100x1800         [0,0,2100,1800]
+
+The controlled DPR-2 failure on main keeps canvas CSS=1050x900, attributes and
+actual drawing buffer=2100x1800, and Three's current viewport=[0,0,2100,1800].
+But actual gl.VIEWPORT=[0,900,1050,900], giving half width and half height in the
+upper-left. Native scissor drift is tested separately as an additional clip.
+The old render path does not reapply a cached full viewport when native state
+has diverged. Correct DOM rectangles and projected geometry alone miss this.
+
+Measured colored-triangle raster coverage (compositor PNG pixels):
+  Controlled original main: 24.9524% of the intended canvas.
+  Candidate, same viewport drift: 100%.
+  Candidate, same viewport + scissor drift: 100%.
+Across all candidate coverage checks, minimum=99.8091%, maximum=100%; tolerance
+is 99.5% to allow fractional-DPR resampling at a one-pixel boundary.
+
+For the real building, compositor pixel bounds normalized to viewer dimensions:
+  Controlled original: [0.128571,0.113333,0.371429,0.336667]
+  Candidate:           [0.256190,0.226667,0.742857,0.674444]
+Native readPixels independently agrees with the compositor bounds. This is
+restored raster extent/placement, not a scaled mesh or compensating camera zoom.
+
+PRODUCTION CHANGES
+
+Only index.html rendering setup and the draw entry point change:
+
+1. Remove the initial setPixelRatio() followed by another size update. Commit
+   logical width, logical height and DPR together with setDrawingBufferSize().
+   This avoids an intermediate allocation at the old dimensions.
+2. Set explicit canvas CSS pixel dimensions to the measured host client size.
+   Physical backing pixels remain independent. DPR is still capped at 2; the
+   site does not fall back to DPR 1. DPR 1 is only a test reference/diagnostic.
+3. Before the one canvas pass, select the default target, restore Three's
+   logical viewport/scissor bookkeeping and disable scissoring. Explicitly apply
+   gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight) and disable native
+   scissoring as well, so cached native state cannot leave a quarter-size pass.
+   Native viewport units are backing pixels, never CSS pixels or DPR twice.
+4. Keep ResizeObserver coalescing and the DPR-change watcher in the existing
+   render loop. Projection updates occur after the size/DPR commit.
+
+camera.setViewOffset() is retained in CSS units for placement above the timeline.
+Its role is projection offset, not GL viewport sizing. The camera fit function,
+geometry transforms and geometry sizes are byte-for-byte unchanged. No camera
+zoom/geometry-scale compensation is introduced. There are no new product controls,
+features, build steps, backend, API key or deployed test dependencies.
+
+ACTUAL RENDERING REGRESSION TESTS
+
+41 candidate configurations / 82 scene-and-coverage records passed:
+  - Native ANGLE/Metal (Apple M3) and software SwiftShader Chrome.
+  - Viewports 1280x800, 1440x900, 1512x982; DPR 1, 1.25, 1.5 and 2 (24 configs).
+  - DPR transitions 1 -> 1.25 -> 1.5 -> 2 -> 1.5 -> 1 (5 configs).
+  - Live resizing to 1280x720, 1512x982, 1000x700, 1440x900 (4 configs).
+  - Actual Chrome Page zoom 80%, 100%, 125%, 150%, 175%, 200% (6 configs).
+  - Controlled native viewport and viewport+scissor drift (2 configs).
+
+Original main: 19 unforced configurations were healthy; the two controlled
+failure configurations produced quarter coverage, for 42 baseline records total.
+This distinction is preserved in baseline.json and the screenshot filenames.
+
+Assertions use rendered pixels, not projected vertex coordinates:
+  - Compositor screenshots of the real building are decoded and compared with
+    a DPR-1 pixel reference at the same CSS dimensions (2.5% bounds tolerance).
+  - A synchronous gl.readPixels capture from the actual draw independently
+    checks the building bounds. It is not a DOM-rectangle test.
+  - A temporary test-only shader triangle paints red/green/blue/yellow quadrants
+    through the CURRENT viewport. It does not set viewport/scissor and cannot
+    hide an undersized pass. Screenshot pixel counts and all four corners must
+    show full coverage. The triangle/material are disposed after the probe.
+  - Actual gl.drawingBufferWidth/Height, viewport, scissor enable/box, GL errors,
+    canvas CSS/attributes, renderer logical size/pixel ratio, camera view offset
+    and sidebar dimensions are recorded. Buffer/viewport equality is asserted.
+  - Diagnostic hooks and geometry are injected only into local test responses;
+    production index.html exposes no test globals or diagnostic scene.
+
+Chrome screenshot setup is verified independently. In this Chrome build,
+Playwright resizing can omit the native title-bar inset from its window bounds,
+and mixing custom CDP emulation with resizing can retain a prior capture surface.
+The tests measure the native inset on a non-emulated calibration page, synchronize
+the window before an unscaled compositor capture, and use separate sessions for
+DPR transitions and window resizing. They do not resize screenshot image data to
+make a rendering assertion pass.
+
+Additional native headed Chrome checks at DPR 1/1.25/1.5/2 and a headed platform
+scale=2 comparison produced full GL viewports. See headed-chrome.json. These did
+not naturally reproduce the user-specific failure either.
+
+FUNCTIONAL / SCIENTIFIC REGRESSIONS
+
+The existing full browser suite passed at TEST_DPR=2, NATIVE_GL=1 on macOS Chrome:
+orbit, pan, zoom, actual face picking, both monitoring sites, every playback speed,
+pause/restart/scrubbing, leap-day playback, parameter changes, annual chart click
+and keyboard input, all 20 visualization modes, fixed imported priority, layers,
+independent sidebar scrolling/layout and stable scene/renderer resource counts.
+The native Retina history screenshot and functional-results.json are included.
+
+Three scientific checks passed: data/face-ID integrity, every supplied Grasshopper
+reference target, and actual annual histories/statistics for the four reference
+faces and both monitoring sites. Reference daily area mean remains 0.276187687557;
+face mean 0.258359880897; max 0.466405570507; faces 23308/3359 remain
+0.344047248363/0.344928592443; faces 21876/28342 remain zero; imported priority
+area mean remains 37.511797570326. All targets agree to six decimal places.
+
+PR #3 CSS, responsive widths, independent sidebar scrolling, registration,
+camera fit, spatial JSON, embedded geometry, all 29,468 original face IDs,
+six embedded climate datasets and the entire scientific worker are unchanged.
+SHA-256 of spatial JSON:
+c6579a0e9a38ee9a709a7eec04e297066eca7f8faaf43822afe1d3fd00a9f7ad
+The scientific worker hash remains:
+121d184d06a413fd6212b6558c0de222883da0468c235a8173b6bc6d60d4baf6
+Executable scripts parse and git diff --check passes.
+
+SAFARI / WEBKIT LIMITS
+
+Chrome tested: 158.0.8127.108 on macOS, native ANGLE/Metal Apple M3 plus SwiftShader.
+Playwright WebKit build 2251 was downloaded but crashes at startup with Bus error
+10 on this macOS 14 host. Its tool reports this mac14 build is frozen.
+Installed Safari 17.3 WebDriver refuses a session because Allow Remote Automation
+is disabled. No Safari settings were changed. Safari/WebKit rendering was NOT
+validated by this run. The user's report that Safari works remains user evidence.
+No Windows test was performed, and the original affected Mac/browser profile was
+not available for direct confirmation. Production Pages was not changed.
+
+REPRODUCING / AFFECTED-MAC FOLLOW-UP
+
+Serve this checkout at /avery-climate-memory/ on a local static server.
+External test-only dependencies: Playwright and pngjs (not site dependencies).
+  PLAYWRIGHT_MODULE=<module path> PNG_MODULE=<module path> node tests/high-dpi-rendering.cjs
+  PLAYWRIGHT_MODULE=<module path> TEST_DPR=2 NATIVE_GL=1 node tests/browser.cjs
+  node --test --test-name-pattern='V4 spatial|Grasshopper reference|selected-face history' tests/simulation.test.cjs
+
+For baseline comparisons, set GL_BASELINE_HTML to index.html saved from base main;
+GL_EXTENDED_BASELINE=1 also runs natural transitions/resizes/zoom. GL_OUTPUT selects
+an evidence directory; BASE_URL and CHROME_PATH select the test environment.
+
+Confirm this draft on the affected Mac Chrome before merging. If it still fails,
+collect-browser-metrics.js is a read-only DevTools console diagnostic for that
+actual session. It reports real canvas/buffer/viewport/scissor sizes and browser
+version without relying on Three's cache. It is not loaded by the website.

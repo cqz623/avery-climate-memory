@@ -1110,7 +1110,7 @@ const host=$('view');
 // CSS controls canvas size; DPR affects the drawing buffer only.
 let viewWidth=0,viewHeight=0,frameInset=0,renderDpr=0,resizeFrame=0;
 let stopLayoutObservation=()=>{};
-try{renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputEncoding=THREE.LinearEncoding;host.appendChild(renderer.domElement);scene=new THREE.Scene();scene.background=new THREE.Color('#F5F3EE');camera=new THREE.PerspectiveCamera(32,1,1,5000);camera.up.set(0,0,1);controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.1;scene.add(new THREE.HemisphereLight(0xfffdf8,0xc9c1b2,.9));const light=new THREE.DirectionalLight(0xfff8ee,.65);light.position.set(-200,-300,500);scene.add(light);
+try{renderer=new THREE.WebGLRenderer({antialias:true});renderer.outputEncoding=THREE.LinearEncoding;host.appendChild(renderer.domElement);scene=new THREE.Scene();scene.background=new THREE.Color('#F5F3EE');camera=new THREE.PerspectiveCamera(32,1,1,5000);camera.up.set(0,0,1);controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.1;scene.add(new THREE.HemisphereLight(0xfffdf8,0xc9c1b2,.9));const light=new THREE.DirectionalLight(0xfff8ee,.65);light.position.set(-200,-300,500);scene.add(light);
 function refMesh(p,color,removeGrade=false){let q=b64(p.v,Int16Array),f=b64(p.f,Uint32Array),pos=Float32Array.from(q,v=>v*G.quant_ft);
 // The context contains overlapping horizontal triangles at grade (Z=0).
 // Omit these only from the display mesh; a single ground plane replaces them.
@@ -1127,8 +1127,11 @@ function resize(){
   if(!sizeChanged&&Math.abs(inset-frameInset)<.5)return;
   viewWidth=w;viewHeight=h;frameInset=inset;
   if(sizeChanged){
-    if(dpr!==renderDpr){renderer.setPixelRatio(dpr);renderDpr=dpr;}
-    renderer.setSize(w,h,false);
+    // Commit logical size and DPR together; do not resize an old-sized buffer first.
+    renderer.domElement.style.width=w+'px';
+    renderer.domElement.style.height=h+'px';
+    renderer.setDrawingBufferSize(w,h,dpr);
+    renderDpr=dpr;
   }
   camera.aspect=w/h;
   // Frame the building above the existing timeline overlay.
@@ -1143,7 +1146,23 @@ stopLayoutObservation=()=>{
   viewObserver.disconnect();window.removeEventListener('resize',scheduleResize);
   if(resizeFrame)cancelAnimationFrame(resizeFrame);
 };
-resize();function animate(time){requestAnimationFrame(animate);if(Math.min(window.devicePixelRatio||1,2)!==renderDpr)scheduleResize();advancePlayback(time);controls.update();renderer.render(scene,camera)}animate();
+// One full-canvas pass. Three r128 caches GL state, so a cached viewport is not
+// evidence that the native context still uses it after a backing-store change.
+function renderView(){
+  const gl=renderer.getContext();
+  const width=gl.drawingBufferWidth,height=gl.drawingBufferHeight;
+  if(!width||!height||gl.isContextLost())return;
+  renderer.setRenderTarget(null);
+  renderer.setViewport(0,0,viewWidth,viewHeight);
+  renderer.setScissor(0,0,viewWidth,viewHeight);
+  renderer.setScissorTest(false);
+  // GL viewport units are actual backing pixels, never CSS pixels or DPR twice.
+  // Apply directly as well: native state may differ from Three's cached state.
+  gl.viewport(0,0,width,height);
+  gl.disable(gl.SCISSOR_TEST);
+  renderer.render(scene,camera);
+}
+resize();function animate(time){requestAnimationFrame(animate);if(Math.min(window.devicePixelRatio||1,2)!==renderDpr)scheduleResize();advancePlayback(time);controls.update();renderView()}animate();
 }catch(e){$('viewError').hidden=false;set('viewError','3D viewer unavailable: '+e.message);set('error','WebGL is required. Try Chrome or Edge with hardware acceleration enabled.');return}
 // Display-only registration: fit the four principal wall planes of the
 // original Grasshopper mesh to the embedded PV reference geometry.
