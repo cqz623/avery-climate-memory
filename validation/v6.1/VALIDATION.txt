@@ -1,0 +1,158 @@
+V6.1 — Temporal Climate Comparison
+Validation date: 2026-12-08
+Base main: 4530a3fd8ee1ea33b9ae4830568cb852be244ad8
+Branch: feature/v6-1-temporal-comparison
+
+PREREQUISITES VERIFIED BEFORE IMPLEMENTATION
+
+GitHub API confirmed PR #3 (responsive layout) and PR #4 (high-DPI rendering)
+closed and merged. Latest main was 4530a3f, the merge of PR #4. This branch starts
+from that main commit. No prerequisite PR was merged by this development run.
+
+IMPLEMENTATION
+
+The existing sidebar now has a collapsible V6.1 Temporal comparison section:
+independent reference/comparison year selectors (2026–2046, defaults 2026/2046),
+model, scenario, solar method, four annual metrics and Run comparison. Both years
+use the same model/scenario/method and the shared wetting, drying and threshold
+parameters from Simulation parameters. The panel states the current parameters.
+
+The four metrics are original worker outputs: annual mean index, annual wetness
+persistence, longest continuous wet period and annual peak index. Every face's
+difference is comparison minus reference. This is distinct from existing Mode 10,
+which differences climate-change responses under seasonal versus annual transfer.
+
+One existing WebGL canvas is reused. Reference, comparison and difference views
+switch the current color buffer without changing geometry, camera or target.
+Reference/comparison maps use identical fixed absolute ranges:
+  mean / peak: 0..1 index; persistence: 0..100%; longest: 0..366 days.
+Difference ranges are fixed, symmetric and explicitly disclosed as clipping:
+  mean / peak: -0.25..+0.25 index; persistence: -25..+25 pp;
+  longest: -60..+60 days. Blue=decrease, white=zero, red=increase.
+Colors can saturate beyond these endpoints; numerical results are never clipped.
+
+Annual comparison maps disable daily playback. The Return button or an ordinary
+mode selection restores the original map and daily timeline. Worker tasks are
+serialized, pending edits are coalesced, and version/signature/face checks reject
+stale responses. Switching views reuses returned arrays; simulation results reuse
+the existing bounded annual cache. Copies are made before transferable buffers
+are sent, preserving cached scientific arrays.
+
+QUANTITATIVE DEFINITIONS
+
+All means and area shares use original geometry.face_areas in original face-ID
+order. Signed mean is sum(area*delta)/sum(area), absolute mean is
+sum(area*abs(delta))/sum(area), not the absolute value of the signed mean.
+Area increasing/decreasing/unchanged uses exact unrounded delta >0 / <0 / =0;
+there is no hidden epsilon or statistical-significance claim. Displayed shares
+are rounded together to hundredths by largest remainder so they total 100.00%.
+Underlying statistics retain full floating precision. Min/max are face differences.
+Persistence differences are percentage points, not relative percentages.
+
+Selected faces retain original IDs and expose reference, comparison and difference
+values. The existing annual moisture chart overlays actual simulated daily series.
+Both paths align to month/day on a common leap-calendar axis. Non-leap years have
+an explicit February 29 gap; no value is invented, interpolated or shifted onto
+March 1. A calendar cursor shows each year's true daily value or No February29.
+Chart cursor interaction changes the chart, not an annual map or the ordinary
+selected day. Returning to a standard metric restores the original annual chart.
+
+Scientific caveats are shown in the panel: two individual simulated years are
+not a long-term climate trend; the index is a simplified modeled indicator,
+not measured material moisture content or a validated deterioration probability.
+The imported six-experiment monitoring priority array remains fixed and separate.
+The longest-period convention is the existing maximum run inside the target year;
+its original warm-up/recurrence and calendar-year statistic boundaries are retained.
+
+DEFAULT SCIENTIFIC EXAMPLE
+
+ACCESS-CM2 / ssp585 / Seasonal V2.1 / alpha 0.15 / beta 0.20 / threshold 0.40,
+2026 -> 2046, original-area weighting:
+
+Metric             Reference       Comparison      Signed delta    Absolute delta
+Mean index         0.252421491792  0.246925028095 -0.005496463697 0.012731979707
+Persistence (%)   20.593827982541 22.575614443281 +1.981786460740 4.144376998629 pp
+Longest (days)    13.914063602811 18.843592057058 +4.929528454246 7.698877093587 days
+Peak index         0.686975776019  0.754140750368 +0.067164974348 0.067164974348
+
+Mean-index area shares: increasing 45.904551638773%, decreasing 46.225556460789%,
+unchanged 7.869891900437%. Displayed 45.90% +46.23% +7.87%=100.00%.
+Full precision, all metrics' min/max differences and sampled original faces are
+in scientific-results.json. These individual-year outcomes are not trend estimates.
+
+TESTS ACTUALLY PERFORMED
+
+1. tests/temporal-comparison.test.cjs: 8 tests passed.
+   - Immutable spatial/geometry/climate records, original face IDs, normalization
+     and recurrence source; all six datasets retained.
+   - All four metrics agree exactly with the old annual modes on all 29,468 faces.
+   - Independent original-area aggregate calculations and area shares total 100%.
+   - Identical years: exactly zero arrays, zero signed/absolute delta, unchanged
+     area 100% within floating arithmetic. Reversing years reverses every sign.
+   - Shared edited MRI-ESM2-0/ssp245/Annual settings and parameters are applied
+     consistently to both years.
+   - Actual 365/366-day histories, daily-map agreement, both monitoring sites,
+     and independent transferable copies that do not mutate caches.
+   - All supplied Grasshopper references and imported priority mean unchanged.
+
+2. tests/temporal-browser.cjs: 23 checks passed on native Chrome at DPR 1 and 2,
+   with no uncaught errors. Actual UI interactions validate independent selectors,
+   all-face reversal, zero/white same-year map, original-area statistics, displayed
+   shares 100%, exactly one canvas, camera/target/projection and vertex-buffer
+   preservation, stable geometry counts, real face picking, site selection,
+   leap overlay gaps/March 1 alignment, stale-result rejection, parameter changes,
+   return to ordinary chart/playback and unchanged imported priority.
+   Camera position/target tolerance is 1e-8 world units for OrbitControls roundoff;
+   camera view configuration is exact. No view switch calls fit/focus.
+
+3. Existing tests/browser.cjs: full legacy suite passed at TEST_DPR=2 and
+   NATIVE_GL=1. All 20 display modes, playback 1/5/10 days per second, scrubbing,
+   restart/pause, leap days, selected-face values, both sites, chart interaction,
+   orbit/pan/zoom, layers and renderer resource stability remain operational.
+
+4. Existing tests/high-dpi-rendering.cjs: 41 rendering configurations / 82 records
+   passed on this V6.1 checkout. Native Apple M3 Metal and SwiftShader, DPR
+   1/1.25/1.5/2, real Chrome Page zoom 80–200%, window resizing, DPR transitions
+   and controlled viewport/scissor drift. Compositor screenshot pixel coverage
+   and native readPixels are checked, not only DOM rectangles or projected
+   geometry. This exercises the retained rendering pipeline; the separate
+   temporal UI tests validate comparison maps/camera at DPR 1 and 2.
+   rendering-results.json contains actual buffers, GL viewport/scissor and pixels.
+
+5. Automatic unmodified spatial JSON loading under /avery-climate-memory/ returned
+   HTTP200 in both suites. Production scripts parse and git diff --check passes.
+   Independent source review found no blocking scientific or scheduler issue.
+
+GRASSHOPPER REFERENCE PRESERVATION
+
+ACCESS-CM2 / ssp585 / 2046-10-03 / Seasonal V2.1 /0.15/0.20/0.40:
+  area-weighted daily mean 0.276187687557; face mean 0.258359880897;
+  min 0; max 0.466405570507; face 23308=0.344047248363;
+  face 3359=0.344928592443; faces 21876/28342=0;
+  imported priority area mean 37.511797570326.
+Every supplied target retains six-decimal agreement. No formulas were adjusted.
+
+Spatial JSON SHA-256 remains:
+c6579a0e9a38ee9a709a7eec04e297066eca7f8faaf43822afe1d3fd00a9f7ad
+Embedded geometry and all climate records are byte-for-byte unchanged. Existing
+normalization, simulate(), response/ensemble functions, registration, camera fit,
+renderView() high-DPI fix and original responsive CSS rules are unchanged. The
+worker gains request handlers; its existing scientific algorithms are retained.
+
+REPRODUCTION / LIMITS
+
+Serve the checkout under the repository subpath on a local static HTTP server.
+  node --test tests/temporal-comparison.test.cjs
+External test-only Playwright (and pngjs for the existing raster suite):
+  PLAYWRIGHT_MODULE=<module> node tests/temporal-browser.cjs
+  PLAYWRIGHT_MODULE=<module> TEST_DPR=2 NATIVE_GL=1 node tests/browser.cjs
+  PLAYWRIGHT_MODULE=<module> PNG_MODULE=<module> node tests/high-dpi-rendering.cjs
+No backend, API key or build tool is required by the site. Read-only test hooks
+are injected into test HTML responses, not deployed production code.
+
+Validation used Chrome on macOS with emulated DPR/touch and actual Chrome Page
+zoom. Physical monitor switching, Safari/Firefox and all device/browser versions
+were not retested for V6.1. Grasshopper itself was not run. Browser tests verify
+local GitHub Pages subpath behavior; production hosting was not changed.
+Only V6.1 is implemented; V6.2/V6.3 are not part of this change. Do not merge
+automatically; review the scientific results and screenshots in the PR.

@@ -8,6 +8,7 @@
 
 /* V5.1 timeline / V5.2 selected-face history: extend the existing viewer. */
 .timeline{position:absolute;bottom:16px;left:16px;right:16px;max-width:620px;margin:auto;padding:10px 12px;background:rgba(251,250,247,.96);border:1px solid var(--line);border-radius:3px;box-shadow:0 2px 12px #22252a0a}.timeline-head,.timeline-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.timeline-head{justify-content:space-between;font-size:11px}.timeline-head output{font-variant-numeric:tabular-nums;color:var(--accent)}.timeline-controls button{padding:4px 9px}.timeline-controls select{width:auto;margin:0;padding:4px}.timeline-controls label{margin-left:auto;font-size:10px;color:var(--muted)}.timeline .note{margin:5px 0 0;font-size:10px}#timelineDay{margin:7px 0}.version{font-size:10px;letter-spacing:.08em;color:var(--faint)}#moistureHistory{margin:14px 0;border-top:1px solid var(--line);padding-top:12px}#moistureHistory h3{font-size:12px;font-weight:500;margin:0 0 5px}#moistureChart{display:block;width:100%;height:auto;cursor:crosshair;touch-action:pan-y}#moistureChart:focus-visible{outline:2px solid var(--accent)}#moistureChart text{font:10px var(--font);fill:var(--muted)}#historyStats{margin:6px 0}#fixedNote{padding:7px 9px;background:var(--chip);border-left:2px solid #b18a56;margin:9px 0}@media(max-width:450px){.timeline{left:8px;right:8px;bottom:8px}.timeline-controls label{margin-left:0}}
+#comparisonStatus,#comparisonContext{margin-top:8px}#comparisonStats{margin-top:8px}#temporalPanel>summary{color:var(--accent)}
 </style></head><body><div class="wrap"><main aria-label="Interactive 3D building viewer"><div id="view"></div><section class="timeline" aria-label="Daily simulation timeline"><div class="timeline-head"><span>Daily timeline <span class="version">V5.1 / V5.2</span></span><output id="timelineDate" for="timelineDay">—</output></div><input id="timelineDay" type="range" min="1" max="365" value="276" step="1" aria-label="Simulation date" disabled><div class="timeline-controls"><button id="play" disabled>Play</button><button id="pause" disabled>Pause</button><button id="restart" disabled>Restart</button><label for="speed">Days / second</label><select id="speed" disabled><option value="1">1</option><option value="5">5</option><option value="10">10</option></select></div><p id="timelineNote" class="note">Load spatial data to enable daily playback.</p></section><div id="viewError" hidden></div></main><aside>
 <p class="eyebrow">Tropicalizing Avery Hall · GSAPP</p><h1>Avery Hall<br>Climate Memory</h1><p class="lede">Explore how climate exposure and seasonal solar transfer influence modeled moisture persistence and candidate monitoring locations on the historic building envelope.</p>
 <div id="status" class="status" role="status">Reference geometry · Load the Grasshopper spatial export to activate analysis.</div><div id="error" role="alert" class="small"></div><div class="actions" style="margin-top:8px"><label class="filelabel" for="file" tabindex="0">Load spatial JSON</label><input id="file" class="sr-only" type="file" accept=".json,application/json"></div>
@@ -19,6 +20,16 @@
 <h2>03 / Climate & time</h2><div class="pair"><div class="ctl"><label for="model">Climate model</label><select id="model"><option>ACCESS-CM2</option><option>MRI-ESM2-0</option><option>MIROC6</option></select></div><div class="ctl"><label for="scenario">Scenario</label><select id="scenario"><option value="ssp245">SSP2-4.5</option><option value="ssp585" selected>SSP5-8.5</option></select></div></div>
 <div class="ctl"><label for="year">Year <span class="val" id="yearVal">2046</span></label><input id="year" type="range" min="2026" max="2046" value="2046" step="1"><div class="ends"><span>2026</span><span>2046</span></div></div><div class="ctl"><label for="day">Day <span class="val" id="dayVal"></span></label><input id="day" type="range" min="1" max="365" value="276" step="1"><div class="ends"><span>Jan 1</span><span>Dec 31</span></div></div>
 <div class="ctl"><label for="solar">Solar transfer</label><select id="solar"><option value="0">Annual (V1)</option><option value="1" selected>Seasonal (V2.1)</option></select></div><details><summary>Simulation parameters</summary><div class="ctl"><label for="alpha">Wetting rate <span id="alphaVal" class="val">0.15</span></label><input id="alpha" type="range" min="0" max="0.5" step="0.01" value="0.15"></div><div class="ctl"><label for="beta">Drying rate <span id="betaVal" class="val">0.20</span></label><input id="beta" type="range" min="0" max="0.5" step="0.01" value="0.20"></div><div class="ctl"><label for="threshold">Wetness threshold <span id="thresholdVal" class="val">0.40</span></label><input id="threshold" type="range" min="0.05" max="0.95" step="0.01" value="0.4"></div><p>Fixed priority and six-experiment maps use the original 0.15 / 0.20 / 0.40 parameters and 2046 comparison year.</p></details><button class="primary" id="run" disabled>Run selected analysis</button><p class="note" id="runNote">Load spatial data first. Climate records are already included.</p>
+<details id="temporalPanel"><summary>Temporal comparison <span class="version">V6.1</span></summary>
+<p class="note">Compare two individual simulated years using the same dataset, solar transfer and parameters. Difference = comparison − reference; this is separate from Mode 10.</p>
+<div class="pair"><div class="ctl"><label for="referenceYear">Reference year</label><select id="referenceYear"></select></div><div class="ctl"><label for="comparisonYear">Comparison year</label><select id="comparisonYear"></select></div></div>
+<div class="pair"><div class="ctl"><label for="comparisonModel">Climate model</label><select id="comparisonModel"><option>ACCESS-CM2</option><option>MRI-ESM2-0</option><option>MIROC6</option></select></div><div class="ctl"><label for="comparisonScenario">Emissions scenario</label><select id="comparisonScenario"><option value="ssp245">SSP2-4.5</option><option value="ssp585" selected>SSP5-8.5</option></select></div></div>
+<div class="ctl"><label for="comparisonSolar">Solar transfer method</label><select id="comparisonSolar"><option value="0">Annual (V1)</option><option value="1" selected>Seasonal (V2.1)</option></select></div>
+<div class="ctl"><label for="comparisonMetric">Comparison metric</label><select id="comparisonMetric"><option value="mean">Annual mean moisture index</option><option value="persistence">Annual wetness persistence</option><option value="longest">Longest continuous wet period</option><option value="peak">Annual peak moisture index</option></select></div>
+<p id="comparisonParameters" class="note"></p><button id="runComparison" class="primary" disabled>Run comparison</button><p id="comparisonStatus" class="note" role="status">Load spatial data first.</p>
+<div id="comparisonResults" hidden><div class="ctl"><label for="comparisonView">Spatial view</label><select id="comparisonView"><option value="reference">Reference year</option><option value="comparison">Comparison year</option><option value="difference" selected>Difference</option></select></div><button id="exitComparison">Return to selected display metric</button><p id="comparisonContext" class="note"></p><table id="comparisonStats"><tbody></tbody></table></div>
+<p class="note">Two individual simulated years do not establish a long-term climate trend. The moisture index is a simplified modeled indicator, not measured material moisture content or a validated deterioration probability. Imported six-experiment monitoring priority scores remain fixed.</p>
+</details>
 <h2>04 / Results</h2><div class="stats"><div class="stat mainstat"><div class="k" id="statLabel">Area-weighted mean</div><div class="v" id="mean">—</div></div><div class="stat"><div class="k">Minimum</div><div class="v" id="min">—</div></div><div class="stat"><div class="k">Maximum</div><div class="v" id="max">—</div></div><div class="stat"><div class="k">Analysis faces</div><div class="v" id="faces">—</div></div><div class="stat"><div class="k" id="areaLabel">High priority area</div><div class="v" id="areaStat">—</div></div></div><p class="note" id="resultContext" style="margin-top:8px">No spatial results loaded.</p>
 <h2>05 / Selected surface</h2><div id="faceInfo" class="small">Click a face on the analysis mesh to see its values.</div><div id="siteList"></div><section id="moistureHistory" hidden aria-label="Selected face annual moisture history"><h3>Annual moisture history <span class="version">V5.2</span></h3><p id="historyContext" class="note"></p><p id="historyStatus" class="note" role="status"></p><svg id="moistureChart" viewBox="0 0 340 155" role="slider" tabindex="0" aria-label="Selected face simulated daily moisture; click or use arrow keys to change date" aria-valuemin="1" aria-valuemax="365" hidden></svg><table id="historyStats"><tbody></tbody></table><p class="note">Dynamic simulation for the selected settings. Dashed line = wetness threshold; vertical line = selected date. Click the chart or use arrow keys to select a day. Annual statistics retain the original recurrence and event-count convention.</p></section>
 <h2>06 / Daily climate input</h2><p class="small" id="climateDate"></p><table><tbody id="climateTable"></tbody></table><p class="note" style="margin-top:7px">Daily precipitation · selected climate year (mm/day)</p><svg id="chart" viewBox="0 0 340 90" role="img" aria-label="Daily precipitation for selected climate year"></svg>
@@ -1090,7 +1101,88 @@ const persistence=new Float64Array(N);for(let i=0;i<N;i++){sum[i]/=days;persiste
 function diff(a,b){return Float64Array.from(a,(v,i)=>v-b[i])}
 function response(key,y,a,b,th){let s=simulate(key,y,1,a,b,th,false),sb=simulate(key,2026,1,a,b,th,false),u=simulate(key,y,0,a,b,th,false),ub=simulate(key,2026,0,a,b,th,false);return Float64Array.from(s.persistence,(v,i)=>(v-sb.persistence[i])-(u.persistence[i]-ub.persistence[i]));}
 function multi(id){if(ensemble)return ensemble;const all=[];let keys=Object.keys(climates);for(let j=0;j<keys.length;j++){postMessage({id,progress:`Computing experiment ${j+1} / ${keys.length} · ${keys[j]}`});all.push(response(keys[j],2046,.15,.20,.4))}let abs=new Float64Array(N),signed=new Float64Array(N),spread=new Float64Array(N),robust=new Float64Array(N);for(let i=0;i<N;i++){let m=0,ab=0,k=0;for(let a of all){m+=a[i];ab+=Math.abs(a[i]);if(Math.abs(a[i])>=1-1e-6)k++}m/=all.length;signed[i]=m;abs[i]=ab/all.length;robust[i]=k;spread[i]=Math.sqrt(all.reduce((v,a)=>v+(a[i]-m)**2,0)/all.length)}return ensemble={abs,signed,spread,robust};}
-onmessage=({data:q})=>{try{if(q.type==='init'){N=q.face.wdr_base.length;let f=q.face,wmax=max(f.wdr_base),smax=max(f.sr_base),kmax=max(f.k_annual);F={W:Float64Array.from(f.wdr_base,x=>x/wmax),S:Float64Array.from(f.sr_base,x=>x/smax),K:['k_annual','k_spring','k_summer','k_autumn','k_winter'].map(k=>Float64Array.from(f[k],x=>x/kmax))};climates=q.climates;cache.clear();ensemble=null;return}if(q.type==='history'){const r=simulate(q.key,q.year,q.method,q.a,q.b,q.th,true),series=Float32Array.from({length:r.days},(_,d)=>r.history[d*N+q.face]);postMessage({type:'history',id:q.id,face:q.face,series,days:r.days,mean:r.mean[q.face],peak:r.peak[q.face],wetDays:Math.round(r.persistence[q.face]*r.days/100),longest:r.longest[q.face],events:r.events[q.face]},[series.buffer]);return}let {id,key,year:y,day,method,a,b,th,mode}=q;let values;let args=[key,y,method,a,b,th];if(['abs','signed','spread','robust'].includes(mode))values=multi(id)[mode];else if(mode==='10')values=response(key,y,a,b,th);else if(mode==='8'||mode==='9'){let h=mode==='8',u=simulate(key,y,0,a,b,th,h),s=simulate(key,y,1,a,b,th,h);values=h?diff(s.history.subarray((day-1)*N,day*N),u.history.subarray((day-1)*N,day*N)):diff(s.persistence,u.persistence)}else{let r=simulate(...args,mode==='0'||q.withHistory);switch(mode){case '0':values=r.history.subarray((day-1)*N,day*N);break;case '1':values=r.mean;break;case '2':values=r.persistence;break;case '3':values=r.longest;break;case '4':values=r.events;break;case '5':values=r.peak;break;case '6':values=diff(r.persistence,simulate(key,2026,method,a,b,th,false).persistence);break;default:throw Error('Unknown mode')}}let out=Float64Array.from(values);postMessage({id,values:out},[out.buffer]);}catch(e){postMessage({id:q.id,error:String(e.message||e)})}};
+// V6.1 compares two annual outputs from the unchanged recurrence.
+let comparisonAreas = null;
+function validateComparison(q) {
+  if (!['mean', 'persistence', 'longest', 'peak'].includes(q.metric))
+    throw Error('Unknown comparison metric');
+  if (
+    ![q.referenceYear, q.comparisonYear].every((y) => Number.isInteger(y) && y >= 2026 && y <= 2046)
+  )
+    throw Error('Comparison years must be 2026–2046');
+  if (!comparisonAreas || comparisonAreas.length !== N)
+    throw Error('Original face areas are required');
+}
+function temporalComparison(q) {
+  validateComparison(q);
+  const annual = (y) => simulate(q.key, y, q.method, q.a, q.b, q.th, false);
+  const r = annual(q.referenceYear),
+    c = annual(q.comparisonYear);
+  const reference = Float64Array.from(r[q.metric]),
+    comparison = Float64Array.from(c[q.metric]);
+  const difference = diff(comparison, reference);
+  let area = 0,
+    rs = 0,
+    cs = 0,
+    signed = 0,
+    absolute = 0,
+    inc = 0,
+    dec = 0,
+    same = 0,
+    min = Infinity,
+    max = -Infinity;
+  for (let i = 0; i < N; i++) {
+    const a = comparisonAreas[i],
+      d = difference[i];
+    area += a;
+    rs += reference[i] * a;
+    cs += comparison[i] * a;
+    signed += d * a;
+    absolute += Math.abs(d) * a;
+    if (d > 0) inc += a;
+    else if (d < 0) dec += a;
+    else same += a;
+    min = Math.min(min, d);
+    max = Math.max(max, d);
+  }
+  return {
+    reference,
+    comparison,
+    difference,
+    days: { reference: r.days, comparison: c.days },
+    stats: {
+      referenceMean: rs / area,
+      comparisonMean: cs / area,
+      signedMean: signed / area,
+      absoluteMean: absolute / area,
+      increasingPercent: (100 * inc) / area,
+      decreasingPercent: (100 * dec) / area,
+      unchangedPercent: (100 * same) / area,
+      minDifference: min,
+      maxDifference: max,
+    },
+  };
+}
+function temporalHistory(q) {
+  validateComparison(q);
+  if (!Number.isInteger(q.face) || q.face < 0 || q.face >= N)
+    throw Error('Invalid original face ID');
+  // Copy each face series before another simulate call can evict a full history.
+  const series = (y) => {
+    const r = simulate(q.key, y, q.method, q.a, q.b, q.th, true);
+    return Float32Array.from({ length: r.days }, (_, d) => r.history[d * N + q.face]);
+  };
+  const reference = series(q.referenceYear),
+    comparison = series(q.comparisonYear);
+  return {
+    face: q.face,
+    reference,
+    comparison,
+    referenceDays: reference.length,
+    comparisonDays: comparison.length,
+  };
+}
+onmessage=({data:q})=>{try{if(q.type==='init'){N=q.face.wdr_base.length;let f=q.face,wmax=max(f.wdr_base),smax=max(f.sr_base),kmax=max(f.k_annual);F={W:Float64Array.from(f.wdr_base,x=>x/wmax),S:Float64Array.from(f.sr_base,x=>x/smax),K:['k_annual','k_spring','k_summer','k_autumn','k_winter'].map(k=>Float64Array.from(f[k],x=>x/kmax))};climates=q.climates;comparisonAreas=q.areas?Float64Array.from(q.areas):null;cache.clear();ensemble=null;return}if(q.type==='compare'){const r=temporalComparison(q);postMessage({type:'compare',id:q.id,...r},[r.reference.buffer,r.comparison.buffer,r.difference.buffer]);return}if(q.type==='compareHistory'){const r=temporalHistory(q);postMessage({type:'compareHistory',id:q.id,...r},[r.reference.buffer,r.comparison.buffer]);return}if(q.type==='history'){const r=simulate(q.key,q.year,q.method,q.a,q.b,q.th,true),series=Float32Array.from({length:r.days},(_,d)=>r.history[d*N+q.face]);postMessage({type:'history',id:q.id,face:q.face,series,days:r.days,mean:r.mean[q.face],peak:r.peak[q.face],wetDays:Math.round(r.persistence[q.face]*r.days/100),longest:r.longest[q.face],events:r.events[q.face]},[series.buffer]);return}let {id,key,year:y,day,method,a,b,th,mode}=q;let values;let args=[key,y,method,a,b,th];if(['abs','signed','spread','robust'].includes(mode))values=multi(id)[mode];else if(mode==='10')values=response(key,y,a,b,th);else if(mode==='8'||mode==='9'){let h=mode==='8',u=simulate(key,y,0,a,b,th,h),s=simulate(key,y,1,a,b,th,h);values=h?diff(s.history.subarray((day-1)*N,day*N),u.history.subarray((day-1)*N,day*N)):diff(s.persistence,u.persistence)}else{let r=simulate(...args,mode==='0'||q.withHistory);switch(mode){case '0':values=r.history.subarray((day-1)*N,day*N);break;case '1':values=r.mean;break;case '2':values=r.persistence;break;case '3':values=r.longest;break;case '4':values=r.events;break;case '5':values=r.peak;break;case '6':values=diff(r.persistence,simulate(key,2026,method,a,b,th,false).persistence);break;default:throw Error('Unknown mode')}}let out=Float64Array.from(values);postMessage({id,values:out},[out.buffer]);}catch(e){postMessage({id:q.id,error:String(e.message||e)})}};
 </script>
 <script>(()=>{'use strict';
 const $=id=>document.getElementById(id), set=(id,t)=>$(id).textContent=t, fmt=(v,d=3)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -1103,6 +1195,7 @@ const blue=['#EBEEF1','#B5D5EB','#6BAED6','#3169BE','#0F2A64'],solar=['#F5F1E6',
 const configs={priority:['Monitoring priority',0,100,'score',priority],wdr:['Baseline WDR proxy',0,3540,'proxy',blue],sr:['Annual solar radiation',0,1250,'kWh/m²',solar],k:['Seasonal solar transfer',0,1.4,'K',solar],orientation:['Surface orientation',0,9,'group',categorical],0:['Daily moisture index',0,1,'index',blue],1:['Mean moisture index',0,1,'index',blue],2:['Wetness persistence',0,100,'%',blue],3:['Longest wet period',0,60,'days',blue],4:['Wetting events',0,60,'events',blue],5:['Peak moisture index',0,1,'index',blue],6:['Wetness persistence change',-20,20,'pp',div],7:['Daily surface solar radiation',0,10,'kWh/m²/day',solar],8:['Daily moisture difference',-.05,.05,'index',div],9:['Annual persistence difference',-10,10,'pp',div],10:['Climate change response difference',-5,5,'pp',div],abs:['Mean absolute sensitivity',0,2,'pp',priority],signed:['Mean signed difference',-2,2,'pp',div],spread:['Climate variability',0,2,'pp',priority],robust:['Experiments with |difference| ≥ 1 pp',0,6,'of 6',priority]};
 const staticModes=['priority','wdr','sr','k','orientation','7'],multiModes=['abs','signed','spread','robust'];
 let data=null,mesh=null,edgeMesh=null,siteGroup=null,selected=-1,selectedMark=null,values=null,shownMode=null,shownConfig=null,worker=null,job=0,busy=false,dirty=false,lastRun=null,offset=G.origin.slice(),scene,renderer,camera,controls,reference,context,ground;
+const temporal={active:false,result:null,want:null,request:null,historyWant:null,history:null,version:0,id:0,cursor:275};
 const dailyModes=['0','7','8'];
 let playing=false,playbackLast=0,playbackCarry=0,revision=0,lastRevision=0,queuedRun=null,activeTask=null;
 let historyWant=null,historyRequest=null,historyData=null,historyJob=0,faceColors=null;
@@ -1209,7 +1302,7 @@ function fit(type='iso'){
 fit();$('reset').onclick=()=>fit();$('top').onclick=()=>fit('top');$('elevation').onclick=()=>fit('elevation');$('context').onchange=updateLayers;$('referenceLayer').onchange=updateLayers;$('analysisLayer').onchange=updateLayers;$('sites').onchange=()=>{if(siteGroup)siteGroup.visible=$('sites').checked};$('edges').onchange=updateLayers;
 function validate(d){let m=d.metadata,g=d.geometry,f=d.face_data;if(!m||!g||!f)throw Error('Missing metadata, geometry or face_data');let n=m.face_count;if(n!==29468||m.mesh_id!==expected)throw Error('Mesh ID or face count does not match the six Grasshopper experiments');if(m.coordinate_system!=='Rhino Z-up')throw Error('Expected Rhino Z-up coordinates');let finite=a=>Array.isArray(a)&&a.every(Number.isFinite);for(let k of ['vertices','triangles','triangle_face_ids','face_centers','face_areas'])if(!finite(g[k]))throw Error('Invalid geometry: '+k);if(g.vertices.length!==3*m.vertex_count||g.triangles.length!==3*m.triangle_count||g.triangle_face_ids.length!==m.triangle_count||g.face_centers.length!==3*n||g.face_areas.length!==n||g.face_areas.some(v=>v<=0))throw Error('Geometry array size mismatch');let seen=new Uint8Array(n);for(let j=0;j<g.triangle_face_ids.length;j++){let id=g.triangle_face_ids[j];if(!Number.isInteger(id)||id<0||id>=n||++seen[id]>2)throw Error('Invalid triangle-to-face mapping');if(j&&id<g.triangle_face_ids[j-1])throw Error('Face IDs not in original order')}if(seen.some(x=>x===0))throw Error('Missing face IDs');if(g.triangles.some(x=>!Number.isInteger(x)||x<0||x>=m.vertex_count))throw Error('Invalid vertex index');let area=g.face_areas.reduce((s,v)=>s+v,0);if(Math.abs(area-46502.7031)>.02)throw Error('Unexpected analysis area');for(let k of ['wdr_base','sr_base','k_annual','k_spring','k_summer','k_autumn','k_winter','orientation_ids','monitoring_priority'])if(!finite(f[k])||f[k].length!==n||f[k].some(x=>x<0))throw Error('Invalid face data: '+k);if(f.monitoring_priority.some(x=>x>100.000001)||f.orientation_ids.some(x=>!Number.isInteger(x)||x>9))throw Error('Invalid priority or orientation');let wm=Math.max(...f.wdr_base),sm=Math.max(...f.sr_base),km=Math.max(...f.k_annual);if(Math.min(wm,sm,km)<=0||f.k_annual.some((v,i)=>Math.abs(v/km-f.sr_base[i]/sm)>1e-6+1e-5*Math.abs(f.sr_base[i]/sm)))throw Error('Annual K and solar reference mismatch');if(!Array.isArray(d.monitoring_sites)||d.monitoring_sites.some(s=>!Number.isInteger(s.face_id)||s.face_id<0||s.face_id>=n||!finite(s.position)||s.position.length!==3))throw Error('Invalid monitoring sites');return d}
 function dispose(obj){if(!obj)return;scene.remove(obj);obj.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()})}
-function load(d){validate(d);pausePlayback();revision++;queuedRun=null;activeTask=null;historyWant=null;historyRequest=null;historyData=null;$('moistureHistory').hidden=true;if(worker)worker.terminate();busy=false;job++;dispose(mesh);dispose(edgeMesh);dispose(siteGroup);dispose(selectedMark);selectedMark=null;selected=-1;set('faceInfo','Click a face on the analysis mesh to see its values.');values=null;shownMode=null;data=d;faceColors=new Float32Array(d.metadata.face_count*3);const g=d.geometry;let isFeet=/feet|foot|ft/i.test(d.metadata.model_units);offset=isFeet?G.origin.slice():[0,0,0];const p=new Float32Array(g.triangles.length*3);for(let i=0;i<g.triangles.length;i++){let j=g.triangles[i]*3;const xyz=displayPoint(g.vertices[j],g.vertices[j+1],g.vertices[j+2]);p.set(xyz,i*3)};let geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(p,3));geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(p.length),3));geo.computeVertexNormals();mesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));scene.add(mesh);edgeMesh=new THREE.LineSegments(new THREE.WireframeGeometry(geo),new THREE.LineBasicMaterial({color:0x5c5954,transparent:true,opacity:.18}));edgeMesh.visible=$('edges').checked;scene.add(edgeMesh);const plausible=isFeet&&checkReferenceBounds(new THREE.Box3().setFromObject(mesh));$('referenceLayer').disabled=!isFeet;$('referenceLayer').checked=plausible;$('analysisLayer').disabled=false;$('analysisLayer').checked=true;$('context').checked=false;$('context').disabled=!isFeet;set('alignmentNote',!isFeet?'Reference and context use feet; hidden because the analysis units differ.':plausible?'Registered to reference: +0.832° about Z; translation (−6.971, +0.010, +0.083) ft. Main wall planes fitted; verify local details visually.':'Reference alignment is uncertain; hidden initially. Enable the reference layer to compare.');updateLayers();siteGroup=new THREE.Group();let box=new THREE.Box3().setFromObject(mesh),radius=box.getSize(new THREE.Vector3()).length()*.004;for(const s of d.monitoring_sites){let point=new THREE.Mesh(new THREE.SphereGeometry(radius,12,8),new THREE.MeshBasicMaterial({color:0x8e2c48}));point.position.set(...displayPoint(...s.position));point.userData.face=s.face_id;siteGroup.add(point)}siteGroup.visible=$('sites').checked;scene.add(siteGroup);$('sites').disabled=false;$('edges').disabled=false;$('metric').disabled=false;$('run').disabled=false;set('status','Analysis mesh loaded · 29,468 original faces · 6 climate datasets available.');set('error','');set('faces',d.metadata.face_count.toLocaleString());$('siteList').replaceChildren();if(d.monitoring_sites.length){let label=document.createElement('label');label.textContent='Candidate monitoring site';let select=document.createElement('select');select.setAttribute('aria-label','Candidate monitoring site');let empty=new Option('Select a monitoring site','');select.append(empty);for(let s of d.monitoring_sites)select.append(new Option(String(s.label)+' · face '+s.face_id,s.face_id));select.onchange=()=>{if(select.value!=='')inspect(+select.value,true)};$('siteList').append(label,select)};let blob=new Blob([$('workerCode').textContent],{type:'text/javascript'}),url=URL.createObjectURL(blob);worker=new Worker(url);URL.revokeObjectURL(url);worker.onmessage=onWorker;worker.onerror=e=>{busy=false;activeTask=null;queuedRun=null;historyWant=null;pausePlayback();$('run').disabled=false;set('error','Simulation worker: '+e.message);set('historyStatus','History unavailable: worker failed.');syncTimeline()};worker.postMessage({type:'init',face:d.face_data,climates});$('metric').value='priority';fit();run();}
+function load(d){validate(d);leaveTemporal(true);pausePlayback();revision++;queuedRun=null;activeTask=null;historyWant=null;historyRequest=null;historyData=null;$('moistureHistory').hidden=true;if(worker)worker.terminate();busy=false;job++;dispose(mesh);dispose(edgeMesh);dispose(siteGroup);dispose(selectedMark);selectedMark=null;selected=-1;set('faceInfo','Click a face on the analysis mesh to see its values.');values=null;shownMode=null;data=d;faceColors=new Float32Array(d.metadata.face_count*3);const g=d.geometry;let isFeet=/feet|foot|ft/i.test(d.metadata.model_units);offset=isFeet?G.origin.slice():[0,0,0];const p=new Float32Array(g.triangles.length*3);for(let i=0;i<g.triangles.length;i++){let j=g.triangles[i]*3;const xyz=displayPoint(g.vertices[j],g.vertices[j+1],g.vertices[j+2]);p.set(xyz,i*3)};let geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(p,3));geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(p.length),3));geo.computeVertexNormals();mesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));scene.add(mesh);edgeMesh=new THREE.LineSegments(new THREE.WireframeGeometry(geo),new THREE.LineBasicMaterial({color:0x5c5954,transparent:true,opacity:.18}));edgeMesh.visible=$('edges').checked;scene.add(edgeMesh);const plausible=isFeet&&checkReferenceBounds(new THREE.Box3().setFromObject(mesh));$('referenceLayer').disabled=!isFeet;$('referenceLayer').checked=plausible;$('analysisLayer').disabled=false;$('analysisLayer').checked=true;$('context').checked=false;$('context').disabled=!isFeet;set('alignmentNote',!isFeet?'Reference and context use feet; hidden because the analysis units differ.':plausible?'Registered to reference: +0.832° about Z; translation (−6.971, +0.010, +0.083) ft. Main wall planes fitted; verify local details visually.':'Reference alignment is uncertain; hidden initially. Enable the reference layer to compare.');updateLayers();siteGroup=new THREE.Group();let box=new THREE.Box3().setFromObject(mesh),radius=box.getSize(new THREE.Vector3()).length()*.004;for(const s of d.monitoring_sites){let point=new THREE.Mesh(new THREE.SphereGeometry(radius,12,8),new THREE.MeshBasicMaterial({color:0x8e2c48}));point.position.set(...displayPoint(...s.position));point.userData.face=s.face_id;siteGroup.add(point)}siteGroup.visible=$('sites').checked;scene.add(siteGroup);$('sites').disabled=false;$('edges').disabled=false;$('metric').disabled=false;$('run').disabled=false;set('status','Analysis mesh loaded · 29,468 original faces · 6 climate datasets available.');set('error','');set('faces',d.metadata.face_count.toLocaleString());$('siteList').replaceChildren();if(d.monitoring_sites.length){let label=document.createElement('label');label.textContent='Candidate monitoring site';let select=document.createElement('select');select.setAttribute('aria-label','Candidate monitoring site');let empty=new Option('Select a monitoring site','');select.append(empty);for(let s of d.monitoring_sites)select.append(new Option(String(s.label)+' · face '+s.face_id,s.face_id));select.onchange=()=>{if(select.value!=='')inspect(+select.value,true)};$('siteList').append(label,select)};let blob=new Blob([$('workerCode').textContent],{type:'text/javascript'}),url=URL.createObjectURL(blob);worker=new Worker(url);URL.revokeObjectURL(url);worker.onmessage=onWorker;worker.onerror=e=>{busy=false;activeTask=null;queuedRun=null;historyWant=null;pausePlayback();$('run').disabled=false;set('error','Simulation worker: '+e.message);set('historyStatus','History unavailable: worker failed.');syncTimeline()};worker.postMessage({type:'init',face:d.face_data,climates,areas:g.face_areas});$('runComparison').disabled=false;$('metric').value='priority';fit();run();}
 function current(){return {key:$('model').value+'|'+$('scenario').value,year:+$('year').value,day:+$('day').value,method:+$('solar').value,a:+$('alpha').value,b:+$('beta').value,th:+$('threshold').value,mode:$('metric').value}}
 let rainKey='';
 function syncCalendar(){const y=+$('year').value,days=idx(y+1)-idx(y);$('day').max=days;$('day').value=Math.min(+$('day').value,days);$('timelineDay').max=days;set('yearVal',y);for(const k of ['alpha','beta','threshold'])set(k+'Val',(+$(k).value).toFixed(2));}
@@ -1220,11 +1313,13 @@ function paint(v,q){if(!data)return;$('day').value=q.day;updateClock();values=v;
 // One worker task at a time; rapid edits replace pending work instead of building a queue.
 function run(q = current()) {
   if (!data) return;
+  leaveTemporal();
   queuedRun = { q, revision };
   pump();
 }
 function pump() {
   if (busy || !data) return;
+  if (pumpTemporal())return;
   if (queuedRun) {
     const next = queuedRun;
     queuedRun = null;
@@ -1282,11 +1377,12 @@ function pump() {
 }
 function onWorker(e) {
   const m = e.data;
+  if(activeTask==='compare'||activeTask==='compareHistory'){onTemporalWorker(m);return;}
   if (activeTask === 'history') {
     if (m.id !== historyJob) return;
     busy = false;
     activeTask = null;
-    if (historyRequest.sig === historySignature()) {
+    if (!temporal.active && historyRequest.sig === historySignature()) {
       if (m.error) {
         set('historyStatus', 'History unavailable: ' + m.error);
         set('error', m.error);
@@ -1329,6 +1425,7 @@ function historySignature() {
 }
 function requestHistory() {
   if (selected < 0) return;
+  if(temporal.active){requestTemporalHistory();return;}
   $('moistureHistory').hidden = false;
   const sig = historySignature();
   const q = current();
@@ -1401,7 +1498,7 @@ function updateHistoryDay() {
   $('moistureChart').setAttribute('aria-valuetext', date + '; moisture ' + fmt(m, 6));
 }
 function syncTimeline() {
-  const enabled = !!data && dailyModes.includes($('metric').value);
+  const enabled = !!data && !temporal.active && dailyModes.includes($('metric').value);
   $('play').disabled = !enabled || playing;
   $('pause').disabled = !playing;
   $('restart').disabled = !enabled;
@@ -1409,7 +1506,9 @@ function syncTimeline() {
   $('speed').disabled = !enabled;
   set(
     'timelineNote',
-    !data
+    temporal.active
+      ? 'Annual temporal comparison · playback disabled. Return to the selected display metric for daily playback.'
+      : !data
       ? 'Load spatial data to enable daily playback.'
       : !enabled
         ? 'Playback disabled · annual, spatial or fixed study metric. Choose a daily metric.'
@@ -1472,12 +1571,14 @@ $('speed').onchange = () => {
 };
 $('timelineDay').oninput = () => chooseDay(+$('timelineDay').value);
 $('moistureChart').onclick = (e) => {
+  if(temporal.active){temporalChartClick(e);return;}
   if (!historyData || historyData.sig !== historySignature()) return;
   const rect = $('moistureChart').getBoundingClientRect(),
     x = ((e.clientX - rect.left) / rect.width) * 340;
   chooseDay(1 + Math.round(Math.max(0, Math.min(1, (x - 28) / 304)) * (historyData.days - 1)));
 };
 $('moistureChart').onkeydown = (e) => {
+  if(temporal.active){temporalChartKey(e);return;}
   let day = +$('day').value;
   if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') day--;
   else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') day++;
@@ -1508,6 +1609,7 @@ function settingsChanged(k) {
   historyWant = null;
   clearTimeout(debounce);
   syncCalendar();
+  if(['alpha','beta','threshold'].includes(k))invalidateTemporal();
   if (!data) {
     updateClock();
     return;
@@ -1531,9 +1633,380 @@ for (const k of ['model', 'scenario', 'year', 'day', 'solar', 'alpha', 'beta', '
 updateClock();
 syncTimeline();
 
-function inspect(i,focus){if(!data)return;selected=i;let f=data.face_data,g=data.geometry,site=data.monitoring_sites.find(s=>s.face_id===i);let rows=[['Original face ID',i],['Orientation',groups[f.orientation_ids[i]]],['Face area',fmt(g.face_areas[i],2)+' model units²'],['WDR proxy',fmt(f.wdr_base[i],2)],['Annual solar',fmt(f.sr_base[i],2)+' kWh/m²'],['Monitoring priority',fmt(f.monitoring_priority[i],2)]];if(values&&shownMode)rows.unshift([configs[shownMode][0],shownMode==='orientation'?groups[values[i]]:fmt(values[i])+' '+configs[shownMode][3]]);$('faceInfo').replaceChildren();if(site){let p=document.createElement('p');p.textContent='Monitoring site: '+site.label;$('faceInfo').append(p)}let table=document.createElement('table');for(let [a,b] of rows){let r=table.insertRow();r.insertCell().textContent=a;r.insertCell().textContent=b}$('faceInfo').append(table);let center=new THREE.Vector3(...displayPoint(...g.face_centers.slice(i*3,i*3+3)));let r=new THREE.Box3().setFromObject(mesh).getSize(new THREE.Vector3()).length()*.005;if(!selectedMark){selectedMark=new THREE.Mesh(new THREE.SphereGeometry(r,12,8),new THREE.MeshBasicMaterial({color:0x253e53,wireframe:true,depthTest:false}));scene.add(selectedMark)}selectedMark.position.copy(center);selectedMark.visible=mesh.visible;requestHistory();if(focus){let delta=center.clone().sub(controls.target);controls.target.copy(center);camera.position.add(delta);controls.update()}}
+function inspect(i,focus){if(!data)return;selected=i;let f=data.face_data,g=data.geometry,site=data.monitoring_sites.find(s=>s.face_id===i);let rows=[['Original face ID',i],['Orientation',groups[f.orientation_ids[i]]],['Face area',fmt(g.face_areas[i],2)+' model units²'],['WDR proxy',fmt(f.wdr_base[i],2)],['Annual solar',fmt(f.sr_base[i],2)+' kWh/m²'],['Monitoring priority',fmt(f.monitoring_priority[i],2)]];if(values&&shownMode)rows.unshift([configs[shownMode][0],shownMode==='orientation'?groups[values[i]]:fmt(values[i])+' '+configs[shownMode][3]]);if(temporal.active&&temporal.result){const t=temporal.result,q=t.q,u=temporalMetrics[q.metric].unit;rows.unshift([q.referenceYear+' reference',fmt(t.reference[i],6)+' '+u],[q.comparisonYear+' comparison',fmt(t.comparison[i],6)+' '+u],['Temporal difference',fmt(t.difference[i],6)+' '+temporalMetrics[q.metric].differenceUnit]);} $('faceInfo').replaceChildren();if(site){let p=document.createElement('p');p.textContent='Monitoring site: '+site.label;$('faceInfo').append(p)}let table=document.createElement('table');for(let [a,b] of rows){let r=table.insertRow();r.insertCell().textContent=a;r.insertCell().textContent=b}$('faceInfo').append(table);let center=new THREE.Vector3(...displayPoint(...g.face_centers.slice(i*3,i*3+3)));let r=new THREE.Box3().setFromObject(mesh).getSize(new THREE.Vector3()).length()*.005;if(!selectedMark){selectedMark=new THREE.Mesh(new THREE.SphereGeometry(r,12,8),new THREE.MeshBasicMaterial({color:0x253e53,wireframe:true,depthTest:false}));scene.add(selectedMark)}selectedMark.position.copy(center);selectedMark.visible=mesh.visible;requestHistory();if(focus){let delta=center.clone().sub(controls.target);controls.target.copy(center);camera.position.add(delta);controls.update()}}
 let down=null;renderer.domElement.addEventListener('pointerdown',e=>{if(e.button===0)down=[e.clientX,e.clientY]});renderer.domElement.addEventListener('pointerup',e=>{if(!down||!data)return;let d=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(d>4||e.button!==0)return;let rect=renderer.domElement.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);let hits=ray.intersectObjects([...(mesh.visible?[mesh]:[]),...(siteGroup.visible?siteGroup.children:[])],false);if(hits.length){let h=hits[0];inspect(h.object===mesh?data.geometry.triangle_face_ids[h.faceIndex]:h.object.userData.face,false)}});
 $('file').onchange=async()=>{let f=$('file').files[0];if(!f)return;try{load(JSON.parse(await f.text()))}catch(e){set('error','Spatial data: '+e.message)}finally{$('file').value=''}};document.querySelector('.filelabel').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}});
 if(location.protocol==='http:'||location.protocol==='https:'){(async()=>{for(let path of ['avery_spatial_data.json','Website_Data/avery_spatial_data.json']){try{let r=await fetch(path);if(!r.ok)continue;let d=await r.json();if(!data)load(d);break}catch(e){if(data)break}}})()}
+// V6.1: one viewer, paired annual outputs, independent of Mode 10.
+const temporalMetrics = {
+  mean: {
+    label: 'Annual mean moisture index',
+    unit: 'index',
+    differenceUnit: 'index',
+    max: 1,
+    delta: 0.25,
+  },
+  persistence: {
+    label: 'Annual wetness persistence',
+    unit: '%',
+    differenceUnit: 'pp',
+    max: 100,
+    delta: 25,
+  },
+  longest: {
+    label: 'Longest continuous wet period',
+    unit: 'days',
+    differenceUnit: 'days',
+    max: 366,
+    delta: 60,
+  },
+  peak: {
+    label: 'Annual peak moisture index',
+    unit: 'index',
+    differenceUnit: 'index',
+    max: 1,
+    delta: 0.25,
+  },
+};
+function temporalConfig() {
+  return {
+    key: $('comparisonModel').value + '|' + $('comparisonScenario').value,
+    referenceYear: +$('referenceYear').value,
+    comparisonYear: +$('comparisonYear').value,
+    method: +$('comparisonSolar').value,
+    metric: $('comparisonMetric').value,
+    a: +$('alpha').value,
+    b: +$('beta').value,
+    th: +$('threshold').value,
+  };
+}
+function temporalSignature() {
+  return JSON.stringify(temporalConfig());
+}
+function updateTemporalParameters() {
+  set(
+    'comparisonParameters',
+    `Both years use the Simulation parameters above: wetting ${(+$('alpha').value).toFixed(2)}, drying ${(+$('beta').value).toFixed(2)}, threshold ${(+$('threshold').value).toFixed(2)}.`,
+  );
+}
+function leaveTemporal(clear = false) {
+  if (!clear && !temporal.active && !temporal.want && !temporal.historyWant) return;
+  temporal.version++;
+  temporal.active = false;
+  temporal.want = null;
+  temporal.historyWant = null;
+  temporal.result = null;
+  temporal.history = null;
+  historyData = null;
+  historyWant = null;
+  $('comparisonResults').hidden = true;
+  $('moistureHistory').hidden = true;
+  set(
+    'comparisonStatus',
+    data ? 'Ready · run a new annual comparison.' : 'Load spatial data first.',
+  );
+  syncTimeline();
+}
+function invalidateTemporal() {
+  const active = temporal.active;
+  leaveTemporal(true);
+  updateTemporalParameters();
+  if (active && data) run();
+}
+function startTemporal() {
+  if (!data) return;
+  clearTimeout(debounce);
+  pausePlayback();
+  revision++;
+  queuedRun = null;
+  historyWant = null;
+  historyData = null;
+  temporal.version++;
+  temporal.active = true;
+  temporal.result = null;
+  temporal.history = null;
+  temporal.historyWant = null;
+  const q = temporalConfig(),
+    sig = temporalSignature();
+  temporal.want = { type: 'compare', q, sig, version: temporal.version };
+  const d = dateAt(idx(+$('year').value) + +$('day').value - 1);
+  temporal.cursor = Math.round(
+    (Date.UTC(2028, d.getUTCMonth(), d.getUTCDate()) - Date.UTC(2028, 0, 1)) / DAY,
+  );
+  $('comparisonResults').hidden = true;
+  $('moistureHistory').hidden = true;
+  $('comparisonView').value = 'difference';
+  set(
+    'comparisonStatus',
+    'Computing both annual simulations in the existing worker. The previous map remains until ready.',
+  );
+  syncTimeline();
+  pump();
+}
+function pumpTemporal() {
+  let req = temporal.want || temporal.historyWant;
+  if (!req) return false;
+  if (temporal.want) temporal.want = null;
+  else temporal.historyWant = null;
+  if (!temporal.active || req.version !== temporal.version || req.sig !== temporalSignature())
+    return false;
+  if (req.type === 'compareHistory' && req.face !== selected) return false;
+  req = { ...req, id: ++temporal.id };
+  temporal.request = req;
+  busy = true;
+  activeTask = req.type;
+  worker.postMessage({ ...req.q, type: req.type, id: req.id, face: req.face });
+  return true;
+}
+function onTemporalWorker(m) {
+  const req = temporal.request;
+  if (!req || m.id !== req.id) return;
+  temporal.request = null;
+  busy = false;
+  activeTask = null;
+  if (temporal.active && req.version === temporal.version && req.sig === temporalSignature()) {
+    if (m.error) {
+      set('comparisonStatus', 'Comparison failed: ' + m.error);
+      set('error', m.error);
+      if (req.type === 'compareHistory')
+        set('historyStatus', 'Comparison history unavailable: ' + m.error);
+    } else if (req.type === 'compare') {
+      temporal.result = { ...m, q: req.q, sig: req.sig };
+      $('comparisonResults').hidden = false;
+      fillTemporalStats();
+      paintTemporal();
+    } else if (req.face === selected) {
+      temporal.history = { ...m, q: req.q, sig: req.sig, version: req.version };
+      renderTemporalHistory();
+    }
+  }
+  $('run').disabled = false;
+  pump();
+  syncTimeline();
+}
+function roundedShares(s) {
+  const raw = [s.increasingPercent, s.decreasingPercent, s.unchangedPercent].map((x) => x * 100),
+    out = raw.map(Math.floor);
+  const order = [0, 1, 2].sort((a, b) => raw[b] - out[b] - (raw[a] - out[a]));
+  for (let k = 0, n = 10000 - out.reduce((a, b) => a + b, 0); k < n; k++) out[order[k % 3]]++;
+  return out.map((x) => (x / 100).toFixed(2) + '%');
+}
+function fillTemporalStats() {
+  const t = temporal.result,
+    q = t.q,
+    c = temporalMetrics[q.metric],
+    s = t.stats,
+    p = roundedShares(s);
+  const rows = [
+    [
+      'Reference ' + q.referenceYear + ' · area-weighted mean',
+      fmt(s.referenceMean, 6) + ' ' + c.unit,
+    ],
+    [
+      'Comparison ' + q.comparisonYear + ' · area-weighted mean',
+      fmt(s.comparisonMean, 6) + ' ' + c.unit,
+    ],
+    ['Area-weighted signed difference', fmt(s.signedMean, 6) + ' ' + c.differenceUnit],
+    ['Area-weighted absolute difference', fmt(s.absoluteMean, 6) + ' ' + c.differenceUnit],
+    ['Area increasing', p[0]],
+    ['Area decreasing', p[1]],
+    ['Area unchanged', p[2]],
+    ['Minimum difference', fmt(s.minDifference, 6) + ' ' + c.differenceUnit],
+    ['Maximum difference', fmt(s.maxDifference, 6) + ' ' + c.differenceUnit],
+  ];
+  const body = $('comparisonStats').tBodies[0];
+  body.replaceChildren();
+  for (const [k, v] of rows) {
+    const tr = body.insertRow();
+    tr.insertCell().textContent = k;
+    tr.insertCell().textContent = v;
+  }
+  set(
+    'comparisonContext',
+    `${q.key.replace('|', ' · ')} · ${q.referenceYear} → ${q.comparisonYear} · ${q.method ? 'Seasonal V2.1' : 'Annual V1'} · wetting ${q.a.toFixed(2)} / drying ${q.b.toFixed(2)} / threshold ${q.th.toFixed(2)} · ${data.metadata.face_count.toLocaleString()} original faces`,
+  );
+}
+function paintTemporal() {
+  const t = temporal.result;
+  if (!t || !temporal.active) return;
+  const q = t.q,
+    c = temporalMetrics[q.metric],
+    view = $('comparisonView').value;
+  const isDifference = view === 'difference',
+    label = isDifference
+      ? `${q.comparisonYear} − ${q.referenceYear}`
+      : String(view === 'reference' ? q.referenceYear : q.comparisonYear);
+  configs.temporal = [
+    `Temporal ${c.label} · ${label}`,
+    isDifference ? -c.delta : 0,
+    isDifference ? c.delta : c.max,
+    isDifference ? c.differenceUnit : c.unit,
+    isDifference ? ['#3169BE', '#FFFFFF', '#CD3741'] : blue,
+  ];
+  paint(t[view], { ...current(), mode: 'temporal' });
+  set(
+    'resultContext',
+    `Temporal comparison · ${q.referenceYear} → ${q.comparisonYear} · ${q.key.replace('|', ' · ')} · ${c.label}. Difference = comparison − reference; separate from Mode 10.`,
+  );
+  set(
+    'legendNote',
+    isDifference
+      ? 'Blue = decrease · white = zero · red = increase. Fixed symmetric range; colors clip beyond the endpoints.'
+      : 'Both years use the same fixed absolute color scale; colors clip beyond the endpoints.',
+  );
+  $('fixedNote').hidden = false;
+  set(
+    'fixedNote',
+    'Dynamic temporal simulation. Imported six-experiment monitoring priority scores remain unchanged.',
+  );
+  set(
+    'comparisonStatus',
+    `Showing ${isDifference ? 'difference' : view + ' year'} · completed annual comparison.`,
+  );
+  set(
+    'runNote',
+    'Annual temporal comparison displayed. Return to the selected display metric for daily playback.',
+  );
+  syncTimeline();
+}
+function requestTemporalHistory() {
+  const t = temporal.result;
+  if (!t || selected < 0) return;
+  $('moistureHistory').hidden = false;
+  if (temporal.history && temporal.history.sig === t.sig && temporal.history.face === selected) {
+    renderTemporalHistory();
+    return;
+  }
+  $('moistureChart').setAttribute('hidden', '');
+  $('historyStats').hidden = true;
+  set(
+    'historyContext',
+    `Face ${selected} · ${t.q.referenceYear} reference / ${t.q.comparisonYear} comparison · ${t.q.key.replace('|', ' · ')} · ${t.q.method ? 'Seasonal V2.1' : 'Annual V1'}`,
+  );
+  set('historyStatus', 'Computing the two actual daily moisture histories…');
+  if (
+    temporal.request?.type === 'compareHistory' &&
+    temporal.request.face === selected &&
+    temporal.request.sig === t.sig &&
+    temporal.request.version === temporal.version
+  )
+    return;
+  temporal.historyWant = {
+    type: 'compareHistory',
+    q: t.q,
+    sig: t.sig,
+    face: selected,
+    version: temporal.version,
+  };
+  pump();
+}
+function calendarSlot(year, day) {
+  const d = new Date(Date.UTC(year, 0, 1) + day * DAY);
+  return Math.round((Date.UTC(2028, d.getUTCMonth(), d.getUTCDate()) - Date.UTC(2028, 0, 1)) / DAY);
+}
+function temporalValueAt(series, year, slot) {
+  const d = new Date(Date.UTC(2028, 0, 1) + slot * DAY),
+    actual = new Date(Date.UTC(year, d.getUTCMonth(), d.getUTCDate()));
+  if (actual.getUTCMonth() !== d.getUTCMonth() || actual.getUTCDate() !== d.getUTCDate())
+    return null;
+  return series[Math.round((actual - Date.UTC(year, 0, 1)) / DAY)];
+}
+function renderTemporalHistory() {
+  const h = temporal.history;
+  if (!h || h.face !== selected || h.version !== temporal.version) return;
+  const q = h.q,
+    x = (slot) => 28 + (slot / 365) * 304,
+    y = (v) => 126 - v * 110;
+  const path = (series, year) => {
+    let last = -2;
+    return Array.from(series, (v, d) => {
+      const slot = calendarSlot(year, d),
+        command = slot === last + 1 ? 'L' : 'M';
+      last = slot;
+      return `${command}${x(slot).toFixed(2)} ${y(v).toFixed(2)}`;
+    }).join(' ');
+  };
+  $('moistureChart').removeAttribute('hidden');
+  $('historyStats').hidden = false;
+  set(
+    'historyContext',
+    `Face ${h.face} · ${q.key.replace('|', ' · ')} · blue: ${q.referenceYear} reference; red: ${q.comparisonYear} comparison · ${q.method ? 'Seasonal V2.1' : 'Annual V1'}`,
+  );
+  set(
+    'historyStatus',
+    'Actual daily moisture, aligned by month/day. February 29 has no value in non-leap years (line gap). The cursor changes the chart only; annual maps stay fixed.',
+  );
+  $('moistureChart').innerHTML =
+    `<title>Face ${h.face}: ${q.referenceYear} and ${q.comparisonYear} daily simulated moisture</title><path d="M28 14V126H332" stroke="#D6D2C9" fill="none"/><path d="M28 ${y(q.th)}H332" stroke="#A58A64" stroke-dasharray="4 3"/><path id="temporalReferencePath" d="${path(h.reference, q.referenceYear)}" fill="none" stroke="#3169BE" stroke-width="1.3"/><path id="temporalComparisonPath" d="${path(h.comparison, q.comparisonYear)}" fill="none" stroke="#CD3741" stroke-width="1.3"/><path id="temporalCursor" stroke="#806747"/><text x="18" y="20">1</text><text x="18" y="129">0</text><text x="28" y="146">Jan</text><text x="332" y="146" text-anchor="end">Dec</text>`;
+  updateTemporalCursor();
+}
+function updateTemporalCursor() {
+  const h = temporal.history;
+  if (!h || h.face !== selected || h.version !== temporal.version) return;
+  const q = h.q,
+    slot = temporal.cursor,
+    date = new Date(Date.UTC(2028, 0, 1) + slot * DAY).toISOString().slice(5, 10),
+    r = temporalValueAt(h.reference, q.referenceYear, slot),
+    c = temporalValueAt(h.comparison, q.comparisonYear, slot),
+    value = (v) => (v === null ? 'No February 29' : fmt(v, 6) + ' index');
+  $('temporalCursor').setAttribute('d', `M${28 + (slot / 365) * 304} 14V126`);
+  const rows = [
+    ['Calendar date', date],
+    [q.referenceYear + ' daily moisture', value(r)],
+    [q.comparisonYear + ' daily moisture', value(c)],
+    ['Daily difference', r === null || c === null ? 'No shared date' : fmt(c - r, 6) + ' index'],
+  ];
+  const body = $('historyStats').tBodies[0];
+  body.replaceChildren();
+  for (const [k, v] of rows) {
+    const tr = body.insertRow();
+    tr.insertCell().textContent = k;
+    tr.insertCell().textContent = v;
+  }
+  $('moistureChart').setAttribute('aria-valuemax', '366');
+  $('moistureChart').setAttribute('aria-valuenow', slot + 1);
+  $('moistureChart').setAttribute(
+    'aria-valuetext',
+    date + ' calendar cursor; two-year daily moisture overlay',
+  );
+}
+function temporalChartClick(e) {
+  if (!temporal.history) return;
+  const r = $('moistureChart').getBoundingClientRect();
+  temporal.cursor = Math.round(
+    Math.max(0, Math.min(1, (((e.clientX - r.left) / r.width) * 340 - 28) / 304)) * 365,
+  );
+  updateTemporalCursor();
+}
+function temporalChartKey(e) {
+  let d = temporal.cursor;
+  if (['ArrowLeft', 'ArrowDown'].includes(e.key)) d--;
+  else if (['ArrowRight', 'ArrowUp'].includes(e.key)) d++;
+  else if (e.key === 'Home') d = 0;
+  else if (e.key === 'End') d = 365;
+  else return;
+  e.preventDefault();
+  temporal.cursor = Math.max(0, Math.min(365, d));
+  updateTemporalCursor();
+}
+for (const id of ['referenceYear', 'comparisonYear'])
+  for (let y = 2026; y <= 2046; y++) $(id).append(new Option(String(y), String(y)));
+$('referenceYear').value = '2026';
+$('comparisonYear').value = '2046';
+for (const id of [
+  'referenceYear',
+  'comparisonYear',
+  'comparisonModel',
+  'comparisonScenario',
+  'comparisonSolar',
+  'comparisonMetric',
+])
+  $(id).addEventListener('change', invalidateTemporal);
+$('comparisonView').onchange = () => {
+  if (temporal.active && temporal.result) paintTemporal();
+};
+$('runComparison').onclick = startTemporal;
+$('exitComparison').onclick = () => run();
+updateTemporalParameters();
 })();
 </script></body></html>
