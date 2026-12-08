@@ -1,0 +1,223 @@
+V6.2 — Emissions Scenario Comparison
+Validation performed December 8, 2026 (America/New_York)
+
+PREREQUISITE AND SCOPE
+Verified through GitHub that V6.1 PR #5 was merged before development.
+Started feature/v6-2-scenario-comparison from latest main:
+ac3db24ddf78577c60bdd9f91bf5315e08920e82. Rechecked main before preparing
+the commit; it is still this commit, including the responsive and Retina fixes.
+No merge is requested or performed. V6.3 is not implemented.
+
+IMPLEMENTATION
+index.html extends the existing collapsible panel into Climate comparison.
+One panel, results table, selected-face history component and WebGL canvas
+serve Temporal Comparison and Scenario Comparison. The future Model Comparison
+option is disabled and the worker rejects that unimplemented mode.
+
+Temporal remains the initial mode and retains its independent 2026/2046 year
+controls. Scenario defaults are SSP2-4.5 reference, SSP5-8.5 comparison,
+2046, ACCESS-CM2, Seasonal V2.1, wetting 0.15, drying 0.20, threshold 0.40.
+Both scenarios may be chosen independently. All three models and every shared
+year from 2026 through 2046 are supported. Both endpoints use the same transfer
+method and the existing shared simulation parameters above the panel.
+
+The existing worker and six-summary/two-history cache are reused. Each endpoint
+calls the original simulate() with its own climate-experiment key. Comparison
+minus reference is calculated in original face order. Paired outputs are copied
+before transfer; cached arrays are not detached. Mode/key/year/metric/method/
+parameter signatures prevent stale results after edits. Playback is paused while
+annual comparison is displayed; return to the selected display metric restores
+ordinary daily controls. Comparison view changes preserve camera position.
+
+Reference and Comparison share fixed absolute scales. Difference scales are
+fixed and symmetric, blue decrease / white zero / red increase:
+  mean and peak: absolute 0..1 index; difference -0.25..+0.25 index
+  persistence: absolute 0..100%; difference -25..+25 percentage points
+  longest: absolute 0..366 days; difference -60..+60 days
+Colors clip outside endpoints, while statistics retain full numerical values.
+No scale or statistic is inferred from which scenario is expected to be wetter.
+
+Results, map context, selected-face rows, history labels/cursor and SVG title
+identify model, year, reference/comparison scenarios, solar transfer and shared
+parameters. Actual daily histories are overlaid in the existing chart with a
+threshold and calendar cursor. Both scenarios have 365 or 366 days according
+to the shared year. Existing month/day alignment and non-leap February 29 gaps
+remain available for temporal comparisons; no synthetic day is inserted.
+
+SCIENTIFIC INTERPRETATION
+The original climate normalization is preserved. Each experiment uses its own
+2021–2031 mean rain × wind, horizontal solar and vapor-pressure deficit.
+For example, ACCESS-CM2 reference rain × wind means are 19.412772537659922
+(SSP2-4.5) and 21.060709784664127 (SSP5-8.5); denominators are not shared.
+The panel explicitly discloses this. Differences compare normalized modeled
+indices, not absolute physical moisture content.
+
+Two individual scenario-year realizations include interannual weather
+variability and cannot isolate the long-term effect of emissions forcing.
+SSP5-8.5 does not necessarily produce greater moisture or deterioration risk.
+The index is not calibrated material moisture content or a validated
+deterioration probability. Imported six-experiment monitoring priority stays
+fixed and is labeled separately. Temporal comparisons do not establish a
+long-term trend. The original Mode 10 remains a different comparison of annual
+versus seasonal solar-transfer responses.
+
+DEFAULT SCENARIO NUMERICAL RESULTS
+ACCESS-CM2, 2046, SSP2-4.5 → SSP5-8.5, Seasonal V2.1, 0.15 / 0.20 / 0.40.
+All area-weighted calculations use original face areas; total analyzed area
+46502.70309410289 in the source area units, across 29,468 original faces.
+
+Metric        Reference     Comparison     Signed diff     Absolute diff  Unit
+mean          0.273422075  0.246925028 -0.026497047  0.026497047  index
+  Original-area shares: increase 0.000000000%, decrease 92.130108100%, unchanged 7.869891900%
+  Face differences: min -0.038411554; max 0.000000000
+persistence   25.985037612  22.575614443 -3.409423168  3.411809797  % / pp
+  Original-area shares: increase 0.272149979%, decrease 88.876007116%, unchanged 10.851842904%
+  Face differences: min -9.863013699; max 1.095890411
+longest       16.943359864  18.843592057  1.900232193  4.536768438  days
+  Original-area shares: increase 55.292179797%, decrease 30.756404584%, unchanged 13.951415619%
+  Face differences: min -13.000000000; max 10.000000000
+peak          0.737726521  0.754140750  0.016414230  0.023995861  index
+  Original-area shares: increase 48.358294712%, decrease 43.771813387%, unchanged 7.869891900%
+  Face differences: min -0.017399537; max 0.078034245
+
+All four metrics equal the original single-simulation annual outputs at every
+face. Raw increasing/decreasing/unchanged shares sum to 100% within 1e-9.
+The existing largest-remainder display rounding makes them sum to 100.00%.
+Unchanged is exact zero, without an invented scientific tolerance.
+
+GRASSHOPPER REFERENCE REGRESSION
+ACCESS-CM2, SSP5-8.5, 2046-10-03, Seasonal V2.1, 0.15 / 0.20 / 0.40.
+Field         Current result        Supplied target   Current minus target
+weighted      0.276187687556767   0.276188  -0.000000312443
+faceMean      0.258359880896708   0.258360  -0.000000119103
+minimum       0.000000000000000   0.000000  +0.000000000000
+maximum       0.466405570507050   0.466406  -0.000000429493
+face23308     0.344047248363495   0.344047  +0.000000248363
+face3359      0.344928592443466   0.344929  -0.000000407557
+face21876     0.000000000000000   0.000000  +0.000000000000
+face28342     0.000000000000000   0.000000  +0.000000000000
+priority      37.511797570326038   37.511798  -0.000000429674
+
+All values agree at the supplied six-decimal precision. The small differences
+from rounded targets are reported above; no formula was adjusted to fit them.
+This compares the supplied reference values to the browser worker; Grasshopper
+itself was not executed in this environment.
+
+TESTS ACTUALLY PERFORMED
+1. tests/scenario-comparison.test.cjs: 11/11 passed on final source.
+   Immutable source hashes; own normalization for all six experiments; all-face
+   equality to original outputs for all four annual metrics; independent
+   original-area statistics; identical scenarios exact-zero for both scenarios;
+   reversing scenarios reverses every face sign and swaps area classes; all
+   three models; edited annual/seasonal methods and shared parameters; complete
+   365/366-day recurrence histories for face 23308 and both monitoring sites;
+   sampled daily-map equivalence; temporal legacy contract; Grasshopper targets;
+   independent transfer buffers; unchanged cache bounds; invalid mixed-model,
+   mixed-year, unsupported-key and future-model requests rejected.
+   Details: scientific-results.json and scientific-tests.log.
+
+2. Existing tests/temporal-comparison.test.cjs: 8/8 passed on final source.
+   Original V6.1 all-face four-metric outputs, original areas, same-year zero,
+   reversal, shared parameters, actual leap/common histories and cache safety.
+   Details: temporal-scientific-tests.log. Existing test file unchanged.
+
+3. tests/scenario-browser.cjs: 33 checks passed, native Chrome at DPR 1 and 2,
+   zero page errors. Final formatted source rerun included defaults, single
+   viewer/panel, visible scenario controls, full result identities, shared color
+   scales, rendered views, exact zero/white map, all-face reversal, statistics,
+   actual face picking, both site histories, leap day, shared edited settings,
+   rapid-edit request ordering, unchanged temporal numbers, ordinary playback,
+   fixed priority and unchanged camera/geometry. Screenshots were visually
+   inspected for full-building framing and complete overlaid daily curves.
+   Details: scenario-browser-results.json and scenario-*.png.
+
+4. Existing tests/temporal-browser.cjs: 23 checks passed at DPR 1 and 2,
+   zero page errors. Actual face/site selection, overlay, calendar click/keys,
+   non-leap gaps, requests, playback, fixed priority and temporal spatial maps.
+   Details: temporal-regression/. Existing test file unchanged.
+
+5. Existing tests/browser.cjs: 38 legacy interaction checks passed in native
+   Chrome DPR 2, including automatic repository-subpath JSON loading (HTTP 200),
+   Grasshopper daily map, picking, orbit/zoom/pan, both monitoring sites,
+   playback 1/5/10 days per second, pause/restart/scrubbing, 366-day years,
+   parameter-change pause, all original visualization modes, layer/ground
+   toggles, narrow viewport timeline and no uncaught errors. Geometry/texture/
+   scene-object counts remained 15/0/9 after playback and selections.
+   Details: legacy-functional-results.json and legacy-history-playback.png.
+
+6. Existing tests/high-dpi-rendering.cjs: all 82 records passed (41 scene states
+   plus 41 actual-raster coverage checks). Native Apple M3 ANGLE/Metal and
+   software GL; stock 1280×800,1440×900,1512×982 at DPR 1/1.25/1.5/2;
+   repeated resize/DPR transitions and controlled viewport/scissor corruption;
+   actual Chrome page zoom 80/100/125/150/175/200%, rather than only CSS scaling.
+   Assertions inspect both WebGL readPixels and compositor PNG pixels, building
+   bounds versus DPR-1 images, drawing buffers, GL viewport/scissor and color
+   coverage probes. The minimum full-canvas probe coverage was 99.8091%; the
+   tiny deficit at fractional scaling is edge-pixel rounding, not a quarter-
+   viewport failure. This is a regression rerun of unchanged rendering code.
+
+   Example at 1440×900 DPR 2: viewer 1050×900 CSS pixels; canvas attributes and
+   actual WebGL buffer 2100×1800; GL viewport [0,0,2100,1800]; scissor disabled;
+   sidebar x=1050,width=390,height=900; timeline stays inside the viewer;
+   full-canvas diagnostic PNG coverage 100%. Chrome zoom 125%: CSS viewport
+   1152×720, viewer 812×720, buffer and GL viewport 1015×900, sidebar340px,
+   full-canvas coverage100%. Below768 CSS pixels the existing mobile stack is
+   expected, including when page zoom reduces effective CSS viewport width.
+   Details: rendering-results.json and rendering-*.png.
+
+7. Source integrity audit against latest origin/main: protected files/blocks
+   listed below are byte-for-byte identical. All inline JavaScript parses and
+   git diff --check passes. No build system/backend/API key was introduced.
+
+PROTECTED CONTENT SHA-256 (UNCHANGED FROM MAIN)
+avery_spatial_data.json
+  c6579a0e9a38ee9a709a7eec04e297066eca7f8faaf43822afe1d3fd00a9f7ad
+geomData embedded JSON
+  7ab418a2ce228bc2fff3f5e326df7f322ab69130d02fdd4bbe43e5176da2d267
+climateData embedded JSON (all six records)
+  22c1ac1b5a6a57de0a107cf53e090b4b00cf127f57bd1a41e6b4754f0865f8d8
+climate()
+  06f18b121e23cd88362227009d48388ee0f2e269efe99f4c8d4d58ec536a8461
+simulate()
+  7c2c0a4053d85ecfa47360697122e342f7e6ff13588a7300c791184832c4b216
+full CSS (including responsive widths)
+  6e621332f67065a637709d18c261d8e18cf41fce26a1a54d9b1640440b641d56
+renderer/camera/resize block
+  fafe2174666de90db9c065186b44bd104ebf36080d36f69e0dd8f5ec801658b5
+registration
+  67d720fb85b0d0c5ba5f548cbde44840bfa37e3c951462a33bfbcbabfb320e73
+response(), multi(), fit() and renderView() also audited byte-for-byte unchanged.
+
+REPRODUCTION
+Serve the repository parent statically, e.g. python3 -m http.server 8765 --directory
+work, and open http://127.0.0.1:8765/avery-climate-memory/.
+From repository root:
+  node --test tests/scenario-comparison.test.cjs
+  node --test tests/temporal-comparison.test.cjs
+  node tests/scenario-browser.cjs
+  node tests/temporal-browser.cjs
+  TEST_DPR=2 NATIVE_GL=1 node tests/browser.cjs
+  node tests/high-dpi-rendering.cjs
+Scientific tests require Node built-ins only. Browser suites use an external
+Playwright installation; high-DPI also uses pngjs. PLAYWRIGHT_MODULE, PNG_MODULE,
+CHROME_PATH and BASE_URL can override local dependency/browser/server locations.
+Dependencies live outside the deployed site; no runtime dependency was added.
+
+CHANGED FILES
+index.html: comparison controls, pair request keys/guards, metadata and scenario
+disclosures. Core spatial/scientific/rendering data and functions unchanged.
+tests/scenario-comparison.test.cjs: scenario scientific regression suite.
+tests/scenario-browser.cjs: unified-panel and scenario browser regression suite.
+validation/v6.2/: this report, numerical/browser/raster records, test logs and
+screenshots of controls, reference/comparison/difference, actual history and
+preserved legacy/temporal/rendering behavior.
+
+REMAINING LIMITATIONS
+Browser testing used the installed Chrome on this Mac, native Metal and software
+GL. Safari/WebKit and other physical machines were not rerun for this change.
+Passing DPR/zoom raster tests does not guarantee every GPU/driver combination.
+GitHub Pages repository-subpath behavior was tested through a local static HTTP
+server; the unmerged branch is not published to the main Pages site. This PR
+does not change static hosting or source paths. Existing annual-cache limits
+and per-history memory use remain unchanged. Scientific caveats above remain
+applicable even when numerical and browser tests pass.
