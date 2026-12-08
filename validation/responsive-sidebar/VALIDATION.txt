@@ -1,0 +1,145 @@
+Responsive sidebar layout — validation, 2026-12-08
+Base: a1683e14124f2e78ea45d5066f41683df7e3bc4e (current main)
+Branch: fix/responsive-sidebar-breakpoints
+
+FINDING
+
+The deployed-source main branch still contains @media(max-width:850px), which
+switches the viewer/sidebar Grid to one column. Browser page zoom reduces the
+available CSS viewport width. For example, a 1440x900 content viewport at 175%
+Chrome Page zoom becomes approximately 823x514 CSS px: the old sidebar begins
+at x=0, y=340 and the document extends to 2603 CSS px vertically.
+
+Retina DPR does not itself change a width breakpoint. It exposed a separate
+canvas sizing bug: setSize(w,h,false) changes the drawing-buffer attributes but
+does not style the canvas. Without CSS dimensions, a DPR-2 canvas displays at
+twice its container size, overflowing/cropping the viewer and obscuring the
+sidebar. DPR was also only captured at renderer creation, and the old resize
+handler changed aspect without refitting the camera.
+
+CHANGES — RESPONSIVE / RENDERING ONLY
+
+The requested CSS-viewport tiers are implemented exactly:
+  width >= 1400px:        390px sidebar
+  1000px <= width <1400:  340px sidebar
+  768px <= width <1000:   300px sidebar
+  width <768px:          stacked layout
+
+The cutoff is width-based on both desktop and touch browsers. Browser zoom
+that reduces a desktop CSS viewport below 768px intentionally selects the
+requested stacked layout. These thresholds use CSS pixels, not physical panel
+pixels or the operating system's monitor resolution.
+
+The desktop Grid has explicit viewer/sidebar areas and a bounded viewport-height
+row. Sidebar content scrolls independently. Main/canvas sizing cannot enlarge
+the desktop document. The timeline stays inside the left viewer. Mobile has
+normal stacked document scrolling below the viewport.
+
+Canvas CSS width/height are 100% of its host. Drawing-buffer DPR is refreshed
+independently and retains the existing cap of 2. Coalesced ResizeObserver/window
+notifications resize the renderer and projection; the render loop catches DPR-
+only changes. Resize refits the complete building above the timeline, including
+visible reference roof/details, preserving the orbit direction. Ordinary orbit,
+zoom and pan interactions remain available; resize deliberately refits/centers.
+Observer/listener cleanup uses the existing pagehide lifecycle.
+
+No controls, simulation feature, data format, geometry or visual style was added.
+The only deployed file changed is index.html. Test code and validation evidence
+are separate; no build system, backend, API key or runtime dependency is added.
+
+49 LAYOUT CASES PASSED
+
+1. Actual Chrome Page zoom: 18 cases.
+   Content resolutions 1280x800, 1440x900 and 1512x982, each at
+   80%, 100%, 125%, 150%, 175% and 200%.
+   The test selects Chrome's Page zoom setting at chrome://settings/appearance;
+   it does not substitute CSS zoom, pinch zoom or rescaled screenshots.
+
+2. Exact viewport boundaries at DPR 1 and DPR 2: 22 cases.
+   Widths: 390, 767, 768, 850, 999, 1000, 1280, 1399, 1400, 1512 and 1920.
+   Height: 900 CSS px. The same width policy holds at both pixel ratios.
+
+3. Touch/mobile checks at 390, 767 and 768 CSS px, DPR 2: 3 cases.
+   In particular, 768px remains two-column even on touch devices.
+
+4. Live DPR 1 -> 2 without changing CSS dimensions: 1 case.
+   Live resizing through widths 1000, 999, 768, 767 and 1400: 5 cases.
+   Camera aspect updates and renderer geometry counts remain stable.
+
+Actual measured examples, at DPR 2 and 900px height:
+  Viewport width   Viewer width   Sidebar width   Sidebar y   Visible/unobscured
+  768              468            300             0           yes
+  999              699            300             0           yes
+  1000             660            340             0           yes
+  1280             940            340             0           yes
+  1399             1059           340             0           yes
+  1400             1010           390             0           yes
+  1512             1122           390             0           yes
+
+Measurements include actual element rectangles and scrolling dimensions, not
+merely DOM existence. Desktop sidebar visibility is checked with elementFromPoint
+at multiple points inside its rectangle, ensuring the canvas does not obscure it.
+Tests also assert sidebar placement/width, independent scrollTop changes, no
+desktop page movement/overflow, canvas CSS/buffer dimensions, exact camera aspect,
+timeline containment and full building projection bounds above the timeline.
+Every displayed analysis/reference vertex is projected through the real camera.
+No uncaught JavaScript or ResizeObserver-loop errors were observed.
+
+Baseline comparison: 34 of 40 cases fail the requested layout/visibility,
+DPR or framing requirements on the unchanged main-branch HTML. Baseline runs
+record these known failures rather than treating them as successful assertions.
+
+Files: measurements.json (49 successful cases), baseline.json (40 comparisons).
+Screenshots capture the full Chrome compositor surface at actual page zoom.
+Before/after pairs cover 850px (old breakpoint), 1280px at DPR 2 (Retina canvas),
+and 1440px at 175% zoom (laptop viewport). The history/playback screenshot shows
+preserved functionality after the responsive change.
+
+FUNCTIONAL / SCIENTIFIC VALIDATION
+
+The existing tests/browser.cjs suite passed against this checkout: automatic
+repository-subpath spatial loading; actual face picking; orbit, zoom and pan;
+playback at 1/5/10 days per second; pause/restart/date scrubbing; chart click and
+keyboard controls; leap years; parameter changes; both monitoring sites; all
+20 display modes; imported fixed priority; layer toggles; and stable renderer
+resources during playback and selection. See functional-results.json.
+
+Three focused scientific tests passed:
+  node --test --test-name-pattern='V4 spatial|Grasshopper reference|selected-face history' tests/simulation.test.cjs
+They verify immutable spatial/geometry/climate data and original face IDs,
+every supplied Grasshopper reference target, and full daily moisture curves
+and annual statistics for both sites and the four reference faces.
+
+Reference case remains ACCESS-CM2 / ssp585 / 2046-10-03 / Seasonal V2.1 /
+0.15 wetting / 0.20 drying / 0.40 threshold:
+  Area-weighted daily mean: 0.276187687557 (expected 0.276188)
+  Face-average daily mean:  0.258359880897 (expected 0.258360)
+  Minimum / maximum:       0 / 0.466405570507
+  Face 23308 / 3359:        0.344047248363 / 0.344928592443
+  Faces 21876 / 28342:      0 / 0
+  Imported priority mean: 37.511797570326 (expected 37.511798)
+All supplied targets still match at six decimal places. No formulas were changed.
+
+The entire scientific worker, embedded geometry and all six embedded climate
+datasets are byte-for-byte unchanged from main. Spatial JSON remains unchanged:
+SHA-256 c6579a0e9a38ee9a709a7eec04e297066eca7f8faaf43822afe1d3fd00a9f7ad
+All 29,468 original face IDs, registration, monitoring sites, surrounding
+buildings, ground fixes, charts and simulation functions are preserved.
+Executable script parsing and git diff --check also passed.
+
+REPRODUCTION / LIMITS
+
+Serve the checkout at its GitHub Pages repository subpath using a static server:
+  python3 -m http.server 8765 --directory <parent containing avery-climate-memory>
+With Playwright installed externally for tests only:
+  PLAYWRIGHT_MODULE=<absolute module path> node tests/responsive-layout.cjs
+  PLAYWRIGHT_MODULE=<absolute module path> node tests/browser.cjs
+Optional BASE_URL, CHROME_PATH and LAYOUT_OUTPUT configure layout tests.
+LAYOUT_BASELINE_HTML can point to an index.html saved from main for comparisons.
+Read-only diagnostic globals are injected into test responses, not production.
+
+Tested on macOS with headless Chrome software WebGL, actual Chrome Page zoom,
+and emulated DPR/touch input. Physical MacBook/external-monitor switching,
+Safari/Firefox and every OS display-scaling setting were not manually tested.
+Grasshopper itself was not executed. Static repository-subpath loading was
+validated locally; production Pages was not changed. Review the PR before merging.
