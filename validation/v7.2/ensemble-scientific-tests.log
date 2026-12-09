@@ -1,0 +1,20 @@
+✔ V6.3 preserves original spatial, climate, geometry, face IDs, areas and recurrence bytes (19.19875ms)
+✔ all six daily records cover both ten-year periods and every annual warm-up year (2.764834ms)
+✔ cold ensemble computes four metrics from 60 original annual runs with bounded memory and progress (13048.849208ms)
+✔ all 60 annual outputs for all four metrics exactly match the original independent annual simulations (13569.060708ms)
+✔ independent equal-year and equal-model aggregation agrees on every face and all original-area statistics (870.55ms)
+✔ reversing periods reverses all changes while preserving spread and swapping interannual variability (100.295ms)
+✔ identical periods produce exact zero changes and spread, with three unchanged models at every face (60.630583ms)
+✔ actual reversed-period worker request reverses every face change and preserves all model spread (12571.497125ms)
+✔ actual identical-period request, edited transfer/parameters and the other scenario retain original annual behavior (7410.108417ms)
+✔ ensemble worker rejects unsupported scenarios, missing warm-up and periods beyond available climate (0.568542ms)
+✔ in-flight worker computation yields and cancels before completing all annual simulations (235.080708ms)
+✔ Grasshopper reference daily values and fixed imported priority remain unchanged after ensemble analysis (228.400458ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48252.939792

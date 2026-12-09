@@ -1,0 +1,473 @@
+V7.2 — Dynamic Monitoring Priority
+Prepared 2026-12-09 15:07 EST
+
+PREREQUISITES / PRESERVATION
+Verified V7.1 PR #8 merged before development; latest main/base:
+5f439fab76129433a1671da1a9c491a56e5991e0.
+Branch: feature/v7-2-dynamic-monitoring-priority.
+Read source and V6.3/V7.1 validation reports before implementation.
+Before any product changes, verified deployed GitHub Pages:
+https://cqz623.github.io/avery-climate-memory/
+HTTP200; live HTML SHA matched merged V7.1 exactly; original spatial JSON
+HTTP200/29,468 faces and original hash. Native Chrome DPR 2 actual PNG showed
+full centered building, full2100x2000 WebGL buffer, sidebar390px, in-view
+timeline, no page scrolling or errors. Evidence: deployed-v7.1-baseline.json/png.
+No automatic merge/deployment. V7.3 and V8 are not implemented.
+
+FRAMEWORK / DEFAULTS
+An interpretable monitoring decision-support framework, not a new recurrence,
+deterioration probability, validated damage assessment, calibrated moisture
+prediction, completed physical experiment or information-gain calculation.
+No field measurements, physical validation or material calibration completed.
+
+Shared scenario SSP5-8.5; reference 2022–2031; future 2042–2051; representative
+ACCESS-CM2/year 2026; SeasonalV2.1; baseline alpha 0.15/beta 0.20/threshold 0.40;
+default metric wetness persistence. Representative2026 is within reference
+period for present-day planning. These are climate-model realizations, not
+observed weather at Avery Hall. Configurable ten-year starts2022–2042,
+representative models3 and years2026–2046 reuse existing scientific ranges.
+Standalone V6.3/V7.1 defaults remain unchanged (V7.1 year 2046); a compact
+independent composite configuration prevents changing those standalone values.
+One viewer, original geometry/camera/markers, Results cards and face SVG/table
+are reused. No automatic site selection or relocation.
+
+SCIENTIFIC DEFINITIONS / EXACT PROVENANCE
+At each original face, for one annual metric Y:
+  E_raw = reference-period ensemble mean from original V6.3.
+    Each model period = arithmetic mean of its10 annual Y values; E is the
+    equal-weight mean of ACCESS-CM2, MRI-ESM2-0 and MIROC6 period means.
+    Future exposure is separate context and never substitutes for E.
+  C_raw = sqrt(sum_m(Delta_m - mean_m Delta_m)^2 /3),
+    Delta_m = future period mean - reference period mean for model m.
+    This is population SD of model changes, not interannual variability or
+    statistical confidence. Mean within-model annual SDs remain context.
+  P_raw = max of nine alpha-beta annual Y values - min of those nine,
+    alpha{.10,.15,.20} x beta{.15,.20,.25}, threshold .40, representative
+    model/year. Original V7.1 implementation. Threshold sensitivity is excluded.
+    Baseline, four individual alpha/beta responses, corner interaction and
+    separate threshold .30/.40/.50 values/events remain inspectable.
+  S_raw = abs(Y_seasonal - Y_annual) at identical representative model, shared
+    scenario/year/alpha/beta/threshold/geometry/warm-up. Reuse compatible V7.1
+    baseline and only compute the opposite method when needed. Single-year
+    solar sensitivity, not existing Mode 10's double difference or six-study map.
+
+All original simulate(), normalization and independent annual prior-year
+warm-up conventions are reused unchanged. Each climate experiment retains its
+own2021–2031 rain-wind, horizontal solar and VPD normalization. No scenario
+pooling. For longest/peak, E is a mean of annual maxima; P/S are representative
+single-year annual-metric sensitivities. E persistence uses%; C/P/S use
+percentage points. Other metrics use index units or days as appropriate.
+Canonical source signatures (exact values in benchmark/scientific JSON):
+  Ensemble: scenario,referenceStart,futureStart,solarMethod,alpha,beta,threshold.
+  Parameter: model|scenario,year,solarMethod and fixed alpha/beta/threshold sets.
+  Solar: model|scenario,year,baseline parameters and the two methods[0,1].
+Metric excluded because all four metrics are calculated together. Weights,
+view and class targets are not source inputs. Worker init clears all sources.
+
+AREA-WEIGHTED POSITIVE MIDRANK NORMALIZATION
+For each dimension independently, with original area a_i and raw x_i:
+  if x_i ==0: n_i=0
+  if x_i >0: n_i=(sum_{0<x_j<x_i} a_j +0.5*sum_{x_j=x_i} a_j)
+                       /sum_{x_j>0} a_j
+Exact ties receive identical scores; no face-count approximation or tie jitter.
+All-zero dimensions produce all-zero scores. Constant positive distributions
+receive0.5, rather than invented spatial differentiation. Negative/nonfinite/
+missing inputs and nonpositive/nonfinite areas are explicit errors, not zeros.
+Values stay[0,1]. Normalization is recalculated from the selected source data;
+weight-only updates retain the same normalization buffers.
+Percentiles express relative spatial position, not physical magnitude. Scores
+from different configurations or metrics are not absolute physical comparisons.
+Mathematically the original-area mean of a normalized dimension equals half
+its positive-area fraction. Thus mean/peak global means can be identical under
+different presets while spatial priorities, histograms and sites differ.
+
+WEIGHTS / CONTRIBUTIONS
+Normalize four finite nonnegative user weights to sum 1; all-zero is rejected.
+Maximum scaling avoids overflow with large finite inputs. Priority_i=sum_d
+w_d*n_di, bounded[0,1]. Four displayed contributions w_d*n_di reproduce the
+priority at Float64 precision; display strings are rounded. One-hot weights
+reproduce the corresponding normalized component exactly. Invalid edits reject
+the entered configuration and explicitly retain the previous valid display.
+Presets E/C/P/S:
+ Balanced25/25/25/25; Exposure70/10/10/10; Climate10/70/10/10;
+ Calibration10/10/70/10; Solar10/10/10/70.
+These are exploratory strategies, not empirically optimized weights.
+
+TIE-SAFE RELATIVE CLASSES
+Defaults highest target 10%, next elevated 20%, remaining 70%, original total
+face area A. Sort positive priorities descending; for an exact-score tie group
+g, r_g=100*(area with higher scores +0.5*area_g)/A.
+Assign whole group highest if r_g<=top target; elevated if r_g<=top+next;
+otherwise lower positive. Zero-score faces are separate class0(gray); lower1,
+elevated 2, highest 3. Boundary equality belongs to the upper class. No face/tie
+is split to force target shares. Large ties can leave a class empty.
+Actual shares are reported separately from targets. Four actual shares
+highest/elevated/lower-positive/zero sum 100%; remaining=lower-positive+zero
+is compared with the70% target. Targets are configurable, nonnegative, sum<=100.
+These are relative monitoring classes, not damage-risk categories.
+
+COMPUTATION / REUSE / BOUNDED MEMORY
+Original V6.3 calculateEnsemble and V7.1 calculateSensitivity provide sources;
+original simulate supplies only the opposite solar baseline. Cold default:
+60 ensemble +11 representative factorial/threshold +1 solar =72 annual calls.
+No factorial across all 60 model-year combinations. No daily histories requested.
+All four metrics reuse one compact result. Progress shows stages, actual calls,
+recurrence runs and annual-cache hits; calls/runs are distinguished.
+Canceled/overlapping requests cannot combine partial/stale sources. Source
+signatures guard reuse; original-data init clears compact caches.
+
+A postMessage observer copies compatible completed standalone V6.3/V7.1
+sources BEFORE their normal transfers, preserving original payloads/lists.
+Only required vectors are retained: one compact ensemble, one parameter source,
+two baseline summaries. Baseline N-value copies avoid pinning V7.1's11*N raw
+matrix. No completed60-year or11-experiment annual bundle is retained in these
+caches. The full original source calculations exist transiently as needed.
+Original six-summary/two-daily-history cache limits remain unchanged.
+Actual standalone source reuse saved both60/11 stages and required only one
+opposite-solar call. Same-configuration repeat used zero simulation calls.
+Changing representative model/year reused climate source; scenario/method
+changes used compatible signatures or recalculated sources. These are measured
+cases, not a promise that every future configuration will be cached.
+
+FINAL ISOLATED PERFORMANCE
+Chrome 159.0.8154.58 / Apple M3 / native Metal /
+DPR 2,1440x1000CSS, no other heavy test work:
+Wall 16.760s; worker 16.709s;
+72 simulation calls / 72 recurrence
+runs / 0 annual cache hits. Stages60/11/1. Six original
+annual summaries, zero retained daily histories in this cold run.
+Transferred result buffers 19,036,328 B (18.154 MiB).
+Bounded compact source cache 14,321,448 B
+(13.658 MiB). The main current composition adds
+1,208,188 B for priority/four contributions/class arrays; it is replaced, not
+accumulated, on updates. Sizes are unique typed-array buffers, not total memory.
+CDP150 ms samples plus terminal: main backing 36,466,780 B
+before ->41,323,275 B after, peak
+41,323,275 B. Worker 4,649,649 B
+before ->23,921,721 B after, sampled peak
+130,418,489 B. Transient original source bundles and GC
+timing matter; samples exclude total browser/GPU/native memory and may miss
+instantaneous peaks. Before/after deltas are not retained result sizes.
+Twenty real preset-change handlers: 141.100 ms total,
+7.055 ms mean (5.700–11.800 ms), zero Worker requests
+and all normalization buffers unchanged. Includes local composition/classes,
+color-buffer and DOM work, NOT FPS or full compositor latency.
+Cached Run: 107.633 ms wall / 65 ms
+worker, zero calls, all sources reused. No performance improvement is asserted
+beyond these measured conditions. Source SHA and full samples are in benchmark.
+
+DEFAULT RAW AND NORMALIZED STATISTICS
+SSP5-8.5, reference 2022–2031/future 2042–2051, representative ACCESS-CM2/2026,
+SeasonalV2.1, baseline.15/.20/.40. All areas original, total 46502.70309410289.
+mean · index
+  Dimension     Raw area mean       Raw min / max           Zero area%      Normalized mean / min / max
+  E  0.244937650531   0.000000000 / 0.419046643  7.869891900%  0.460650540498 / 0.000000000 / 0.999966078
+  C  0.002990303152   0.000000000 / 0.004219948  7.869891900%  0.460650540498 / 0.000000000 / 0.999966078
+  P  0.159586483754   0.000000000 / 0.204442164  7.869891900%  0.460650540498 / 0.000000000 / 0.999999988
+  S  0.001774980940   0.000000000 / 0.007813026  7.869891900%  0.460650540498 / 0.000000000 / 0.999967976
+persistence · E percent; C/P/S percentage points
+  Dimension     Raw area mean       Raw min / max           Zero area%      Normalized mean / min / max
+  E  21.246473657285   0.000000000 / 51.233650223  7.869891900%  0.460650540498 / 0.000000000 / 0.999966078
+  C  0.559687670155   0.000000000 / 1.401343784  7.869891900%  0.460650540498 / 0.000000000 / 0.999978176
+  P  26.665729428533   0.000000000 / 43.835616438  7.869891900%  0.460650540498 / 0.000000000 / 0.999966078
+  S  0.353051031082   0.000000000 / 3.287671233  41.311590828%  0.293442045862 / 0.000000000 / 0.999952143
+longest · days
+  Dimension     Raw area mean       Raw min / max           Zero area%      Normalized mean / min / max
+  E  15.761379777312   0.000000000 / 40.200000000  7.869891900%  0.460650540498 / 0.000000000 / 0.999952786
+  C  1.226266151673   0.000000000 / 4.553631030  7.873751902%  0.460631240490 / 0.000000000 / 0.999950534
+  P  27.954166445800   0.000000000 / 87.000000000  7.869891900%  0.460650540498 / 0.000000000 / 0.999978321
+  S  1.341999479850   0.000000000 / 16.000000000  66.151303662%  0.169243481689 / 0.000000000 / 0.999707967
+peak · index
+  Dimension     Raw area mean       Raw min / max           Zero area%      Normalized mean / min / max
+  E  0.714983939148   0.000000000 / 0.925413496  7.869891900%  0.460650540498 / 0.000000000 / 0.999966078
+  C  0.011914903965   0.000000000 / 0.023081456  7.869891900%  0.460650540498 / 0.000000000 / 0.999977037
+  P  0.168833852066   0.000000000 / 0.259700446  7.869891900%  0.460650540498 / 0.000000000 / 0.999968339
+  S  0.004325776857   0.000000000 / 0.028003656  7.869891900%  0.460650540498 / 0.000000000 / 0.999968461
+
+ALL FIVE PRIORITY DISTRIBUTIONS / TARGETS VS ACTUAL SHARES
+Targets highest 10/elevated 20/remaining 70% in every row. Q10/Q50/Q90 use the
+minimum score whose ascending original-area ECDF reaches the quantile, zeros
+included, exact ties whole, no interpolation. This descriptive quantile method
+is distinct from the descending-midrank class assignment above. Histograms
+describe analyzed area, not a calibrated probability distribution.
+mean · continuous priority 0..1; all area percentages use original areas
+  Balanced     weights 0.25/0.25/0.25/0.25; mean 0.460650540498; min/max 0.000000000/0.882272733
+    Q10/Q50/Q90 0.104638544 / 0.466456845 / 0.764261869
+    Actual area highest/elevated/lower-positive/zero: 9.999893056% / 19.998773687% / 62.131441357% / 7.869891900%; remaining inclzero 70.001333257%
+    Area histogram [0,.1),...,[.9,1]: 9.572512% / 9.587847% / 9.458828% / 13.718919% / 9.801915% / 4.990565% / 21.435281% / 18.663491% / 2.770642% / 0.000000%
+  Exposure     weights 0.70/0.10/0.10/0.10; mean 0.460650540498; min/max 0.000000000/0.951232875
+    Q10/Q50/Q90 0.098252382 / 0.451043138 / 0.831395557
+    Actual area highest/elevated/lower-positive/zero: 9.999050762% / 20.001383941% / 62.129673396% / 7.869891900%; remaining inclzero 69.999565296%
+    Area histogram [0,.1),...,[.9,1]: 10.341374% / 15.693728% / 6.865837% / 11.177366% / 9.161676% / 8.424176% / 13.330934% / 10.474538% / 12.093504% / 2.436866%
+  Climate      weights 0.10/0.70/0.10/0.10; mean 0.460650540498; min/max 0.000000000/0.951698388
+    Q10/Q50/Q90 0.113673082 / 0.443724027 / 0.833058984
+    Actual area highest/elevated/lower-positive/zero: 9.999627062% / 20.000703048% / 62.129777990% / 7.869891900%; remaining inclzero 69.999669890%
+    Area histogram [0,.1),...,[.9,1]: 7.973865% / 16.677784% / 9.431505% / 10.912611% / 8.235704% / 8.245080% / 13.559286% / 10.588776% / 11.905236% / 2.470153%
+  Calibration  weights 0.10/0.10/0.70/0.10; mean 0.460650540498; min/max 0.000000000/0.950030298
+    Q10/Q50/Q90 0.088266310 / 0.454539155 / 0.838284092
+    Actual area highest/elevated/lower-positive/zero: 10.000324505% / 20.001700894% / 62.128082701% / 7.869891900%; remaining inclzero 69.997974601%
+    Area histogram [0,.1),...,[.9,1]: 11.256452% / 13.654502% / 8.187231% / 11.043904% / 8.984920% / 8.558804% / 13.247725% / 9.646370% / 13.248957% / 2.171135%
+  Solar        weights 0.10/0.10/0.10/0.70; mean 0.460650540498; min/max 0.000000000/0.896765210
+    Q10/Q50/Q90 0.103663816 / 0.514803288 / 0.731123975
+    Actual area highest/elevated/lower-positive/zero: 10.001725588% / 19.997168116% / 62.131214395% / 7.869891900%; remaining inclzero 70.001106296%
+    Area histogram [0,.1),...,[.9,1]: 9.697249% / 11.501405% / 6.620416% / 9.087198% / 11.433251% / 12.056220% / 23.721235% / 15.194787% / 0.688239% / 0.000000%
+persistence · continuous priority 0..1; all area percentages use original areas
+  Balanced     weights 0.25/0.25/0.25/0.25; mean 0.418848416839; min/max 0.000000000/0.923532978
+    Q10/Q50/Q90 0.127598612 / 0.454640834 / 0.712445793
+    Actual area highest/elevated/lower-positive/zero: 9.996788345% / 20.006235467% / 62.127084288% / 7.869891900%; remaining inclzero 69.996976188%
+    Area histogram [0,.1),...,[.9,1]: 7.919404% / 15.683982% / 10.278894% / 11.909260% / 9.739163% / 14.494073% / 18.586684% / 8.418282% / 2.920383% / 0.049874%
+  Exposure     weights 0.70/0.10/0.10/0.10; mean 0.443929691034; min/max 0.000000000/0.958366658
+    Q10/Q50/Q90 0.100679253 / 0.446879783 / 0.783488643
+    Actual area highest/elevated/lower-positive/zero: 10.002070894% / 20.018786255% / 62.109250951% / 7.869891900%; remaining inclzero 69.979142852%
+    Area histogram [0,.1),...,[.9,1]: 9.835332% / 16.639934% / 8.418964% / 9.713127% / 9.271405% / 9.747504% / 8.440343% / 19.929763% / 7.435218% / 0.568411%
+  Climate      weights 0.10/0.70/0.10/0.10; mean 0.443929691034; min/max 0.000000000/0.956339788
+    Q10/Q50/Q90 0.104905901 / 0.461589046 / 0.805790545
+    Actual area highest/elevated/lower-positive/zero: 9.995988209% / 20.003252173% / 62.130867717% / 7.869891900%; remaining inclzero 70.000759618%
+    Area histogram [0,.1),...,[.9,1]: 9.563494% / 22.952114% / 4.565752% / 6.188835% / 11.446767% / 9.093625% / 14.982630% / 10.734856% / 9.406514% / 1.065412%
+  Calibration  weights 0.10/0.10/0.70/0.10; mean 0.443929691034; min/max 0.000000000/0.964151533
+    Q10/Q50/Q90 0.101600564 / 0.445004963 / 0.791038851
+    Actual area highest/elevated/lower-positive/zero: 9.995638000% / 20.007224608% / 62.127245493% / 7.869891900%; remaining inclzero 69.997137393%
+    Area histogram [0,.1),...,[.9,1]: 9.944888% / 17.821378% / 6.930976% / 9.753321% / 9.880456% / 8.150119% / 11.072858% / 17.807530% / 8.205899% / 0.432575%
+  Solar        weights 0.10/0.10/0.10/0.70; mean 0.343604594253; min/max 0.000000000/0.939077419
+    Q10/Q50/Q90 0.051039445 / 0.310152627 / 0.698743083
+    Actual area highest/elevated/lower-positive/zero: 9.997061058% / 20.008084795% / 62.124962247% / 7.869891900%; remaining inclzero 69.994854147%
+    Area histogram [0,.1),...,[.9,1]: 23.934225% / 7.998524% / 16.293755% / 16.806742% / 1.635681% / 12.855502% / 10.636186% / 6.082984% / 2.121611% / 1.634790%
+longest · continuous priority 0..1; all area percentages use original areas
+  Balanced     weights 0.25/0.25/0.25/0.25; mean 0.387793950794; min/max 0.000000000/0.837215780
+    Q10/Q50/Q90 0.118794680 / 0.321235259 / 0.681354693
+    Actual area highest/elevated/lower-positive/zero: 10.016863803% / 19.981647380% / 62.131596916% / 7.869891900%; remaining inclzero 70.001488816%
+    Area histogram [0,.1),...,[.9,1]: 8.963673% / 21.553682% / 16.299805% / 6.514090% / 3.347522% / 12.052616% / 24.975147% / 6.280542% / 0.012921% / 0.000000%
+  Exposure     weights 0.70/0.10/0.10/0.10; mean 0.431507904616; min/max 0.000000000/0.898836485
+    Q10/Q50/Q90 0.078415578 / 0.395509788 / 0.806126681
+    Actual area highest/elevated/lower-positive/zero: 10.044993040% / 19.986730042% / 62.098385017% / 7.869891900%; remaining inclzero 69.968276918%
+    Area histogram [0,.1),...,[.9,1]: 12.864517% / 16.945018% / 6.744975% / 13.764835% / 3.528865% / 10.287166% / 12.244518% / 12.354751% / 11.265356% / 0.000000%
+  Climate      weights 0.10/0.70/0.10/0.10; mean 0.431496324611; min/max 0.000000000/0.908962923
+    Q10/Q50/Q90 0.106089535 / 0.418126376 / 0.800787846
+    Actual area highest/elevated/lower-positive/zero: 10.000023731% / 20.044342838% / 62.085741530% / 7.869891900%; remaining inclzero 69.955633431%
+    Area histogram [0,.1),...,[.9,1]: 9.680250% / 15.784072% / 10.595022% / 13.106352% / 8.842456% / 5.072822% / 14.472791% / 12.338748% / 10.083865% / 0.023622%
+  Calibration  weights 0.10/0.10/0.70/0.10; mean 0.431507904616; min/max 0.000000000/0.896693334
+    Q10/Q50/Q90 0.077025344 / 0.376546169 / 0.801995226
+    Actual area highest/elevated/lower-positive/zero: 9.997362278% / 20.016311439% / 62.116434382% / 7.869891900%; remaining inclzero 69.986326282%
+    Area histogram [0,.1),...,[.9,1]: 14.642411% / 19.573919% / 1.917321% / 15.579736% / 0.290929% / 11.582929% / 14.342968% / 11.405724% / 10.664063% / 0.000000%
+  Solar        weights 0.10/0.10/0.10/0.70; mean 0.256663669331; min/max 0.000000000/0.888024821
+    Q10/Q50/Q90 0.047517872 / 0.205962996 / 0.691866186
+    Actual area highest/elevated/lower-positive/zero: 10.005815527% / 20.004903065% / 62.119389508% / 7.869891900%; remaining inclzero 69.989281408%
+    Area histogram [0,.1),...,[.9,1]: 26.107989% / 22.287492% / 27.368127% / 3.229964% / 4.218905% / 3.502175% / 3.370069% / 6.495150% / 3.420129% / 0.000000%
+peak · continuous priority 0..1; all area percentages use original areas
+  Balanced     weights 0.25/0.25/0.25/0.25; mean 0.460650540498; min/max 0.000000000/0.704118071
+    Q10/Q50/Q90 0.279377588 / 0.503728141 / 0.626902857
+    Actual area highest/elevated/lower-positive/zero: 9.999580520% / 19.999436144% / 62.131091435% / 7.869891900%; remaining inclzero 70.000983336%
+    Area histogram [0,.1),...,[.9,1]: 7.869892% / 0.000000% / 4.125289% / 14.623006% / 22.035613% / 32.580498% / 18.744532% / 0.021170% / 0.000000% / 0.000000%
+  Exposure     weights 0.70/0.10/0.10/0.10; mean 0.460650540498; min/max 0.000000000/0.763900875
+    Q10/Q50/Q90 0.201892344 / 0.511910838 / 0.675133431
+    Actual area highest/elevated/lower-positive/zero: 9.992346960% / 20.009318027% / 62.128443113% / 7.869891900%; remaining inclzero 69.998335013%
+    Area histogram [0,.1),...,[.9,1]: 7.869892% / 2.031413% / 10.399215% / 13.007295% / 14.202644% / 24.141999% / 23.409754% / 4.937789% / 0.000000% / 0.000000%
+  Climate      weights 0.10/0.70/0.10/0.10; mean 0.460650540498; min/max 0.000000000/0.863735492
+    Q10/Q50/Q90 0.140516127 / 0.474204602 / 0.738282715
+    Actual area highest/elevated/lower-positive/zero: 9.975653694% / 20.023386358% / 62.131068048% / 7.869891900%; remaining inclzero 70.000959948%
+    Area histogram [0,.1),...,[.9,1]: 7.869892% / 9.839506% / 8.792190% / 11.165528% / 14.780053% / 10.600854% / 21.991943% / 9.187792% / 5.772242% / 0.000000%
+  Calibration  weights 0.10/0.10/0.70/0.10; mean 0.460650540498; min/max 0.000000000/0.864937041
+    Q10/Q50/Q90 0.142984822 / 0.487789402 / 0.739011641
+    Actual area highest/elevated/lower-positive/zero: 10.226604495% / 19.774126048% / 62.129377556% / 7.869891900%; remaining inclzero 69.999269457%
+    Area histogram [0,.1),...,[.9,1]: 7.869892% / 10.123021% / 8.875016% / 11.853513% / 13.129705% / 12.598570% / 14.626451% / 17.685908% / 3.237924% / 0.000000%
+  Solar        weights 0.10/0.10/0.10/0.70; mean 0.460650540498; min/max 0.000000000/0.878940958
+    Q10/Q50/Q90 0.137317981 / 0.474984418 / 0.783021340
+    Actual area highest/elevated/lower-positive/zero: 9.999822965% / 20.000102097% / 62.130183038% / 7.869891900%; remaining inclzero 70.000074938%
+    Area histogram [0,.1),...,[.9,1]: 7.869892% / 6.907895% / 11.534872% / 15.794299% / 10.748751% / 13.737724% / 14.578344% / 11.116391% / 7.711832% / 0.000000%
+
+ORIGINAL FACE EXAMPLE / ALL SEVEN EXISTING MONITORING SITES
+Default wetness-persistence/Balanced examples below; JSON includes all four
+metrics and full preset/source statistics. Orientation is the original groupID.
+Raw E is%; raw C/P/S and sensitivities are pp; normalized/contribution/priority
+values are unitless. No sites are removed, replaced, relocated or newly chosen.
+Face 23308 · Reference face · orientation group 4 · original area 1.453329579034 source area units
+  Default persistence/Balanced: priority 0.499301753188; class Lower positive; imported fixed score 91.095890410959 /100
+  Raw E/C/P/S: 28.442148863438 / 1.165032769982 / 35.068493150685 / 0.000000000000
+  Normalized E/C/P/S: 0.500224324322 / 0.996598237113 / 0.500384451316 / 0.000000000000
+  Weights E/C/P/S: 0.250000 / 0.250000 / 0.250000 / 0.250000
+  Contributions E/C/P/S: 0.125056081081 / 0.249149559278 / 0.125096112829 / 0.000000000000
+  Reference/future E 28.442148863% / 27.246675150%; within-model annual SD reference/future 5.870529524/5.607796407pp
+  Representative baseline 27.397260274%; alpha lower/upper -9.863013699/10.136986301pp; beta lower/upper 9.315068493/-4.931506849pp; interaction -9.315068493pp
+  Threshold0.30/0.40/0.50 values 46.301369863/27.397260274/16.438356164%; events 24/16/17
+  Solar annual/seasonal 27.397260274/27.397260274%; absolute S 0.000000000pp
+  Balanced priority across mean/persistence/longest/peak: 0.580427608 / 0.499301753 / 0.430424600 / 0.546600189
+Face 27916 · G2-H · orientation group 2 · original area 3.272729239792 source area units
+  Default persistence/Balanced: priority 0.220019367869; class Lower positive; imported fixed score 100.000000000000 /100
+  Raw E/C/P/S: 6.188911345660 / 0.239018520962 / 14.520547945205 / 0.821917808219
+  Normalized E/C/P/S: 0.047199612359 / 0.042097142517 / 0.044912193168 / 0.745868523432
+  Weights E/C/P/S: 0.250000 / 0.250000 / 0.250000 / 0.250000
+  Contributions E/C/P/S: 0.011799903090 / 0.010524285629 / 0.011228048292 / 0.186467130858
+  Reference/future E 6.188911346% / 6.718466951%; within-model annual SD reference/future 2.638186635/2.879797605pp
+  Representative baseline 4.657534247%; alpha lower/upper -3.561643836/6.301369863pp; beta lower/upper 2.191780822/-1.917808219pp; interaction -7.123287671pp
+  Threshold0.30/0.40/0.50 values 13.972602740/4.657534247/1.095890411%; events 16/8/3
+  Solar annual/seasonal 5.479452055/4.657534247%; absolute S 0.821917808pp
+  Balanced priority across mean/persistence/longest/peak: 0.275692871 / 0.220019368 / 0.253928415 / 0.691112932
+Face 10650 · G2-L · orientation group 2 · original area 0.809109195458 source area units
+  Default persistence/Balanced: priority 0.524065239134; class Lower positive; imported fixed score 17.311816655150 /100
+  Raw E/C/P/S: 9.091523816653 / 0.646121845328 / 21.095890410959 / 0.547945205479
+  Normalized E/C/P/S: 0.442033127010 / 0.602371014109 / 0.447183209632 / 0.604673605786
+  Weights E/C/P/S: 0.250000 / 0.250000 / 0.250000 / 0.250000
+  Contributions E/C/P/S: 0.110508281752 / 0.150592753527 / 0.111795802408 / 0.151168401447
+  Reference/future E 9.091523817% / 10.059485490%; within-model annual SD reference/future 3.727216834/4.092974244pp
+  Representative baseline 7.123287671%; alpha lower/upper -5.205479452/7.671232877pp; beta lower/upper 5.753424658/-2.191780822pp; interaction -9.589041096pp
+  Threshold0.30/0.40/0.50 values 20.273972603/7.123287671/2.465753425%; events 16/8/4
+  Solar annual/seasonal 7.671232877/7.123287671%; absolute S 0.547945205pp
+  Balanced priority across mean/persistence/longest/peak: 0.477426136 / 0.524065239 / 0.297963637 / 0.586909009
+Face 15665 · G1-H · orientation group 1 · original area 2.427325199439 source area units
+  Default persistence/Balanced: priority 0.680014770289; class Elevated; imported fixed score 100.000000000000 /100
+  Raw E/C/P/S: 39.824562716770 / 1.236122635403 / 40.821917808219 / 0.273972602740
+  Normalized E/C/P/S: 0.783843656736 / 0.998127108730 / 0.779072605984 / 0.159015709708
+  Weights E/C/P/S: 0.250000 / 0.250000 / 0.250000 / 0.250000
+  Contributions E/C/P/S: 0.195960914184 / 0.249531777182 / 0.194768151496 / 0.039753927427
+  Reference/future E 39.824562717% / 36.501634354%; within-model annual SD reference/future 6.038756277/5.530087902pp
+  Representative baseline 40.547945205%; alpha lower/upper -12.876712329/10.684931507pp; beta lower/upper 10.410958904/-9.041095890pp; interaction -6.301369863pp
+  Threshold0.30/0.40/0.50 values 59.178082192/40.547945205/23.835616438%; events 26/29/18
+  Solar annual/seasonal 40.821917808/40.547945205%; absolute S 0.273972603pp
+  Balanced priority across mean/persistence/longest/peak: 0.758120046 / 0.680014770 / 0.654953499 / 0.544602515
+Face 2750 · G1-L · orientation group 1 · original area 0.075103900736 source area units
+  Default persistence/Balanced: priority 0.534636186580; class Lower positive; imported fixed score 17.311816655150 /100
+  Raw E/C/P/S: 34.037552711031 / 0.792801871923 / 40.000000000000 / 0.000000000000
+  Normalized E/C/P/S: 0.666990681186 / 0.745955800464 / 0.725598264671 / 0.000000000000
+  Weights E/C/P/S: 0.250000 / 0.250000 / 0.250000 / 0.250000
+  Contributions E/C/P/S: 0.166747670297 / 0.186488950116 / 0.181399566168 / 0.000000000000
+  Reference/future E 34.037552711% / 31.746288395%; within-model annual SD reference/future 5.765732293/5.637953770pp
+  Representative baseline 32.876712329%; alpha lower/upper -10.958904110/11.232876712pp; beta lower/upper 12.054794521/-6.575342466pp; interaction -7.945205479pp
+  Threshold0.30/0.40/0.50 values 54.246575342/32.876712329/19.178082192%; events 29/28/19
+  Solar annual/seasonal 32.876712329/32.876712329%; absolute S 0.000000000pp
+  Balanced priority across mean/persistence/longest/peak: 0.589867048 / 0.534636187 / 0.515031822 / 0.363865160
+Face 15238 · G0-H · orientation group 0 · original area 0.809108298961 source area units
+  Default persistence/Balanced: priority 0.906635243855; class Highest; imported fixed score 84.173429826743 /100
+  Raw E/C/P/S: 46.888838984954 / 0.819301596892 / 42.465753424658 / 1.095890410959
+  Normalized E/C/P/S: 0.978740628701 / 0.793750298502 / 0.942762712116 / 0.911287336102
+  Weights E/C/P/S: 0.250000 / 0.250000 / 0.250000 / 0.250000
+  Contributions E/C/P/S: 0.244685157175 / 0.198437574625 / 0.235690678029 / 0.227821834025
+  Reference/future E 46.888838985% / 42.571325199%; within-model annual SD reference/future 6.490299516/5.579847486pp
+  Representative baseline 48.767123288%; alpha lower/upper -15.890410959/10.136986301pp; beta lower/upper 11.232876712/-7.945205479pp; interaction -1.095890411pp
+  Threshold0.30/0.40/0.50 values 67.671232877/48.767123288/30.136986301%; events 21/27/19
+  Solar annual/seasonal 49.863013699/48.767123288%; absolute S 1.095890411pp
+  Balanced priority across mean/persistence/longest/peak: 0.816917708 / 0.906635244 / 0.641001472 / 0.344924511
+Face 9693 · G0-L · orientation group 0 · original area 0.809108298961 source area units
+  Default persistence/Balanced: priority 0.646239044131; class Elevated; imported fixed score 12.475117842780 /100
+  Raw E/C/P/S: 49.992339745989 / 0.661935713176 / 41.643835616438 / 0.273972602740
+  Normalized E/C/P/S: 0.999622542955 / 0.618920162534 / 0.807397761328 / 0.159015709708
+  Weights E/C/P/S: 0.250000 / 0.250000 / 0.250000 / 0.250000
+  Contributions E/C/P/S: 0.249905635739 / 0.154730040634 / 0.201849440332 / 0.039753927427
+  Reference/future E 49.992339746% / 45.062729246%; within-model annual SD reference/future 6.795324446/5.661621789pp
+  Representative baseline 51.780821918%; alpha lower/upper -15.616438356/10.958904110pp; beta lower/upper 11.506849315/-7.397260274pp; interaction -1.643835616pp
+  Threshold0.30/0.40/0.50 values 69.863013699/51.780821918/34.246575342%; events 19/28/25
+  Solar annual/seasonal 51.506849315/51.780821918%; absolute S 0.273972603pp
+  Balanced priority across mean/persistence/longest/peak: 0.717170643 / 0.646239044 / 0.651362517 / 0.256006945
+Face 13450 · G3-L-Reference · orientation group 3 · original area 2.851946434154 source area units
+  Default persistence/Balanced: priority 0.339308497043; class Lower positive; imported fixed score 0.000000000000 /100
+  Raw E/C/P/S: 10.113880779499 / 0.510413821195 / 23.561643835616 / 0.000000000000
+  Normalized E/C/P/S: 0.479269743690 / 0.393872070322 / 0.484092174158 / 0.000000000000
+  Weights E/C/P/S: 0.250000 / 0.250000 / 0.250000 / 0.250000
+  Contributions E/C/P/S: 0.119817435923 / 0.098468017580 / 0.121023043540 / 0.000000000000
+  Reference/future E 10.113880779% / 11.182224218%; within-model annual SD reference/future 4.243501059/4.617150091pp
+  Representative baseline 8.767123288%; alpha lower/upper -6.849315068/8.493150685pp; beta lower/upper 4.931506849/-3.013698630pp; interaction -8.219178082pp
+  Threshold0.30/0.40/0.50 values 24.109589041/8.767123288/1.917808219%; events 13/10/3
+  Solar annual/seasonal 8.767123288/8.767123288%; absolute S 0.000000000pp
+  Balanced priority across mean/persistence/longest/peak: 0.380104993 / 0.339308497 / 0.289824570 / 0.487678817
+
+IMPORTED FIXED PRIORITY COMPARISON
+Original imported fixed score area mean 37.511797570326
+on0..100 scale, unchanged. Dynamic default persistence/Balanced mean
+0.418848416839
+on0..1 relative-composite scale. Site rows provide both original and dynamic
+scores without rescaling the imported record. They have different definitions,
+time provenance and units; no absolute physical comparison or superiority is
+claimed. Imported Monitoring Priority remains selectable as its fixed map.
+
+SCIENTIFIC VALIDATION ACTUALLY PERFORMED
+16 new distinct tests passed: initial13 full-suite cases plus3 focused additions
+for changed scenario/method/year, true standalone transfer harvesting/initclear,
+and overlapping stale requests. A focused rerun strengthens the existing
+preset distribution case without adding a seventeenth test. Tests use actual
+structuredClone transfer semantics, not a non-detaching postMessage stub.
+All 4 components/all 29,468 faces agree exactly with frozen original V6.3/V7.1
+sources and independent solar simulations. Separate independent tests cover
+weighted normalization/ties/zero/constant distributions, invalid/missing inputs,
+finite nonnegative max-scaled weights/all-zero rejection, one-hot behavior,
+contribution identity, bounds, original-area stats/classes/targets, all presets,
+threshold exclusion, zero-WDR, all seven sites, source mutation/real-transfer
+reuse, partial compatibility, cancellation, initclear and actual overlapping jobs.
+Additional scenarioSSP2-4.5/MRI/leap2032/AnnualV1 and representativeMIROC/2030
+cases agree with original sources. All 4,400 zero-WDR faces retain original zero
+raw/normalized/priority behavior. Other components/weights can produce further
+zero-score faces; they are not confused with missing data or WDR alone.
+
+All 44 original scientific tests rerun unchanged: V6.1 8, V6.2 11, V6.3 12,
+V7.1 13. All passed. Total60 distinct scientific tests passed.
+New69 browser checks passed at native Chrome DPR 1/2 with zero page errors:
+all 10 maps actual pixels, all presets/custom/one-hot/invalid weights and targets,
+unchanged normalization buffers/no weight Worker requests, camera retention,
+original face picking, both primary sites and numeric bar/table identity,
+metric switching, five responsive widths, repeated/partial source reuse,
+cancellation/stale rejection, V6.1/V6.2/V6.3/V7.1/daily/imported restoration and
+actual prior-standalone reuse. All 174 existing browser checks also passed:
+23 temporal +33 scenario +33 ensemble +47 parameter +38 legacy. Total243.
+
+Actual layout checks found the new five-column table initially clipped in a
+300px sidebar. Only its new cells now use compact9.5px/2px typography, preserving
+six-decimal values and all legacy styles. Postfix actual rightmost cells fit
+the sidebar at900CSS (right877==inner877) and768CSS (right745==inner745), both
+DPRs. Charts, table text, full building and in-view timeline visually inspected.
+All 82 actual-pixel regression records passed (41scene states+41coverage checks):
+native Metal/softwareGL; DPR 1/1.25/1.5/2; resize/DPR changes, controlled viewport/
+scissor corruption and actual Chrome zoom80/100/125/150/175/200%. PNG andWebGL
+readPixels assertions, not DOM-only checks. Minimum coverage99.8091% from
+fractional edge rounding; full-DPR 2 diagnostic100% with correct actual buffers.
+All original modes, orbit/pan/zoom, playback1/5/10, leap years/scrubbing, ground,
+layers/sites remain operational; renderer geometry/texture/object counts15/0/9
+remain stable. Static repository-subpath JSON loading returnedHTTP200.
+
+Source-integrity audit: original spatial JSON, embedded geometry, six datasets,
+ENTIRE original V7.1 worker (including every older scientific implementation),
+CSS, renderer/camera/resize, registration, fit() and paint() byte-identical to
+main. Both copies of the new shared decision math are identical. All four
+inline scripts parse; diff checks pass. Hashes: source-integrity.json.
+The preserved suites retain all supplied Grasshopper values at six decimals:
+daily weighted0.276188, face mean0.258360, min0/max0.466406;
+faces 23308/3359=0.344047/0.344929,21876/28342=0;
+imported fixed area mean37.511798. No formulas were changed to force agreement;
+Grasshopper itself was not executed here. Detailed prior-suite JSON/logs retained.
+
+REPRODUCTION / CHANGED FILES
+Serve repository parent statically and open /avery-climate-memory/.
+  node --test tests/dynamic-monitoring.test.cjs
+  node tests/dynamic-monitoring-browser.cjs
+Preserved tests rerun:
+  node --test tests/temporal-comparison.test.cjs
+  node --test tests/scenario-comparison.test.cjs
+  node --test tests/ensemble-comparison.test.cjs
+  node --test tests/parameter-sensitivity.test.cjs
+  node tests/temporal-browser.cjs
+  node tests/scenario-browser.cjs
+  node tests/ensemble-browser.cjs
+  node tests/parameter-sensitivity-browser.cjs
+  TEST_DPR=2 NATIVE_GL=1 node tests/browser.cjs
+  node tests/high-dpi-rendering.cjs
+Scientific tests require Node built-ins; browser tests use external Playwright,
+raster tests pngjs. PLAYWRIGHT_MODULE/PNG_MODULE,CHROME_PATH/BASE_URL override
+local paths. No new deployed runtime dependency/backend/API key/build system.
+Changed product file: index.html. New tests: dynamic-monitoring.test.cjs and
+dynamic-monitoring-browser.cjs. Review evidence: validation/v7.2/.
+Original data and all existing test files unchanged.
+
+KNOWN SCIENTIFIC / TECHNICAL LIMITATIONS
+Three selected models, two ten-year samples, experiment-specific normalization,
+one representative parameter/solar year and exploratory weights are limited
+research choices, not calibrated uncertainty or physical damage evidence.
+Priorities/classes are relative within one selected analysis. Positive-only
+normalization, zero prevalence, ties and weights affect distributions; composite
+global means alone cannot compare physical severity between runs.
+Chrome on this Mac was page-tested. Installed WebKit MiniBrowser was attempted
+but crashed before page creation(Bus error10/exit138). SafariDriver was attempted
+but remote automation was disabled. No system preferences changed. Thus Safari/
+WebKit page behavior and other physical platforms are unvalidated; exact startup
+failures are in browser-platform-availability.json.
+The new branch is not deployed to main Pages before review. Deployed baseline
+was verified first; new-feature subpath hosting tested through local static HTTP.
+Packed climates use the original indexed calendar; no independent upstream CSV
+timestamp re-audit or physical weather/field observations were introduced.
+No V7.3 automatic new-site selection or V8 work was performed.

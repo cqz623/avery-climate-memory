@@ -45,6 +45,25 @@
 <p class="note">Responses = varied − baseline; persistence changes use percentage points. Interaction = [Y(0.20,0.25) − Y(0.20,0.15)] − [Y(0.10,0.25) − Y(0.10,0.15)], an unnormalized four-corner contrast in metric units. Thresholds classify the same modeled moisture state; annual mean and peak moisture are threshold-independent. Original simulations preserve full-precision classification rather than reclassifying rounded Float32 chart histories.</p>
 <p class="note">Exploratory parameter sensitivity prepares for physical monitoring and future calibration. It is not statistical uncertainty, measured material moisture content or deterioration probability. No field measurements or model calibration have been completed. Imported Monitoring Priority, Mode 10 and the climate ensemble remain separate analyses.</p>
 </details>
+<details id="dynamicPriorityPanel"><summary style="color:var(--accent)">Dynamic Monitoring Priority <span class="version">V7.2</span></summary>
+<p class="note">Interpretable monitoring decision support from E modeled moisture exposure, C inter-model climate disagreement, P recurrence parameter sensitivity and S solar method sensitivity. Original imported Monitoring Priority remains a separate fixed display metric.</p>
+<div class="pair"><div class="ctl"><label for="priorityScenario">Shared scenario</label><select id="priorityScenario"><option value="ssp245">SSP2-4.5</option><option value="ssp585" selected>SSP5-8.5</option></select></div><div class="ctl"><label for="prioritySolar">Solar transfer</label><select id="prioritySolar"><option value="0">Annual (V1)</option><option value="1" selected>Seasonal (V2.1)</option></select></div></div>
+<div class="pair"><div class="ctl"><label for="priorityReferenceStart">Reference period</label><select id="priorityReferenceStart"></select></div><div class="ctl"><label for="priorityFutureStart">Future period</label><select id="priorityFutureStart"></select></div></div>
+<div class="pair"><div class="ctl"><label for="priorityModel">Representative model</label><select id="priorityModel"><option>ACCESS-CM2</option><option>MRI-ESM2-0</option><option>MIROC6</option></select></div><div class="ctl"><label for="priorityYear">Representative year</label><select id="priorityYear"></select></div></div>
+<p id="prioritySettings" class="note"></p>
+<div class="ctl"><label for="priorityMetric">Annual metric</label><select id="priorityMetric"><option value="mean">Annual mean moisture index</option><option value="persistence" selected>Annual wetness persistence</option><option value="longest">Longest continuous wet period</option><option value="peak">Annual peak moisture index</option></select></div>
+<div class="ctl"><label for="priorityPreset">Exploratory weight strategy</label><select id="priorityPreset"><option value="balanced">Balanced · 25 / 25 / 25 / 25</option><option value="exposure">Exposure-oriented · 70 / 10 / 10 / 10</option><option value="climate">Climate-oriented · 10 / 70 / 10 / 10</option><option value="calibration">Calibration-oriented · 10 / 10 / 70 / 10</option><option value="solar">Solar-oriented · 10 / 10 / 10 / 70</option><option value="custom">Custom entered weights</option></select></div>
+<div class="pair"><div class="ctl"><label for="priorityWeightE">E exposure weight</label><input id="priorityWeightE" type="number" min="0" step="any" value="25" style="width:100%;padding:6px;border:1px solid var(--line);background:var(--panel)"></div><div class="ctl"><label for="priorityWeightC">C climate weight</label><input id="priorityWeightC" type="number" min="0" step="any" value="25" style="width:100%;padding:6px;border:1px solid var(--line);background:var(--panel)"></div></div>
+<div class="pair"><div class="ctl"><label for="priorityWeightP">P parameter weight</label><input id="priorityWeightP" type="number" min="0" step="any" value="25" style="width:100%;padding:6px;border:1px solid var(--line);background:var(--panel)"></div><div class="ctl"><label for="priorityWeightS">S solar weight</label><input id="priorityWeightS" type="number" min="0" step="any" value="25" style="width:100%;padding:6px;border:1px solid var(--line);background:var(--panel)"></div></div>
+<p id="priorityWeightNote" class="note"></p>
+<div class="pair"><div class="ctl"><label for="priorityTopArea">Highest target area (%)</label><input id="priorityTopArea" type="number" min="0" max="100" step="any" value="10" style="width:100%;padding:6px;border:1px solid var(--line);background:var(--panel)"></div><div class="ctl"><label for="priorityElevatedArea">Next target area (%)</label><input id="priorityElevatedArea" type="number" min="0" max="100" step="any" value="20" style="width:100%;padding:6px;border:1px solid var(--line);background:var(--panel)"></div></div>
+<p id="priorityClassNote" class="note">Default targets: highest10%, next20%, remaining70%. Exact-score ties stay together using original-area midrank; actual area shares may differ. Zero-score faces remain separately identifiable. These are relative monitoring classes, not damage-risk categories.</p>
+<div class="ctl"><label for="priorityView">Spatial view</label><select id="priorityView"></select></div>
+<button id="priorityRun" class="primary" disabled>Run dynamic monitoring analysis</button><button id="priorityCancel" disabled>Cancel calculation</button><p id="priorityStatus" class="note" role="status">Load spatial data first.</p>
+<div id="priorityResults" hidden><button id="priorityReturn">Return to selected display metric</button><p id="priorityContext" class="note"></p><table id="priorityStats"><tbody></tbody></table><p id="priorityPerformance" class="note"></p></div>
+<p class="note">Each dimension uses its own original-area weighted empirical midrank among positive finite values: (area below + half the tied area) / positive area. Exact zero stays zero, ties receive equal scores, an all-zero dimension stays zero, and constant positives receive0.5. Percentiles describe relative spatial position in this selected analysis, not physical magnitude or absolute comparisons between runs. Missing inputs are reported as unavailable rather than replaced by zero.</p>
+<p class="note">E uses reference-period exposure. C is disagreement among three model period changes, not interannual variability or confidence. P uses only the nine α–β factorial results at threshold0.40; threshold sensitivity is separate. S is a representative single-year absolute seasonal–annual difference, not Mode10. Presets are exploratory strategies, not optimized weights. These climate-model realizations are not observed Avery Hall weather. No field measurements, physical validation, material calibration, deterioration prediction or statistical information-gain calculation has been completed.</p>
+</details>
 <h2>04 / Results</h2><div class="stats"><div class="stat mainstat"><div class="k" id="statLabel">Area-weighted mean</div><div class="v" id="mean">—</div></div><div class="stat"><div class="k">Minimum</div><div class="v" id="min">—</div></div><div class="stat"><div class="k">Maximum</div><div class="v" id="max">—</div></div><div class="stat"><div class="k">Analysis faces</div><div class="v" id="faces">—</div></div><div class="stat"><div class="k" id="areaLabel">High priority area</div><div class="v" id="areaStat">—</div></div></div><p class="note" id="resultContext" style="margin-top:8px">No spatial results loaded.</p>
 <h2>05 / Selected surface</h2><div id="faceInfo" class="small">Click a face on the analysis mesh to see its values.</div><div id="siteList"></div><section id="moistureHistory" hidden aria-label="Selected face annual moisture history"><h3>Annual moisture history <span class="version">V5.2</span></h3><p id="historyContext" class="note"></p><p id="historyStatus" class="note" role="status"></p><svg id="moistureChart" viewBox="0 0 340 155" role="slider" tabindex="0" aria-label="Selected face simulated daily moisture; click or use arrow keys to change date" aria-valuemin="1" aria-valuemax="365" hidden></svg><table id="historyStats"><tbody></tbody></table><p id="historyExplanation" class="note">Dynamic simulation for the selected settings. Dashed line = wetness threshold; vertical line = selected date. Click the chart or use arrow keys to select a day. Annual statistics retain the original recurrence and event-count convention.</p></section>
 <h2>06 / Daily climate input</h2><p class="small" id="climateDate"></p><table><tbody id="climateTable"></tbody></table><p class="note" style="margin-top:7px">Daily precipitation · selected climate year (mm/day)</p><svg id="chart" viewBox="0 0 340 90" role="img" aria-label="Daily precipitation for selected climate year"></svg>
@@ -1664,6 +1683,590 @@ onmessage = (event) => {
         sensitivityActiveId = null;
     });
 };
+// V7.2 shared decision-support arithmetic; no moisture recurrence is defined here.
+const monitoringDimensions = ['E', 'C', 'P', 'S'];
+function monitoringAreas(areas, length) {
+  if (!areas || areas.length !== length || !length) throw Error('Original face areas are required');
+  let total = 0;
+  for (const a of areas) {
+    if (!Number.isFinite(a) || a <= 0) throw Error('Face areas must be positive and finite');
+    total += a;
+  }
+  if (!Number.isFinite(total) || total <= 0) throw Error('Invalid analyzed area');
+  return total;
+}
+function monitoringNormalize(values, areas, label = 'component') {
+  if (!values) throw Error('Unavailable ' + label + ' input');
+  monitoringAreas(areas, values.length);
+  const scores = new Float64Array(values.length),
+    positive = [];
+  let positiveArea = 0;
+  for (let i = 0; i < values.length; i++) {
+    if (!Number.isFinite(values[i]) || values[i] < 0)
+      throw Error('Invalid or unavailable ' + label + ' at face ' + i);
+    if (values[i] > 0) {
+      positive.push(i);
+      positiveArea += areas[i];
+    }
+  }
+  positive.sort((a, b) => values[a] - values[b]);
+  let below = 0;
+  for (let start = 0; start < positive.length;) {
+    let end = start,
+      tiedArea = 0;
+    while (end < positive.length && values[positive[end]] === values[positive[start]])
+      tiedArea += areas[positive[end++]];
+    const rank = Math.max(0, Math.min(1, (below + 0.5 * tiedArea) / positiveArea));
+    for (let j = start; j < end; j++) scores[positive[j]] = rank;
+    below += tiedArea;
+    start = end;
+  }
+  return scores;
+}
+function monitoringWeights(raw) {
+  if (!raw || raw.length !== 4 || Array.from(raw).some((v) => !Number.isFinite(v) || v < 0))
+    throw Error('Enter four finite nonnegative weights');
+  const maximum = Math.max(...raw);
+  if (!maximum) throw Error('At least one weight must be positive');
+  const scaled = Array.from(raw, (v) => v / maximum),
+    sum = scaled.reduce((a, b) => a + b, 0);
+  return scaled.map((v) => v / sum);
+}
+function monitoringClassify(scores, areas, top = 10, next = 20) {
+  if (!scores) throw Error('Unavailable priority scores');
+  const total = monitoringAreas(areas, scores.length);
+  if (![top, next].every((v) => Number.isFinite(v) && v >= 0) || top + next > 100)
+    throw Error('Class targets must be nonnegative percentages summing to at most 100');
+  const classes = new Uint8Array(scores.length),
+    positive = [];
+  let zeroArea = 0;
+  for (let i = 0; i < scores.length; i++) {
+    if (!Number.isFinite(scores[i]) || scores[i] < 0 || scores[i] > 1)
+      throw Error('Invalid priority score at face ' + i);
+    if (scores[i] === 0) zeroArea += areas[i];
+    else positive.push(i);
+  }
+  positive.sort((a, b) => scores[b] - scores[a]);
+  let higher = 0,
+    highest = 0,
+    elevated = 0,
+    lower = 0;
+  for (let start = 0; start < positive.length;) {
+    let end = start,
+      tiedArea = 0;
+    while (end < positive.length && scores[positive[end]] === scores[positive[start]])
+      tiedArea += areas[positive[end++]];
+    const midrank = ((higher + 0.5 * tiedArea) / total) * 100;
+    const code = midrank <= top ? 3 : midrank <= top + next ? 2 : 1;
+    for (let j = start; j < end; j++) classes[positive[j]] = code;
+    if (code === 3) highest += tiedArea;
+    else if (code === 2) elevated += tiedArea;
+    else lower += tiedArea;
+    higher += tiedArea;
+    start = end;
+  }
+  return {
+    classes,
+    targets: { highest: top, elevated: next, remaining: 100 - top - next },
+    shares: {
+      highest: (highest / total) * 100,
+      elevated: (elevated / total) * 100,
+      lower: (lower / total) * 100,
+      zero: (zeroArea / total) * 100,
+      remaining: ((lower + zeroArea) / total) * 100,
+    },
+    policy:
+      'Positive exact-score ties use descending original-total-area midrank; boundary equality belongs to the upper class. Zero is separate.',
+  };
+}
+function monitoringSummary(values, areas) {
+  const total = monitoringAreas(areas, values.length);
+  let sum = 0,
+    minimum = Infinity,
+    maximum = -Infinity,
+    zero = 0;
+  for (let i = 0; i < values.length; i++) {
+    if (!Number.isFinite(values[i])) throw Error('Unavailable summary value at face ' + i);
+    sum += values[i] * areas[i];
+    minimum = Math.min(minimum, values[i]);
+    maximum = Math.max(maximum, values[i]);
+    if (values[i] === 0) zero += areas[i];
+  }
+  return { mean: sum / total, min: minimum, max: maximum, zeroAreaPercent: (zero / total) * 100 };
+}
+function monitoringCompose(normalized, areas, rawWeights, top = 10, next = 20) {
+  const weights = monitoringWeights(rawWeights),
+    n = areas?.length;
+  monitoringAreas(areas, n);
+  const priority = new Float64Array(n),
+    contributions = {};
+  for (let d = 0; d < 4; d++) {
+    const key = monitoringDimensions[d],
+      values = normalized?.[key];
+    if (!values || values.length !== n) throw Error('Unavailable normalized ' + key);
+    contributions[key] = new Float64Array(n);
+    for (let i = 0; i < n; i++) {
+      if (!Number.isFinite(values[i]) || values[i] < 0 || values[i] > 1)
+        throw Error('Invalid normalized ' + key + ' at face ' + i);
+      const value = weights[d] * values[i];
+      contributions[key][i] = value;
+      priority[i] += value;
+    }
+  }
+  for (let i = 0; i < n; i++) priority[i] = Math.max(0, Math.min(1, priority[i]));
+  const classification = monitoringClassify(priority, areas, top, next);
+  return {
+    priority,
+    contributions,
+    classes: classification.classes,
+    weights,
+    classification,
+    stats: monitoringSummary(priority, areas),
+  };
+}
+// V7.2: compact source reuse around the unchanged V6.3 and V7.1 implementations.
+const monitoringSourceCache = { ensemble: null, parameter: null, baselines: new Map() };
+const monitoringCapture = new Map();
+let monitoringGeneration = 0,
+  monitoringActiveId = null,
+  monitoringStage = null;
+const monitoringNativePost = postMessage;
+function monitoringConfiguration(q) {
+  return {
+    scenario: q.scenario,
+    referenceStart: q.referenceStart,
+    futureStart: q.futureStart,
+    model: q.model,
+    year: q.year,
+    method: q.method,
+  };
+}
+function monitoringEnsembleConfig(q) {
+  return {
+    scenario: q.scenario,
+    referenceStart: q.referenceStart,
+    futureStart: q.futureStart,
+    method: q.method,
+    a: 0.15,
+    b: 0.2,
+    th: 0.4,
+  };
+}
+function monitoringParameterConfig(q) {
+  return { key: q.model + '|' + q.scenario, year: q.year, method: q.method };
+}
+function monitoringEnsembleSignature(q) {
+  return JSON.stringify([q.scenario, q.referenceStart, q.futureStart, q.method, q.a, q.b, q.th]);
+}
+function monitoringParameterSignature(q) {
+  return JSON.stringify([
+    q.key,
+    q.year,
+    q.method,
+    sensitivityAlphas,
+    sensitivityBetas,
+    sensitivityThresholds,
+  ]);
+}
+function monitoringBaselineSignature(key, year, method) {
+  return JSON.stringify([key, year, method, 0.15, 0.2, 0.4]);
+}
+function monitoringStoreBaseline(key, year, method, metrics) {
+  const signature = monitoringBaselineSignature(key, year, method);
+  monitoringSourceCache.baselines.delete(signature);
+  monitoringSourceCache.baselines.set(signature, {
+    signature,
+    config: { key, year, method, a: 0.15, b: 0.2, th: 0.4 },
+    metrics,
+  });
+  while (monitoringSourceCache.baselines.size > 2)
+    monitoringSourceCache.baselines.delete(monitoringSourceCache.baselines.keys().next().value);
+}
+function monitoringCompactEnsemble(result, q) {
+  const metrics = {};
+  for (const metric of sensitivityMetrics) {
+    const m = result.metrics[metric];
+    metrics[metric] = Object.fromEntries(
+      [
+        ['E', m.reference],
+        ['C', m.spread],
+        ['futureExposure', m.comparison],
+        ['referenceVariability', m.referenceVariability],
+        ['futureVariability', m.comparisonVariability],
+      ].map(([key, values]) => [key, Float64Array.from(values)]),
+    );
+  }
+  return {
+    signature: monitoringEnsembleSignature(q),
+    config: {
+      scenario: q.scenario,
+      referenceStart: q.referenceStart,
+      futureStart: q.futureStart,
+      method: q.method,
+      a: q.a,
+      b: q.b,
+      th: q.th,
+    },
+    metrics,
+  };
+}
+function monitoringCompactParameter(result, q) {
+  const metrics = {},
+    baselines = {};
+  for (const metric of sensitivityMetrics) {
+    const m = result.metrics[metric],
+      raw = result.annual[metric];
+    // Copy N values: a baseline subview must not pin the full 11*N matrix.
+    const c = Object.fromEntries(
+      [
+        'baseline',
+        'range',
+        'alphaLower',
+        'alphaUpper',
+        'betaLower',
+        'betaUpper',
+        'interaction',
+      ].map((field) => [field, Float64Array.from(m[field])]),
+    );
+    c.thresholdLowValue = Float64Array.from(raw.subarray(9 * N, 10 * N));
+    c.thresholdHighValue = Float64Array.from(raw.subarray(10 * N, 11 * N));
+    metrics[metric] = c;
+    baselines[metric] = c.baseline;
+  }
+  const thresholdEvents = Object.fromEntries(
+    [
+      ['lower', 9],
+      ['baseline', 4],
+      ['upper', 10],
+    ].map(([key, slot]) => [
+      key,
+      Uint16Array.from(result.events.subarray(slot * N, (slot + 1) * N)),
+    ]),
+  );
+  const compact = {
+    signature: monitoringParameterSignature(q),
+    config: {
+      key: q.key,
+      year: q.year,
+      method: q.method,
+      alphas: sensitivityAlphas.slice(),
+      betas: sensitivityBetas.slice(),
+      thresholds: sensitivityThresholds.slice(),
+    },
+    metrics,
+    thresholdEvents,
+  };
+  monitoringStoreBaseline(q.key, q.year, q.method, baselines);
+  return compact;
+}
+function monitoringClearSources() {
+  monitoringSourceCache.ensemble = monitoringSourceCache.parameter = null;
+  monitoringSourceCache.baselines.clear();
+  monitoringCapture.clear();
+}
+function monitoringCacheBytes() {
+  return ensembleBuffers({
+    ensemble: monitoringSourceCache.ensemble,
+    parameter: monitoringSourceCache.parameter,
+    baselines: [...monitoringSourceCache.baselines.values()],
+  }).reduce((sum, b) => sum + b.byteLength, 0);
+}
+function monitoringCall(state, key, year, method, a, b, th) {
+  const id = [key, year, method, a, b, th].join('|');
+  state.simulationCalls++;
+  state.stageCalls[state.stage]++;
+  if (state.virtual.has(id)) state.annualCacheHits++;
+  else state.recurrenceRuns++;
+  state.virtual.delete(id);
+  state.virtual.set(id, true);
+  while (state.virtual.size > 6) state.virtual.delete(state.virtual.keys().next().value);
+}
+function monitoringProgress(m) {
+  const state = monitoringStage,
+    slot = m.completed - 1;
+  if (state.stage === 'ensemble') {
+    const model = Math.floor(slot / 20),
+      period = Math.floor((slot % 20) / 10),
+      offset = slot % 10;
+    const key = ensembleModels[model] + '|' + state.config.scenario;
+    const year = (period ? state.config.futureStart : state.config.referenceStart) + offset;
+    const unique = key + '|' + year;
+    if (!state.seen.has(unique)) {
+      state.seen.add(unique);
+      monitoringCall(state, key, year, state.config.method, 0.15, 0.2, 0.4);
+    }
+  } else if (state.stage === 'parameter') {
+    const p = sensitivityExperiments()[slot],
+      q = state.parameter;
+    monitoringCall(state, q.key, q.year, q.method, p.a, p.b, p.th);
+  }
+  monitoringNativePost({
+    ...m,
+    stage: state.stage,
+    completedSimulations: state.simulationCalls,
+    recurrenceRuns: state.recurrenceRuns,
+    annualCacheHits: state.annualCacheHits,
+    progress: `${state.stage === 'ensemble' ? 'Climate ensemble' : 'Parameter experiment'} · ${m.progress} · ${state.simulationCalls} completed annual calls (${state.recurrenceRuns} recurrence runs)`,
+  });
+}
+// Capture only compact compatible sources before the original standalone result
+// transfers detach its arrays. Standalone payloads and their transfer lists stay unchanged.
+postMessage = (m, buffers) => {
+  if (monitoringStage && m.id === monitoringStage.id && m.progress) {
+    monitoringProgress(m);
+    return;
+  }
+  const key = m.type + '|' + m.id,
+    capture = monitoringCapture.get(key);
+  if (capture && !m.progress) {
+    monitoringCapture.delete(key);
+    if (!m.error && !m.cancelled) {
+      if (m.type === 'ensemble')
+        monitoringSourceCache.ensemble = monitoringCompactEnsemble(m, capture);
+      if (m.type === 'sensitivity')
+        monitoringSourceCache.parameter = monitoringCompactParameter(m, capture);
+    }
+  }
+  monitoringNativePost(m, buffers);
+};
+function validateMonitoring(q) {
+  if (!ensembleModels.includes(q.model)) throw Error('Unsupported representative climate model');
+  if (q.metric !== undefined && !sensitivityMetrics.includes(q.metric))
+    throw Error('Unsupported monitoring metric');
+  if (['a', 'b', 'th'].some((key) => Object.prototype.hasOwnProperty.call(q, key)))
+    throw Error('Dynamic monitoring uses the fixed 0.15 / 0.20 / 0.40 baseline');
+  validateEnsemble(monitoringEnsembleConfig(q));
+  validateSensitivity(monitoringParameterConfig(q));
+}
+async function calculateMonitoring(request, generation) {
+  validateMonitoring(request);
+  const q = monitoringConfiguration(request),
+    eq = monitoringEnsembleConfig(q),
+    pq = monitoringParameterConfig(q);
+  const started = Date.now(),
+    state = {
+      id: request.id,
+      config: q,
+      parameter: pq,
+      stage: 'ensemble',
+      simulationCalls: 0,
+      recurrenceRuns: 0,
+      annualCacheHits: 0,
+      stageCalls: { ensemble: 0, parameter: 0, solar: 0 },
+      virtual: new Map(),
+      seen: new Set(),
+    };
+  const sourceReuse = { ensemble: false, parameter: false, solar: false };
+  const cancelled = () => generation !== monitoringGeneration;
+  if (monitoringSourceCache.ensemble?.signature === monitoringEnsembleSignature(eq)) {
+    sourceReuse.ensemble = true;
+    monitoringNativePost({
+      id: request.id,
+      progress: 'Climate ensemble · reusing a compatible completed compact source',
+      stage: 'ensemble',
+      completedSimulations: 0,
+      recurrenceRuns: 0,
+    });
+  } else {
+    monitoringStage = state;
+    state.virtual = new Map([...cache.keys()].map((key) => [key, true]));
+    const result = await calculateEnsemble({ ...eq, id: request.id }, ensembleGeneration);
+    if (monitoringStage === state) monitoringStage = null;
+    if (!result || cancelled()) return null;
+    if (state.stageCalls.ensemble !== result.performance.simulationCalls)
+      throw Error('Ensemble simulation accounting mismatch');
+    monitoringSourceCache.ensemble = monitoringCompactEnsemble(result, eq);
+  }
+  if (cancelled()) return null;
+  if (monitoringSourceCache.parameter?.signature === monitoringParameterSignature(pq)) {
+    sourceReuse.parameter = true;
+    monitoringNativePost({
+      id: request.id,
+      progress: 'Parameter experiment · reusing a compatible completed compact source',
+      stage: 'parameter',
+      completedSimulations: state.simulationCalls,
+      recurrenceRuns: state.recurrenceRuns,
+    });
+  } else {
+    state.stage = 'parameter';
+    state.virtual = new Map([...cache.keys()].map((key) => [key, true]));
+    monitoringStage = state;
+    const result = await calculateSensitivity({ ...pq, id: request.id }, sensitivityGeneration);
+    if (monitoringStage === state) monitoringStage = null;
+    if (!result || cancelled()) return null;
+    if (state.stageCalls.parameter !== result.performance.simulationCalls)
+      throw Error('Parameter simulation accounting mismatch');
+    monitoringSourceCache.parameter = monitoringCompactParameter(result, pq);
+  }
+  if (cancelled()) return null;
+  const chosen = monitoringSourceCache.parameter;
+  monitoringStoreBaseline(
+    pq.key,
+    pq.year,
+    pq.method,
+    Object.fromEntries(
+      sensitivityMetrics.map((metric) => [metric, chosen.metrics[metric].baseline]),
+    ),
+  );
+  const otherMethod = 1 - q.method,
+    otherKey = monitoringBaselineSignature(pq.key, q.year, otherMethod);
+  let other = monitoringSourceCache.baselines.get(otherKey);
+  state.stage = 'solar';
+  if (other) sourceReuse.solar = true;
+  else {
+    state.virtual = new Map([...cache.keys()].map((key) => [key, true]));
+    monitoringCall(state, pq.key, q.year, otherMethod, 0.15, 0.2, 0.4);
+    const result = simulate(pq.key, q.year, otherMethod, 0.15, 0.2, 0.4, false);
+    monitoringStoreBaseline(
+      pq.key,
+      q.year,
+      otherMethod,
+      Object.fromEntries(
+        sensitivityMetrics.map((metric) => [metric, Float64Array.from(result[metric])]),
+      ),
+    );
+    other = monitoringSourceCache.baselines.get(otherKey);
+  }
+  monitoringNativePost({
+    id: request.id,
+    progress: `Solar method pair · ${sourceReuse.solar ? 'reused compatible baseline' : 'completed opposite-method baseline'} · ${state.simulationCalls} annual calls`,
+    stage: 'solar',
+    completedSimulations: state.simulationCalls,
+    recurrenceRuns: state.recurrenceRuns,
+  });
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  if (cancelled()) return null;
+  const metrics = {};
+  for (const metric of sensitivityMetrics) {
+    const e = monitoringSourceCache.ensemble.metrics[metric],
+      p = chosen.metrics[metric];
+    const raw = {
+      E: Float64Array.from(e.E),
+      C: Float64Array.from(e.C),
+      P: Float64Array.from(p.range),
+      S: new Float64Array(N),
+    };
+    const context = Object.fromEntries(
+      ['futureExposure', 'referenceVariability', 'futureVariability'].map((field) => [
+        field,
+        Float64Array.from(e[field]),
+      ]),
+    );
+    context.parameterBaseline = Float64Array.from(p.baseline);
+    for (const field of [
+      'alphaLower',
+      'alphaUpper',
+      'betaLower',
+      'betaUpper',
+      'interaction',
+      'thresholdLowValue',
+      'thresholdHighValue',
+    ])
+      context[field] = Float64Array.from(p[field]);
+    const opposite = Float64Array.from(other.metrics[metric]);
+    context.solarAnnual = q.method === 0 ? context.parameterBaseline : opposite;
+    context.solarSeasonal = q.method === 1 ? context.parameterBaseline : opposite;
+    for (let i = 0; i < N; i++)
+      raw.S[i] = Math.abs(context.solarSeasonal[i] - context.solarAnnual[i]);
+    const normalized = {},
+      stats = { raw: {}, normalized: {} };
+    for (const dimension of monitoringDimensions) {
+      normalized[dimension] = monitoringNormalize(raw[dimension], comparisonAreas, dimension);
+      stats.raw[dimension] = monitoringSummary(raw[dimension], comparisonAreas);
+      stats.normalized[dimension] = monitoringSummary(normalized[dimension], comparisonAreas);
+    }
+    metrics[metric] = { raw, normalized, context, stats };
+  }
+  const result = {
+    faceCount: N,
+    metrics,
+    thresholdEvents: Object.fromEntries(
+      Object.entries(chosen.thresholdEvents).map(([key, values]) => [
+        key,
+        Uint16Array.from(values),
+      ]),
+    ),
+    sources: {
+      ensemble: {
+        signature: monitoringSourceCache.ensemble.signature,
+        config: monitoringSourceCache.ensemble.config,
+        reused: sourceReuse.ensemble,
+      },
+      parameter: {
+        signature: chosen.signature,
+        config: chosen.config,
+        reused: sourceReuse.parameter,
+      },
+      solar: {
+        signature: JSON.stringify([pq.key, q.year, 0.15, 0.2, 0.4, [0, 1]]),
+        config: { key: pq.key, year: q.year, methods: [0, 1], a: 0.15, b: 0.2, th: 0.4 },
+        reused: sourceReuse.solar,
+      },
+    },
+  };
+  result.performance = {
+    elapsedMs: Date.now() - started,
+    simulationCalls: state.simulationCalls,
+    recurrenceRuns: state.recurrenceRuns,
+    annualCacheHits: state.annualCacheHits,
+    stageCalls: state.stageCalls,
+    sourceReuse,
+    resultBytes: ensembleBuffers(result).reduce((sum, b) => sum + b.byteLength, 0),
+    sourceCacheBytes: monitoringCacheBytes(),
+    cacheEntries: cache.size,
+    historyEntries: [...cache.values()].filter((value) => value.history).length,
+    requestedDailyHistories: 0,
+  };
+  return result;
+}
+const monitoringPreviousMessage = onmessage;
+function monitoringCancelActive() {
+  if (monitoringActiveId !== null) {
+    monitoringGeneration++;
+    ensembleGeneration++;
+    sensitivityGeneration++;
+    monitoringStage = null;
+  }
+}
+onmessage = (event) => {
+  const q = event.data;
+  if (q.type === 'monitoringCancel') {
+    if (monitoringActiveId === q.id) monitoringCancelActive();
+    return;
+  }
+  if (q.type === 'init') monitoringClearSources();
+  if (q.type !== 'monitoring') {
+    monitoringCancelActive();
+    if (q.type === 'ensemble' || q.type === 'sensitivity') {
+      monitoringCapture.set(q.type + '|' + q.id, { ...q });
+      while (monitoringCapture.size > 4)
+        monitoringCapture.delete(monitoringCapture.keys().next().value);
+    }
+    monitoringPreviousMessage(event);
+    return;
+  }
+  monitoringCancelActive();
+  if (ensembleActiveId !== null) ensembleGeneration++;
+  if (sensitivityActiveId !== null) sensitivityGeneration++;
+  const generation = ++monitoringGeneration;
+  monitoringActiveId = q.id;
+  calculateMonitoring(q, generation)
+    .then((result) => {
+      if (!result || generation !== monitoringGeneration)
+        monitoringNativePost({ id: q.id, type: 'monitoring', cancelled: true });
+      else
+        monitoringNativePost({ id: q.id, type: 'monitoring', ...result }, ensembleBuffers(result));
+    })
+    .catch((error) =>
+      monitoringNativePost({ id: q.id, type: 'monitoring', error: String(error.message || error) }),
+    )
+    .finally(() => {
+      if (monitoringActiveId === q.id) {
+        monitoringActiveId = null;
+        monitoringStage = null;
+      }
+    });
+};
 </script>
 <script>(()=>{'use strict';
 const $=id=>document.getElementById(id), set=(id,t)=>$(id).textContent=t, fmt=(v,d=3)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -1677,6 +2280,7 @@ const configs={priority:['Monitoring priority',0,100,'score',priority],wdr:['Bas
 const staticModes=['priority','wdr','sr','k','orientation','7'],multiModes=['abs','signed','spread','robust'];
 let data=null,mesh=null,edgeMesh=null,siteGroup=null,selected=-1,selectedMark=null,values=null,shownMode=null,shownConfig=null,worker=null,job=0,busy=false,dirty=false,lastRun=null,offset=G.origin.slice(),scene,renderer,camera,controls,reference,context,ground;
 const temporal={active:false,result:null,want:null,request:null,historyWant:null,history:null,version:0,id:0,cursor:275};
+const dynamicPriority = { active: false, composed: null, lastInputs: null, controlsError: null };
 const sensitivity = { active: false };
 const dailyModes=['0','7','8'];
 let playing=false,playbackLast=0,playbackCarry=0,revision=0,lastRevision=0,queuedRun=null,activeTask=null;
@@ -1784,7 +2388,7 @@ function fit(type='iso'){
 fit();$('reset').onclick=()=>fit();$('top').onclick=()=>fit('top');$('elevation').onclick=()=>fit('elevation');$('context').onchange=updateLayers;$('referenceLayer').onchange=updateLayers;$('analysisLayer').onchange=updateLayers;$('sites').onchange=()=>{if(siteGroup)siteGroup.visible=$('sites').checked};$('edges').onchange=updateLayers;
 function validate(d){let m=d.metadata,g=d.geometry,f=d.face_data;if(!m||!g||!f)throw Error('Missing metadata, geometry or face_data');let n=m.face_count;if(n!==29468||m.mesh_id!==expected)throw Error('Mesh ID or face count does not match the six Grasshopper experiments');if(m.coordinate_system!=='Rhino Z-up')throw Error('Expected Rhino Z-up coordinates');let finite=a=>Array.isArray(a)&&a.every(Number.isFinite);for(let k of ['vertices','triangles','triangle_face_ids','face_centers','face_areas'])if(!finite(g[k]))throw Error('Invalid geometry: '+k);if(g.vertices.length!==3*m.vertex_count||g.triangles.length!==3*m.triangle_count||g.triangle_face_ids.length!==m.triangle_count||g.face_centers.length!==3*n||g.face_areas.length!==n||g.face_areas.some(v=>v<=0))throw Error('Geometry array size mismatch');let seen=new Uint8Array(n);for(let j=0;j<g.triangle_face_ids.length;j++){let id=g.triangle_face_ids[j];if(!Number.isInteger(id)||id<0||id>=n||++seen[id]>2)throw Error('Invalid triangle-to-face mapping');if(j&&id<g.triangle_face_ids[j-1])throw Error('Face IDs not in original order')}if(seen.some(x=>x===0))throw Error('Missing face IDs');if(g.triangles.some(x=>!Number.isInteger(x)||x<0||x>=m.vertex_count))throw Error('Invalid vertex index');let area=g.face_areas.reduce((s,v)=>s+v,0);if(Math.abs(area-46502.7031)>.02)throw Error('Unexpected analysis area');for(let k of ['wdr_base','sr_base','k_annual','k_spring','k_summer','k_autumn','k_winter','orientation_ids','monitoring_priority'])if(!finite(f[k])||f[k].length!==n||f[k].some(x=>x<0))throw Error('Invalid face data: '+k);if(f.monitoring_priority.some(x=>x>100.000001)||f.orientation_ids.some(x=>!Number.isInteger(x)||x>9))throw Error('Invalid priority or orientation');let wm=Math.max(...f.wdr_base),sm=Math.max(...f.sr_base),km=Math.max(...f.k_annual);if(Math.min(wm,sm,km)<=0||f.k_annual.some((v,i)=>Math.abs(v/km-f.sr_base[i]/sm)>1e-6+1e-5*Math.abs(f.sr_base[i]/sm)))throw Error('Annual K and solar reference mismatch');if(!Array.isArray(d.monitoring_sites)||d.monitoring_sites.some(s=>!Number.isInteger(s.face_id)||s.face_id<0||s.face_id>=n||!finite(s.position)||s.position.length!==3))throw Error('Invalid monitoring sites');return d}
 function dispose(obj){if(!obj)return;scene.remove(obj);obj.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()})}
-function load(d){validate(d);leaveTemporal(true);pausePlayback();revision++;queuedRun=null;activeTask=null;historyWant=null;historyRequest=null;historyData=null;$('moistureHistory').hidden=true;if(worker)worker.terminate();busy=false;job++;dispose(mesh);dispose(edgeMesh);dispose(siteGroup);dispose(selectedMark);selectedMark=null;selected=-1;set('faceInfo','Click a face on the analysis mesh to see its values.');values=null;shownMode=null;data=d;faceColors=new Float32Array(d.metadata.face_count*3);const g=d.geometry;let isFeet=/feet|foot|ft/i.test(d.metadata.model_units);offset=isFeet?G.origin.slice():[0,0,0];const p=new Float32Array(g.triangles.length*3);for(let i=0;i<g.triangles.length;i++){let j=g.triangles[i]*3;const xyz=displayPoint(g.vertices[j],g.vertices[j+1],g.vertices[j+2]);p.set(xyz,i*3)};let geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(p,3));geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(p.length),3));geo.computeVertexNormals();mesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));scene.add(mesh);edgeMesh=new THREE.LineSegments(new THREE.WireframeGeometry(geo),new THREE.LineBasicMaterial({color:0x5c5954,transparent:true,opacity:.18}));edgeMesh.visible=$('edges').checked;scene.add(edgeMesh);const plausible=isFeet&&checkReferenceBounds(new THREE.Box3().setFromObject(mesh));$('referenceLayer').disabled=!isFeet;$('referenceLayer').checked=plausible;$('analysisLayer').disabled=false;$('analysisLayer').checked=true;$('context').checked=false;$('context').disabled=!isFeet;set('alignmentNote',!isFeet?'Reference and context use feet; hidden because the analysis units differ.':plausible?'Registered to reference: +0.832° about Z; translation (−6.971, +0.010, +0.083) ft. Main wall planes fitted; verify local details visually.':'Reference alignment is uncertain; hidden initially. Enable the reference layer to compare.');updateLayers();siteGroup=new THREE.Group();let box=new THREE.Box3().setFromObject(mesh),radius=box.getSize(new THREE.Vector3()).length()*.004;for(const s of d.monitoring_sites){let point=new THREE.Mesh(new THREE.SphereGeometry(radius,12,8),new THREE.MeshBasicMaterial({color:0x8e2c48}));point.position.set(...displayPoint(...s.position));point.userData.face=s.face_id;siteGroup.add(point)}siteGroup.visible=$('sites').checked;scene.add(siteGroup);$('sites').disabled=false;$('edges').disabled=false;$('metric').disabled=false;$('run').disabled=false;set('status','Analysis mesh loaded · 29,468 original faces · 6 climate datasets available.');set('error','');set('faces',d.metadata.face_count.toLocaleString());$('siteList').replaceChildren();if(d.monitoring_sites.length){let label=document.createElement('label');label.textContent='Candidate monitoring site';let select=document.createElement('select');select.setAttribute('aria-label','Candidate monitoring site');let empty=new Option('Select a monitoring site','');select.append(empty);for(let s of d.monitoring_sites)select.append(new Option(String(s.label)+' · face '+s.face_id,s.face_id));select.onchange=()=>{if(select.value!=='')inspect(+select.value,true)};$('siteList').append(label,select)};let blob=new Blob([$('workerCode').textContent],{type:'text/javascript'}),url=URL.createObjectURL(blob);worker=new Worker(url);URL.revokeObjectURL(url);worker.onmessage=onWorker;worker.addEventListener('error',sensitivityWorkerFailed);worker.onerror=e=>{busy=false;activeTask=null;queuedRun=null;historyWant=null;pausePlayback();$('run').disabled=false;set('error','Simulation worker: '+e.message);set('historyStatus','History unavailable: worker failed.');syncTimeline()};worker.postMessage({type:'init',face:d.face_data,climates,areas:g.face_areas});$('runComparison').disabled=false;$('sensitivityRun').disabled=false;$('metric').value='priority';fit();run();}
+function load(d){validate(d);leaveTemporal(true);pausePlayback();revision++;queuedRun=null;activeTask=null;historyWant=null;historyRequest=null;historyData=null;$('moistureHistory').hidden=true;if(worker)worker.terminate();busy=false;job++;dispose(mesh);dispose(edgeMesh);dispose(siteGroup);dispose(selectedMark);selectedMark=null;selected=-1;set('faceInfo','Click a face on the analysis mesh to see its values.');values=null;shownMode=null;data=d;faceColors=new Float32Array(d.metadata.face_count*3);const g=d.geometry;let isFeet=/feet|foot|ft/i.test(d.metadata.model_units);offset=isFeet?G.origin.slice():[0,0,0];const p=new Float32Array(g.triangles.length*3);for(let i=0;i<g.triangles.length;i++){let j=g.triangles[i]*3;const xyz=displayPoint(g.vertices[j],g.vertices[j+1],g.vertices[j+2]);p.set(xyz,i*3)};let geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(p,3));geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(p.length),3));geo.computeVertexNormals();mesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));scene.add(mesh);edgeMesh=new THREE.LineSegments(new THREE.WireframeGeometry(geo),new THREE.LineBasicMaterial({color:0x5c5954,transparent:true,opacity:.18}));edgeMesh.visible=$('edges').checked;scene.add(edgeMesh);const plausible=isFeet&&checkReferenceBounds(new THREE.Box3().setFromObject(mesh));$('referenceLayer').disabled=!isFeet;$('referenceLayer').checked=plausible;$('analysisLayer').disabled=false;$('analysisLayer').checked=true;$('context').checked=false;$('context').disabled=!isFeet;set('alignmentNote',!isFeet?'Reference and context use feet; hidden because the analysis units differ.':plausible?'Registered to reference: +0.832° about Z; translation (−6.971, +0.010, +0.083) ft. Main wall planes fitted; verify local details visually.':'Reference alignment is uncertain; hidden initially. Enable the reference layer to compare.');updateLayers();siteGroup=new THREE.Group();let box=new THREE.Box3().setFromObject(mesh),radius=box.getSize(new THREE.Vector3()).length()*.004;for(const s of d.monitoring_sites){let point=new THREE.Mesh(new THREE.SphereGeometry(radius,12,8),new THREE.MeshBasicMaterial({color:0x8e2c48}));point.position.set(...displayPoint(...s.position));point.userData.face=s.face_id;siteGroup.add(point)}siteGroup.visible=$('sites').checked;scene.add(siteGroup);$('sites').disabled=false;$('edges').disabled=false;$('metric').disabled=false;$('run').disabled=false;set('status','Analysis mesh loaded · 29,468 original faces · 6 climate datasets available.');set('error','');set('faces',d.metadata.face_count.toLocaleString());$('siteList').replaceChildren();if(d.monitoring_sites.length){let label=document.createElement('label');label.textContent='Candidate monitoring site';let select=document.createElement('select');select.setAttribute('aria-label','Candidate monitoring site');let empty=new Option('Select a monitoring site','');select.append(empty);for(let s of d.monitoring_sites)select.append(new Option(String(s.label)+' · face '+s.face_id,s.face_id));select.onchange=()=>{if(select.value!=='')inspect(+select.value,true)};$('siteList').append(label,select)};let blob=new Blob([$('workerCode').textContent],{type:'text/javascript'}),url=URL.createObjectURL(blob);worker=new Worker(url);URL.revokeObjectURL(url);worker.onmessage=onWorker;worker.addEventListener('error',sensitivityWorkerFailed);worker.addEventListener('error',dynamicPriorityWorkerFailed);worker.onerror=e=>{busy=false;activeTask=null;queuedRun=null;historyWant=null;pausePlayback();$('run').disabled=false;set('error','Simulation worker: '+e.message);set('historyStatus','History unavailable: worker failed.');syncTimeline()};worker.postMessage({type:'init',face:d.face_data,climates,areas:g.face_areas});$('runComparison').disabled=false;$('sensitivityRun').disabled=false;$('priorityRun').disabled=false;$('metric').value='priority';fit();run();}
 function current(){return {key:$('model').value+'|'+$('scenario').value,year:+$('year').value,day:+$('day').value,method:+$('solar').value,a:+$('alpha').value,b:+$('beta').value,th:+$('threshold').value,mode:$('metric').value}}
 let rainKey='';
 function syncCalendar(){const y=+$('year').value,days=idx(y+1)-idx(y);$('day').max=days;$('day').value=Math.min(+$('day').value,days);$('timelineDay').max=days;set('yearVal',y);for(const k of ['alpha','beta','threshold'])set(k+'Val',(+$(k).value).toFixed(2));}
@@ -1859,7 +2463,7 @@ function pump() {
 }
 function onWorker(e) {
   const m = e.data;
-  if(activeTask==='compare'||activeTask==='compareHistory'||activeTask==='ensemble'||activeTask==='sensitivity'){onTemporalWorker(m);return;}
+  if(activeTask==='compare'||activeTask==='compareHistory'||activeTask==='ensemble'||activeTask==='sensitivity'||activeTask==='monitoring'){onTemporalWorker(m);return;}
   if (activeTask === 'history') {
     if (m.id !== historyJob) return;
     busy = false;
@@ -1988,7 +2592,9 @@ function syncTimeline() {
   $('speed').disabled = !enabled;
   set(
     'timelineNote',
-    sensitivity.active
+    dynamicPriority.active
+      ? 'Annual dynamic monitoring priority · playback disabled. Return to the selected display metric for daily playback.'
+      : sensitivity.active
       ? 'Annual parameter sensitivity · playback disabled. Return to the selected display metric for daily playback.'
       : temporal.active
       ? 'Annual climate comparison · playback disabled. Return to the selected display metric for daily playback.'
@@ -2055,6 +2661,7 @@ $('speed').onchange = () => {
 };
 $('timelineDay').oninput = () => chooseDay(+$('timelineDay').value);
 $('moistureChart').onclick = (e) => {
+  if (isDynamicPriorityResult()) return;
   if (isSensitivityResult()) return;
   if (isEnsembleResult()) return;
   if(temporal.active){temporalChartClick(e);return;}
@@ -2064,6 +2671,7 @@ $('moistureChart').onclick = (e) => {
   chooseDay(1 + Math.round(Math.max(0, Math.min(1, (x - 28) / 304)) * (historyData.days - 1)));
 };
 $('moistureChart').onkeydown = (e) => {
+  if (isDynamicPriorityResult()) return;
   if (isSensitivityResult()) return;
   if (isEnsembleResult()) return;
   if(temporal.active){temporalChartKey(e);return;}
@@ -2121,10 +2729,691 @@ for (const k of ['model', 'scenario', 'year', 'day', 'solar', 'alpha', 'beta', '
 updateClock();
 syncTimeline();
 
-function inspect(i,focus){if(!data)return;selected=i;let f=data.face_data,g=data.geometry,site=data.monitoring_sites.find(s=>s.face_id===i);let rows=[['Original face ID',i],['Orientation',groups[f.orientation_ids[i]]],['Face area',fmt(g.face_areas[i],2)+' model units²'],['WDR proxy',fmt(f.wdr_base[i],2)],['Annual solar',fmt(f.sr_base[i],2)+' kWh/m²'],['Monitoring priority',fmt(f.monitoring_priority[i],2)]];if(values&&shownMode)rows.unshift([configs[shownMode][0],shownMode==='orientation'?groups[values[i]]:fmt(values[i])+' '+configs[shownMode][3]]);if(temporal.active&&temporal.result&&!isEnsembleResult()&&!isSensitivityResult()){const t=temporal.result,q=t.q,u=temporalMetrics[q.metric].unit;rows.unshift(['Comparison settings',comparisonDescription(q)],[comparisonEndpoint(q,'reference')+' reference',fmt(t.reference[i],6)+' '+u],[comparisonEndpoint(q,'comparison')+' comparison',fmt(t.comparison[i],6)+' '+u],[comparisonKind(q)+' difference',fmt(t.difference[i],6)+' '+temporalMetrics[q.metric].differenceUnit]);} if(isSensitivityResult())rows.unshift(...sensitivityFaceRows(i)); if(isEnsembleResult())rows.unshift(...ensembleFaceRows(i)); $('faceInfo').replaceChildren();if(site){let p=document.createElement('p');p.textContent='Monitoring site: '+site.label;$('faceInfo').append(p)}let table=document.createElement('table');for(let [a,b] of rows){let r=table.insertRow();r.insertCell().textContent=a;r.insertCell().textContent=b}$('faceInfo').append(table);let center=new THREE.Vector3(...displayPoint(...g.face_centers.slice(i*3,i*3+3)));let r=new THREE.Box3().setFromObject(mesh).getSize(new THREE.Vector3()).length()*.005;if(!selectedMark){selectedMark=new THREE.Mesh(new THREE.SphereGeometry(r,12,8),new THREE.MeshBasicMaterial({color:0x253e53,wireframe:true,depthTest:false}));scene.add(selectedMark)}selectedMark.position.copy(center);selectedMark.visible=mesh.visible;requestHistory();if(focus){let delta=center.clone().sub(controls.target);controls.target.copy(center);camera.position.add(delta);controls.update()}}
+function inspect(i,focus){if(!data)return;selected=i;let f=data.face_data,g=data.geometry,site=data.monitoring_sites.find(s=>s.face_id===i);let rows=[['Original face ID',i],['Orientation',groups[f.orientation_ids[i]]],['Face area',fmt(g.face_areas[i],2)+' model units²'],['WDR proxy',fmt(f.wdr_base[i],2)],['Annual solar',fmt(f.sr_base[i],2)+' kWh/m²'],['Monitoring priority',fmt(f.monitoring_priority[i],2)]];if(values&&shownMode)rows.unshift([configs[shownMode][0],shownMode==='orientation'?groups[values[i]]:fmt(values[i])+' '+configs[shownMode][3]]);if(temporal.active&&temporal.result&&!isEnsembleResult()&&!isSensitivityResult()&&!isDynamicPriorityResult()){const t=temporal.result,q=t.q,u=temporalMetrics[q.metric].unit;rows.unshift(['Comparison settings',comparisonDescription(q)],[comparisonEndpoint(q,'reference')+' reference',fmt(t.reference[i],6)+' '+u],[comparisonEndpoint(q,'comparison')+' comparison',fmt(t.comparison[i],6)+' '+u],[comparisonKind(q)+' difference',fmt(t.difference[i],6)+' '+temporalMetrics[q.metric].differenceUnit]);} if(isDynamicPriorityResult())rows.unshift(...dynamicPriorityFaceRows(i)); if(isSensitivityResult())rows.unshift(...sensitivityFaceRows(i)); if(isEnsembleResult())rows.unshift(...ensembleFaceRows(i)); $('faceInfo').replaceChildren();if(site){let p=document.createElement('p');p.textContent='Monitoring site: '+site.label;$('faceInfo').append(p)}let table=document.createElement('table');for(let [a,b] of rows){let r=table.insertRow();r.insertCell().textContent=a;r.insertCell().textContent=b}$('faceInfo').append(table);let center=new THREE.Vector3(...displayPoint(...g.face_centers.slice(i*3,i*3+3)));let r=new THREE.Box3().setFromObject(mesh).getSize(new THREE.Vector3()).length()*.005;if(!selectedMark){selectedMark=new THREE.Mesh(new THREE.SphereGeometry(r,12,8),new THREE.MeshBasicMaterial({color:0x253e53,wireframe:true,depthTest:false}));scene.add(selectedMark)}selectedMark.position.copy(center);selectedMark.visible=mesh.visible;requestHistory();if(focus){let delta=center.clone().sub(controls.target);controls.target.copy(center);camera.position.add(delta);controls.update()}}
 let down=null;renderer.domElement.addEventListener('pointerdown',e=>{if(e.button===0)down=[e.clientX,e.clientY]});renderer.domElement.addEventListener('pointerup',e=>{if(!down||!data)return;let d=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(d>4||e.button!==0)return;let rect=renderer.domElement.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);let hits=ray.intersectObjects([...(mesh.visible?[mesh]:[]),...(siteGroup.visible?siteGroup.children:[])],false);if(hits.length){let h=hits[0];inspect(h.object===mesh?data.geometry.triangle_face_ids[h.faceIndex]:h.object.userData.face,false)}});
 $('file').onchange=async()=>{let f=$('file').files[0];if(!f)return;try{load(JSON.parse(await f.text()))}catch(e){set('error','Spatial data: '+e.message)}finally{$('file').value=''}};document.querySelector('.filelabel').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}});
 if(location.protocol==='http:'||location.protocol==='https:'){(async()=>{for(let path of ['avery_spatial_data.json','Website_Data/avery_spatial_data.json']){try{let r=await fetch(path);if(!r.ok)continue;let d=await r.json();if(!data)load(d);break}catch(e){if(data)break}}})()}
+// V7.2 shared decision-support arithmetic; no moisture recurrence is defined here.
+const monitoringDimensions = ['E', 'C', 'P', 'S'];
+function monitoringAreas(areas, length) {
+  if (!areas || areas.length !== length || !length) throw Error('Original face areas are required');
+  let total = 0;
+  for (const a of areas) {
+    if (!Number.isFinite(a) || a <= 0) throw Error('Face areas must be positive and finite');
+    total += a;
+  }
+  if (!Number.isFinite(total) || total <= 0) throw Error('Invalid analyzed area');
+  return total;
+}
+function monitoringNormalize(values, areas, label = 'component') {
+  if (!values) throw Error('Unavailable ' + label + ' input');
+  monitoringAreas(areas, values.length);
+  const scores = new Float64Array(values.length),
+    positive = [];
+  let positiveArea = 0;
+  for (let i = 0; i < values.length; i++) {
+    if (!Number.isFinite(values[i]) || values[i] < 0)
+      throw Error('Invalid or unavailable ' + label + ' at face ' + i);
+    if (values[i] > 0) {
+      positive.push(i);
+      positiveArea += areas[i];
+    }
+  }
+  positive.sort((a, b) => values[a] - values[b]);
+  let below = 0;
+  for (let start = 0; start < positive.length;) {
+    let end = start,
+      tiedArea = 0;
+    while (end < positive.length && values[positive[end]] === values[positive[start]])
+      tiedArea += areas[positive[end++]];
+    const rank = Math.max(0, Math.min(1, (below + 0.5 * tiedArea) / positiveArea));
+    for (let j = start; j < end; j++) scores[positive[j]] = rank;
+    below += tiedArea;
+    start = end;
+  }
+  return scores;
+}
+function monitoringWeights(raw) {
+  if (!raw || raw.length !== 4 || Array.from(raw).some((v) => !Number.isFinite(v) || v < 0))
+    throw Error('Enter four finite nonnegative weights');
+  const maximum = Math.max(...raw);
+  if (!maximum) throw Error('At least one weight must be positive');
+  const scaled = Array.from(raw, (v) => v / maximum),
+    sum = scaled.reduce((a, b) => a + b, 0);
+  return scaled.map((v) => v / sum);
+}
+function monitoringClassify(scores, areas, top = 10, next = 20) {
+  if (!scores) throw Error('Unavailable priority scores');
+  const total = monitoringAreas(areas, scores.length);
+  if (![top, next].every((v) => Number.isFinite(v) && v >= 0) || top + next > 100)
+    throw Error('Class targets must be nonnegative percentages summing to at most 100');
+  const classes = new Uint8Array(scores.length),
+    positive = [];
+  let zeroArea = 0;
+  for (let i = 0; i < scores.length; i++) {
+    if (!Number.isFinite(scores[i]) || scores[i] < 0 || scores[i] > 1)
+      throw Error('Invalid priority score at face ' + i);
+    if (scores[i] === 0) zeroArea += areas[i];
+    else positive.push(i);
+  }
+  positive.sort((a, b) => scores[b] - scores[a]);
+  let higher = 0,
+    highest = 0,
+    elevated = 0,
+    lower = 0;
+  for (let start = 0; start < positive.length;) {
+    let end = start,
+      tiedArea = 0;
+    while (end < positive.length && scores[positive[end]] === scores[positive[start]])
+      tiedArea += areas[positive[end++]];
+    const midrank = ((higher + 0.5 * tiedArea) / total) * 100;
+    const code = midrank <= top ? 3 : midrank <= top + next ? 2 : 1;
+    for (let j = start; j < end; j++) classes[positive[j]] = code;
+    if (code === 3) highest += tiedArea;
+    else if (code === 2) elevated += tiedArea;
+    else lower += tiedArea;
+    higher += tiedArea;
+    start = end;
+  }
+  return {
+    classes,
+    targets: { highest: top, elevated: next, remaining: 100 - top - next },
+    shares: {
+      highest: (highest / total) * 100,
+      elevated: (elevated / total) * 100,
+      lower: (lower / total) * 100,
+      zero: (zeroArea / total) * 100,
+      remaining: ((lower + zeroArea) / total) * 100,
+    },
+    policy:
+      'Positive exact-score ties use descending original-total-area midrank; boundary equality belongs to the upper class. Zero is separate.',
+  };
+}
+function monitoringSummary(values, areas) {
+  const total = monitoringAreas(areas, values.length);
+  let sum = 0,
+    minimum = Infinity,
+    maximum = -Infinity,
+    zero = 0;
+  for (let i = 0; i < values.length; i++) {
+    if (!Number.isFinite(values[i])) throw Error('Unavailable summary value at face ' + i);
+    sum += values[i] * areas[i];
+    minimum = Math.min(minimum, values[i]);
+    maximum = Math.max(maximum, values[i]);
+    if (values[i] === 0) zero += areas[i];
+  }
+  return { mean: sum / total, min: minimum, max: maximum, zeroAreaPercent: (zero / total) * 100 };
+}
+function monitoringCompose(normalized, areas, rawWeights, top = 10, next = 20) {
+  const weights = monitoringWeights(rawWeights),
+    n = areas?.length;
+  monitoringAreas(areas, n);
+  const priority = new Float64Array(n),
+    contributions = {};
+  for (let d = 0; d < 4; d++) {
+    const key = monitoringDimensions[d],
+      values = normalized?.[key];
+    if (!values || values.length !== n) throw Error('Unavailable normalized ' + key);
+    contributions[key] = new Float64Array(n);
+    for (let i = 0; i < n; i++) {
+      if (!Number.isFinite(values[i]) || values[i] < 0 || values[i] > 1)
+        throw Error('Invalid normalized ' + key + ' at face ' + i);
+      const value = weights[d] * values[i];
+      contributions[key][i] = value;
+      priority[i] += value;
+    }
+  }
+  for (let i = 0; i < n; i++) priority[i] = Math.max(0, Math.min(1, priority[i]));
+  const classification = monitoringClassify(priority, areas, top, next);
+  return {
+    priority,
+    contributions,
+    classes: classification.classes,
+    weights,
+    classification,
+    stats: monitoringSummary(priority, areas),
+  };
+}
+// V7.2: interpretable monitoring decision support from compatible existing sources.
+const priorityDimensions = ['E', 'C', 'P', 'S'];
+const priorityDimensionLabels = {
+  E: 'Modeled exposure',
+  C: 'Inter-model disagreement',
+  P: 'Parameter range',
+  S: 'Solar method sensitivity',
+};
+const priorityContributionColors = { E: '#3A6E94', C: '#8B579A', P: '#AA6A28', S: '#617E6C' };
+const priorityClassLabels = [
+  'Zero score',
+  'Lower priority',
+  'Elevated priority',
+  'Highest priority',
+];
+const priorityClassColors = ['#B5B3AE', '#EBEEF1', '#E6B261', '#A34C43'];
+const priorityViews = [
+  ['priority', 'Dynamic monitoring priority'],
+  ['classification', 'Monitoring priority classification'],
+  ['rawE', 'Raw moisture exposure · reference period'],
+  ['rawC', 'Raw inter-model spread of period changes'],
+  ['rawP', 'Raw recurrence parameter sensitivity'],
+  ['rawS', 'Raw single-year solar sensitivity'],
+  ['normE', 'Normalized exposure'],
+  ['normC', 'Normalized climate disagreement'],
+  ['normP', 'Normalized parameter sensitivity'],
+  ['normS', 'Normalized solar sensitivity'],
+];
+const priorityPresets = {
+  balanced: [25, 25, 25, 25],
+  exposure: [70, 10, 10, 10],
+  climate: [10, 70, 10, 10],
+  calibration: [10, 10, 70, 10],
+  solar: [10, 10, 10, 70],
+};
+function isDynamicPriorityResult() {
+  return !!(
+    dynamicPriority.active &&
+    temporal.active &&
+    temporal.result?.q.analysis === 'dynamicPriority'
+  );
+}
+function dynamicPriorityConfig() {
+  return {
+    analysis: 'dynamicPriority',
+    scenario: $('priorityScenario').value,
+    referenceStart: +$('priorityReferenceStart').value,
+    futureStart: +$('priorityFutureStart').value,
+    model: $('priorityModel').value,
+    year: +$('priorityYear').value,
+    method: +$('prioritySolar').value,
+    metric: $('priorityMetric').value,
+  };
+}
+function dynamicPriorityDescription(q) {
+  return `${q.scenario === 'ssp245' ? 'SSP2-4.5' : 'SSP5-8.5'} · reference ${ensemblePeriod(q.referenceStart)} / future ${ensemblePeriod(q.futureStart)} · three equally weighted models · representative ${q.model}, ${q.year} · ${q.method ? 'Seasonal V2.1' : 'Annual V1'} · baseline α 0.15 / β 0.20 / threshold 0.40`;
+}
+function priorityControls() {
+  const weights = priorityDimensions.map((key) => $('priorityWeight' + key).valueAsNumber);
+  monitoringWeights(weights);
+  const top = $('priorityTopArea').valueAsNumber,
+    next = $('priorityElevatedArea').valueAsNumber;
+  if (![top, next].every((v) => Number.isFinite(v) && v >= 0) || top + next > 100)
+    throw Error('Class targets must be nonnegative percentages summing to at most 100');
+  return { weights, top, next };
+}
+function initializeDynamicPriorityControls() {
+  for (const id of ['priorityReferenceStart', 'priorityFutureStart'])
+    for (let year = 2022; year <= 2042; year++)
+      $(id).append(new Option(ensemblePeriod(year), String(year)));
+  for (let year = 2026; year <= 2046; year++)
+    $('priorityYear').append(new Option(String(year), String(year)));
+  $('priorityReferenceStart').value = '2022';
+  $('priorityFutureStart').value = '2042';
+  $('priorityYear').value = '2026';
+  for (const [value, label] of priorityViews) $('priorityView').append(new Option(label, value));
+  $('priorityView').value = 'priority';
+  for (const id of [
+    'priorityScenario',
+    'priorityReferenceStart',
+    'priorityFutureStart',
+    'priorityModel',
+    'priorityYear',
+    'prioritySolar',
+  ])
+    $(id).addEventListener('change', () => {
+      updateDynamicPrioritySettings();
+      if (dynamicPriority.active) {
+        leaveTemporal(true);
+        if (data) run();
+      }
+    });
+  $('priorityMetric').onchange = () => {
+    if (temporal.want?.type === 'monitoring') temporal.want.q.metric = $('priorityMetric').value;
+    if (temporal.request?.type === 'monitoring')
+      temporal.request.q.metric = $('priorityMetric').value;
+    if (isDynamicPriorityResult()) refreshDynamicPriority();
+  };
+  $('priorityView').onchange = () => {
+    if (isDynamicPriorityResult()) paintDynamicPriority();
+  };
+  $('priorityPreset').onchange = () => {
+    const preset = priorityPresets[$('priorityPreset').value];
+    if (!preset) return;
+    priorityDimensions.forEach((key, i) => {
+      $('priorityWeight' + key).value = preset[i];
+    });
+    refreshDynamicPriority();
+  };
+  for (const key of priorityDimensions)
+    $('priorityWeight' + key).oninput = () => {
+      $('priorityPreset').value = 'custom';
+      refreshDynamicPriority();
+    };
+  for (const id of ['priorityTopArea', 'priorityElevatedArea'])
+    $(id).oninput = refreshDynamicPriority;
+  $('priorityRun').onclick = startDynamicPriority;
+  $('priorityCancel').onclick = () => {
+    leaveTemporal(true);
+    if (data) run();
+    set(
+      'priorityStatus',
+      'Dynamic monitoring calculation cancelled. No incomplete sources are combined.',
+    );
+  };
+  $('priorityReturn').onclick = () => run();
+  updateDynamicPrioritySettings();
+  refreshDynamicPriority();
+}
+function updateDynamicPrioritySettings() {
+  const q = dynamicPriorityConfig();
+  set(
+    'prioritySettings',
+    `${dynamicPriorityDescription(q)}. Period midpoints ${q.referenceStart + 4.5} / ${q.futureStart + 4.5}. These are climate-model realizations, not observed weather at Avery Hall. Standalone climate comparison and parameter-sensitivity defaults remain separate.`,
+  );
+}
+function cancelDynamicPriorityRequest() {
+  if (activeTask === 'monitoring' && temporal.request)
+    worker?.postMessage({ type: 'monitoringCancel', id: temporal.request.id });
+  $('priorityCancel').disabled = true;
+}
+function leaveDynamicPriority() {
+  cancelDynamicPriorityRequest();
+  dynamicPriority.active = false;
+  dynamicPriority.composed = null;
+  $('priorityResults').hidden = true;
+  set('statLabel', 'Area-weighted mean');
+  set(
+    'priorityStatus',
+    data
+      ? 'Ready · run compatible climate, parameter and solar sources.'
+      : 'Load spatial data first.',
+  );
+}
+function dynamicPriorityWorkerFailed(e) {
+  if (!dynamicPriority.active) return;
+  $('priorityCancel').disabled = true;
+  set('priorityStatus', 'Dynamic priority unavailable: worker failed. ' + e.message);
+}
+function startDynamicPriority() {
+  if (!data) return;
+  try {
+    dynamicPriority.lastInputs = priorityControls();
+    dynamicPriority.controlsError = null;
+  } catch (e) {
+    dynamicPriority.controlsError = e.message;
+    set('priorityStatus', e.message);
+    return;
+  }
+  clearTimeout(debounce);
+  pausePlayback();
+  leaveTemporal(true);
+  revision++;
+  queuedRun = null;
+  historyWant = null;
+  historyData = null;
+  dynamicPriority.active = true;
+  dynamicPriority.composed = null;
+  temporal.active = true;
+  temporal.version++;
+  temporal.result = null;
+  temporal.history = null;
+  temporal.historyWant = null;
+  const q = dynamicPriorityConfig();
+  temporal.want = { type: 'monitoring', q, sig: temporalSignature(), version: temporal.version };
+  $('priorityResults').hidden = true;
+  $('moistureHistory').hidden = true;
+  set('error', '');
+  set(
+    'priorityStatus',
+    'Preparing compatible reference/future ensemble, representative factorial and solar-method sources. Existing source results are reused only when their configuration signatures match.',
+  );
+  syncTimeline();
+  pump();
+}
+function onDynamicPriorityWorker(m, req) {
+  const currentRequest = () =>
+    dynamicPriority.active &&
+    temporal.active &&
+    req.version === temporal.version &&
+    req.sig === temporalSignature();
+  if (m.progress) {
+    if (currentRequest()) set('priorityStatus', m.progress);
+    return;
+  }
+  temporal.request = null;
+  busy = false;
+  activeTask = null;
+  $('priorityCancel').disabled = true;
+  if (currentRequest()) {
+    if (m.cancelled) set('priorityStatus', 'Dynamic monitoring calculation cancelled.');
+    else if (m.error) {
+      set('priorityStatus', 'Dynamic monitoring priority failed: ' + m.error);
+      set('error', m.error);
+    } else {
+      temporal.result = { ...m, q: req.q, sig: req.sig };
+      $('priorityResults').hidden = false;
+      refreshDynamicPriority(true);
+    }
+  }
+  $('run').disabled = false;
+  pump();
+  syncTimeline();
+}
+function refreshDynamicPriority(allowLastValid = false) {
+  let input;
+  try {
+    input = priorityControls();
+    dynamicPriority.lastInputs = input;
+    dynamicPriority.controlsError = null;
+  } catch (e) {
+    dynamicPriority.controlsError = e.message;
+    set(
+      'priorityWeightNote',
+      `${e.message}. A previously completed map, if present, retains its last valid weights and class targets.`,
+    );
+    set('priorityStatus', e.message + ' · entered configuration rejected.');
+    if (allowLastValid !== true || !dynamicPriority.lastInputs) return;
+    input = dynamicPriority.lastInputs;
+  }
+  const weights = monitoringWeights(input.weights);
+  set(
+    'priorityWeightNote',
+    `Current normalized weights: ${priorityDimensions.map((key, i) => key + ' ' + (weights[i] * 100).toFixed(2) + '%').join(' / ')}. Weights are normalized automatically; presets are exploratory strategies, not empirically optimized weights.`,
+  );
+  if (!isDynamicPriorityResult()) return;
+  const t = temporal.result,
+    metric = $('priorityMetric').value;
+  try {
+    const composition = monitoringCompose(
+      t.metrics[metric].normalized,
+      data.geometry.face_areas,
+      input.weights,
+      input.top,
+      input.next,
+    );
+    dynamicPriority.composed = composition;
+    t.q = { ...t.q, metric };
+    t.sig = temporalSignature();
+    fillDynamicPriorityStats();
+    paintDynamicPriority();
+  } catch (e) {
+    set('priorityStatus', 'Priority unavailable: ' + e.message);
+    set('error', e.message);
+  }
+}
+function priorityUnit(metric, dimension) {
+  return dimension === 'E' ? temporalMetrics[metric].unit : temporalMetrics[metric].differenceUnit;
+}
+function fillDynamicPriorityStats() {
+  const t = temporal.result,
+    q = t.q,
+    m = t.metrics[q.metric],
+    p = dynamicPriority.composed;
+  if (!p) return;
+  const rows = [
+    ['Dynamic priority · area mean', fmt(p.stats.mean, 6) + ' score'],
+    ['Priority minimum / maximum', fmt(p.stats.min, 6) + ' / ' + fmt(p.stats.max, 6)],
+  ];
+  for (const key of priorityDimensions)
+    rows.push(
+      [
+        `${key} ${priorityDimensionLabels[key]} · raw area mean`,
+        `${fmt(m.stats.raw[key].mean, 6)} ${priorityUnit(q.metric, key)}`,
+      ],
+      [`${key} normalized · area mean`, fmt(m.stats.normalized[key].mean, 6) + ' relative score'],
+    );
+  const cls = p.classification;
+  rows.push(
+    [
+      'Highest priority area · target / actual',
+      `${fmt(cls.targets.highest, 2)}% / ${fmt(cls.shares.highest, 2)}%`,
+    ],
+    [
+      'Elevated priority area · target / actual',
+      `${fmt(cls.targets.elevated, 2)}% / ${fmt(cls.shares.elevated, 2)}%`,
+    ],
+    [
+      'Remaining area · target / actual',
+      `${fmt(cls.targets.remaining, 2)}% / ${fmt(cls.shares.remaining, 2)}%`,
+    ],
+    ['Lower positive-score area', fmt(cls.shares.lower, 2) + '%'],
+    ['Zero-score area · separate', fmt(cls.shares.zero, 2) + '%'],
+  );
+  ensembleRows($('priorityStats').tBodies[0], rows);
+  set(
+    'priorityClassNote',
+    `Targets highest ${fmt(cls.targets.highest, 2)}%, next ${fmt(cls.targets.elevated, 2)}%, remaining ${fmt(cls.targets.remaining, 2)}%; actual shares are reported separately. Exact-score ties stay together using descending midrank by original total face area. A large tie can leave a target class empty; no face or tie is split. Zero score is a separate gray category within the remaining area. These are relative monitoring classes, not damage-risk categories.`,
+  );
+  set(
+    'priorityContext',
+    `${temporalMetrics[q.metric].label} · ${dynamicPriorityDescription(q)}. E is the reference-period ensemble mean; future exposure does not replace it. C is the population SD of three model period changes. P uses only nine α–β factorial cells at threshold 0.40. S is the absolute seasonal–annual difference at the representative model/year and baseline parameters. For longest/peak, E is the mean of annual maxima.`,
+  );
+  const f = t.performance;
+  set(
+    'priorityPerformance',
+    `${f.simulationCalls} original simulation calls / ${f.recurrenceRuns} recurrence runs / ${f.annualCacheHits} annual-cache hits · ${(f.elapsedMs / 1000).toFixed(2)} s worker time. Stages: ensemble ${f.stageCalls.ensemble}, parameter ${f.stageCalls.parameter}, solar ${f.stageCalls.solar}. Compatible source reuse: ${Object.entries(
+      f.sourceReuse,
+    )
+      .map(([key, value]) => key + ' ' + (value ? 'yes' : 'no'))
+      .join(
+        ' / ',
+      )}. Result buffers ${(f.resultBytes / 1048576).toFixed(2)} MiB; bounded source-cache buffers ${(f.sourceCacheBytes / 1048576).toFixed(2)} MiB. Weights, targets, maps and metrics reuse these sources without simulation requests.`,
+  );
+}
+function paintDynamicPriority() {
+  if (!isDynamicPriorityResult() || !dynamicPriority.composed) return;
+  const t = temporal.result,
+    q = t.q,
+    m = t.metrics[q.metric],
+    p = dynamicPriority.composed,
+    c = temporalMetrics[q.metric],
+    view = $('priorityView').value;
+  const label = priorityViews.find(([key]) => key === view)[1];
+  let v,
+    max = 1,
+    unit = 'relative score',
+    colors = blue;
+  if (view === 'priority') {
+    v = p.priority;
+    unit = 'priority score';
+  } else if (view === 'classification') {
+    v = p.classes;
+    max = 3;
+    unit = 'relative class';
+    colors = priorityClassColors;
+  } else if (view.startsWith('raw')) {
+    const key = view.slice(3);
+    v = m.raw[key];
+    max = key === 'E' || key === 'P' ? c.max : c.delta;
+    unit = priorityUnit(q.metric, key);
+  } else v = m.normalized[view.slice(4)];
+  configs.dynamicPriority = [label + ' · ' + c.label, 0, max, unit, colors];
+  set('statLabel', 'Area-weighted mean');
+  paint(v, { ...current(), mode: 'dynamicPriority' });
+  if (view === 'classification') {
+    $('bar').style.background =
+      `linear-gradient(to right,${priorityClassColors.map((color, i) => `${color} ${i * 25}%,${color} ${(i + 1) * 25}%`).join(',')})`;
+    set('lo', 'Zero');
+    set('mid', 'Lower / elevated');
+    set('hi', 'Highest');
+    set('statLabel', 'Dynamic priority · area-weighted mean');
+    set('mean', fmt(p.stats.mean, 6) + ' score');
+    set('min', fmt(p.stats.min, 6));
+    set('max', fmt(p.stats.max, 6));
+    set('areaLabel', 'Highest priority area');
+    set('areaStat', fmt(p.classification.shares.highest, 2) + '%');
+  }
+  set(
+    'legendNote',
+    (view === 'classification'
+      ? 'Gray = zero; light = lower; ochre = elevated; red = highest. Ties use original-total-area midrank; actual shares can differ from targets. '
+      : view.startsWith('raw')
+        ? 'Original modeled raw units; fixed color scale, clipping only colors beyond endpoints. '
+        : 'Fixed 0–1 scale. Component percentiles express relative spatial position within this analysis, not physical magnitude; they are not absolute comparisons between different runs. ') +
+      dynamicPriorityDescription(q),
+  );
+  set(
+    'resultContext',
+    `Dynamic Monitoring Priority V7.2 · ${label} · ${temporalMetrics[q.metric].label} · ${dynamicPriorityDescription(q)}. Climate-model realizations, not observed Avery Hall weather.`,
+  );
+  $('fixedNote').hidden = false;
+  set(
+    'fixedNote',
+    'Dynamic monitoring decision support, distinct from the selectable imported fixed Monitoring Priority. This is not a deterioration probability, physical damage validation, calibrated material moisture or statistical information-gain calculation.',
+  );
+  set(
+    'priorityStatus',
+    dynamicPriority.controlsError
+      ? `${dynamicPriority.controlsError}. Showing the last valid weights and targets.`
+      : `Showing ${label.toLowerCase()} · compatible completed sources. Weight-only changes do not rerun simulations.`,
+  );
+  set(
+    'runNote',
+    'Dynamic monitoring priority displayed. Return to selected display metric for daily playback.',
+  );
+  syncTimeline();
+}
+function dynamicPriorityFaceRows(face) {
+  const t = temporal.result,
+    q = t.q,
+    m = t.metrics[q.metric],
+    p = dynamicPriority.composed;
+  if (!p) return [['Dynamic priority', 'Unavailable until weights and source data are valid']];
+  return [
+    ['Dynamic priority · 0–1', fmt(p.priority[face], 8)],
+    ['Relative monitoring class', priorityClassLabels[p.classes[face]]],
+    ['Normalized weights E / C / P / S', p.weights.map((v) => fmt(v, 6)).join(' / ')],
+    ['Source settings', dynamicPriorityDescription(q)],
+    ...priorityDimensions.flatMap((key) => [
+      [
+        `${key} raw · ${priorityDimensionLabels[key]}`,
+        `${fmt(m.raw[key][face], 6)} ${priorityUnit(q.metric, key)}`,
+      ],
+      [
+        `${key} normalized / weighted contribution`,
+        `${fmt(m.normalized[key][face], 8)} / ${fmt(p.contributions[key][face], 8)}`,
+      ],
+    ]),
+    [
+      'Imported fixed Monitoring Priority · 0–100',
+      fmt(data.face_data.monitoring_priority[face], 6),
+    ],
+  ];
+}
+function renderDynamicPriorityHistory() {
+  if (!isDynamicPriorityResult() || selected < 0 || !dynamicPriority.composed) return;
+  const t = temporal.result,
+    q = t.q,
+    m = t.metrics[q.metric],
+    p = dynamicPriority.composed,
+    c = temporalMetrics[q.metric],
+    f = selected;
+  $('moistureHistory').hidden = false;
+  $('moistureHistory').querySelector('h3').innerHTML =
+    'Monitoring priority contributions <span class="version">V7.2</span>';
+  set('historyContext', `Original face ${f} · ${c.label} · ${dynamicPriorityDescription(q)}.`);
+  set(
+    'historyStatus',
+    `Four weighted component scores sum to priority ${fmt(p.priority[f], 8)}. E = reference exposure; C = inter-model disagreement; P = recurrence-parameter range; S = solar-method sensitivity. Threshold sensitivity remains separate.`,
+  );
+  $('moistureChart').removeAttribute('hidden');
+  $('moistureChart').setAttribute('role', 'img');
+  $('moistureChart').setAttribute(
+    'aria-label',
+    `Face ${f} weighted monitoring priority contributions E C P S; sum ${p.priority[f]}`,
+  );
+  for (const key of ['aria-valuemin', 'aria-valuemax', 'aria-valuenow', 'aria-valuetext'])
+    $('moistureChart').removeAttribute(key);
+  const labels = { E: 'E exposure', C: 'C climate', P: 'P parameter', S: 'S solar' };
+  $('moistureChart').innerHTML =
+    `<title>Face ${f}: four weighted contributions to dynamic priority · ${dynamicPriorityDescription(q)}</title>${priorityDimensions
+      .map((key, i) => {
+        const y = 14 + i * 28,
+          value = p.contributions[key][f];
+        return `<text x="2" y="${y + 12}">${labels[key]}</text><rect x="68" y="${y}" width="210" height="16" fill="#EFECE5"/><rect id="priorityContribution${key}" data-value="${value}" x="68" y="${y}" width="${value * 210}" height="16" fill="${priorityContributionColors[key]}"/><text id="priorityContributionValue${key}" x="338" y="${y + 12}" text-anchor="end">${fmt(value, 6)}</text>`;
+      })
+      .join('')}<text x="68" y="143">0</text><text x="278" y="143" text-anchor="end">1</text>`;
+  $('historyStats').hidden = false;
+  const body = $('historyStats').tBodies[0];
+  body.replaceChildren();
+  const row = (cells) => {
+    const tr = body.insertRow();
+    cells.forEach((text) => {
+      const td = tr.insertCell();
+      td.textContent = text;
+      td.style.paddingRight = '2px';
+      td.style.fontSize = '9.5px';
+    });
+    return tr;
+  };
+  row(['Component', 'Raw', 'Norm', 'w', 'w×score']);
+  for (let i = 0; i < 4; i++) {
+    const key = priorityDimensions[i],
+      tr = row([
+        key,
+        fmt(m.raw[key][f], 6),
+        fmt(m.normalized[key][f], 6),
+        fmt(p.weights[i], 6),
+        fmt(p.contributions[key][f], 6),
+      ]);
+    tr.dataset.priorityComponent = key;
+  }
+  const detail = (label, value) => {
+    const tr = row([label, value]);
+    tr.cells[1].colSpan = 4;
+  };
+  detail(
+    'Dynamic priority / class',
+    `${fmt(p.priority[f], 8)} / ${priorityClassLabels[p.classes[f]]}`,
+  );
+  detail('E reference exposure · ' + c.unit, fmt(m.raw.E[f], 6));
+  detail('Future exposure · separate context · ' + c.unit, fmt(m.context.futureExposure[f], 6));
+  detail(
+    'Reference / future within-model annual SD · ' + c.differenceUnit,
+    `${fmt(m.context.referenceVariability[f], 6)} / ${fmt(m.context.futureVariability[f], 6)}`,
+  );
+  detail('Representative baseline · ' + c.unit, fmt(m.context.parameterBaseline[f], 6));
+  detail(
+    'Alpha lower / upper response · ' + c.differenceUnit,
+    `${fmt(m.context.alphaLower[f], 6)} / ${fmt(m.context.alphaUpper[f], 6)}`,
+  );
+  detail(
+    'Beta lower / upper response · ' + c.differenceUnit,
+    `${fmt(m.context.betaLower[f], 6)} / ${fmt(m.context.betaUpper[f], 6)}`,
+  );
+  detail(
+    'Unnormalized alpha–beta interaction · ' + c.differenceUnit,
+    fmt(m.context.interaction[f], 6),
+  );
+  detail(
+    'Solar annual / seasonal · ' + c.unit,
+    `${fmt(m.context.solarAnnual[f], 6)} / ${fmt(m.context.solarSeasonal[f], 6)}`,
+  );
+  const heading = row(['Separate threshold classification sensitivity · excluded from P']);
+  heading.cells[0].colSpan = 5;
+  row(['Threshold', 'Value', 'Δ baseline', 'Events', '']);
+  for (const [label, value, events] of [
+    [0.3, m.context.thresholdLowValue[f], t.thresholdEvents.lower[f]],
+    [0.4, m.context.parameterBaseline[f], t.thresholdEvents.baseline[f]],
+    [0.5, m.context.thresholdHighValue[f], t.thresholdEvents.upper[f]],
+  ]) {
+    const tr = row([
+      label.toFixed(2),
+      fmt(value, 6),
+      fmt(value - m.context.parameterBaseline[f], 6),
+      String(events),
+      '',
+    ]);
+    tr.dataset.priorityThreshold = String(label);
+  }
+  detail(
+    'Imported fixed Monitoring Priority · 0–100',
+    fmt(data.face_data.monitoring_priority[f], 6),
+  );
+  set(
+    'historyExplanation',
+    `Raw E uses ${c.unit}; raw C/P/S and parameter/threshold responses use ${c.differenceUnit}. Each positive finite component uses its own original-area weighted empirical midrank among positive values; exact zero stays zero. Equal raw ties remain equal, constant positives receive 0.5, and no missing input is silently set to zero. Contributions use full precision; table values are rounded. These relative priorities do not validate moisture content, damage, deterioration probability or statistical confidence. No field measurements, physical validation or material calibration have been completed.`,
+  );
+}
 // V7.1: one fixed parameter experiment, one climate input, the existing viewer.
 const sensitivityViews = [
   ['baseline', 'Baseline · α 0.15 / β 0.20 / threshold 0.40'],
@@ -2909,6 +4198,7 @@ const temporalMetrics = {
   },
 };
 function temporalConfig() {
+  if (dynamicPriority.active) return dynamicPriorityConfig();
   if (sensitivity.active) return sensitivityConfig();
   if (ensembleMode()) return ensembleConfig();
   const mode = $('comparisonMode').value,
@@ -2940,6 +4230,7 @@ function comparisonEndpoint(q, side) {
   return q.comparisonMode === 'scenario' ? scenarioLabel(key) + ' · ' + year : String(year);
 }
 function comparisonDescription(q) {
+  if (q.analysis === 'dynamicPriority') return dynamicPriorityDescription(q);
   if (q.analysis === 'sensitivity') return sensitivityDescription(q);
   if (q.comparisonMode === 'ensemble') return ensembleDescription(q);
   const model = q.key.split('|')[0],
@@ -2970,7 +4261,12 @@ function syncComparisonControls() {
 }
 function temporalSignature() {
   const q = temporalConfig();
-  if (q.comparisonMode === 'ensemble' || q.analysis === 'sensitivity') delete q.metric;
+  if (
+    q.comparisonMode === 'ensemble' ||
+    q.analysis === 'sensitivity' ||
+    q.analysis === 'dynamicPriority'
+  )
+    delete q.metric;
   return JSON.stringify(q);
 }
 function updateTemporalParameters() {
@@ -2987,6 +4283,7 @@ function updateTemporalParameters() {
   );
 }
 function leaveTemporal(clear = false) {
+  leaveDynamicPriority();
   leaveSensitivity();
   cancelEnsembleRequest();
   if (!clear && !temporal.active && !temporal.want && !temporal.historyWant) return;
@@ -3013,6 +4310,7 @@ function invalidateTemporal() {
   if (active && data) run();
 }
 function startTemporal() {
+  if (dynamicPriority.active) leaveTemporal(true);
   if (sensitivity.active) leaveTemporal(true);
   if (ensembleMode()) return startEnsemble();
   if (!data) return;
@@ -3058,12 +4356,17 @@ function pumpTemporal() {
   activeTask = req.type;
   if (req.type === 'ensemble') $('cancelEnsemble').disabled = false;
   if (req.type === 'sensitivity') $('sensitivityCancel').disabled = false;
+  if (req.type === 'monitoring') $('priorityCancel').disabled = false;
   worker.postMessage({ ...req.q, type: req.type, id: req.id, face: req.face });
   return true;
 }
 function onTemporalWorker(m) {
   const req = temporal.request;
   if (!req || m.id !== req.id) return;
+  if (req.type === 'monitoring') {
+    onDynamicPriorityWorker(m, req);
+    return;
+  }
   if (req.type === 'sensitivity') {
     onSensitivityWorker(m, req);
     return;
@@ -3109,6 +4412,7 @@ function roundedShares(s) {
   return out.map((x) => (x / 100).toFixed(2) + '%');
 }
 function fillTemporalStats() {
+  if (isDynamicPriorityResult()) return fillDynamicPriorityStats();
   if (isSensitivityResult()) return fillSensitivityStats();
   if (isEnsembleResult()) return fillEnsembleStats();
   const t = temporal.result,
@@ -3146,6 +4450,7 @@ function fillTemporalStats() {
   );
 }
 function paintTemporal() {
+  if (isDynamicPriorityResult()) return paintDynamicPriority();
   if (isSensitivityResult()) return paintSensitivity();
   if (isEnsembleResult()) return paintEnsemble();
   const t = temporal.result;
@@ -3192,6 +4497,7 @@ function paintTemporal() {
   syncTimeline();
 }
 function requestTemporalHistory() {
+  if (isDynamicPriorityResult()) return renderDynamicPriorityHistory();
   if (isSensitivityResult()) return renderSensitivityHistory();
   if (isEnsembleResult()) return renderEnsembleHistory();
   const t = temporal.result;
@@ -3350,5 +4656,6 @@ $('runComparison').onclick = startTemporal;
 $('exitComparison').onclick = () => run();
 updateTemporalParameters();
 initializeSensitivityControls();
+initializeDynamicPriorityControls();
 })();
 </script></body></html>
