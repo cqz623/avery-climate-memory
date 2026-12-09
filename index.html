@@ -34,6 +34,17 @@
 <div id="comparisonResults" hidden><div class="ctl"><label for="comparisonView">Spatial view</label><select id="comparisonView"><option value="reference">Reference</option><option value="comparison">Comparison</option><option value="difference" selected>Difference</option></select></div><button id="exitComparison">Return to selected display metric</button><p id="comparisonContext" class="note"></p><table id="comparisonStats"><tbody></tbody></table><p id="ensemblePerformance" class="note" hidden></p></div>
 <p id="comparisonCaveat" class="note">Two individual simulated years do not establish a long-term climate trend. The moisture index is a simplified modeled indicator, not measured material moisture content or a validated deterioration probability. Imported six-experiment monitoring priority scores remain fixed.</p>
 </details>
+<details id="sensitivityPanel"><summary style="color:var(--accent)">Parameter sensitivity <span class="version">V7.1</span></summary>
+<p class="note">Explore recurrence-parameter responses under one fixed climate model, scenario, year and solar transfer method. Use the Climate &amp; time controls above; defaults are ACCESS-CM2, SSP5-8.5, 2046 and Seasonal V2.1.</p>
+<p id="sensitivitySettings" class="note"></p>
+<p class="note">Nine α–β combinations use threshold 0.40. The separate threshold experiment keeps α 0.15 / β 0.20. Baseline: 0.15 / 0.20 / 0.40. Every run uses the same experiment-specific 2021–2031 climate normalization and original preceding-year warm-up.</p>
+<div class="ctl"><label for="sensitivityMetric">Sensitivity metric</label><select id="sensitivityMetric"><option value="mean">Annual mean moisture index</option><option value="persistence">Annual wetness persistence</option><option value="longest">Longest continuous wet period</option><option value="peak">Annual peak moisture index</option></select></div>
+<div class="ctl"><label for="sensitivityView">Sensitivity spatial map</label><select id="sensitivityView"></select></div>
+<button id="sensitivityRun" class="primary" disabled>Run parameter experiment</button><button id="sensitivityCancel" disabled>Cancel calculation</button><p id="sensitivityStatus" class="note" role="status">Load spatial data first.</p>
+<div id="sensitivityResults" hidden><button id="sensitivityReturn">Return to selected display metric</button><p id="sensitivityContext" class="note"></p><table id="sensitivityStats"><tbody></tbody></table><p id="sensitivityPerformance" class="note"></p></div>
+<p class="note">Responses = varied − baseline; persistence changes use percentage points. Interaction = [Y(0.20,0.25) − Y(0.20,0.15)] − [Y(0.10,0.25) − Y(0.10,0.15)], an unnormalized four-corner contrast in metric units. Thresholds classify the same modeled moisture state; annual mean and peak moisture are threshold-independent. Original simulations preserve full-precision classification rather than reclassifying rounded Float32 chart histories.</p>
+<p class="note">Exploratory parameter sensitivity prepares for physical monitoring and future calibration. It is not statistical uncertainty, measured material moisture content or deterioration probability. No field measurements or model calibration have been completed. Imported Monitoring Priority, Mode 10 and the climate ensemble remain separate analyses.</p>
+</details>
 <h2>04 / Results</h2><div class="stats"><div class="stat mainstat"><div class="k" id="statLabel">Area-weighted mean</div><div class="v" id="mean">—</div></div><div class="stat"><div class="k">Minimum</div><div class="v" id="min">—</div></div><div class="stat"><div class="k">Maximum</div><div class="v" id="max">—</div></div><div class="stat"><div class="k">Analysis faces</div><div class="v" id="faces">—</div></div><div class="stat"><div class="k" id="areaLabel">High priority area</div><div class="v" id="areaStat">—</div></div></div><p class="note" id="resultContext" style="margin-top:8px">No spatial results loaded.</p>
 <h2>05 / Selected surface</h2><div id="faceInfo" class="small">Click a face on the analysis mesh to see its values.</div><div id="siteList"></div><section id="moistureHistory" hidden aria-label="Selected face annual moisture history"><h3>Annual moisture history <span class="version">V5.2</span></h3><p id="historyContext" class="note"></p><p id="historyStatus" class="note" role="status"></p><svg id="moistureChart" viewBox="0 0 340 155" role="slider" tabindex="0" aria-label="Selected face simulated daily moisture; click or use arrow keys to change date" aria-valuemin="1" aria-valuemax="365" hidden></svg><table id="historyStats"><tbody></tbody></table><p id="historyExplanation" class="note">Dynamic simulation for the selected settings. Dashed line = wetness threshold; vertical line = selected date. Click the chart or use arrow keys to select a day. Annual statistics retain the original recurrence and event-count convention.</p></section>
 <h2>06 / Daily climate input</h2><p class="small" id="climateDate"></p><table><tbody id="climateTable"></tbody></table><p class="note" style="margin-top:7px">Daily precipitation · selected climate year (mm/day)</p><svg id="chart" viewBox="0 0 340 90" role="img" aria-label="Daily precipitation for selected climate year"></svg>
@@ -1486,6 +1497,173 @@ onmessage = (event) => {
       if (generation === ensembleGeneration || ensembleActiveId === q.id) ensembleActiveId = null;
     });
 };
+// V7.1: fixed, single-climate parameter experiment using the original simulate().
+const sensitivityAlphas = [0.1, 0.15, 0.2];
+const sensitivityBetas = [0.15, 0.2, 0.25];
+const sensitivityThresholds = [0.3, 0.4, 0.5];
+const sensitivityMetrics = ['mean', 'persistence', 'longest', 'peak'];
+const sensitivityMapFields = [
+  'baseline',
+  'alphaLower',
+  'alphaUpper',
+  'betaLower',
+  'betaUpper',
+  'minimum',
+  'maximum',
+  'range',
+  'interaction',
+  'thresholdLower',
+  'thresholdUpper',
+];
+let sensitivityGeneration = 0,
+  sensitivityActiveId = null;
+function sensitivityExperiments() {
+  return [
+    ...sensitivityAlphas.flatMap((a) => sensitivityBetas.map((b) => ({ a, b, th: 0.4 }))),
+    { a: 0.15, b: 0.2, th: 0.3 },
+    { a: 0.15, b: 0.2, th: 0.5 },
+  ];
+}
+function validateSensitivity(q) {
+  if (!Object.prototype.hasOwnProperty.call(climates, q.key))
+    throw Error('Unsupported climate experiment');
+  if (!Number.isInteger(q.year) || q.year < 2026 || q.year > 2046)
+    throw Error('Choose an existing simulation year from 2026–2046');
+  if (![0, 1].includes(q.method)) throw Error('Unsupported solar transfer method');
+  if (q.metric !== undefined && !sensitivityMetrics.includes(q.metric))
+    throw Error('Unsupported sensitivity metric');
+  if (
+    ['a', 'b', 'th', 'alphas', 'betas', 'thresholds', 'experiments'].some((k) =>
+      Object.prototype.hasOwnProperty.call(q, k),
+    )
+  )
+    throw Error('Sensitivity experiment levels and baseline are fixed');
+  const raw = climates[q.key];
+  if (raw.length !== idx(2052) * 5 || !raw.every(Number.isFinite))
+    throw Error('Incomplete climate record');
+  if (!comparisonAreas || comparisonAreas.length !== N)
+    throw Error('Original face areas are required');
+}
+function aggregateSensitivity(annual) {
+  const metrics = {};
+  let totalArea = 0;
+  for (const area of comparisonAreas) totalArea += area;
+  for (const metric of sensitivityMetrics) {
+    const matrix = annual[metric];
+    if (!(matrix instanceof Float64Array) || matrix.length !== 11 * N)
+      throw Error('Invalid sensitivity annual matrix: ' + metric);
+    const r = { baseline: matrix.subarray(4 * N, 5 * N) };
+    for (const field of sensitivityMapFields)
+      if (field !== 'baseline') r[field] = new Float64Array(N);
+    for (let face = 0; face < N; face++) {
+      const f = (slot) => matrix[slot * N + face],
+        baseline = f(4);
+      r.alphaLower[face] = f(1) - baseline;
+      r.alphaUpper[face] = f(7) - baseline;
+      r.betaLower[face] = f(3) - baseline;
+      r.betaUpper[face] = f(5) - baseline;
+      let minimum = Infinity,
+        maximum = -Infinity;
+      for (let slot = 0; slot < 9; slot++) {
+        minimum = Math.min(minimum, f(slot));
+        maximum = Math.max(maximum, f(slot));
+      }
+      r.minimum[face] = minimum;
+      r.maximum[face] = maximum;
+      r.range[face] = maximum - minimum;
+      // Unnormalized corner difference-in-differences, in the metric's units.
+      r.interaction[face] = f(8) - f(6) - (f(2) - f(0));
+      r.thresholdLower[face] = f(9) - baseline;
+      r.thresholdUpper[face] = f(10) - baseline;
+    }
+    r.stats = {};
+    for (const field of sensitivityMapFields) {
+      let sum = 0;
+      for (let face = 0; face < N; face++) sum += r[field][face] * comparisonAreas[face];
+      r.stats[field + 'Mean'] = sum / totalArea;
+    }
+    metrics[metric] = r;
+  }
+  return metrics;
+}
+async function calculateSensitivity(q, generation) {
+  validateSensitivity(q);
+  const started = Date.now(),
+    experiments = sensitivityExperiments();
+  const annual = Object.fromEntries(
+    sensitivityMetrics.map((metric) => [metric, new Float64Array(11 * N)]),
+  );
+  const events = new Uint16Array(11 * N);
+  for (let slot = 0; slot < experiments.length; slot++) {
+    if (generation !== sensitivityGeneration) return null;
+    const p = experiments[slot];
+    // Float32 daily caches cannot guarantee exact classifications at a threshold.
+    // Two additional original runs preserve Float64 decisions and event convention.
+    // The central factorial run also supplies the baseline threshold: no duplicate.
+    const result = simulate(q.key, q.year, q.method, p.a, p.b, p.th, false);
+    for (const metric of sensitivityMetrics) annual[metric].set(result[metric], slot * N);
+    events.set(result.events, slot * N);
+    postMessage({
+      id: q.id,
+      completed: slot + 1,
+      total: 11,
+      progress: `Parameter experiment ${slot + 1} / 11 · wetting ${p.a.toFixed(2)} · drying ${p.b.toFixed(2)} · threshold ${p.th.toFixed(2)}`,
+    });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  }
+  if (generation !== sensitivityGeneration) return null;
+  const result = {
+    faceCount: N,
+    alphas: sensitivityAlphas.slice(),
+    betas: sensitivityBetas.slice(),
+    thresholds: sensitivityThresholds.slice(),
+    experiments,
+    baselineSlot: 4,
+    annual,
+    events,
+    metrics: aggregateSensitivity(annual),
+  };
+  const buffers = ensembleBuffers(result);
+  result.performance = {
+    elapsedMs: Date.now() - started,
+    simulationCalls: 11,
+    annualBytes: Object.values(annual).reduce((sum, v) => sum + v.byteLength, 0),
+    resultBytes: buffers.reduce((sum, v) => sum + v.byteLength, 0),
+    cacheEntries: cache.size,
+    historyEntries: [...cache.values()].filter((v) => v.history).length,
+    requestedDailyHistories: 0,
+  };
+  return result;
+}
+const climateWorkerMessage = onmessage;
+onmessage = (event) => {
+  const q = event.data;
+  if (q.type === 'sensitivityCancel') {
+    if (sensitivityActiveId === q.id) sensitivityGeneration++;
+    return;
+  }
+  if (q.type !== 'sensitivity') {
+    if (sensitivityActiveId !== null) sensitivityGeneration++;
+    climateWorkerMessage(event);
+    return;
+  }
+  if (ensembleActiveId !== null) ensembleGeneration++;
+  const generation = ++sensitivityGeneration;
+  sensitivityActiveId = q.id;
+  calculateSensitivity(q, generation)
+    .then((result) => {
+      if (!result || generation !== sensitivityGeneration)
+        postMessage({ id: q.id, type: 'sensitivity', cancelled: true });
+      else postMessage({ id: q.id, type: 'sensitivity', ...result }, ensembleBuffers(result));
+    })
+    .catch((error) =>
+      postMessage({ id: q.id, type: 'sensitivity', error: String(error.message || error) }),
+    )
+    .finally(() => {
+      if (generation === sensitivityGeneration || sensitivityActiveId === q.id)
+        sensitivityActiveId = null;
+    });
+};
 </script>
 <script>(()=>{'use strict';
 const $=id=>document.getElementById(id), set=(id,t)=>$(id).textContent=t, fmt=(v,d=3)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -1499,6 +1677,7 @@ const configs={priority:['Monitoring priority',0,100,'score',priority],wdr:['Bas
 const staticModes=['priority','wdr','sr','k','orientation','7'],multiModes=['abs','signed','spread','robust'];
 let data=null,mesh=null,edgeMesh=null,siteGroup=null,selected=-1,selectedMark=null,values=null,shownMode=null,shownConfig=null,worker=null,job=0,busy=false,dirty=false,lastRun=null,offset=G.origin.slice(),scene,renderer,camera,controls,reference,context,ground;
 const temporal={active:false,result:null,want:null,request:null,historyWant:null,history:null,version:0,id:0,cursor:275};
+const sensitivity = { active: false };
 const dailyModes=['0','7','8'];
 let playing=false,playbackLast=0,playbackCarry=0,revision=0,lastRevision=0,queuedRun=null,activeTask=null;
 let historyWant=null,historyRequest=null,historyData=null,historyJob=0,faceColors=null;
@@ -1605,7 +1784,7 @@ function fit(type='iso'){
 fit();$('reset').onclick=()=>fit();$('top').onclick=()=>fit('top');$('elevation').onclick=()=>fit('elevation');$('context').onchange=updateLayers;$('referenceLayer').onchange=updateLayers;$('analysisLayer').onchange=updateLayers;$('sites').onchange=()=>{if(siteGroup)siteGroup.visible=$('sites').checked};$('edges').onchange=updateLayers;
 function validate(d){let m=d.metadata,g=d.geometry,f=d.face_data;if(!m||!g||!f)throw Error('Missing metadata, geometry or face_data');let n=m.face_count;if(n!==29468||m.mesh_id!==expected)throw Error('Mesh ID or face count does not match the six Grasshopper experiments');if(m.coordinate_system!=='Rhino Z-up')throw Error('Expected Rhino Z-up coordinates');let finite=a=>Array.isArray(a)&&a.every(Number.isFinite);for(let k of ['vertices','triangles','triangle_face_ids','face_centers','face_areas'])if(!finite(g[k]))throw Error('Invalid geometry: '+k);if(g.vertices.length!==3*m.vertex_count||g.triangles.length!==3*m.triangle_count||g.triangle_face_ids.length!==m.triangle_count||g.face_centers.length!==3*n||g.face_areas.length!==n||g.face_areas.some(v=>v<=0))throw Error('Geometry array size mismatch');let seen=new Uint8Array(n);for(let j=0;j<g.triangle_face_ids.length;j++){let id=g.triangle_face_ids[j];if(!Number.isInteger(id)||id<0||id>=n||++seen[id]>2)throw Error('Invalid triangle-to-face mapping');if(j&&id<g.triangle_face_ids[j-1])throw Error('Face IDs not in original order')}if(seen.some(x=>x===0))throw Error('Missing face IDs');if(g.triangles.some(x=>!Number.isInteger(x)||x<0||x>=m.vertex_count))throw Error('Invalid vertex index');let area=g.face_areas.reduce((s,v)=>s+v,0);if(Math.abs(area-46502.7031)>.02)throw Error('Unexpected analysis area');for(let k of ['wdr_base','sr_base','k_annual','k_spring','k_summer','k_autumn','k_winter','orientation_ids','monitoring_priority'])if(!finite(f[k])||f[k].length!==n||f[k].some(x=>x<0))throw Error('Invalid face data: '+k);if(f.monitoring_priority.some(x=>x>100.000001)||f.orientation_ids.some(x=>!Number.isInteger(x)||x>9))throw Error('Invalid priority or orientation');let wm=Math.max(...f.wdr_base),sm=Math.max(...f.sr_base),km=Math.max(...f.k_annual);if(Math.min(wm,sm,km)<=0||f.k_annual.some((v,i)=>Math.abs(v/km-f.sr_base[i]/sm)>1e-6+1e-5*Math.abs(f.sr_base[i]/sm)))throw Error('Annual K and solar reference mismatch');if(!Array.isArray(d.monitoring_sites)||d.monitoring_sites.some(s=>!Number.isInteger(s.face_id)||s.face_id<0||s.face_id>=n||!finite(s.position)||s.position.length!==3))throw Error('Invalid monitoring sites');return d}
 function dispose(obj){if(!obj)return;scene.remove(obj);obj.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()})}
-function load(d){validate(d);leaveTemporal(true);pausePlayback();revision++;queuedRun=null;activeTask=null;historyWant=null;historyRequest=null;historyData=null;$('moistureHistory').hidden=true;if(worker)worker.terminate();busy=false;job++;dispose(mesh);dispose(edgeMesh);dispose(siteGroup);dispose(selectedMark);selectedMark=null;selected=-1;set('faceInfo','Click a face on the analysis mesh to see its values.');values=null;shownMode=null;data=d;faceColors=new Float32Array(d.metadata.face_count*3);const g=d.geometry;let isFeet=/feet|foot|ft/i.test(d.metadata.model_units);offset=isFeet?G.origin.slice():[0,0,0];const p=new Float32Array(g.triangles.length*3);for(let i=0;i<g.triangles.length;i++){let j=g.triangles[i]*3;const xyz=displayPoint(g.vertices[j],g.vertices[j+1],g.vertices[j+2]);p.set(xyz,i*3)};let geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(p,3));geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(p.length),3));geo.computeVertexNormals();mesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));scene.add(mesh);edgeMesh=new THREE.LineSegments(new THREE.WireframeGeometry(geo),new THREE.LineBasicMaterial({color:0x5c5954,transparent:true,opacity:.18}));edgeMesh.visible=$('edges').checked;scene.add(edgeMesh);const plausible=isFeet&&checkReferenceBounds(new THREE.Box3().setFromObject(mesh));$('referenceLayer').disabled=!isFeet;$('referenceLayer').checked=plausible;$('analysisLayer').disabled=false;$('analysisLayer').checked=true;$('context').checked=false;$('context').disabled=!isFeet;set('alignmentNote',!isFeet?'Reference and context use feet; hidden because the analysis units differ.':plausible?'Registered to reference: +0.832° about Z; translation (−6.971, +0.010, +0.083) ft. Main wall planes fitted; verify local details visually.':'Reference alignment is uncertain; hidden initially. Enable the reference layer to compare.');updateLayers();siteGroup=new THREE.Group();let box=new THREE.Box3().setFromObject(mesh),radius=box.getSize(new THREE.Vector3()).length()*.004;for(const s of d.monitoring_sites){let point=new THREE.Mesh(new THREE.SphereGeometry(radius,12,8),new THREE.MeshBasicMaterial({color:0x8e2c48}));point.position.set(...displayPoint(...s.position));point.userData.face=s.face_id;siteGroup.add(point)}siteGroup.visible=$('sites').checked;scene.add(siteGroup);$('sites').disabled=false;$('edges').disabled=false;$('metric').disabled=false;$('run').disabled=false;set('status','Analysis mesh loaded · 29,468 original faces · 6 climate datasets available.');set('error','');set('faces',d.metadata.face_count.toLocaleString());$('siteList').replaceChildren();if(d.monitoring_sites.length){let label=document.createElement('label');label.textContent='Candidate monitoring site';let select=document.createElement('select');select.setAttribute('aria-label','Candidate monitoring site');let empty=new Option('Select a monitoring site','');select.append(empty);for(let s of d.monitoring_sites)select.append(new Option(String(s.label)+' · face '+s.face_id,s.face_id));select.onchange=()=>{if(select.value!=='')inspect(+select.value,true)};$('siteList').append(label,select)};let blob=new Blob([$('workerCode').textContent],{type:'text/javascript'}),url=URL.createObjectURL(blob);worker=new Worker(url);URL.revokeObjectURL(url);worker.onmessage=onWorker;worker.onerror=e=>{busy=false;activeTask=null;queuedRun=null;historyWant=null;pausePlayback();$('run').disabled=false;set('error','Simulation worker: '+e.message);set('historyStatus','History unavailable: worker failed.');syncTimeline()};worker.postMessage({type:'init',face:d.face_data,climates,areas:g.face_areas});$('runComparison').disabled=false;$('metric').value='priority';fit();run();}
+function load(d){validate(d);leaveTemporal(true);pausePlayback();revision++;queuedRun=null;activeTask=null;historyWant=null;historyRequest=null;historyData=null;$('moistureHistory').hidden=true;if(worker)worker.terminate();busy=false;job++;dispose(mesh);dispose(edgeMesh);dispose(siteGroup);dispose(selectedMark);selectedMark=null;selected=-1;set('faceInfo','Click a face on the analysis mesh to see its values.');values=null;shownMode=null;data=d;faceColors=new Float32Array(d.metadata.face_count*3);const g=d.geometry;let isFeet=/feet|foot|ft/i.test(d.metadata.model_units);offset=isFeet?G.origin.slice():[0,0,0];const p=new Float32Array(g.triangles.length*3);for(let i=0;i<g.triangles.length;i++){let j=g.triangles[i]*3;const xyz=displayPoint(g.vertices[j],g.vertices[j+1],g.vertices[j+2]);p.set(xyz,i*3)};let geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(p,3));geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(p.length),3));geo.computeVertexNormals();mesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));scene.add(mesh);edgeMesh=new THREE.LineSegments(new THREE.WireframeGeometry(geo),new THREE.LineBasicMaterial({color:0x5c5954,transparent:true,opacity:.18}));edgeMesh.visible=$('edges').checked;scene.add(edgeMesh);const plausible=isFeet&&checkReferenceBounds(new THREE.Box3().setFromObject(mesh));$('referenceLayer').disabled=!isFeet;$('referenceLayer').checked=plausible;$('analysisLayer').disabled=false;$('analysisLayer').checked=true;$('context').checked=false;$('context').disabled=!isFeet;set('alignmentNote',!isFeet?'Reference and context use feet; hidden because the analysis units differ.':plausible?'Registered to reference: +0.832° about Z; translation (−6.971, +0.010, +0.083) ft. Main wall planes fitted; verify local details visually.':'Reference alignment is uncertain; hidden initially. Enable the reference layer to compare.');updateLayers();siteGroup=new THREE.Group();let box=new THREE.Box3().setFromObject(mesh),radius=box.getSize(new THREE.Vector3()).length()*.004;for(const s of d.monitoring_sites){let point=new THREE.Mesh(new THREE.SphereGeometry(radius,12,8),new THREE.MeshBasicMaterial({color:0x8e2c48}));point.position.set(...displayPoint(...s.position));point.userData.face=s.face_id;siteGroup.add(point)}siteGroup.visible=$('sites').checked;scene.add(siteGroup);$('sites').disabled=false;$('edges').disabled=false;$('metric').disabled=false;$('run').disabled=false;set('status','Analysis mesh loaded · 29,468 original faces · 6 climate datasets available.');set('error','');set('faces',d.metadata.face_count.toLocaleString());$('siteList').replaceChildren();if(d.monitoring_sites.length){let label=document.createElement('label');label.textContent='Candidate monitoring site';let select=document.createElement('select');select.setAttribute('aria-label','Candidate monitoring site');let empty=new Option('Select a monitoring site','');select.append(empty);for(let s of d.monitoring_sites)select.append(new Option(String(s.label)+' · face '+s.face_id,s.face_id));select.onchange=()=>{if(select.value!=='')inspect(+select.value,true)};$('siteList').append(label,select)};let blob=new Blob([$('workerCode').textContent],{type:'text/javascript'}),url=URL.createObjectURL(blob);worker=new Worker(url);URL.revokeObjectURL(url);worker.onmessage=onWorker;worker.addEventListener('error',sensitivityWorkerFailed);worker.onerror=e=>{busy=false;activeTask=null;queuedRun=null;historyWant=null;pausePlayback();$('run').disabled=false;set('error','Simulation worker: '+e.message);set('historyStatus','History unavailable: worker failed.');syncTimeline()};worker.postMessage({type:'init',face:d.face_data,climates,areas:g.face_areas});$('runComparison').disabled=false;$('sensitivityRun').disabled=false;$('metric').value='priority';fit();run();}
 function current(){return {key:$('model').value+'|'+$('scenario').value,year:+$('year').value,day:+$('day').value,method:+$('solar').value,a:+$('alpha').value,b:+$('beta').value,th:+$('threshold').value,mode:$('metric').value}}
 let rainKey='';
 function syncCalendar(){const y=+$('year').value,days=idx(y+1)-idx(y);$('day').max=days;$('day').value=Math.min(+$('day').value,days);$('timelineDay').max=days;set('yearVal',y);for(const k of ['alpha','beta','threshold'])set(k+'Val',(+$(k).value).toFixed(2));}
@@ -1680,7 +1859,7 @@ function pump() {
 }
 function onWorker(e) {
   const m = e.data;
-  if(activeTask==='compare'||activeTask==='compareHistory'||activeTask==='ensemble'){onTemporalWorker(m);return;}
+  if(activeTask==='compare'||activeTask==='compareHistory'||activeTask==='ensemble'||activeTask==='sensitivity'){onTemporalWorker(m);return;}
   if (activeTask === 'history') {
     if (m.id !== historyJob) return;
     busy = false;
@@ -1809,7 +1988,9 @@ function syncTimeline() {
   $('speed').disabled = !enabled;
   set(
     'timelineNote',
-    temporal.active
+    sensitivity.active
+      ? 'Annual parameter sensitivity · playback disabled. Return to the selected display metric for daily playback.'
+      : temporal.active
       ? 'Annual climate comparison · playback disabled. Return to the selected display metric for daily playback.'
       : !data
       ? 'Load spatial data to enable daily playback.'
@@ -1874,6 +2055,7 @@ $('speed').onchange = () => {
 };
 $('timelineDay').oninput = () => chooseDay(+$('timelineDay').value);
 $('moistureChart').onclick = (e) => {
+  if (isSensitivityResult()) return;
   if (isEnsembleResult()) return;
   if(temporal.active){temporalChartClick(e);return;}
   if (!historyData || historyData.sig !== historySignature()) return;
@@ -1882,6 +2064,7 @@ $('moistureChart').onclick = (e) => {
   chooseDay(1 + Math.round(Math.max(0, Math.min(1, (x - 28) / 304)) * (historyData.days - 1)));
 };
 $('moistureChart').onkeydown = (e) => {
+  if (isSensitivityResult()) return;
   if (isEnsembleResult()) return;
   if(temporal.active){temporalChartKey(e);return;}
   let day = +$('day').value;
@@ -1938,10 +2121,345 @@ for (const k of ['model', 'scenario', 'year', 'day', 'solar', 'alpha', 'beta', '
 updateClock();
 syncTimeline();
 
-function inspect(i,focus){if(!data)return;selected=i;let f=data.face_data,g=data.geometry,site=data.monitoring_sites.find(s=>s.face_id===i);let rows=[['Original face ID',i],['Orientation',groups[f.orientation_ids[i]]],['Face area',fmt(g.face_areas[i],2)+' model units²'],['WDR proxy',fmt(f.wdr_base[i],2)],['Annual solar',fmt(f.sr_base[i],2)+' kWh/m²'],['Monitoring priority',fmt(f.monitoring_priority[i],2)]];if(values&&shownMode)rows.unshift([configs[shownMode][0],shownMode==='orientation'?groups[values[i]]:fmt(values[i])+' '+configs[shownMode][3]]);if(temporal.active&&temporal.result&&!isEnsembleResult()){const t=temporal.result,q=t.q,u=temporalMetrics[q.metric].unit;rows.unshift(['Comparison settings',comparisonDescription(q)],[comparisonEndpoint(q,'reference')+' reference',fmt(t.reference[i],6)+' '+u],[comparisonEndpoint(q,'comparison')+' comparison',fmt(t.comparison[i],6)+' '+u],[comparisonKind(q)+' difference',fmt(t.difference[i],6)+' '+temporalMetrics[q.metric].differenceUnit]);} if(isEnsembleResult())rows.unshift(...ensembleFaceRows(i)); $('faceInfo').replaceChildren();if(site){let p=document.createElement('p');p.textContent='Monitoring site: '+site.label;$('faceInfo').append(p)}let table=document.createElement('table');for(let [a,b] of rows){let r=table.insertRow();r.insertCell().textContent=a;r.insertCell().textContent=b}$('faceInfo').append(table);let center=new THREE.Vector3(...displayPoint(...g.face_centers.slice(i*3,i*3+3)));let r=new THREE.Box3().setFromObject(mesh).getSize(new THREE.Vector3()).length()*.005;if(!selectedMark){selectedMark=new THREE.Mesh(new THREE.SphereGeometry(r,12,8),new THREE.MeshBasicMaterial({color:0x253e53,wireframe:true,depthTest:false}));scene.add(selectedMark)}selectedMark.position.copy(center);selectedMark.visible=mesh.visible;requestHistory();if(focus){let delta=center.clone().sub(controls.target);controls.target.copy(center);camera.position.add(delta);controls.update()}}
+function inspect(i,focus){if(!data)return;selected=i;let f=data.face_data,g=data.geometry,site=data.monitoring_sites.find(s=>s.face_id===i);let rows=[['Original face ID',i],['Orientation',groups[f.orientation_ids[i]]],['Face area',fmt(g.face_areas[i],2)+' model units²'],['WDR proxy',fmt(f.wdr_base[i],2)],['Annual solar',fmt(f.sr_base[i],2)+' kWh/m²'],['Monitoring priority',fmt(f.monitoring_priority[i],2)]];if(values&&shownMode)rows.unshift([configs[shownMode][0],shownMode==='orientation'?groups[values[i]]:fmt(values[i])+' '+configs[shownMode][3]]);if(temporal.active&&temporal.result&&!isEnsembleResult()&&!isSensitivityResult()){const t=temporal.result,q=t.q,u=temporalMetrics[q.metric].unit;rows.unshift(['Comparison settings',comparisonDescription(q)],[comparisonEndpoint(q,'reference')+' reference',fmt(t.reference[i],6)+' '+u],[comparisonEndpoint(q,'comparison')+' comparison',fmt(t.comparison[i],6)+' '+u],[comparisonKind(q)+' difference',fmt(t.difference[i],6)+' '+temporalMetrics[q.metric].differenceUnit]);} if(isSensitivityResult())rows.unshift(...sensitivityFaceRows(i)); if(isEnsembleResult())rows.unshift(...ensembleFaceRows(i)); $('faceInfo').replaceChildren();if(site){let p=document.createElement('p');p.textContent='Monitoring site: '+site.label;$('faceInfo').append(p)}let table=document.createElement('table');for(let [a,b] of rows){let r=table.insertRow();r.insertCell().textContent=a;r.insertCell().textContent=b}$('faceInfo').append(table);let center=new THREE.Vector3(...displayPoint(...g.face_centers.slice(i*3,i*3+3)));let r=new THREE.Box3().setFromObject(mesh).getSize(new THREE.Vector3()).length()*.005;if(!selectedMark){selectedMark=new THREE.Mesh(new THREE.SphereGeometry(r,12,8),new THREE.MeshBasicMaterial({color:0x253e53,wireframe:true,depthTest:false}));scene.add(selectedMark)}selectedMark.position.copy(center);selectedMark.visible=mesh.visible;requestHistory();if(focus){let delta=center.clone().sub(controls.target);controls.target.copy(center);camera.position.add(delta);controls.update()}}
 let down=null;renderer.domElement.addEventListener('pointerdown',e=>{if(e.button===0)down=[e.clientX,e.clientY]});renderer.domElement.addEventListener('pointerup',e=>{if(!down||!data)return;let d=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(d>4||e.button!==0)return;let rect=renderer.domElement.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);let hits=ray.intersectObjects([...(mesh.visible?[mesh]:[]),...(siteGroup.visible?siteGroup.children:[])],false);if(hits.length){let h=hits[0];inspect(h.object===mesh?data.geometry.triangle_face_ids[h.faceIndex]:h.object.userData.face,false)}});
 $('file').onchange=async()=>{let f=$('file').files[0];if(!f)return;try{load(JSON.parse(await f.text()))}catch(e){set('error','Spatial data: '+e.message)}finally{$('file').value=''}};document.querySelector('.filelabel').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}});
 if(location.protocol==='http:'||location.protocol==='https:'){(async()=>{for(let path of ['avery_spatial_data.json','Website_Data/avery_spatial_data.json']){try{let r=await fetch(path);if(!r.ok)continue;let d=await r.json();if(!data)load(d);break}catch(e){if(data)break}}})()}
+// V7.1: one fixed parameter experiment, one climate input, the existing viewer.
+const sensitivityViews = [
+  ['baseline', 'Baseline · α 0.15 / β 0.20 / threshold 0.40'],
+  ['alphaLower', 'Lower α response · 0.10 − baseline 0.15'],
+  ['alphaUpper', 'Upper α response · 0.20 − baseline 0.15'],
+  ['betaLower', 'Lower β response · 0.15 − baseline 0.20'],
+  ['betaUpper', 'Upper β response · 0.25 − baseline 0.20'],
+  ['minimum', 'Factorial minimum'],
+  ['maximum', 'Factorial maximum'],
+  ['range', 'Parameter response range · maximum − minimum'],
+  ['interaction', 'α–β interaction · unnormalized corner contrast'],
+  ['thresholdLower', 'Lower threshold response · 0.30 − baseline 0.40'],
+  ['thresholdUpper', 'Upper threshold response · 0.50 − baseline 0.40'],
+];
+function isSensitivityResult() {
+  return !!(sensitivity.active && temporal.active && temporal.result?.q.analysis === 'sensitivity');
+}
+function sensitivityConfig() {
+  return {
+    analysis: 'sensitivity',
+    key: $('model').value + '|' + $('scenario').value,
+    year: +$('year').value,
+    method: +$('solar').value,
+    metric: $('sensitivityMetric').value,
+  };
+}
+function sensitivityDescription(q) {
+  return `${q.key.split('|')[0]} · ${scenarioLabel(q.key)} · ${q.year} · ${q.method ? 'Seasonal V2.1' : 'Annual V1'} · α {0.10, 0.15, 0.20} × β {0.15, 0.20, 0.25} at threshold 0.40; thresholds {0.30, 0.40, 0.50} at α 0.15 / β 0.20`;
+}
+function initializeSensitivityControls() {
+  for (const [value, label] of sensitivityViews)
+    $('sensitivityView').append(new Option(label, value));
+  $('sensitivityView').value = 'range';
+  $('sensitivityRun').onclick = startSensitivity;
+  $('sensitivityCancel').onclick = () => {
+    leaveTemporal(true);
+    if (data) run();
+    set(
+      'sensitivityStatus',
+      'Parameter experiment cancelled. Run again to calculate a new complete experiment.',
+    );
+  };
+  $('sensitivityReturn').onclick = () => run();
+  $('sensitivityView').onchange = () => {
+    if (isSensitivityResult()) paintSensitivity();
+  };
+  $('sensitivityMetric').onchange = () => {
+    if (temporal.want?.type === 'sensitivity')
+      temporal.want.q.metric = $('sensitivityMetric').value;
+    if (temporal.request?.type === 'sensitivity')
+      temporal.request.q.metric = $('sensitivityMetric').value;
+    if (isSensitivityResult()) {
+      selectSensitivityMetric();
+      fillSensitivityStats();
+      paintSensitivity();
+    }
+  };
+  for (const id of ['model', 'scenario', 'year', 'solar'])
+    $(id).addEventListener('input', updateSensitivitySettings);
+  updateSensitivitySettings();
+}
+function updateSensitivitySettings() {
+  set(
+    'sensitivitySettings',
+    `Climate inputs from Climate & time above: ${sensitivityDescription(sensitivityConfig())}. The experiment retains these fixed parameter values independently of the single-analysis parameter sliders.`,
+  );
+}
+function cancelSensitivityRequest() {
+  if (activeTask === 'sensitivity' && temporal.request) {
+    worker?.postMessage({ type: 'sensitivityCancel', id: temporal.request.id });
+  }
+  $('sensitivityCancel').disabled = true;
+}
+function leaveSensitivity() {
+  cancelSensitivityRequest();
+  sensitivity.active = false;
+  $('sensitivityResults').hidden = true;
+  set(
+    'sensitivityStatus',
+    data ? 'Ready · run the fixed single-year parameter experiment.' : 'Load spatial data first.',
+  );
+}
+function sensitivityWorkerFailed(e) {
+  if (!sensitivity.active) return;
+  $('sensitivityCancel').disabled = true;
+  set('sensitivityStatus', 'Parameter experiment unavailable: worker failed. ' + e.message);
+}
+function startSensitivity() {
+  if (!data) return;
+  clearTimeout(debounce);
+  pausePlayback();
+  leaveTemporal(true);
+  revision++;
+  queuedRun = null;
+  historyWant = null;
+  historyData = null;
+  sensitivity.active = true;
+  temporal.active = true;
+  temporal.version++;
+  temporal.result = null;
+  temporal.history = null;
+  temporal.historyWant = null;
+  const q = sensitivityConfig();
+  temporal.want = { type: 'sensitivity', q, sig: temporalSignature(), version: temporal.version };
+  $('sensitivityResults').hidden = true;
+  $('moistureHistory').hidden = true;
+  set(
+    'sensitivityStatus',
+    'Computing the 3 × 3 factorial and two additional threshold settings in the existing worker. All four metrics share these 11 annual calls.',
+  );
+  set('error', '');
+  syncTimeline();
+  pump();
+}
+function onSensitivityWorker(m, req) {
+  const currentRequest = () =>
+    sensitivity.active &&
+    temporal.active &&
+    req.version === temporal.version &&
+    req.sig === temporalSignature();
+  if (m.progress) {
+    if (currentRequest()) set('sensitivityStatus', m.progress);
+    return;
+  }
+  temporal.request = null;
+  busy = false;
+  activeTask = null;
+  $('sensitivityCancel').disabled = true;
+  if (currentRequest()) {
+    if (m.cancelled) set('sensitivityStatus', 'Parameter experiment cancelled.');
+    else if (m.error) {
+      set('sensitivityStatus', 'Parameter experiment failed: ' + m.error);
+      set('error', m.error);
+    } else {
+      temporal.result = { ...m, q: req.q, sig: req.sig };
+      selectSensitivityMetric();
+      $('sensitivityResults').hidden = false;
+      fillSensitivityStats();
+      paintSensitivity();
+    }
+  }
+  $('run').disabled = false;
+  pump();
+  syncTimeline();
+}
+function selectSensitivityMetric() {
+  const t = temporal.result;
+  t.q = { ...t.q, metric: $('sensitivityMetric').value };
+  t.sig = temporalSignature();
+  const m = t.metrics[t.q.metric];
+  for (const [field] of sensitivityViews) t[field] = m[field];
+  t.stats = m.stats;
+}
+function sensitivityUnit(metric, field) {
+  return ['baseline', 'minimum', 'maximum'].includes(field)
+    ? temporalMetrics[metric].unit
+    : temporalMetrics[metric].differenceUnit;
+}
+function fillSensitivityStats() {
+  const t = temporal.result,
+    q = t.q,
+    c = temporalMetrics[q.metric],
+    s = t.stats;
+  const body = $('sensitivityStats').tBodies[0];
+  body.replaceChildren();
+  for (const [field, label] of sensitivityViews) {
+    const tr = body.insertRow();
+    tr.insertCell().textContent = label + ' · area mean';
+    tr.insertCell().textContent =
+      fmt(s[field + 'Mean'], 6) + ' ' + sensitivityUnit(q.metric, field);
+  }
+  set(
+    'sensitivityContext',
+    `${c.label} · ${sensitivityDescription(q)} · 29,468 original faces. All building-level means use original face areas. Lower/upper responses are varied − baseline; range = factorial maximum − minimum.`,
+  );
+  const p = t.performance;
+  set(
+    'sensitivityPerformance',
+    `${p.simulationCalls} original annual simulation calls · ${(p.elapsedMs / 1000).toFixed(2)} s worker time · ${(p.annualBytes / 1048576).toFixed(2)} MiB annual metric buffers / ${(p.resultBytes / 1048576).toFixed(2)} MiB unique result buffers. All four metrics reuse this bundle. No daily histories requested for this experiment; current worker cache ${p.cacheEntries} summaries / ${p.historyEntries} daily histories.`,
+  );
+}
+function paintSensitivity() {
+  if (!isSensitivityResult()) return;
+  const t = temporal.result,
+    q = t.q,
+    c = temporalMetrics[q.metric],
+    view = $('sensitivityView').value;
+  const absolute = ['baseline', 'minimum', 'maximum'].includes(view),
+    range = view === 'range';
+  const label = sensitivityViews.find(([field]) => field === view)[1];
+  configs.sensitivity = [
+    `${label} · ${c.label}`,
+    absolute || range ? 0 : -c.delta,
+    absolute || range ? c.max : c.delta,
+    sensitivityUnit(q.metric, view),
+    absolute || range ? blue : ['#3169BE', '#FFFFFF', '#CD3741'],
+  ];
+  paint(t[view], { ...current(), mode: 'sensitivity' });
+  const thresholdState =
+    ['thresholdLower', 'thresholdUpper'].includes(view) && ['mean', 'peak'].includes(q.metric);
+  set(
+    'legendNote',
+    (absolute
+      ? 'Absolute annual values; all factorial cells use the same fixed absolute scale. '
+      : range
+        ? 'Nonnegative maximum − minimum across the nine α–β combinations at threshold 0.40. '
+        : view === 'interaction'
+          ? 'Unnormalized corner contrast: [Y(0.20,0.25) − Y(0.20,0.15)] − [Y(0.10,0.25) − Y(0.10,0.15)]. Same metric units; not a derivative or probability. '
+          : 'Signed varied − baseline response. Blue = decrease · white = zero · red = increase. ') +
+      (thresholdState
+        ? 'Mean and peak moisture are threshold-independent: this response is exactly zero. '
+        : '') +
+      'Fixed scale; colors clip beyond endpoints. ' +
+      sensitivityDescription(q),
+  );
+  set(
+    'resultContext',
+    `Parameter sensitivity V7.1 · ${label} · ${c.label} · ${sensitivityDescription(q)}. Same climate, normalization, geometry and independent annual warm-up for every combination.`,
+  );
+  $('fixedNote').hidden = false;
+  set(
+    'fixedNote',
+    'Dynamic exploratory parameter experiment. Sensitivity is not statistical uncertainty, material moisture content or deterioration probability. Imported Monitoring Priority remains fixed; Mode 10 and the V6.3 ensemble are separate analyses.',
+  );
+  set(
+    'sensitivityStatus',
+    `Showing ${label.toLowerCase()} · completed single-year experiment. Metric and map changes reuse all computed results.`,
+  );
+  set(
+    'runNote',
+    'Parameter experiment displayed. Return to the selected display metric for daily playback.',
+  );
+  syncTimeline();
+}
+function sensitivityFaceRows(face) {
+  const t = temporal.result,
+    q = t.q,
+    c = temporalMetrics[q.metric],
+    m = t.metrics[q.metric];
+  return [
+    ['Experiment settings', sensitivityDescription(q)],
+    ...sensitivityViews.map(([field, label]) => [
+      label,
+      `${fmt(m[field][face], 6)} ${sensitivityUnit(q.metric, field)}`,
+    ]),
+    ['Baseline wetting events', String(t.events[t.baselineSlot * t.faceCount + face])],
+  ];
+}
+function renderSensitivityHistory() {
+  if (!isSensitivityResult() || selected < 0) return;
+  const t = temporal.result,
+    q = t.q,
+    c = temporalMetrics[q.metric],
+    n = t.faceCount;
+  const value = (slot) => t.annual[q.metric][slot * n + selected];
+  const color = (value) => {
+    const stops = blue.map((v) => new THREE.Color(v));
+    const p = Math.max(0, Math.min(1, value / c.max)) * (stops.length - 1),
+      j = Math.min(stops.length - 2, Math.floor(p));
+    return (
+      '#' +
+      stops[j]
+        .clone()
+        .lerp(stops[j + 1], p - j)
+        .getHexString()
+    );
+  };
+  const cells = [];
+  for (let a = 0; a < 3; a++)
+    for (let b = 0; b < 3; b++) {
+      const slot = a * 3 + b,
+        x = 58 + b * 91,
+        y = 24 + a * 35;
+      cells.push(
+        `<rect id="sensitivityCell${slot}" x="${x}" y="${y}" width="86" height="31" fill="${color(value(slot))}" stroke="${slot === 4 ? '#806747' : '#E2DED5'}" stroke-width="${slot === 4 ? 2 : 1}"/><text id="sensitivityValue${slot}" x="${x + 43}" y="${y + 19}" text-anchor="middle" style="fill:${value(slot) / c.max > 0.55 ? '#FFFFFF' : '#22252A'}">${fmt(value(slot), 6)}</text>`,
+      );
+    }
+  $('moistureHistory').hidden = false;
+  $('moistureHistory').querySelector('h3').innerHTML =
+    'Parameter experiment <span class="version">V7.1</span>';
+  set('historyContext', `Original face ${selected} · ${c.label} · ${sensitivityDescription(q)}.`);
+  set(
+    'historyStatus',
+    'Actual 3 × 3 annual results at threshold 0.40. Rows = α; columns = β. Outlined center = baseline. Threshold responses are a separate metric-classification experiment.',
+  );
+  $('moistureChart').removeAttribute('hidden');
+  $('moistureChart').setAttribute('role', 'img');
+  $('moistureChart').setAttribute(
+    'aria-label',
+    `Face ${selected} actual factorial ${c.label}; alpha rows and beta columns, baseline outlined`,
+  );
+  for (const a of ['aria-valuemin', 'aria-valuemax', 'aria-valuenow', 'aria-valuetext'])
+    $('moistureChart').removeAttribute(a);
+  $('moistureChart').innerHTML =
+    `<title>Face ${selected} actual parameter experiment · ${sensitivityDescription(q)}</title><text x="10" y="15">α / β</text>${t.betas.map((v, b) => `<text x="${101 + b * 91}" y="15" text-anchor="middle">${v.toFixed(2)}</text>`).join('')}${t.alphas.map((v, a) => `<text x="8" y="${43 + a * 35}">${v.toFixed(2)}</text>`).join('')}${cells.join('')}<text x="58" y="145">Annual ${c.unit} · baseline α 0.15 / β 0.20</text>`;
+  $('historyStats').hidden = false;
+  const body = $('historyStats').tBodies[0];
+  body.replaceChildren();
+  const row = (values) => {
+    const tr = body.insertRow();
+    values.forEach((text) => {
+      const td = tr.insertCell();
+      td.textContent = text;
+      td.style.paddingRight = '4px';
+    });
+    return tr;
+  };
+  row([`α / β (${c.unit})`, ...t.betas.map((v) => v.toFixed(2))]);
+  for (let a = 0; a < 3; a++) {
+    const tr = row([t.alphas[a].toFixed(2), ...t.betas.map((_, b) => fmt(value(a * 3 + b), 6))]);
+    tr.dataset.sensitivityA = String(t.alphas[a]);
+    for (let b = 0; b < 3; b++) tr.cells[b + 1].dataset.sensitivitySlot = String(a * 3 + b);
+  }
+  const heading = row(['Separate threshold experiment · α 0.15 / β 0.20']);
+  heading.cells[0].colSpan = 4;
+  row(['Threshold', c.unit, `Δ (${c.differenceUnit})`, 'Wetting events']);
+  for (const [i, slot] of [9, 4, 10].entries()) {
+    const tr = row([
+      t.thresholds[i].toFixed(2),
+      fmt(value(slot), 6),
+      fmt(value(slot) - value(4), 6),
+      String(t.events[slot * n + selected]),
+    ]);
+    tr.dataset.sensitivityThreshold = String(t.thresholds[i]);
+    tr.dataset.sensitivitySlot = String(slot);
+  }
+  for (const [label, v] of sensitivityFaceRows(selected).slice(2, -1)) {
+    const tr = row([label, v]);
+    tr.cells[1].colSpan = 3;
+  }
+  set(
+    'historyExplanation',
+    `Annual values use ${c.unit}; responses, ranges and interaction use ${c.differenceUnit}. Responses = varied − baseline. Interaction = (Y8 − Y6) − (Y2 − Y0), the four-corner unnormalized contrast at threshold 0.40. Mean and peak moisture retain exactly the same state under threshold changes. Wetting events retain the original convention: a wet first target day is not counted as a new wetting event. No field measurements or calibration have been completed.`,
+  );
+}
 // V6.3: annual summaries from the original recurrence, one scenario and one viewer.
 const ensembleModels = ['ACCESS-CM2', 'MRI-ESM2-0', 'MIROC6'];
 const ensembleColors = ['#3169BE', '#AA6A28', '#8B579A'];
@@ -2391,6 +2909,7 @@ const temporalMetrics = {
   },
 };
 function temporalConfig() {
+  if (sensitivity.active) return sensitivityConfig();
   if (ensembleMode()) return ensembleConfig();
   const mode = $('comparisonMode').value,
     model = $('comparisonModel').value;
@@ -2421,6 +2940,7 @@ function comparisonEndpoint(q, side) {
   return q.comparisonMode === 'scenario' ? scenarioLabel(key) + ' · ' + year : String(year);
 }
 function comparisonDescription(q) {
+  if (q.analysis === 'sensitivity') return sensitivityDescription(q);
   if (q.comparisonMode === 'ensemble') return ensembleDescription(q);
   const model = q.key.split('|')[0],
     experiments =
@@ -2450,7 +2970,7 @@ function syncComparisonControls() {
 }
 function temporalSignature() {
   const q = temporalConfig();
-  if (q.comparisonMode === 'ensemble') delete q.metric;
+  if (q.comparisonMode === 'ensemble' || q.analysis === 'sensitivity') delete q.metric;
   return JSON.stringify(q);
 }
 function updateTemporalParameters() {
@@ -2467,6 +2987,7 @@ function updateTemporalParameters() {
   );
 }
 function leaveTemporal(clear = false) {
+  leaveSensitivity();
   cancelEnsembleRequest();
   if (!clear && !temporal.active && !temporal.want && !temporal.historyWant) return;
   temporal.version++;
@@ -2492,6 +3013,7 @@ function invalidateTemporal() {
   if (active && data) run();
 }
 function startTemporal() {
+  if (sensitivity.active) leaveTemporal(true);
   if (ensembleMode()) return startEnsemble();
   if (!data) return;
   clearTimeout(debounce);
@@ -2535,12 +3057,17 @@ function pumpTemporal() {
   busy = true;
   activeTask = req.type;
   if (req.type === 'ensemble') $('cancelEnsemble').disabled = false;
+  if (req.type === 'sensitivity') $('sensitivityCancel').disabled = false;
   worker.postMessage({ ...req.q, type: req.type, id: req.id, face: req.face });
   return true;
 }
 function onTemporalWorker(m) {
   const req = temporal.request;
   if (!req || m.id !== req.id) return;
+  if (req.type === 'sensitivity') {
+    onSensitivityWorker(m, req);
+    return;
+  }
   if (m.progress) {
     if (temporal.active && req.version === temporal.version && req.sig === temporalSignature())
       set('comparisonStatus', m.progress);
@@ -2582,6 +3109,7 @@ function roundedShares(s) {
   return out.map((x) => (x / 100).toFixed(2) + '%');
 }
 function fillTemporalStats() {
+  if (isSensitivityResult()) return fillSensitivityStats();
   if (isEnsembleResult()) return fillEnsembleStats();
   const t = temporal.result,
     q = t.q,
@@ -2618,6 +3146,7 @@ function fillTemporalStats() {
   );
 }
 function paintTemporal() {
+  if (isSensitivityResult()) return paintSensitivity();
   if (isEnsembleResult()) return paintEnsemble();
   const t = temporal.result;
   if (!t || !temporal.active) return;
@@ -2663,6 +3192,7 @@ function paintTemporal() {
   syncTimeline();
 }
 function requestTemporalHistory() {
+  if (isSensitivityResult()) return renderSensitivityHistory();
   if (isEnsembleResult()) return renderEnsembleHistory();
   const t = temporal.result;
   if (!t || selected < 0) return;
@@ -2819,5 +3349,6 @@ $('comparisonView').onchange = () => {
 $('runComparison').onclick = startTemporal;
 $('exitComparison').onclick = () => run();
 updateTemporalParameters();
+initializeSensitivityControls();
 })();
 </script></body></html>
