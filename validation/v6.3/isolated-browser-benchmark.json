@@ -1,0 +1,1905 @@
+{
+  "test": "Fresh native Chrome DPR2 cold 60-run ensemble, isolated from other deliberate heavy regression work",
+  "createdUtc": "2026-12-09T06:59:23.336Z",
+  "errors": [],
+  "sourceSha256": "5ef98df5e624fe33bdab4f9d19f73214175ec78b0057c146ece44796cfba5725",
+  "wallMs": 14122.738083,
+  "final": {
+    "loaded": true,
+    "busy": false,
+    "active": true,
+    "pending": false,
+    "queued": false,
+    "config": {
+      "comparisonMode": "ensemble",
+      "referenceStart": 2022,
+      "futureStart": 2042,
+      "scenario": "ssp585",
+      "method": 1,
+      "metric": "mean",
+      "a": 0.15,
+      "b": 0.2,
+      "th": 0.4
+    },
+    "performance": {
+      "elapsedMs": 14063,
+      "simulationCalls": 60,
+      "aggregatedPeriods": 6,
+      "annualBytes": 56578560,
+      "resultBytes": 79563600,
+      "cacheEntries": 6,
+      "historyEntries": 0
+    },
+    "stats": {
+      "mean": {
+        "referenceMean": 0.24493765053064695,
+        "comparisonMean": 0.23471318703914085,
+        "signedMean": -0.010224463491509255,
+        "absoluteMean": 0.010224463491509255,
+        "increasingPercent": 0,
+        "decreasingPercent": 92.13010809956242,
+        "unchangedPercent": 7.869891900437469,
+        "minDifference": -0.022450855505381322,
+        "maxDifference": 0,
+        "spreadMean": 0.0029903031515055795,
+        "referenceVariabilityMean": 0.025508088630420405,
+        "comparisonVariabilityMean": 0.02190021629297968,
+        "minimumMean": -0.0137385995483223,
+        "maximumMean": -0.006769356156716457,
+        "agreementMean": 2.9999999999998876
+      },
+      "persistence": {
+        "referenceMean": 21.246473657284522,
+        "comparisonMean": 20.289785875118064,
+        "signedMean": -0.9566877821668751,
+        "absoluteMean": 1.8329028899087048,
+        "increasingPercent": 46.01689141732147,
+        "decreasingPercent": 46.11321668224089,
+        "unchangedPercent": 7.869891900437469,
+        "minDifference": -4.975272600244526,
+        "maxDifference": 1.305761409287122,
+        "spreadMean": 0.5596876701548129,
+        "referenceVariabilityMean": 4.217040940622252,
+        "comparisonVariabilityMean": 4.275099670548433,
+        "minimumMean": -1.7176048385097187,
+        "maximumMean": -0.42473295343008316,
+        "agreementMean": 2.9922988222870375
+      },
+      "longest": {
+        "referenceMean": 15.76137977731211,
+        "comparisonMean": 16.43225025739217,
+        "signedMean": 0.6708704800801262,
+        "absoluteMean": 0.7848351618487606,
+        "increasingPercent": 79.99334076586553,
+        "decreasingPercent": 11.667965273191463,
+        "unchangedPercent": 8.338693960943077,
+        "minDifference": -2.800000000000002,
+        "maxDifference": 2.6666666666666665,
+        "spreadMean": 1.2262661516727738,
+        "referenceVariabilityMean": 5.373398415650965,
+        "comparisonVariabilityMean": 5.814900429343963,
+        "minimumMean": -0.7111324190263969,
+        "maximumMean": 2.1427012820416182,
+        "agreementMean": 2.395985161678091
+      },
+      "peak": {
+        "referenceMean": 0.714983939148204,
+        "comparisonMean": 0.7329979233724131,
+        "signedMean": 0.018013984224193924,
+        "absoluteMean": 0.018013984224193924,
+        "increasingPercent": 92.13010809956242,
+        "decreasingPercent": 0,
+        "unchangedPercent": 7.869891900437469,
+        "minDifference": 0,
+        "maxDifference": 0.03671987161201962,
+        "spreadMean": 0.011914903964685655,
+        "referenceVariabilityMean": 0.04717225934434579,
+        "comparisonVariabilityMean": 0.05344746249956241,
+        "minimumMean": 0.005915392269784978,
+        "maximumMean": 0.03409016550071339,
+        "agreementMean": 2.9999999999998876
+      }
+    },
+    "type": "ensemble",
+    "render": {
+      "dpr": 2,
+      "css": [
+        1050,
+        1000
+      ],
+      "buffer": [
+        2100,
+        2000
+      ],
+      "viewport": [
+        0,
+        0,
+        2100,
+        2000
+      ],
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)"
+    }
+  },
+  "progress": [
+    {
+      "completed": 1,
+      "aggregatedPeriods": 0,
+      "at": 965.2000000476837
+    },
+    {
+      "completed": 2,
+      "aggregatedPeriods": 0,
+      "at": 1210.3999999761581
+    },
+    {
+      "completed": 3,
+      "aggregatedPeriods": 0,
+      "at": 1450.3999999761581
+    },
+    {
+      "completed": 4,
+      "aggregatedPeriods": 0,
+      "at": 1690.8999999761581
+    },
+    {
+      "completed": 5,
+      "aggregatedPeriods": 0,
+      "at": 1901
+    },
+    {
+      "completed": 6,
+      "aggregatedPeriods": 0,
+      "at": 2109.100000023842
+    },
+    {
+      "completed": 7,
+      "aggregatedPeriods": 0,
+      "at": 2317.899999976158
+    },
+    {
+      "completed": 8,
+      "aggregatedPeriods": 0,
+      "at": 2563.600000023842
+    },
+    {
+      "completed": 9,
+      "aggregatedPeriods": 0,
+      "at": 2803.8000000715256
+    },
+    {
+      "completed": 10,
+      "aggregatedPeriods": 1,
+      "at": 3057.5
+    },
+    {
+      "completed": 11,
+      "aggregatedPeriods": 1,
+      "at": 3297.600000023842
+    },
+    {
+      "completed": 12,
+      "aggregatedPeriods": 1,
+      "at": 3510.2000000476837
+    },
+    {
+      "completed": 13,
+      "aggregatedPeriods": 1,
+      "at": 3722
+    },
+    {
+      "completed": 14,
+      "aggregatedPeriods": 1,
+      "at": 3932.399999976158
+    },
+    {
+      "completed": 15,
+      "aggregatedPeriods": 1,
+      "at": 4143.600000023842
+    },
+    {
+      "completed": 16,
+      "aggregatedPeriods": 1,
+      "at": 4353.600000023842
+    },
+    {
+      "completed": 17,
+      "aggregatedPeriods": 1,
+      "at": 4566.200000047684
+    },
+    {
+      "completed": 18,
+      "aggregatedPeriods": 1,
+      "at": 4789.300000071526
+    },
+    {
+      "completed": 19,
+      "aggregatedPeriods": 1,
+      "at": 5003.700000047684
+    },
+    {
+      "completed": 20,
+      "aggregatedPeriods": 2,
+      "at": 5222
+    },
+    {
+      "completed": 21,
+      "aggregatedPeriods": 2,
+      "at": 5463
+    },
+    {
+      "completed": 22,
+      "aggregatedPeriods": 2,
+      "at": 5701.600000023842
+    },
+    {
+      "completed": 23,
+      "aggregatedPeriods": 2,
+      "at": 5938
+    },
+    {
+      "completed": 24,
+      "aggregatedPeriods": 2,
+      "at": 6172.800000071526
+    },
+    {
+      "completed": 25,
+      "aggregatedPeriods": 2,
+      "at": 6410.800000071526
+    },
+    {
+      "completed": 26,
+      "aggregatedPeriods": 2,
+      "at": 6650.600000023842
+    },
+    {
+      "completed": 27,
+      "aggregatedPeriods": 2,
+      "at": 6885.200000047684
+    },
+    {
+      "completed": 28,
+      "aggregatedPeriods": 2,
+      "at": 7120.899999976158
+    },
+    {
+      "completed": 29,
+      "aggregatedPeriods": 2,
+      "at": 7357.600000023842
+    },
+    {
+      "completed": 30,
+      "aggregatedPeriods": 3,
+      "at": 7599.5
+    },
+    {
+      "completed": 31,
+      "aggregatedPeriods": 3,
+      "at": 7837.700000047684
+    },
+    {
+      "completed": 32,
+      "aggregatedPeriods": 3,
+      "at": 8075.200000047684
+    },
+    {
+      "completed": 33,
+      "aggregatedPeriods": 3,
+      "at": 8311.399999976158
+    },
+    {
+      "completed": 34,
+      "aggregatedPeriods": 3,
+      "at": 8550.600000023842
+    },
+    {
+      "completed": 35,
+      "aggregatedPeriods": 3,
+      "at": 8786.899999976158
+    },
+    {
+      "completed": 36,
+      "aggregatedPeriods": 3,
+      "at": 9023.899999976158
+    },
+    {
+      "completed": 37,
+      "aggregatedPeriods": 3,
+      "at": 9260.600000023842
+    },
+    {
+      "completed": 38,
+      "aggregatedPeriods": 3,
+      "at": 9498.600000023842
+    },
+    {
+      "completed": 39,
+      "aggregatedPeriods": 3,
+      "at": 9736.800000071526
+    },
+    {
+      "completed": 40,
+      "aggregatedPeriods": 4,
+      "at": 9977.899999976158
+    },
+    {
+      "completed": 41,
+      "aggregatedPeriods": 4,
+      "at": 10216.899999976158
+    },
+    {
+      "completed": 42,
+      "aggregatedPeriods": 4,
+      "at": 10453.800000071526
+    },
+    {
+      "completed": 43,
+      "aggregatedPeriods": 4,
+      "at": 10692.800000071526
+    },
+    {
+      "completed": 44,
+      "aggregatedPeriods": 4,
+      "at": 10930.899999976158
+    },
+    {
+      "completed": 45,
+      "aggregatedPeriods": 4,
+      "at": 11167.600000023842
+    },
+    {
+      "completed": 46,
+      "aggregatedPeriods": 4,
+      "at": 11409.300000071526
+    },
+    {
+      "completed": 47,
+      "aggregatedPeriods": 4,
+      "at": 11648.5
+    },
+    {
+      "completed": 48,
+      "aggregatedPeriods": 4,
+      "at": 11889
+    },
+    {
+      "completed": 49,
+      "aggregatedPeriods": 4,
+      "at": 12131.5
+    },
+    {
+      "completed": 50,
+      "aggregatedPeriods": 5,
+      "at": 12376.399999976158
+    },
+    {
+      "completed": 51,
+      "aggregatedPeriods": 5,
+      "at": 12613.300000071526
+    },
+    {
+      "completed": 52,
+      "aggregatedPeriods": 5,
+      "at": 12852.100000023842
+    },
+    {
+      "completed": 53,
+      "aggregatedPeriods": 5,
+      "at": 13091.399999976158
+    },
+    {
+      "completed": 54,
+      "aggregatedPeriods": 5,
+      "at": 13332.700000047684
+    },
+    {
+      "completed": 55,
+      "aggregatedPeriods": 5,
+      "at": 13578.399999976158
+    },
+    {
+      "completed": 56,
+      "aggregatedPeriods": 5,
+      "at": 13819.800000071526
+    },
+    {
+      "completed": 57,
+      "aggregatedPeriods": 5,
+      "at": 14059.800000071526
+    },
+    {
+      "completed": 58,
+      "aggregatedPeriods": 5,
+      "at": 14326.800000071526
+    },
+    {
+      "completed": 59,
+      "aggregatedPeriods": 5,
+      "at": 14541.399999976158
+    },
+    {
+      "completed": 60,
+      "aggregatedPeriods": 6,
+      "at": 14757.5
+    }
+  ],
+  "memory": {
+    "samples": [
+      {
+        "elapsedMs": 0,
+        "main": {
+          "usedSize": 31313264,
+          "totalSize": 58507264,
+          "embedderHeapUsedSize": 5348384,
+          "backingStorageSize": 36384972
+        },
+        "worker": {
+          "usedSize": 7390672,
+          "totalSize": 14680064,
+          "embedderHeapUsedSize": 773712,
+          "backingStorageSize": 4621826
+        }
+      },
+      {
+        "elapsedMs": 151.7064580000001,
+        "main": {
+          "usedSize": 10748020,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 1902256,
+          "backingStorageSize": 21018216
+        },
+        "worker": {
+          "usedSize": 2246248,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 18856,
+          "backingStorageSize": 85429598
+        }
+      },
+      {
+        "elapsedMs": 303.40795800000024,
+        "main": {
+          "usedSize": 11216916,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2000448,
+          "backingStorageSize": 21018395
+        },
+        "worker": {
+          "usedSize": 834312,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 86909514
+        }
+      },
+      {
+        "elapsedMs": 455.3269170000003,
+        "main": {
+          "usedSize": 11667948,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2000448,
+          "backingStorageSize": 21018555
+        },
+        "worker": {
+          "usedSize": 863688,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 86909514
+        }
+      },
+      {
+        "elapsedMs": 607.9755420000001,
+        "main": {
+          "usedSize": 12049932,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2006952,
+          "backingStorageSize": 21018699
+        },
+        "worker": {
+          "usedSize": 3718216,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 87734618
+        }
+      },
+      {
+        "elapsedMs": 759.9754580000003,
+        "main": {
+          "usedSize": 12439712,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2006952,
+          "backingStorageSize": 21018843
+        },
+        "worker": {
+          "usedSize": 3906852,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 89214534
+        }
+      },
+      {
+        "elapsedMs": 912.0860830000001,
+        "main": {
+          "usedSize": 12870164,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2159792,
+          "backingStorageSize": 21029546
+        },
+        "worker": {
+          "usedSize": 3962700,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 89214534
+        }
+      },
+      {
+        "elapsedMs": 1063.8495830000002,
+        "main": {
+          "usedSize": 13035908,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2179264,
+          "backingStorageSize": 21029690
+        },
+        "worker": {
+          "usedSize": 701996,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 90039638
+        }
+      },
+      {
+        "elapsedMs": 1215.3736670000003,
+        "main": {
+          "usedSize": 13199356,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2179264,
+          "backingStorageSize": 21029834
+        },
+        "worker": {
+          "usedSize": 737460,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 91519554
+        }
+      },
+      {
+        "elapsedMs": 1366.9898750000002,
+        "main": {
+          "usedSize": 13361608,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2201712,
+          "backingStorageSize": 21029978
+        },
+        "worker": {
+          "usedSize": 772276,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 91519554
+        }
+      },
+      {
+        "elapsedMs": 1518.2667500000002,
+        "main": {
+          "usedSize": 13521684,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2216248,
+          "backingStorageSize": 21030122
+        },
+        "worker": {
+          "usedSize": 810460,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 92999470
+        }
+      },
+      {
+        "elapsedMs": 1672.5253750000002,
+        "main": {
+          "usedSize": 13693644,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2248344,
+          "backingStorageSize": 21030282
+        },
+        "worker": {
+          "usedSize": 3019848,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 94479386
+        }
+      },
+      {
+        "elapsedMs": 1824.2679580000004,
+        "main": {
+          "usedSize": 13838436,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2256904,
+          "backingStorageSize": 21030426
+        },
+        "worker": {
+          "usedSize": 3048712,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 94479386
+        }
+      },
+      {
+        "elapsedMs": 1975.9085830000004,
+        "main": {
+          "usedSize": 13985084,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2283672,
+          "backingStorageSize": 21030570
+        },
+        "worker": {
+          "usedSize": 3256148,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 95959302
+        }
+      },
+      {
+        "elapsedMs": 2127.7506670000002,
+        "main": {
+          "usedSize": 14135392,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2447000,
+          "backingStorageSize": 21030714
+        },
+        "worker": {
+          "usedSize": 3430888,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 97439218
+        }
+      },
+      {
+        "elapsedMs": 2279.6519580000004,
+        "main": {
+          "usedSize": 14279068,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2440552,
+          "backingStorageSize": 21030858
+        },
+        "worker": {
+          "usedSize": 3461608,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 97439218
+        }
+      },
+      {
+        "elapsedMs": 2431.1714170000005,
+        "main": {
+          "usedSize": 14423124,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2459528,
+          "backingStorageSize": 21031002
+        },
+        "worker": {
+          "usedSize": 1836016,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 94990262
+        }
+      },
+      {
+        "elapsedMs": 2582.6514580000003,
+        "main": {
+          "usedSize": 14562804,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2467544,
+          "backingStorageSize": 21031146
+        },
+        "worker": {
+          "usedSize": 1864624,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 94990262
+        }
+      },
+      {
+        "elapsedMs": 2734.0854170000002,
+        "main": {
+          "usedSize": 14705320,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2485376,
+          "backingStorageSize": 21031290
+        },
+        "worker": {
+          "usedSize": 1901116,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 96470178
+        }
+      },
+      {
+        "elapsedMs": 2885.7827500000003,
+        "main": {
+          "usedSize": 14851152,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2565736,
+          "backingStorageSize": 21031434
+        },
+        "worker": {
+          "usedSize": 1937480,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 97950094
+        }
+      },
+      {
+        "elapsedMs": 3037.5522920000003,
+        "main": {
+          "usedSize": 15006096,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2700368,
+          "backingStorageSize": 21031594
+        },
+        "worker": {
+          "usedSize": 1971412,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 99430010
+        }
+      },
+      {
+        "elapsedMs": 3188.693375,
+        "main": {
+          "usedSize": 15147240,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2699968,
+          "backingStorageSize": 21031738
+        },
+        "worker": {
+          "usedSize": 2006868,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 99430010
+        }
+      },
+      {
+        "elapsedMs": 3340.3945830000002,
+        "main": {
+          "usedSize": 15288324,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2697536,
+          "backingStorageSize": 21031882
+        },
+        "worker": {
+          "usedSize": 2044576,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 100909926
+        }
+      },
+      {
+        "elapsedMs": 3492.0904580000006,
+        "main": {
+          "usedSize": 15439232,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2828144,
+          "backingStorageSize": 21032026
+        },
+        "worker": {
+          "usedSize": 2079116,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 102389842
+        }
+      },
+      {
+        "elapsedMs": 3643.511042,
+        "main": {
+          "usedSize": 15577544,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2828144,
+          "backingStorageSize": 21032170
+        },
+        "worker": {
+          "usedSize": 2112780,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 102389842
+        }
+      },
+      {
+        "elapsedMs": 3795.0253330000005,
+        "main": {
+          "usedSize": 15716764,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2812216,
+          "backingStorageSize": 21032314
+        },
+        "worker": {
+          "usedSize": 2150296,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 103869758
+        }
+      },
+      {
+        "elapsedMs": 3946.863625,
+        "main": {
+          "usedSize": 15860976,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2822664,
+          "backingStorageSize": 21032458
+        },
+        "worker": {
+          "usedSize": 2185720,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 105349674
+        }
+      },
+      {
+        "elapsedMs": 4098.7398330000005,
+        "main": {
+          "usedSize": 15935048,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2822664,
+          "backingStorageSize": 21032602
+        },
+        "worker": {
+          "usedSize": 2217860,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 106829590
+        }
+      },
+      {
+        "elapsedMs": 4249.798375,
+        "main": {
+          "usedSize": 15989088,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2852464,
+          "backingStorageSize": 21032746
+        },
+        "worker": {
+          "usedSize": 2253380,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 106829590
+        }
+      },
+      {
+        "elapsedMs": 4401.357625000001,
+        "main": {
+          "usedSize": 16042448,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 2998336,
+          "backingStorageSize": 21032890
+        },
+        "worker": {
+          "usedSize": 2290564,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 108309506
+        }
+      },
+      {
+        "elapsedMs": 4552.939625,
+        "main": {
+          "usedSize": 16097860,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 3014880,
+          "backingStorageSize": 21033034
+        },
+        "worker": {
+          "usedSize": 3577388,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 109789422
+        }
+      },
+      {
+        "elapsedMs": 4704.707375,
+        "main": {
+          "usedSize": 16156196,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 3010752,
+          "backingStorageSize": 21033194
+        },
+        "worker": {
+          "usedSize": 3607980,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 109789422
+        }
+      },
+      {
+        "elapsedMs": 4856.450208,
+        "main": {
+          "usedSize": 16209568,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 3157560,
+          "backingStorageSize": 21033338
+        },
+        "worker": {
+          "usedSize": 3786612,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 111269338
+        }
+      },
+      {
+        "elapsedMs": 5008.165708,
+        "main": {
+          "usedSize": 16263000,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 3158656,
+          "backingStorageSize": 21033482
+        },
+        "worker": {
+          "usedSize": 3814924,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 111505082
+        }
+      },
+      {
+        "elapsedMs": 5159.261042,
+        "main": {
+          "usedSize": 16315476,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 3153848,
+          "backingStorageSize": 21033626
+        },
+        "worker": {
+          "usedSize": 3993604,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 112749254
+        }
+      },
+      {
+        "elapsedMs": 5310.771042,
+        "main": {
+          "usedSize": 16371888,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 3176376,
+          "backingStorageSize": 21033770
+        },
+        "worker": {
+          "usedSize": 4171596,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 114229170
+        }
+      },
+      {
+        "elapsedMs": 5462.180792,
+        "main": {
+          "usedSize": 16423392,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 3178136,
+          "backingStorageSize": 21033914
+        },
+        "worker": {
+          "usedSize": 4201168,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 114229170
+        }
+      },
+      {
+        "elapsedMs": 5613.681958,
+        "main": {
+          "usedSize": 16475852,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 3302336,
+          "backingStorageSize": 21034058
+        },
+        "worker": {
+          "usedSize": 1050652,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 103241302
+        }
+      },
+      {
+        "elapsedMs": 5765.388208,
+        "main": {
+          "usedSize": 16528312,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 3562096,
+          "backingStorageSize": 21034202
+        },
+        "worker": {
+          "usedSize": 1226596,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 104721218
+        }
+      },
+      {
+        "elapsedMs": 5916.9142919999995,
+        "main": {
+          "usedSize": 16579864,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 3571280,
+          "backingStorageSize": 21034346
+        },
+        "worker": {
+          "usedSize": 1256548,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 104721218
+        }
+      },
+      {
+        "elapsedMs": 6068.514333000001,
+        "main": {
+          "usedSize": 16634812,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 3571280,
+          "backingStorageSize": 21034490
+        },
+        "worker": {
+          "usedSize": 1436204,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 106201134
+        }
+      },
+      {
+        "elapsedMs": 6220.160125,
+        "main": {
+          "usedSize": 16693000,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 3571280,
+          "backingStorageSize": 21034650
+        },
+        "worker": {
+          "usedSize": 1612332,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 107681050
+        }
+      },
+      {
+        "elapsedMs": 6371.689208,
+        "main": {
+          "usedSize": 16744552,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 3574592,
+          "backingStorageSize": 21034794
+        },
+        "worker": {
+          "usedSize": 1643372,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 107681050
+        }
+      },
+      {
+        "elapsedMs": 6523.239708000001,
+        "main": {
+          "usedSize": 16797012,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 3577952,
+          "backingStorageSize": 21034938
+        },
+        "worker": {
+          "usedSize": 1822696,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 109160966
+        }
+      },
+      {
+        "elapsedMs": 6674.819458,
+        "main": {
+          "usedSize": 16852460,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 3586536,
+          "backingStorageSize": 21035082
+        },
+        "worker": {
+          "usedSize": 1998012,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 110640882
+        }
+      },
+      {
+        "elapsedMs": 6826.2916669999995,
+        "main": {
+          "usedSize": 16908716,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 3586536,
+          "backingStorageSize": 21035226
+        },
+        "worker": {
+          "usedSize": 2029884,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 110640882
+        }
+      },
+      {
+        "elapsedMs": 6978.214167,
+        "main": {
+          "usedSize": 16963712,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 3602376,
+          "backingStorageSize": 21035370
+        },
+        "worker": {
+          "usedSize": 2215636,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 112120798
+        }
+      },
+      {
+        "elapsedMs": 7130.154958000001,
+        "main": {
+          "usedSize": 17015264,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 3602376,
+          "backingStorageSize": 21035514
+        },
+        "worker": {
+          "usedSize": 2244436,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 112120798
+        }
+      },
+      {
+        "elapsedMs": 7288.190708,
+        "main": {
+          "usedSize": 17073452,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 3741328,
+          "backingStorageSize": 21035674
+        },
+        "worker": {
+          "usedSize": 2425048,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 113600714
+        }
+      },
+      {
+        "elapsedMs": 7439.85225,
+        "main": {
+          "usedSize": 17133980,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 3755272,
+          "backingStorageSize": 21035818
+        },
+        "worker": {
+          "usedSize": 2602016,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 115080630
+        }
+      },
+      {
+        "elapsedMs": 7591.916208000001,
+        "main": {
+          "usedSize": 17185536,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 3755272,
+          "backingStorageSize": 21035962
+        },
+        "worker": {
+          "usedSize": 2631920,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 115080630
+        }
+      },
+      {
+        "elapsedMs": 7743.535250000001,
+        "main": {
+          "usedSize": 17237996,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 3890472,
+          "backingStorageSize": 21036106
+        },
+        "worker": {
+          "usedSize": 2812172,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 116560546
+        }
+      },
+      {
+        "elapsedMs": 7895.042917000001,
+        "main": {
+          "usedSize": 17290456,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 4022720,
+          "backingStorageSize": 21036250
+        },
+        "worker": {
+          "usedSize": 2988308,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 118040462
+        }
+      },
+      {
+        "elapsedMs": 8046.528333,
+        "main": {
+          "usedSize": 17345320,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 4022720,
+          "backingStorageSize": 21036394
+        },
+        "worker": {
+          "usedSize": 3018836,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 118040462
+        }
+      },
+      {
+        "elapsedMs": 8198.115,
+        "main": {
+          "usedSize": 17413412,
+          "totalSize": 40042496,
+          "embedderHeapUsedSize": 4021264,
+          "backingStorageSize": 21036538
+        },
+        "worker": {
+          "usedSize": 3198552,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 119520378
+        }
+      },
+      {
+        "elapsedMs": 8349.734417,
+        "main": {
+          "usedSize": 17523044,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4019792,
+          "backingStorageSize": 21036682
+        },
+        "worker": {
+          "usedSize": 3373536,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 121000294
+        }
+      },
+      {
+        "elapsedMs": 8501.263542,
+        "main": {
+          "usedSize": 17562892,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4019792,
+          "backingStorageSize": 21036826
+        },
+        "worker": {
+          "usedSize": 3405152,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 121000294
+        }
+      },
+      {
+        "elapsedMs": 8652.815917,
+        "main": {
+          "usedSize": 17598396,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4142048,
+          "backingStorageSize": 21036970
+        },
+        "worker": {
+          "usedSize": 3583804,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 122480210
+        }
+      },
+      {
+        "elapsedMs": 8804.146417,
+        "main": {
+          "usedSize": 17636704,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4147192,
+          "backingStorageSize": 21037130
+        },
+        "worker": {
+          "usedSize": 3612372,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 122715954
+        }
+      },
+      {
+        "elapsedMs": 8955.733583,
+        "main": {
+          "usedSize": 17672632,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4147192,
+          "backingStorageSize": 21037274
+        },
+        "worker": {
+          "usedSize": 3791104,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 123960126
+        }
+      },
+      {
+        "elapsedMs": 9107.048083,
+        "main": {
+          "usedSize": 17711524,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4145824,
+          "backingStorageSize": 21037418
+        },
+        "worker": {
+          "usedSize": 3968568,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 125440042
+        }
+      },
+      {
+        "elapsedMs": 9258.703,
+        "main": {
+          "usedSize": 17745184,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4136496,
+          "backingStorageSize": 21037562
+        },
+        "worker": {
+          "usedSize": 3998264,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 125440042
+        }
+      },
+      {
+        "elapsedMs": 9410.293,
+        "main": {
+          "usedSize": 17779680,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4270240,
+          "backingStorageSize": 21037706
+        },
+        "worker": {
+          "usedSize": 4176392,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 126919958
+        }
+      },
+      {
+        "elapsedMs": 9561.900917,
+        "main": {
+          "usedSize": 17816176,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4292752,
+          "backingStorageSize": 21037850
+        },
+        "worker": {
+          "usedSize": 1045548,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 110667238
+        }
+      },
+      {
+        "elapsedMs": 9713.372833,
+        "main": {
+          "usedSize": 17849812,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4292752,
+          "backingStorageSize": 21037994
+        },
+        "worker": {
+          "usedSize": 1075952,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 110667238
+        }
+      },
+      {
+        "elapsedMs": 9864.849333,
+        "main": {
+          "usedSize": 17884352,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4304824,
+          "backingStorageSize": 21038138
+        },
+        "worker": {
+          "usedSize": 1255780,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 112147154
+        }
+      },
+      {
+        "elapsedMs": 10016.354083,
+        "main": {
+          "usedSize": 17918868,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4451888,
+          "backingStorageSize": 21038282
+        },
+        "worker": {
+          "usedSize": 1430304,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 113627070
+        }
+      },
+      {
+        "elapsedMs": 10167.806167,
+        "main": {
+          "usedSize": 17952480,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4573168,
+          "backingStorageSize": 21038426
+        },
+        "worker": {
+          "usedSize": 1461920,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 113627070
+        }
+      },
+      {
+        "elapsedMs": 10319.407667,
+        "main": {
+          "usedSize": 17993004,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4591336,
+          "backingStorageSize": 21038586
+        },
+        "worker": {
+          "usedSize": 1640204,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 115106986
+        }
+      },
+      {
+        "elapsedMs": 10470.797167,
+        "main": {
+          "usedSize": 18026616,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4599144,
+          "backingStorageSize": 21038730
+        },
+        "worker": {
+          "usedSize": 1668428,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 115106986
+        }
+      },
+      {
+        "elapsedMs": 10622.312458,
+        "main": {
+          "usedSize": 18061208,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4734552,
+          "backingStorageSize": 21038874
+        },
+        "worker": {
+          "usedSize": 1847476,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 116586902
+        }
+      },
+      {
+        "elapsedMs": 10773.085083,
+        "main": {
+          "usedSize": 18095748,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4734552,
+          "backingStorageSize": 21039018
+        },
+        "worker": {
+          "usedSize": 2023784,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 118066818
+        }
+      },
+      {
+        "elapsedMs": 10924.7605,
+        "main": {
+          "usedSize": 18129336,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4720232,
+          "backingStorageSize": 21039162
+        },
+        "worker": {
+          "usedSize": 2053288,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 118066818
+        }
+      },
+      {
+        "elapsedMs": 11076.362542,
+        "main": {
+          "usedSize": 18166036,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4728056,
+          "backingStorageSize": 21039306
+        },
+        "worker": {
+          "usedSize": 2232740,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 119546734
+        }
+      },
+      {
+        "elapsedMs": 11228.209917,
+        "main": {
+          "usedSize": 18200516,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4726272,
+          "backingStorageSize": 21039450
+        },
+        "worker": {
+          "usedSize": 2407696,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 121026650
+        }
+      },
+      {
+        "elapsedMs": 11380.273792,
+        "main": {
+          "usedSize": 18245640,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4726272,
+          "backingStorageSize": 21039594
+        },
+        "worker": {
+          "usedSize": 2438096,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 121026650
+        }
+      },
+      {
+        "elapsedMs": 11532.024792,
+        "main": {
+          "usedSize": 18280276,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4721144,
+          "backingStorageSize": 21039738
+        },
+        "worker": {
+          "usedSize": 2617208,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 122506566
+        }
+      },
+      {
+        "elapsedMs": 11683.852042,
+        "main": {
+          "usedSize": 18314772,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4721144,
+          "backingStorageSize": 21039882
+        },
+        "worker": {
+          "usedSize": 2650524,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 122742310
+        }
+      },
+      {
+        "elapsedMs": 11835.464083,
+        "main": {
+          "usedSize": 18351300,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4841048,
+          "backingStorageSize": 21040026
+        },
+        "worker": {
+          "usedSize": 2829616,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 123986482
+        }
+      },
+      {
+        "elapsedMs": 11987.25825,
+        "main": {
+          "usedSize": 18389556,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4845248,
+          "backingStorageSize": 21040186
+        },
+        "worker": {
+          "usedSize": 3007276,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 125466398
+        }
+      },
+      {
+        "elapsedMs": 12138.8725,
+        "main": {
+          "usedSize": 18423144,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4845248,
+          "backingStorageSize": 21040330
+        },
+        "worker": {
+          "usedSize": 3036268,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 125466398
+        }
+      },
+      {
+        "elapsedMs": 12291.0515,
+        "main": {
+          "usedSize": 18457636,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 4977592,
+          "backingStorageSize": 21040474
+        },
+        "worker": {
+          "usedSize": 3215452,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 126946314
+        }
+      },
+      {
+        "elapsedMs": 12442.711417,
+        "main": {
+          "usedSize": 18494840,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 5000568,
+          "backingStorageSize": 21040618
+        },
+        "worker": {
+          "usedSize": 3391812,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 128426230
+        }
+      },
+      {
+        "elapsedMs": 12594.797292,
+        "main": {
+          "usedSize": 18528428,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 5000568,
+          "backingStorageSize": 21040762
+        },
+        "worker": {
+          "usedSize": 3421456,
+          "totalSize": 13107200,
+          "embedderHeapUsedSize": 511520,
+          "backingStorageSize": 128426230
+        }
+      },
+      {
+        "elapsedMs": 12746.542292,
+        "main": {
+          "usedSize": 18562992,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 5009424,
+          "backingStorageSize": 21040906
+        },
+        "worker": {
+          "usedSize": 524288,
+          "totalSize": 4456448,
+          "embedderHeapUsedSize": 19096,
+          "backingStorageSize": 90380222
+        }
+      },
+      {
+        "elapsedMs": 12898.09475,
+        "main": {
+          "usedSize": 18597496,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 5163280,
+          "backingStorageSize": 21041050
+        },
+        "worker": {
+          "usedSize": 725576,
+          "totalSize": 4456448,
+          "embedderHeapUsedSize": 365208,
+          "backingStorageSize": 91860138
+        }
+      },
+      {
+        "elapsedMs": 13049.627917,
+        "main": {
+          "usedSize": 18631132,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 5163280,
+          "backingStorageSize": 21041194
+        },
+        "worker": {
+          "usedSize": 756744,
+          "totalSize": 4456448,
+          "embedderHeapUsedSize": 365208,
+          "backingStorageSize": 91860138
+        }
+      },
+      {
+        "elapsedMs": 13201.136917,
+        "main": {
+          "usedSize": 18667856,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 5295936,
+          "backingStorageSize": 21041338
+        },
+        "worker": {
+          "usedSize": 933736,
+          "totalSize": 4456448,
+          "embedderHeapUsedSize": 365208,
+          "backingStorageSize": 93340054
+        }
+      },
+      {
+        "elapsedMs": 13352.664208,
+        "main": {
+          "usedSize": 18701468,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 5303096,
+          "backingStorageSize": 21041482
+        },
+        "worker": {
+          "usedSize": 962408,
+          "totalSize": 4456448,
+          "embedderHeapUsedSize": 365208,
+          "backingStorageSize": 93340054
+        }
+      },
+      {
+        "elapsedMs": 13504.33825,
+        "main": {
+          "usedSize": 18739772,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 5322848,
+          "backingStorageSize": 21041642
+        },
+        "worker": {
+          "usedSize": 1168944,
+          "totalSize": 4456448,
+          "embedderHeapUsedSize": 365208,
+          "backingStorageSize": 94819970
+        }
+      },
+      {
+        "elapsedMs": 13655.961042,
+        "main": {
+          "usedSize": 18776180,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 5339688,
+          "backingStorageSize": 21041786
+        },
+        "worker": {
+          "usedSize": 1194856,
+          "totalSize": 4456448,
+          "embedderHeapUsedSize": 491136,
+          "backingStorageSize": 96299886
+        }
+      },
+      {
+        "elapsedMs": 13807.729625,
+        "main": {
+          "usedSize": 18809840,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 5339688,
+          "backingStorageSize": 21041930
+        },
+        "worker": {
+          "usedSize": 1229416,
+          "totalSize": 4456448,
+          "embedderHeapUsedSize": 491136,
+          "backingStorageSize": 96299886
+        }
+      },
+      {
+        "elapsedMs": 13959.463125,
+        "main": {
+          "usedSize": 18846844,
+          "totalSize": 40304640,
+          "embedderHeapUsedSize": 5352456,
+          "backingStorageSize": 21042074
+        },
+        "worker": {
+          "usedSize": 1266708,
+          "totalSize": 4456448,
+          "embedderHeapUsedSize": 491136,
+          "backingStorageSize": 97779802
+        }
+      },
+      {
+        "elapsedMs": 14123.638,
+        "main": {
+          "usedSize": 22442944,
+          "totalSize": 42663936,
+          "embedderHeapUsedSize": 6207456,
+          "backingStorageSize": 100606724
+        },
+        "worker": {
+          "usedSize": 1211836,
+          "totalSize": 3932160,
+          "embedderHeapUsedSize": 490760,
+          "backingStorageSize": 9572450
+        }
+      },
+      {
+        "elapsedMs": 14275.954833000002,
+        "main": {
+          "usedSize": 22725832,
+          "totalSize": 42926080,
+          "embedderHeapUsedSize": 6207456,
+          "backingStorageSize": 100606740
+        },
+        "worker": {
+          "usedSize": 1211836,
+          "totalSize": 3932160,
+          "embedderHeapUsedSize": 490760,
+          "backingStorageSize": 9572450
+        }
+      }
+    ],
+    "peaks": {
+      "main.usedSize": 31313264,
+      "main.totalSize": 58507264,
+      "main.backingStorageSize": 100606740,
+      "main.embedderHeapUsedSize": 6207456,
+      "worker.usedSize": 7390672,
+      "worker.totalSize": 14680064,
+      "worker.backingStorageSize": 128426230,
+      "worker.embedderHeapUsedSize": 773712
+    },
+    "workerAttached": true,
+    "note": "150ms samples of target V8 heap/backing storage; excludes full browser/GPU/native memory and may miss transient peaks.",
+    "before": {
+      "elapsedMs": 0,
+      "main": {
+        "usedSize": 31313264,
+        "totalSize": 58507264,
+        "embedderHeapUsedSize": 5348384,
+        "backingStorageSize": 36384972
+      },
+      "worker": {
+        "usedSize": 7390672,
+        "totalSize": 14680064,
+        "embedderHeapUsedSize": 773712,
+        "backingStorageSize": 4621826
+      }
+    },
+    "after": {
+      "elapsedMs": 14275.954833000002,
+      "main": {
+        "usedSize": 22725832,
+        "totalSize": 42926080,
+        "embedderHeapUsedSize": 6207456,
+        "backingStorageSize": 100606740
+      },
+      "worker": {
+        "usedSize": 1211836,
+        "totalSize": 3932160,
+        "embedderHeapUsedSize": 490760,
+        "backingStorageSize": 9572450
+      }
+    }
+  },
+  "environment": {
+    "chrome": "159.0.8154.58",
+    "platform": "darwin",
+    "release": "23.3.0",
+    "arch": "arm64",
+    "cpu": "Apple M3",
+    "logicalCpus": 8
+  },
+  "passed": true
+}
