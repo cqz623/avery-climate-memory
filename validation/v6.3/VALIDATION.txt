@@ -1,0 +1,237 @@
+V6.3 — Multi-model and Multi-year Climate Uncertainty Analysis
+Report prepared 2026-12-09 02:03 EST
+
+PREREQUISITE / SCOPE
+Verified V6.2 PR #6 was merged before development. Latest main and branch base:
+68fc732badbb6fd0f871786119110dafe16a04bd, including the earlier responsive,
+Retina, V6.1 and V6.2 changes. Branch: feature/v6-3-climate-uncertainty.
+Review only: no automatic merge or deployment. V7 is not implemented.
+
+IMPLEMENTATION AND DEFINITIONS
+The existing Climate comparison panel has a Multi-year Ensemble mode alongside
+the preserved Temporal and Scenario modes. It reuses one WebGL viewer, the
+existing comparison results table, face/site picking, selected-face panel and
+history SVG. No duplicated control panel, backend, API key or build system.
+
+Default reference period 2022–2031 (midpoint 2026.5), future 2042–2051
+(midpoint 2046.5); SSP5-8.5 selected initially, with SSP2-4.5 independently
+available. One scenario is analyzed at a time, never pooled with the other.
+ACCESS-CM2, MRI-ESM2-0 and MIROC6 have equal weights. Both ten-year start
+selectors allow 2022–2042, with the end calculated as start+9. Shared solar
+transfer and existing wetting/drying/threshold controls apply to every run.
+
+The original simulate() is called once per model/year, producing all four
+annual metrics together. Every target year retains its own preceding warm-up
+year, not continuous multi-decade recurrence. Year and model weights are equal;
+leap years have their true daily record counts but the annual values have equal
+weight. Identical/overlapping year slots reuse actual computed annual summaries.
+
+For a model and face: period mean = sum(10 annual metric values)/10. Within-
+period variability = population SD of those10 values, denominator 10. Model
+change = future mean minus reference mean. Across models: period and change
+means use denominator 3; inter-model spread is population SD of the three
+period changes. Per-face minimum/maximum model changes and exact positive/
+negative/zero model counts are retained; the counts sum to3.
+
+Interannual variability maps are the equal-model arithmetic mean of the three
+within-model annual SDs. They are not inter-model spread or a pooled model/year
+variance. For longest wet period and peak moisture, period results are explicitly
+means of annual maxima, not maxima across the entire decade. Persistence period
+means use percent; changes and both types of SD use percentage points.
+
+Seven maps: reference/future ensemble means, ensemble mean change, inter-model
+spread, reference/future interannual variability, and model agreement. Reference
+and future share fixed absolute scales: index0..1, persistence0..100%, longest
+0..366 days. Signed-change ranges are symmetric ±0.25index, ±25pp, ±60 days,
+blue decrease / white zero / red increase. Sequential variability ranges are
+0..0.25index,0..25pp,0..60 days. Agreement is a sequential0..3 count scale;
+actual values are the largest of increase/decrease/unchanged counts(1..3),
+including agreement on no change. Selected-face results show all three counts.
+Colors clip beyond endpoints; statistics and annual chart values remain actual.
+Map/metric changes preserve camera and geometry and reuse the completed bundle.
+
+Building statistics use original face areas throughout. Increase/decrease/
+unchanged area is classified by ensemble mean change, not majority direction.
+Raw percentages sum to100% within floating precision; existing largest-remainder
+rounding makes displayed shares total100.00%. The model-change minimum/maximum
+area means average each face's extrema, not extrema of building-level means.
+
+Each selected original face/site shows actual annual values for all three models
+across both periods, each model's period means/change/annualSD, ensemble change,
+spread, extrema and agreement. Three colored SVG paths have two independent
+segments; no line connects the default uncomputed2032–2041 gap. A20-row annual
+table includes all60 values. Annual analysis does not repurpose the daily cursor;
+returning to daily/temporal/scenario mode restores the existing chart behavior.
+
+SCIENTIFIC LIMITATIONS
+Each experiment retains its own2021–2031 mean rain×wind, horizontal solar and
+vapor-pressure deficit normalization. Differences compare normalized modeled
+indices; denominators are not made common across models/scenarios. Normalized
+index comparisons are not absolute physical moisture-content differences.
+Two ten-year samples average more annual variability than individual-year
+comparisons but remain limited climate realizations. Three equally weighted
+models are not a calibrated probability distribution. Descriptive agreement
+does not mean statistical confidence or a validated probability. No calibrated
+material moisture content, deterioration probability or damage is claimed.
+Imported Monitoring Priority and existing Mode10 remain separate and unchanged.
+
+DEFAULT NUMERICAL RESULTS
+One scenario: SSP5-8.5; reference2022–2031 → future 2042–2051; SeasonalV2.1;
+wetting0.15/drying0.20/threshold0.40. Area-weighted across 29,468 original faces,
+original total area46502.70309410289 source area units.
+Metric        Reference     Future        Signed change   Inter-modelSD
+mean          0.244937651  0.234713187 -0.010224463  0.002990303
+  Within-model annual SD, reference/future: 0.025508089 / 0.021900216
+  Original-area shares increase/decrease/unchanged: 0.000000000% / 92.130108100% / 7.869891900%
+  Ensemble face change min/max: -0.022450856 / 0.000000000; area-weighted absolute change 0.010224463
+  Per-face model-change minimum/maximum, area means: -0.013738600 / -0.006769356
+persistence   21.246473657  20.289785875 -0.956687782  0.559687670
+  Within-model annual SD, reference/future: 4.217040941 / 4.275099671
+  Original-area shares increase/decrease/unchanged: 46.016891417% / 46.113216682% / 7.869891900%
+  Ensemble face change min/max: -4.975272600 / 1.305761409; area-weighted absolute change 1.832902890
+  Per-face model-change minimum/maximum, area means: -1.717604839 / -0.424732953
+longest       15.761379777  16.432250257  0.670870480  1.226266152
+  Within-model annual SD, reference/future: 5.373398416 / 5.814900429
+  Original-area shares increase/decrease/unchanged: 79.993340766% / 11.667965273% / 8.338693961%
+  Ensemble face change min/max: -2.800000000 / 2.666666667; area-weighted absolute change 0.784835162
+  Per-face model-change minimum/maximum, area means: -0.711132419 / 2.142701282
+peak          0.714983939  0.732997923  0.018013984  0.011914904
+  Within-model annual SD, reference/future: 0.047172259 / 0.053447462
+  Original-area shares increase/decrease/unchanged: 92.130108100% / 0.000000000% / 7.869891900%
+  Ensemble face change min/max: 0.000000000 / 0.036719872; area-weighted absolute change 0.018013984
+  Per-face model-change minimum/maximum, area means: 0.005915392 / 0.034090166
+Units: mean/peak index; persistence means%, changes/SDpp; longest days.
+For longest/peak, reference/future are means of annual maxima.
+Full per-model/per-face examples and annual series: scientific-results.json.
+
+PERFORMANCE AND MEMORY
+Actual final native Chrome 159.0.8154.58 / AppleM3 ANGLE-Metal, DPR2,
+1440×1000CSS viewport, fresh page and worker, no parallel heavy regression work:
+14.123s wall /14.063s worker for 60 annual calls and6 incremental model-period
+reductions. Computation occurs in the existing background worker; progress is
+reported after each annual output and cancellation is processed between runs.
+Changing any of the four metrics reuses the same completed bundle without a
+new worker request. No precomputed defaults or synthetic outputs are used.
+
+Each completed ten-year model block is reduced immediately before the next
+block. The same two-pass mean/populationSD and summation order are retained;
+final ensemble reduction combines the six completed model-period summaries.
+All four annual-value matrices are retained for arbitrary face selection:
+4×60×29,468×8=56,578,560 bytes(53.9575MiB). Maps/model summaries add22,985,040B;
+total unique result buffers79,563,600B(75.8778MiB). They are transferred to the
+main thread, not copied or retained as a second completed worker bundle.
+The original cache limits remain6 annual summaries/2 daily histories. Ensemble
+completion had6 summaries and0 daily histories. Six cached annual summaries
+account for 4,950,624B of typed-array storage; no60-year daily-history cache.
+
+Isolated CDP Runtime.getHeapUsage samples every150ms plus explicit terminal
+samples: main backing storage36,384,972B before →100,606,740B after; worker
+4,621,826B before →9,572,450B after transfer, sampled peak128,426,230B.
+These are target V8/backing-store measurements, not total browser/GPU/native
+memory or guaranteed instantaneous peaks. GC and allocation timing matter.
+Concurrent full-regression runs measured44.13–46.97s wall and worker backing
+peak127.65MB; they are retained with their load context rather than substituted
+for the isolated benchmark. Native Node algorithm process measurements are also
+recorded, with separate heap/external/arrayBuffer/RSS fields and limitations.
+An isolated-VM diagnostic was stopped because context global lookups made it
+unrepresentative; final scientific tests execute the unchanged worker bytes in
+native function scopes. Primary user-facing performance is the real Chrome
+worker benchmark in isolated-browser-benchmark.json.
+
+VALIDATION ACTUALLY PERFORMED
+1. V6.3 science:12 distinct tests passed, no failures. Incremental full suite
+11/11, plus1/1 focused actual-reversed-worker test. All60 annualoutputs×4metrics
+at every face match independent original simulate() outputs exactly. Independent
+period/model/ensemble aggregation and original-area calculations agree. Complete
+actual annual series validated for reference faces and both monitoring sites.
+Exact-zero identical periods tested through an actual SSP2-4.5 edited-parameter
+AnnualV 1 request(30 unique annual calls). An actual swapped-period request
+reverses all face/model changes exactly, preserves spread exactly, and swaps
+period means/SDs/area classes. Pure reaggregation of real annual matrices also
+checks reversals/identity. All agreement counts sum to3. Progress verifies
+incremental reductions at 10/20/30/40/50/60 outputs; cancellation after 1/60 stops.
+Scientific report/logs include actual-reversal evidence and invalid guards.
+
+2. Data completeness: six records each have11,322 daily rows×5 finite fields,
+exactly the existing UTC2021-01-01..2051-12-31 axis. Both default periods and
+every annual warm-up year, including2021/2041, are available. Leap-year record
+counts verified. Packed records have no independent timestamp column; this
+checks positional completeness, not a fresh upstream CSV timestamp audit.
+
+3. Existing scientific tests: V6.1 8/8 and V6.2 11/11 passed. Legacy annual,
+daily, temporal/scenario, per-experiment normalization, history/cache contracts
+and supplied Grasshopper results remain unchanged. Total31 distinct scientific
+tests passed across the new and preserved suites.
+
+4. Browser: new ensemble33 checks passed at native Chrome DPR1/2, zero page
+errors. All seven maps have actual PNG raster bounds compared to the reference
+scene; all four metrics reuse buffers/one request; every selected annual chart
+coordinate and table value matches actual arrays, two path segments per model,
+both sites, picking, cancellation/stale rejection, subsequent V6.1/V6.2 numeric
+baselines, playback and fixed priority. Existing temporal23, scenario33 and
+legacy38 browser checks also passed:127 total. Orbit/pan/zoom, all original
+display modes, daily1/5/10 playback, scrubbing/leap years, parameters, layers,
+ground and stable geometry/texture/object counts15/0/9 remain operational.
+
+5. Actual-pixel rendering regression:82 records passed(41 scene states plus
+41 coverage probes), native AppleM3 Metal and softwareGL; DPR1/1.25/1.5/2;
+1280×800,1440×900,1512×982, resizes/DPR transitions, controlled viewport/
+scissor corruption, and actual Chrome page zoom80/100/125/150/175/200%.
+Assertions use PNG compositor pixels and WebGL readPixels, buffer/viewport
+dimensions and scene bounds. Minimum probe coverage99.8091%(fractional edge
+rounding). At1440×900/DPR2: viewer1050×900CSS, actual buffer andGLviewport
+2100×1800, sidebar390px, scissoroff, probe100% coverage. Ensemble DPR1/2
+screens also verify the full building above the in-view timeline.
+
+6. Static-hosting regression: automatic spatial JSON load returnedHTTP200 at
+/avery-climate-memory/avery_spatial_data.json on the local static server.
+No source paths or hosting architecture changed. All inline scripts parse and
+git diff --check passes. Source-integrity hashes prove original spatial JSON,
+embeddedgeometry, sixclimates, originalworkerprefix(includingV6.1/V6.2), CSS,
+renderer/camera/resize, registration, fit() and paint() unchanged from main.
+
+GRASSHOPPER REFERENCE
+ACCESS-CM2/SSP5-8.5/2046-10-03/SeasonalV2.1/0.15/0.20/0.40:
+Field         Current result        Supplied target   Current minus target
+weighted      0.276187687556767   0.276188  -0.000000312443
+faceMean      0.258359880896708   0.258360  -0.000000119103
+minimum       0.000000000000000   0.000000  +0.000000000000
+maximum       0.466405570507050   0.466406  -0.000000429493
+face23308     0.344047248363495   0.344047  +0.000000248363
+face3359      0.344928592443466   0.344929  -0.000000407557
+face21876     0.000000000000000   0.000000  +0.000000000000
+face28342     0.000000000000000   0.000000  +0.000000000000
+priority      37.511797570326038   37.511798  -0.000000429674
+All agree at supplied six-decimal precision. Discrepancies above are against
+rounded targets; no formulas were changed to force agreement. Grasshopper
+itself was not run in this environment.
+
+REPRODUCTION / FILES / LIMITS
+Serve repository parent statically and open /avery-climate-memory/.
+New tests:
+  node --test tests/ensemble-comparison.test.cjs
+  node tests/ensemble-browser.cjs
+Preserved regressions:
+  node --test tests/temporal-comparison.test.cjs
+  node --test tests/scenario-comparison.test.cjs
+  node tests/temporal-browser.cjs
+  node tests/scenario-browser.cjs
+  TEST_DPR=2 NATIVE_GL=1 node tests/browser.cjs
+  node tests/high-dpi-rendering.cjs
+Scientific tests need Node built-ins only. Browser tests need external
+Playwright; pixel suites also use pngjs. PLAYWRIGHT_MODULE/PNG_MODULE,
+CHROME_PATH/BASE_URL may override dependency/browser/server locations.
+Dependencies are outside the deployed repository; no runtime dependency added.
+
+Changed product file: index.html(comparison controls, bounded ensemble worker,
+incremental aggregation, maps, annual selected-face presentation and labels).
+New tests:ensemble-comparison.test.cjs and ensemble-browser.cjs.
+validation/v6.3/: thisreport, actual numerical/test/performance/integrity records,
+logs and screenshots. Original source data and legacy test files unchanged.
+
+Chrome on this Mac was tested; Safari/WebKit and other physical systems were
+not rerun. CDP and Node memory measurements exclude complete system/GPU costs.
+The unmerged feature branch was not deployed to main GitHub Pages; repository-
+subpath loading was tested through static HTTP. Climate positional completeness
+and supplied-reference checks have the limits described above. Sampling,
+normalization and model-agreement caveats remain even when tests pass.

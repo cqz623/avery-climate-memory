@@ -20,21 +20,22 @@
 <h2>03 / Climate & time</h2><div class="pair"><div class="ctl"><label for="model">Climate model</label><select id="model"><option>ACCESS-CM2</option><option>MRI-ESM2-0</option><option>MIROC6</option></select></div><div class="ctl"><label for="scenario">Scenario</label><select id="scenario"><option value="ssp245">SSP2-4.5</option><option value="ssp585" selected>SSP5-8.5</option></select></div></div>
 <div class="ctl"><label for="year">Year <span class="val" id="yearVal">2046</span></label><input id="year" type="range" min="2026" max="2046" value="2046" step="1"><div class="ends"><span>2026</span><span>2046</span></div></div><div class="ctl"><label for="day">Day <span class="val" id="dayVal"></span></label><input id="day" type="range" min="1" max="365" value="276" step="1"><div class="ends"><span>Jan 1</span><span>Dec 31</span></div></div>
 <div class="ctl"><label for="solar">Solar transfer</label><select id="solar"><option value="0">Annual (V1)</option><option value="1" selected>Seasonal (V2.1)</option></select></div><details><summary>Simulation parameters</summary><div class="ctl"><label for="alpha">Wetting rate <span id="alphaVal" class="val">0.15</span></label><input id="alpha" type="range" min="0" max="0.5" step="0.01" value="0.15"></div><div class="ctl"><label for="beta">Drying rate <span id="betaVal" class="val">0.20</span></label><input id="beta" type="range" min="0" max="0.5" step="0.01" value="0.20"></div><div class="ctl"><label for="threshold">Wetness threshold <span id="thresholdVal" class="val">0.40</span></label><input id="threshold" type="range" min="0.05" max="0.95" step="0.01" value="0.4"></div><p>Fixed priority and six-experiment maps use the original 0.15 / 0.20 / 0.40 parameters and 2046 comparison year.</p></details><button class="primary" id="run" disabled>Run selected analysis</button><p class="note" id="runNote">Load spatial data first. Climate records are already included.</p>
-<details id="temporalPanel"><summary>Climate comparison <span class="version">V6.2</span></summary>
-<div class="ctl"><label for="comparisonMode">Comparison mode</label><select id="comparisonMode"><option value="temporal">Temporal Comparison</option><option value="scenario">Scenario Comparison</option><option value="model" disabled>Model Comparison · future</option></select></div>
+<details id="temporalPanel"><summary>Climate comparison <span class="version">V6.3</span></summary>
+<div class="ctl"><label for="comparisonMode">Comparison mode</label><select id="comparisonMode"><option value="temporal">Temporal Comparison</option><option value="scenario">Scenario Comparison</option><option value="ensemble">Multi-year Ensemble</option><option value="model" disabled>Model Comparison · future</option></select></div>
 <p id="comparisonIntro" class="note">Compare two individual simulated years using the same dataset, solar transfer and parameters. Difference = comparison − reference; this is separate from Mode 10.</p>
 <div id="temporalYears" class="pair"><div class="ctl"><label for="referenceYear">Reference year</label><select id="referenceYear"></select></div><div class="ctl"><label for="comparisonYear">Comparison year</label><select id="comparisonYear"></select></div></div>
-<div class="pair"><div class="ctl"><label for="comparisonModel">Climate model</label><select id="comparisonModel"><option>ACCESS-CM2</option><option>MRI-ESM2-0</option><option>MIROC6</option></select></div><div id="temporalScenario" class="ctl"><label for="comparisonScenario">Emissions scenario</label><select id="comparisonScenario"><option value="ssp245">SSP2-4.5</option><option value="ssp585" selected>SSP5-8.5</option></select></div></div>
+<div class="pair"><div id="comparisonModelControl" class="ctl"><label for="comparisonModel">Climate model</label><select id="comparisonModel"><option>ACCESS-CM2</option><option>MRI-ESM2-0</option><option>MIROC6</option></select></div><div id="temporalScenario" class="ctl"><label for="comparisonScenario">Emissions scenario</label><select id="comparisonScenario"><option value="ssp245">SSP2-4.5</option><option value="ssp585" selected>SSP5-8.5</option></select></div></div>
 <div id="scenarioControls" hidden><div class="pair"><div class="ctl"><label for="scenarioReference">Reference scenario</label><select id="scenarioReference"><option value="ssp245" selected>SSP2-4.5</option><option value="ssp585">SSP5-8.5</option></select></div><div class="ctl"><label for="scenarioComparison">Comparison scenario</label><select id="scenarioComparison"><option value="ssp245">SSP2-4.5</option><option value="ssp585" selected>SSP5-8.5</option></select></div></div><div class="ctl"><label for="scenarioYear">Shared year</label><select id="scenarioYear"></select></div></div>
+<div id="ensembleControls" hidden><p class="note">Three equally weighted models: ACCESS-CM2 · MRI-ESM2-0 · MIROC6.</p><div class="pair"><div class="ctl"><label for="ensembleReferenceStart">Reference period</label><select id="ensembleReferenceStart"></select></div><div class="ctl"><label for="ensembleFutureStart">Future period</label><select id="ensembleFutureStart"></select></div></div><div class="ctl"><label for="ensembleScenario">Shared emissions scenario</label><select id="ensembleScenario"><option value="ssp245">SSP2-4.5</option><option value="ssp585" selected>SSP5-8.5</option></select></div><p id="ensemblePeriodNote" class="note"></p></div>
 <p id="comparisonNormalization" class="note">Each climate experiment is normalized using its own 2021–2031 reference statistics for rain × wind, horizontal solar and vapor-pressure deficit. Differences compare modeled indices, not absolute physical moisture content.</p>
 <div class="ctl"><label for="comparisonSolar">Solar transfer method</label><select id="comparisonSolar"><option value="0">Annual (V1)</option><option value="1" selected>Seasonal (V2.1)</option></select></div>
 <div class="ctl"><label for="comparisonMetric">Comparison metric</label><select id="comparisonMetric"><option value="mean">Annual mean moisture index</option><option value="persistence">Annual wetness persistence</option><option value="longest">Longest continuous wet period</option><option value="peak">Annual peak moisture index</option></select></div>
-<p id="comparisonParameters" class="note"></p><button id="runComparison" class="primary" disabled>Run comparison</button><p id="comparisonStatus" class="note" role="status">Load spatial data first.</p>
-<div id="comparisonResults" hidden><div class="ctl"><label for="comparisonView">Spatial view</label><select id="comparisonView"><option value="reference">Reference</option><option value="comparison">Comparison</option><option value="difference" selected>Difference</option></select></div><button id="exitComparison">Return to selected display metric</button><p id="comparisonContext" class="note"></p><table id="comparisonStats"><tbody></tbody></table></div>
+<p id="comparisonParameters" class="note"></p><button id="runComparison" class="primary" disabled>Run comparison</button><button id="cancelEnsemble" hidden disabled>Cancel calculation</button><p id="comparisonStatus" class="note" role="status">Load spatial data first.</p>
+<div id="comparisonResults" hidden><div class="ctl"><label for="comparisonView">Spatial view</label><select id="comparisonView"><option value="reference">Reference</option><option value="comparison">Comparison</option><option value="difference" selected>Difference</option></select></div><button id="exitComparison">Return to selected display metric</button><p id="comparisonContext" class="note"></p><table id="comparisonStats"><tbody></tbody></table><p id="ensemblePerformance" class="note" hidden></p></div>
 <p id="comparisonCaveat" class="note">Two individual simulated years do not establish a long-term climate trend. The moisture index is a simplified modeled indicator, not measured material moisture content or a validated deterioration probability. Imported six-experiment monitoring priority scores remain fixed.</p>
 </details>
 <h2>04 / Results</h2><div class="stats"><div class="stat mainstat"><div class="k" id="statLabel">Area-weighted mean</div><div class="v" id="mean">—</div></div><div class="stat"><div class="k">Minimum</div><div class="v" id="min">—</div></div><div class="stat"><div class="k">Maximum</div><div class="v" id="max">—</div></div><div class="stat"><div class="k">Analysis faces</div><div class="v" id="faces">—</div></div><div class="stat"><div class="k" id="areaLabel">High priority area</div><div class="v" id="areaStat">—</div></div></div><p class="note" id="resultContext" style="margin-top:8px">No spatial results loaded.</p>
-<h2>05 / Selected surface</h2><div id="faceInfo" class="small">Click a face on the analysis mesh to see its values.</div><div id="siteList"></div><section id="moistureHistory" hidden aria-label="Selected face annual moisture history"><h3>Annual moisture history <span class="version">V5.2</span></h3><p id="historyContext" class="note"></p><p id="historyStatus" class="note" role="status"></p><svg id="moistureChart" viewBox="0 0 340 155" role="slider" tabindex="0" aria-label="Selected face simulated daily moisture; click or use arrow keys to change date" aria-valuemin="1" aria-valuemax="365" hidden></svg><table id="historyStats"><tbody></tbody></table><p class="note">Dynamic simulation for the selected settings. Dashed line = wetness threshold; vertical line = selected date. Click the chart or use arrow keys to select a day. Annual statistics retain the original recurrence and event-count convention.</p></section>
+<h2>05 / Selected surface</h2><div id="faceInfo" class="small">Click a face on the analysis mesh to see its values.</div><div id="siteList"></div><section id="moistureHistory" hidden aria-label="Selected face annual moisture history"><h3>Annual moisture history <span class="version">V5.2</span></h3><p id="historyContext" class="note"></p><p id="historyStatus" class="note" role="status"></p><svg id="moistureChart" viewBox="0 0 340 155" role="slider" tabindex="0" aria-label="Selected face simulated daily moisture; click or use arrow keys to change date" aria-valuemin="1" aria-valuemax="365" hidden></svg><table id="historyStats"><tbody></tbody></table><p id="historyExplanation" class="note">Dynamic simulation for the selected settings. Dashed line = wetness threshold; vertical line = selected date. Click the chart or use arrow keys to select a day. Annual statistics retain the original recurrence and event-count convention.</p></section>
 <h2>06 / Daily climate input</h2><p class="small" id="climateDate"></p><table><tbody id="climateTable"></tbody></table><p class="note" style="margin-top:7px">Daily precipitation · selected climate year (mm/day)</p><svg id="chart" viewBox="0 0 340 90" role="img" aria-label="Daily precipitation for selected climate year"></svg>
 <h2>07 / Data</h2><p class="note" style="margin-top:9px">Choose <b>avery_spatial_data.json</b> from Grasshopper. When hosted, the page also checks for this file in the same directory or in Website_Data/.</p><p class="note">Reference building and context are embedded from the supplied PV viewer. They are not the analysis mesh. Reference geometry and analysis surfaces can be shown separately or together. The reference model is illustrative. The analysis layer and monitoring markers use a display-only rigid registration fitted to the principal wall planes. Local details may still differ. Context is hidden on import until you choose to show it.</p>
 <details><summary>Method & limitations</summary><p>CMIP6: ACCESS-CM2, MRI-ESM2-0 and MIROC6; SSP2-4.5 and SSP5-8.5; daily 2021–2051 records. Each experiment is normalized to its own 2021–2031 mean rain-wind, horizontal solar and vapor pressure deficit.</p><p>V2.1 recurrence: wetting = 1 − (1 − M) exp(−αR); drying = wetting × exp[−(0.03 + β(0.5 SR + 0.5 VPD))]. Each target year has one prior warm-up year. Seasonal solar transfer uses four EPW-derived coefficients and the fixed annual maximum.</p><p>Mode 10 compares the 2046 minus 2026 wetness persistence change under seasonal versus annual solar transfer. Six-experiment sensitivity maps are calculated from the same recurrence with fixed original parameters; spread is population standard deviation. Monitoring priority is imported from the fixed six-experiment study, not recomputed. The timeline and annual history are dynamic simulations and do not update that priority map.</p><p>Moisture is a dimensionless uncalibrated index, not material moisture content or damage risk. Daily rain × wind is a proxy, not directional hourly WDR. Zero WDR faces cannot wet in this model. A single-year comparison does not establish a climate trend. Priority scores and 1 pp sensitivity thresholds are descriptive.</p></details><p class="note" style="margin-top:15px">Geometry: supplied Avery Hall PV viewer and Grasshopper analysis export. Climate: supplied NASA GDDP-CMIP6 CSVs. Browser simulation: port of Avery Spatial Climate Memory V2.1.</p></aside></div>
@@ -1201,6 +1202,290 @@ function temporalHistory(q) {
   };
 }
 onmessage=({data:q})=>{try{if(q.type==='init'){N=q.face.wdr_base.length;let f=q.face,wmax=max(f.wdr_base),smax=max(f.sr_base),kmax=max(f.k_annual);F={W:Float64Array.from(f.wdr_base,x=>x/wmax),S:Float64Array.from(f.sr_base,x=>x/smax),K:['k_annual','k_spring','k_summer','k_autumn','k_winter'].map(k=>Float64Array.from(f[k],x=>x/kmax))};climates=q.climates;comparisonAreas=q.areas?Float64Array.from(q.areas):null;cache.clear();ensemble=null;return}if(q.type==='compare'){const r=temporalComparison(q);postMessage({type:'compare',id:q.id,...r},[r.reference.buffer,r.comparison.buffer,r.difference.buffer]);return}if(q.type==='compareHistory'){const r=temporalHistory(q);postMessage({type:'compareHistory',id:q.id,...r},[r.reference.buffer,r.comparison.buffer]);return}if(q.type==='history'){const r=simulate(q.key,q.year,q.method,q.a,q.b,q.th,true),series=Float32Array.from({length:r.days},(_,d)=>r.history[d*N+q.face]);postMessage({type:'history',id:q.id,face:q.face,series,days:r.days,mean:r.mean[q.face],peak:r.peak[q.face],wetDays:Math.round(r.persistence[q.face]*r.days/100),longest:r.longest[q.face],events:r.events[q.face]},[series.buffer]);return}let {id,key,year:y,day,method,a,b,th,mode}=q;let values;let args=[key,y,method,a,b,th];if(['abs','signed','spread','robust'].includes(mode))values=multi(id)[mode];else if(mode==='10')values=response(key,y,a,b,th);else if(mode==='8'||mode==='9'){let h=mode==='8',u=simulate(key,y,0,a,b,th,h),s=simulate(key,y,1,a,b,th,h);values=h?diff(s.history.subarray((day-1)*N,day*N),u.history.subarray((day-1)*N,day*N)):diff(s.persistence,u.persistence)}else{let r=simulate(...args,mode==='0'||q.withHistory);switch(mode){case '0':values=r.history.subarray((day-1)*N,day*N);break;case '1':values=r.mean;break;case '2':values=r.persistence;break;case '3':values=r.longest;break;case '4':values=r.events;break;case '5':values=r.peak;break;case '6':values=diff(r.persistence,simulate(key,2026,method,a,b,th,false).persistence);break;default:throw Error('Unknown mode')}}let out=Float64Array.from(values);postMessage({id,values:out},[out.buffer]);}catch(e){postMessage({id:q.id,error:String(e.message||e)})}};
+// V6.3 aggregates annual summaries; simulate() and its independent warm-up stay unchanged.
+const ensembleModels = ['ACCESS-CM2', 'MRI-ESM2-0', 'MIROC6'];
+const ensembleMetrics = ['mean', 'persistence', 'longest', 'peak'];
+let ensembleGeneration = 0,
+  ensembleActiveId = null;
+function validateEnsemble(q) {
+  if (!['ssp245', 'ssp585'].includes(q.scenario))
+    throw Error('Choose one supported emissions scenario');
+  if (
+    ![q.referenceStart, q.futureStart].every((y) => Number.isInteger(y) && y >= 2022 && y <= 2042)
+  )
+    throw Error('Ten-year periods must start in 2022–2042, with preceding-year warm-up');
+  if (![0, 1].includes(q.method) || ![q.a, q.b, q.th].every(Number.isFinite))
+    throw Error('Invalid shared simulation parameters');
+  if (!comparisonAreas || comparisonAreas.length !== N)
+    throw Error('Original face areas are required');
+  // Packed records have the original fixed UTC date axis and five values per day.
+  const expectedDays = idx(2052);
+  for (const model of ensembleModels) {
+    const raw = climates[model + '|' + q.scenario];
+    if (!raw || raw.length !== expectedDays * 5 || !raw.every(Number.isFinite))
+      throw Error('Incomplete 2021–2051 climate record: ' + model + '|' + q.scenario);
+  }
+}
+function ensembleAreaStats(r) {
+  let area = 0,
+    rs = 0,
+    cs = 0,
+    signed = 0,
+    absolute = 0,
+    inc = 0,
+    dec = 0,
+    same = 0;
+  let min = Infinity,
+    max = -Infinity,
+    spread = 0,
+    rv = 0,
+    cv = 0,
+    lo = 0,
+    hi = 0,
+    agreement = 0;
+  for (let i = 0; i < N; i++) {
+    const a = comparisonAreas[i],
+      d = r.difference[i];
+    area += a;
+    rs += r.reference[i] * a;
+    cs += r.comparison[i] * a;
+    signed += d * a;
+    absolute += Math.abs(d) * a;
+    if (d > 0) inc += a;
+    else if (d < 0) dec += a;
+    else same += a;
+    min = Math.min(min, d);
+    max = Math.max(max, d);
+    spread += r.spread[i] * a;
+    rv += r.referenceVariability[i] * a;
+    cv += r.comparisonVariability[i] * a;
+    lo += r.minimum[i] * a;
+    hi += r.maximum[i] * a;
+    agreement += r.agreement[i] * a;
+  }
+  return {
+    referenceMean: rs / area,
+    comparisonMean: cs / area,
+    signedMean: signed / area,
+    absoluteMean: absolute / area,
+    increasingPercent: (inc / area) * 100,
+    decreasingPercent: (dec / area) * 100,
+    unchangedPercent: (same / area) * 100,
+    minDifference: min,
+    maxDifference: max,
+    spreadMean: spread / area,
+    referenceVariabilityMean: rv / area,
+    comparisonVariabilityMean: cv / area,
+    minimumMean: lo / area,
+    maximumMean: hi / area,
+    agreementMean: agreement / area,
+  };
+}
+function createEnsembleMetrics() {
+  const metrics = {};
+  for (const metric of ensembleMetrics) {
+    const r = {};
+    for (const field of [
+      'reference',
+      'comparison',
+      'difference',
+      'spread',
+      'referenceVariability',
+      'comparisonVariability',
+      'agreement',
+      'minimum',
+      'maximum',
+    ])
+      r[field] = new Float64Array(N);
+    for (const field of [
+      'modelReference',
+      'modelComparison',
+      'modelDifference',
+      'modelReferenceVariability',
+      'modelComparisonVariability',
+    ])
+      r[field] = new Float64Array(3 * N);
+    for (const field of ['increasing', 'decreasing', 'unchanged']) r[field] = new Uint8Array(N);
+    metrics[metric] = r;
+  }
+  return metrics;
+}
+function aggregateEnsemblePeriod(annual, metrics, model, period) {
+  // Reduce each completed ten-year block before computing the next block.
+  // Keep the same two-pass population SD and equal-year summation order.
+  for (const metric of ensembleMetrics) {
+    const values = annual[metric],
+      r = metrics[metric];
+    if (!(values instanceof Float64Array) || values.length !== 60 * N)
+      throw Error('Invalid annual metric matrix: ' + metric);
+    for (let face = 0; face < N; face++) {
+      const j = model * N + face,
+        slot = (model * 20 + period * 10) * N + face;
+      let sum = 0;
+      for (let y = 0; y < 10; y++) sum += values[slot + y * N];
+      const mean = sum / 10;
+      let squared = 0;
+      for (let y = 0; y < 10; y++) squared += (values[slot + y * N] - mean) ** 2;
+      r[period ? 'modelComparison' : 'modelReference'][j] = mean;
+      r[period ? 'modelComparisonVariability' : 'modelReferenceVariability'][j] = Math.sqrt(
+        squared / 10,
+      );
+      if (period) r.modelDifference[j] = r.modelComparison[j] - r.modelReference[j];
+    }
+  }
+}
+function finishEnsemble(annual, q, metrics) {
+  for (const metric of ensembleMetrics) {
+    const r = metrics[metric];
+    for (let face = 0; face < N; face++) {
+      let rs = 0,
+        cs = 0,
+        delta = 0,
+        rv = 0,
+        cv = 0,
+        lo = Infinity,
+        hi = -Infinity;
+      for (let model = 0; model < 3; model++) {
+        const j = model * N + face,
+          d = r.modelDifference[j];
+        rs += r.modelReference[j];
+        cs += r.modelComparison[j];
+        delta += d;
+        rv += r.modelReferenceVariability[j];
+        cv += r.modelComparisonVariability[j];
+        lo = Math.min(lo, d);
+        hi = Math.max(hi, d);
+        if (d > 0) r.increasing[face]++;
+        else if (d < 0) r.decreasing[face]++;
+        else r.unchanged[face]++;
+      }
+      r.reference[face] = rs / 3;
+      r.comparison[face] = cs / 3;
+      r.difference[face] = delta / 3;
+      // Mean of within-model population SDs: never a pooled model/year variance.
+      r.referenceVariability[face] = rv / 3;
+      r.comparisonVariability[face] = cv / 3;
+      let squared = 0;
+      for (let model = 0; model < 3; model++)
+        squared += (r.modelDifference[model * N + face] - delta / 3) ** 2;
+      r.spread[face] = Math.sqrt(squared / 3);
+      r.minimum[face] = lo;
+      r.maximum[face] = hi;
+      r.agreement[face] = Math.max(r.increasing[face], r.decreasing[face], r.unchanged[face]);
+    }
+    r.stats = ensembleAreaStats(r);
+  }
+  return {
+    models: ensembleModels.slice(),
+    years: [
+      ...Array.from({ length: 10 }, (_, i) => q.referenceStart + i),
+      ...Array.from({ length: 10 }, (_, i) => q.futureStart + i),
+    ],
+    faceCount: N,
+    annual,
+    metrics,
+  };
+}
+function aggregateEnsemble(annual, q) {
+  const metrics = createEnsembleMetrics();
+  for (let model = 0; model < 3; model++)
+    for (let period = 0; period < 2; period++)
+      aggregateEnsemblePeriod(annual, metrics, model, period);
+  return finishEnsemble(annual, q, metrics);
+}
+function ensembleBuffers(result) {
+  const buffers = new Set();
+  function visit(value) {
+    if (ArrayBuffer.isView(value)) buffers.add(value.buffer);
+    else if (value && typeof value === 'object') Object.values(value).forEach(visit);
+  }
+  visit(result);
+  return [...buffers];
+}
+async function calculateEnsemble(q, generation) {
+  validateEnsemble(q);
+  const started = Date.now(),
+    annual = Object.fromEntries(ensembleMetrics.map((m) => [m, new Float64Array(60 * N)]));
+  const slots = new Map(),
+    metrics = createEnsembleMetrics();
+  let simulationCalls = 0,
+    aggregatedPeriods = 0;
+  for (let model = 0; model < 3; model++) {
+    const key = ensembleModels[model] + '|' + q.scenario;
+    for (let period = 0; period < 2; period++) {
+      for (let y = 0; y < 10; y++) {
+        if (generation !== ensembleGeneration) return null;
+        const year = (period ? q.futureStart : q.referenceStart) + y;
+        const slot = model * 20 + period * 10 + y,
+          cacheKey = key + '|' + year;
+        if (slots.has(cacheKey)) {
+          const from = slots.get(cacheKey) * N;
+          for (const metric of ensembleMetrics)
+            annual[metric].set(annual[metric].subarray(from, from + N), slot * N);
+        } else {
+          // One call yields all four annual metrics; never request daily histories here.
+          const result = simulate(key, year, q.method, q.a, q.b, q.th, false);
+          simulationCalls++;
+          for (const metric of ensembleMetrics) annual[metric].set(result[metric], slot * N);
+          slots.set(cacheKey, slot);
+        }
+        if (y === 9) {
+          aggregateEnsemblePeriod(annual, metrics, model, period);
+          aggregatedPeriods++;
+        }
+        postMessage({
+          id: q.id,
+          aggregatedPeriods,
+          progress: `Annual summaries ${slot + 1} / 60 · ${key} · ${year}`,
+          completed: slot + 1,
+          total: 60,
+        });
+        // Yield between annual runs so cancellation can be processed by the worker.
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      }
+    }
+  }
+  if (generation !== ensembleGeneration) return null;
+  const result = finishEnsemble(annual, q, metrics),
+    buffers = ensembleBuffers(result);
+  result.performance = {
+    elapsedMs: Date.now() - started,
+    simulationCalls,
+    aggregatedPeriods,
+    annualBytes: Object.values(annual).reduce((s, v) => s + v.byteLength, 0),
+    resultBytes: buffers.reduce((s, v) => s + v.byteLength, 0),
+    cacheEntries: cache.size,
+    historyEntries: [...cache.values()].filter((v) => v.history).length,
+  };
+  return result;
+}
+const annualWorkerMessage = onmessage;
+onmessage = (event) => {
+  const q = event.data;
+  if (q.type === 'ensembleCancel') {
+    if (ensembleActiveId === q.id) ensembleGeneration++;
+    return;
+  }
+  if (q.type !== 'ensemble') {
+    if (ensembleActiveId !== null) ensembleGeneration++;
+    annualWorkerMessage(event);
+    return;
+  }
+  const generation = ++ensembleGeneration;
+  ensembleActiveId = q.id;
+  calculateEnsemble(q, generation)
+    .then((result) => {
+      if (!result || generation !== ensembleGeneration)
+        postMessage({ id: q.id, type: 'ensemble', cancelled: true });
+      else postMessage({ id: q.id, type: 'ensemble', ...result }, ensembleBuffers(result));
+    })
+    .catch((error) =>
+      postMessage({ id: q.id, type: 'ensemble', error: String(error.message || error) }),
+    )
+    .finally(() => {
+      if (generation === ensembleGeneration || ensembleActiveId === q.id) ensembleActiveId = null;
+    });
+};
 </script>
 <script>(()=>{'use strict';
 const $=id=>document.getElementById(id), set=(id,t)=>$(id).textContent=t, fmt=(v,d=3)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -1395,7 +1680,7 @@ function pump() {
 }
 function onWorker(e) {
   const m = e.data;
-  if(activeTask==='compare'||activeTask==='compareHistory'){onTemporalWorker(m);return;}
+  if(activeTask==='compare'||activeTask==='compareHistory'||activeTask==='ensemble'){onTemporalWorker(m);return;}
   if (activeTask === 'history') {
     if (m.id !== historyJob) return;
     busy = false;
@@ -1589,6 +1874,7 @@ $('speed').onchange = () => {
 };
 $('timelineDay').oninput = () => chooseDay(+$('timelineDay').value);
 $('moistureChart').onclick = (e) => {
+  if (isEnsembleResult()) return;
   if(temporal.active){temporalChartClick(e);return;}
   if (!historyData || historyData.sig !== historySignature()) return;
   const rect = $('moistureChart').getBoundingClientRect(),
@@ -1596,6 +1882,7 @@ $('moistureChart').onclick = (e) => {
   chooseDay(1 + Math.round(Math.max(0, Math.min(1, (x - 28) / 304)) * (historyData.days - 1)));
 };
 $('moistureChart').onkeydown = (e) => {
+  if (isEnsembleResult()) return;
   if(temporal.active){temporalChartKey(e);return;}
   let day = +$('day').value;
   if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') day--;
@@ -1651,10 +1938,427 @@ for (const k of ['model', 'scenario', 'year', 'day', 'solar', 'alpha', 'beta', '
 updateClock();
 syncTimeline();
 
-function inspect(i,focus){if(!data)return;selected=i;let f=data.face_data,g=data.geometry,site=data.monitoring_sites.find(s=>s.face_id===i);let rows=[['Original face ID',i],['Orientation',groups[f.orientation_ids[i]]],['Face area',fmt(g.face_areas[i],2)+' model units²'],['WDR proxy',fmt(f.wdr_base[i],2)],['Annual solar',fmt(f.sr_base[i],2)+' kWh/m²'],['Monitoring priority',fmt(f.monitoring_priority[i],2)]];if(values&&shownMode)rows.unshift([configs[shownMode][0],shownMode==='orientation'?groups[values[i]]:fmt(values[i])+' '+configs[shownMode][3]]);if(temporal.active&&temporal.result){const t=temporal.result,q=t.q,u=temporalMetrics[q.metric].unit;rows.unshift(['Comparison settings',comparisonDescription(q)],[comparisonEndpoint(q,'reference')+' reference',fmt(t.reference[i],6)+' '+u],[comparisonEndpoint(q,'comparison')+' comparison',fmt(t.comparison[i],6)+' '+u],[comparisonKind(q)+' difference',fmt(t.difference[i],6)+' '+temporalMetrics[q.metric].differenceUnit]);} $('faceInfo').replaceChildren();if(site){let p=document.createElement('p');p.textContent='Monitoring site: '+site.label;$('faceInfo').append(p)}let table=document.createElement('table');for(let [a,b] of rows){let r=table.insertRow();r.insertCell().textContent=a;r.insertCell().textContent=b}$('faceInfo').append(table);let center=new THREE.Vector3(...displayPoint(...g.face_centers.slice(i*3,i*3+3)));let r=new THREE.Box3().setFromObject(mesh).getSize(new THREE.Vector3()).length()*.005;if(!selectedMark){selectedMark=new THREE.Mesh(new THREE.SphereGeometry(r,12,8),new THREE.MeshBasicMaterial({color:0x253e53,wireframe:true,depthTest:false}));scene.add(selectedMark)}selectedMark.position.copy(center);selectedMark.visible=mesh.visible;requestHistory();if(focus){let delta=center.clone().sub(controls.target);controls.target.copy(center);camera.position.add(delta);controls.update()}}
+function inspect(i,focus){if(!data)return;selected=i;let f=data.face_data,g=data.geometry,site=data.monitoring_sites.find(s=>s.face_id===i);let rows=[['Original face ID',i],['Orientation',groups[f.orientation_ids[i]]],['Face area',fmt(g.face_areas[i],2)+' model units²'],['WDR proxy',fmt(f.wdr_base[i],2)],['Annual solar',fmt(f.sr_base[i],2)+' kWh/m²'],['Monitoring priority',fmt(f.monitoring_priority[i],2)]];if(values&&shownMode)rows.unshift([configs[shownMode][0],shownMode==='orientation'?groups[values[i]]:fmt(values[i])+' '+configs[shownMode][3]]);if(temporal.active&&temporal.result&&!isEnsembleResult()){const t=temporal.result,q=t.q,u=temporalMetrics[q.metric].unit;rows.unshift(['Comparison settings',comparisonDescription(q)],[comparisonEndpoint(q,'reference')+' reference',fmt(t.reference[i],6)+' '+u],[comparisonEndpoint(q,'comparison')+' comparison',fmt(t.comparison[i],6)+' '+u],[comparisonKind(q)+' difference',fmt(t.difference[i],6)+' '+temporalMetrics[q.metric].differenceUnit]);} if(isEnsembleResult())rows.unshift(...ensembleFaceRows(i)); $('faceInfo').replaceChildren();if(site){let p=document.createElement('p');p.textContent='Monitoring site: '+site.label;$('faceInfo').append(p)}let table=document.createElement('table');for(let [a,b] of rows){let r=table.insertRow();r.insertCell().textContent=a;r.insertCell().textContent=b}$('faceInfo').append(table);let center=new THREE.Vector3(...displayPoint(...g.face_centers.slice(i*3,i*3+3)));let r=new THREE.Box3().setFromObject(mesh).getSize(new THREE.Vector3()).length()*.005;if(!selectedMark){selectedMark=new THREE.Mesh(new THREE.SphereGeometry(r,12,8),new THREE.MeshBasicMaterial({color:0x253e53,wireframe:true,depthTest:false}));scene.add(selectedMark)}selectedMark.position.copy(center);selectedMark.visible=mesh.visible;requestHistory();if(focus){let delta=center.clone().sub(controls.target);controls.target.copy(center);camera.position.add(delta);controls.update()}}
 let down=null;renderer.domElement.addEventListener('pointerdown',e=>{if(e.button===0)down=[e.clientX,e.clientY]});renderer.domElement.addEventListener('pointerup',e=>{if(!down||!data)return;let d=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(d>4||e.button!==0)return;let rect=renderer.domElement.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);let hits=ray.intersectObjects([...(mesh.visible?[mesh]:[]),...(siteGroup.visible?siteGroup.children:[])],false);if(hits.length){let h=hits[0];inspect(h.object===mesh?data.geometry.triangle_face_ids[h.faceIndex]:h.object.userData.face,false)}});
 $('file').onchange=async()=>{let f=$('file').files[0];if(!f)return;try{load(JSON.parse(await f.text()))}catch(e){set('error','Spatial data: '+e.message)}finally{$('file').value=''}};document.querySelector('.filelabel').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}});
 if(location.protocol==='http:'||location.protocol==='https:'){(async()=>{for(let path of ['avery_spatial_data.json','Website_Data/avery_spatial_data.json']){try{let r=await fetch(path);if(!r.ok)continue;let d=await r.json();if(!data)load(d);break}catch(e){if(data)break}}})()}
+// V6.3: annual summaries from the original recurrence, one scenario and one viewer.
+const ensembleModels = ['ACCESS-CM2', 'MRI-ESM2-0', 'MIROC6'];
+const ensembleColors = ['#3169BE', '#AA6A28', '#8B579A'];
+const ensembleViews = [
+  ['reference', 'Reference-period ensemble mean'],
+  ['comparison', 'Future-period ensemble mean'],
+  ['difference', 'Ensemble mean change'],
+  ['spread', 'Inter-model spread'],
+  ['referenceVariability', 'Reference-period interannual variability'],
+  ['comparisonVariability', 'Future-period interannual variability'],
+  ['agreement', 'Model agreement'],
+];
+function ensembleMode() {
+  return $('comparisonMode').value === 'ensemble';
+}
+function isEnsembleResult() {
+  return !!(temporal.active && temporal.result?.q.comparisonMode === 'ensemble');
+}
+function ensembleConfig() {
+  return {
+    comparisonMode: 'ensemble',
+    referenceStart: +$('ensembleReferenceStart').value,
+    futureStart: +$('ensembleFutureStart').value,
+    scenario: $('ensembleScenario').value,
+    method: +$('comparisonSolar').value,
+    metric: $('comparisonMetric').value,
+    a: +$('alpha').value,
+    b: +$('beta').value,
+    th: +$('threshold').value,
+  };
+}
+function ensemblePeriod(start) {
+  return `${start}–${start + 9}`;
+}
+function ensembleDescription(q) {
+  const scenario = q.scenario === 'ssp245' ? 'SSP2-4.5' : 'SSP5-8.5';
+  return `${ensembleModels.join(' / ')} · equal model weights · ${scenario} · ${ensemblePeriod(q.referenceStart)} → ${ensemblePeriod(q.futureStart)} · ${q.method ? 'Seasonal V2.1' : 'Annual V1'} · wetting ${q.a.toFixed(2)} / drying ${q.b.toFixed(2)} / threshold ${q.th.toFixed(2)}`;
+}
+function ensembleMetricLabel(metric) {
+  if (metric === 'longest') return 'Mean of annual longest wet-period maxima';
+  if (metric === 'peak') return 'Mean of annual peak moisture indices (annual maxima)';
+  return temporalMetrics[metric].label;
+}
+function initializeEnsembleControls() {
+  for (const id of ['ensembleReferenceStart', 'ensembleFutureStart'])
+    for (let y = 2022; y <= 2042; y++) $(id).append(new Option(ensemblePeriod(y), String(y)));
+  $('ensembleReferenceStart').value = '2022';
+  $('ensembleFutureStart').value = '2042';
+  for (const id of ['ensembleReferenceStart', 'ensembleFutureStart', 'ensembleScenario'])
+    $(id).addEventListener('change', () => {
+      updateEnsemblePeriods();
+      invalidateTemporal();
+    });
+  updateEnsemblePeriods();
+  $('cancelEnsemble').onclick = () => {
+    leaveTemporal(true);
+    if (data) run();
+    set(
+      'comparisonStatus',
+      'Multi-year calculation cancelled. Return to a completed comparison by running it again.',
+    );
+  };
+}
+function updateEnsemblePeriods() {
+  const reference = +$('ensembleReferenceStart').value,
+    future = +$('ensembleFutureStart').value;
+  set(
+    'ensemblePeriodNote',
+    `Ten years per period. Reference midpoint ${reference + 4.5}; future midpoint ${future + 4.5}. Earliest target year 2022 requires the complete 2021 warm-up year. All three models have equal weight; scenarios are not pooled.`,
+  );
+}
+function syncEnsembleControls() {
+  const enabled = ensembleMode(),
+    view = $('comparisonView').value;
+  $('ensembleControls').hidden = !enabled;
+  $('comparisonModelControl').hidden = enabled;
+  $('cancelEnsemble').hidden = !enabled;
+  $('cancelEnsemble').disabled = activeTask !== 'ensemble';
+  $('ensemblePerformance').hidden = !enabled;
+  const options = enabled
+    ? ensembleViews
+    : [
+        ['reference', 'Reference'],
+        ['comparison', 'Comparison'],
+        ['difference', 'Difference'],
+      ];
+  $('comparisonView').replaceChildren(...options.map(([value, label]) => new Option(label, value)));
+  $('comparisonView').value = options.some(([value]) => value === view) ? view : 'difference';
+  if (!enabled) return false;
+  $('temporalYears').hidden = true;
+  $('temporalScenario').hidden = true;
+  $('scenarioControls').hidden = true;
+  set(
+    'comparisonIntro',
+    'Compare two ten-year periods for one emissions scenario. Each of the three models has equal weight, and every year has equal weight. Every annual simulation retains its own preceding warm-up year.',
+  );
+  set(
+    'comparisonCaveat',
+    'These two ten-year samples are limited realizations of climate variability, not a calibrated probability distribution. Agreement among three models is descriptive agreement, not statistical confidence. Each experiment uses its own 2021–2031 normalization, so inter-model differences compare normalized modeled indices. This is not calibrated material moisture content, deterioration probability or material damage. Imported Monitoring Priority and Mode 10 remain separate and unchanged.',
+  );
+  return true;
+}
+function cancelEnsembleRequest() {
+  if (activeTask === 'ensemble' && temporal.request) {
+    worker?.postMessage({ type: 'ensembleCancel', id: temporal.request.id });
+    $('cancelEnsemble').disabled = true;
+  }
+  if ($('moistureChart').getAttribute('role') === 'img') {
+    $('moistureHistory').querySelector('h3').innerHTML =
+      'Annual moisture history <span class="version">V5.2</span>';
+    $('moistureChart').setAttribute('role', 'slider');
+    $('moistureChart').setAttribute(
+      'aria-label',
+      'Selected face simulated daily moisture; click or use arrow keys to change date',
+    );
+    $('moistureChart').setAttribute('aria-valuemin', '1');
+    $('moistureChart').setAttribute('aria-valuemax', '365');
+    set(
+      'historyExplanation',
+      'Dynamic simulation for the selected settings. Dashed line = wetness threshold; vertical line = selected date. Click the chart or use arrow keys to select a day. Annual statistics retain the original recurrence and event-count convention.',
+    );
+  }
+}
+function startEnsemble() {
+  if (!data) return;
+  cancelEnsembleRequest();
+  clearTimeout(debounce);
+  pausePlayback();
+  revision++;
+  queuedRun = null;
+  historyWant = null;
+  historyData = null;
+  temporal.version++;
+  temporal.active = true;
+  temporal.result = null;
+  temporal.history = null;
+  temporal.historyWant = null;
+  temporal.want = {
+    type: 'ensemble',
+    q: ensembleConfig(),
+    sig: temporalSignature(),
+    version: temporal.version,
+  };
+  $('comparisonResults').hidden = true;
+  $('moistureHistory').hidden = true;
+  $('comparisonView').value = 'difference';
+  set(
+    'comparisonStatus',
+    'Preparing 60 annual simulations in the existing background worker. All four metrics share the same recurrence runs; the previous map remains until ready.',
+  );
+  set('error', '');
+  syncTimeline();
+  pump();
+}
+function selectEnsembleMetric() {
+  const t = temporal.result;
+  if (!t?.metrics) return;
+  t.q = { ...t.q, metric: $('comparisonMetric').value };
+  t.sig = temporalSignature();
+  const metric = t.metrics[t.q.metric];
+  for (const key of [
+    'reference',
+    'comparison',
+    'difference',
+    'spread',
+    'referenceVariability',
+    'comparisonVariability',
+    'agreement',
+    'stats',
+  ])
+    t[key] = metric[key];
+}
+function refreshEnsembleMetric() {
+  if (!ensembleMode() || !temporal.active) return false;
+  if (temporal.want?.type === 'ensemble') temporal.want.q.metric = $('comparisonMetric').value;
+  if (temporal.request?.type === 'ensemble')
+    temporal.request.q.metric = $('comparisonMetric').value;
+  if (isEnsembleResult()) {
+    selectEnsembleMetric();
+    fillEnsembleStats();
+    paintEnsemble();
+  }
+  return true;
+}
+function acceptEnsembleResult(m, req) {
+  temporal.result = { ...m, q: req.q, sig: req.sig };
+  selectEnsembleMetric();
+  $('comparisonResults').hidden = false;
+  $('cancelEnsemble').disabled = true;
+  fillEnsembleStats();
+  paintEnsemble();
+}
+function ensembleRows(body, rows) {
+  body.replaceChildren();
+  for (const [key, value] of rows) {
+    const row = body.insertRow();
+    row.insertCell().textContent = key;
+    row.insertCell().textContent = value;
+  }
+}
+function fillEnsembleStats() {
+  const t = temporal.result,
+    q = t.q,
+    c = temporalMetrics[q.metric],
+    s = t.stats,
+    shares = roundedShares(s);
+  ensembleRows($('comparisonStats').tBodies[0], [
+    [
+      `Reference ${ensemblePeriod(q.referenceStart)} · ensemble mean`,
+      `${fmt(s.referenceMean, 6)} ${c.unit}`,
+    ],
+    [
+      `Future ${ensemblePeriod(q.futureStart)} · ensemble mean`,
+      `${fmt(s.comparisonMean, 6)} ${c.unit}`,
+    ],
+    ['Area-weighted signed change', `${fmt(s.signedMean, 6)} ${c.differenceUnit}`],
+    ['Area-weighted absolute change', `${fmt(s.absoluteMean, 6)} ${c.differenceUnit}`],
+    ['Area increasing', shares[0]],
+    ['Area decreasing', shares[1]],
+    ['Area unchanged', shares[2]],
+    ['Minimum ensemble change', `${fmt(s.minDifference, 6)} ${c.differenceUnit}`],
+    ['Maximum ensemble change', `${fmt(s.maxDifference, 6)} ${c.differenceUnit}`],
+    ['Inter-model change SD · area mean', `${fmt(s.spreadMean, 6)} ${c.differenceUnit}`],
+    ['Minimum model change · area mean', `${fmt(s.minimumMean, 6)} ${c.differenceUnit}`],
+    ['Maximum model change · area mean', `${fmt(s.maximumMean, 6)} ${c.differenceUnit}`],
+    [
+      'Reference within-model annual SD · area mean',
+      `${fmt(s.referenceVariabilityMean, 6)} ${c.differenceUnit}`,
+    ],
+    [
+      'Future within-model annual SD · area mean',
+      `${fmt(s.comparisonVariabilityMean, 6)} ${c.differenceUnit}`,
+    ],
+    ['Largest direction group · area mean', `${fmt(s.agreementMean, 3)} of 3 models`],
+  ]);
+  set(
+    'comparisonContext',
+    `${ensembleMetricLabel(q.metric)} · ${ensembleDescription(q)} · 29,468 original faces. Area shares classify the ensemble mean change. Population SD: n=10 years within each model; n=3 model changes for inter-model spread. Interannual variability maps average the three within-model SDs, rather than pooling models and years.`,
+  );
+  const p = t.performance;
+  set(
+    'ensemblePerformance',
+    p
+      ? `${p.simulationCalls} annual recurrence calls · ${(p.elapsedMs / 1000).toFixed(2)} s worker time · ${(p.annualBytes / 1048576).toFixed(1)} MiB retained annual metric values · ${(p.resultBytes / 1048576).toFixed(1)} MiB total result buffers. All four metrics reuse this completed result; no full daily histories are retained for these 60 annual outputs.`
+      : 'Actual dynamically calculated annual summaries; no precomputed default-parameter data.',
+  );
+}
+function paintEnsemble() {
+  const t = temporal.result;
+  if (!isEnsembleResult()) return;
+  const q = t.q,
+    c = temporalMetrics[q.metric],
+    view = $('comparisonView').value;
+  const change = view === 'difference',
+    agreement = view === 'agreement';
+  const absolute = view === 'reference' || view === 'comparison';
+  const label = ensembleViews.find(([id]) => id === view)?.[1] || 'Ensemble mean change';
+  configs.ensemble = [
+    `${label} · ${ensembleMetricLabel(q.metric)}`,
+    change ? -c.delta : 0,
+    agreement ? 3 : absolute ? c.max : c.delta,
+    agreement ? 'models' : absolute ? c.unit : c.differenceUnit,
+    change ? ['#3169BE', '#FFFFFF', '#CD3741'] : blue,
+  ];
+  paint(t[view], { ...current(), mode: 'ensemble' });
+  set(
+    'legendNote',
+    (change
+      ? 'Future minus reference. Blue = decrease · white = zero · red = increase. '
+      : agreement
+        ? 'Largest count among models predicting increase, decrease or exact zero (1–3). Inspect a face for all three counts. This includes agreement on no change and is not statistical confidence. '
+        : absolute
+          ? 'Both periods use the same fixed absolute scale. Period results are equal-year means. '
+          : view === 'spread'
+            ? 'Population SD of the three model period changes, distinct from interannual variability. '
+            : 'Equal-model mean of population SD across ten annual values within each model; not inter-model spread. ') +
+      'Fixed scale; colors clip beyond endpoints. ' +
+      ensembleDescription(q),
+  );
+  set(
+    'resultContext',
+    `Multi-year Ensemble · ${label} · ${ensembleMetricLabel(q.metric)} · ${ensembleDescription(q)}. Independent annual warm-up; equal annual and model weights. Separate from Monitoring Priority and Mode 10.`,
+  );
+  $('fixedNote').hidden = false;
+  set(
+    'fixedNote',
+    'Dynamic multi-year ensemble simulation. Imported six-experiment monitoring priority scores remain unchanged. Model agreement is descriptive, not confidence or probability.',
+  );
+  set(
+    'comparisonStatus',
+    `Showing ${label.toLowerCase()} · completed 60 model-year annual outputs. Switching metrics reuses these actual annual outputs.`,
+  );
+  set(
+    'runNote',
+    'Multi-year ensemble displayed. Return to the selected display metric for daily playback.',
+  );
+  syncTimeline();
+}
+function ensembleFaceRows(face) {
+  const t = temporal.result,
+    q = t.q,
+    c = temporalMetrics[q.metric],
+    m = t.metrics[q.metric];
+  return [
+    ['Comparison settings', ensembleDescription(q)],
+    [
+      `Reference ${ensemblePeriod(q.referenceStart)} · ${ensembleMetricLabel(q.metric)}`,
+      `${fmt(m.reference[face], 6)} ${c.unit}`,
+    ],
+    [
+      `Future ${ensemblePeriod(q.futureStart)} · ${ensembleMetricLabel(q.metric)}`,
+      `${fmt(m.comparison[face], 6)} ${c.unit}`,
+    ],
+    ['Ensemble mean change', `${fmt(m.difference[face], 6)} ${c.differenceUnit}`],
+    ['Inter-model change SD', `${fmt(m.spread[face], 6)} ${c.differenceUnit}`],
+    [
+      'Minimum / maximum model change',
+      `${fmt(m.minimum[face], 6)} / ${fmt(m.maximum[face], 6)} ${c.differenceUnit}`,
+    ],
+    [
+      'Reference / future within-model annual SD',
+      `${fmt(m.referenceVariability[face], 6)} / ${fmt(m.comparisonVariability[face], 6)} ${c.differenceUnit}`,
+    ],
+    [
+      'Model counts · increase / decrease / unchanged',
+      `${m.increasing[face]} / ${m.decreasing[face]} / ${m.unchanged[face]} (of 3)`,
+    ],
+  ];
+}
+function renderEnsembleHistory() {
+  if (!isEnsembleResult() || selected < 0) return;
+  const t = temporal.result,
+    q = t.q,
+    c = temporalMetrics[q.metric],
+    metric = t.metrics[q.metric],
+    n = t.faceCount;
+  const annual = t.annual[q.metric],
+    value = (model, period, year) => annual[(model * 20 + period * 10 + year) * n + selected];
+  const x = (period, year) => 30 + period * 167 + (year / 9) * 132;
+  const y = (v) => 120 - (v / c.max) * 94;
+  const paths = ensembleModels
+    .map((model, j) => {
+      const d = [0, 1]
+        .map((period) =>
+          Array.from(
+            { length: 10 },
+            (_, year) =>
+              `${year ? 'L' : 'M'}${x(period, year).toFixed(2)} ${y(value(j, period, year)).toFixed(2)}`,
+          ).join(' '),
+        )
+        .join(' ');
+      return `<path id="ensembleSeries${j}" d="${d}" fill="none" stroke="${ensembleColors[j]}" stroke-width="1.4"/>`;
+    })
+    .join('');
+  $('moistureHistory').hidden = false;
+  $('moistureHistory').querySelector('h3').innerHTML =
+    'Annual climate metric history <span class="version">V6.3</span>';
+  set(
+    'historyContext',
+    `Original face ${selected} · ${ensembleMetricLabel(q.metric)} · ${ensembleDescription(q)}. Blue: ACCESS-CM2; ochre: MRI-ESM2-0; purple: MIROC6.`,
+  );
+  set(
+    'historyStatus',
+    'Actual individual annual simulated values; the two periods are separate chart segments. Lines stop at each period boundary; no values for intervening years are implied. Each target year retains an independent prior warm-up year.',
+  );
+  $('moistureChart').removeAttribute('hidden');
+  $('moistureChart').setAttribute('role', 'img');
+  $('moistureChart').setAttribute(
+    'aria-label',
+    `Face ${selected} annual ${c.label} for the three climate models, two separate ten-year periods`,
+  );
+  $('moistureChart').removeAttribute('aria-valuenow');
+  $('moistureChart').removeAttribute('aria-valuetext');
+  $('moistureChart').innerHTML =
+    `<title>Face ${selected} actual annual metrics · ${ensembleDescription(q)}</title><path d="M30 25V120H162 M197 25V120H329" stroke="#D6D2C9" fill="none"/>${paths}<text x="18" y="30">${c.max}</text><text x="18" y="123">0</text><text x="30" y="14">Reference</text><text x="197" y="14">Future</text><text x="30" y="143">${q.referenceStart}</text><text x="162" y="143" text-anchor="end">${q.referenceStart + 9}</text><text x="197" y="143">${q.futureStart}</text><text x="329" y="143" text-anchor="end">${q.futureStart + 9}</text>`;
+  $('historyStats').hidden = false;
+  const body = $('historyStats').tBodies[0];
+  body.replaceChildren();
+  const row = (values) => {
+    const tr = body.insertRow();
+    values.forEach((text) => (tr.insertCell().textContent = text));
+    return tr;
+  };
+  row(['Year', 'ACCESS', 'MRI', 'MIROC']);
+  for (let period = 0; period < 2; period++) {
+    const label = row([period ? 'Future period' : 'Reference period']);
+    label.cells[0].colSpan = 4;
+    for (let year = 0; year < 10; year++) {
+      const tr = row([
+        String((period ? q.futureStart : q.referenceStart) + year),
+        ...ensembleModels.map((_, model) => fmt(value(model, period, year), 6)),
+      ]);
+      tr.dataset.ensembleYear = String((period ? q.futureStart : q.referenceStart) + year);
+      tr.dataset.ensemblePeriod = String(period);
+    }
+  }
+  for (const [key, label, unit] of [
+    ['modelReference', 'Reference mean', c.unit],
+    ['modelComparison', 'Future mean', c.unit],
+    ['modelDifference', 'Period change', c.differenceUnit],
+    ['modelReferenceVariability', 'Reference annual SD', c.differenceUnit],
+    ['modelComparisonVariability', 'Future annual SD', c.differenceUnit],
+  ]) {
+    row([
+      `${label} (${unit})`,
+      ...ensembleModels.map((_, model) => fmt(metric[key][model * n + selected], 6)),
+    ]);
+  }
+  for (const [key, v] of ensembleFaceRows(selected).slice(3)) {
+    const tr = row([key, v]);
+    tr.cells[1].colSpan = 3;
+  }
+  set(
+    'historyExplanation',
+    `Annual values use ${c.unit}; changes and SD use ${c.differenceUnit}. Longest wet period and peak moisture period results are means of annual maxima, not maxima across a decade. Population SD across ten years within each model measures interannual variability; population SD of three model period changes measures inter-model spread. Direction counts sum to three and are descriptive, not statistical confidence.`,
+  );
+}
 // Climate comparison: one viewer, paired annual outputs, independent of Mode 10.
 const temporalMetrics = {
   mean: {
@@ -1687,6 +2391,7 @@ const temporalMetrics = {
   },
 };
 function temporalConfig() {
+  if (ensembleMode()) return ensembleConfig();
   const mode = $('comparisonMode').value,
     model = $('comparisonModel').value;
   const scenario = mode === 'scenario',
@@ -1716,6 +2421,7 @@ function comparisonEndpoint(q, side) {
   return q.comparisonMode === 'scenario' ? scenarioLabel(key) + ' · ' + year : String(year);
 }
 function comparisonDescription(q) {
+  if (q.comparisonMode === 'ensemble') return ensembleDescription(q);
   const model = q.key.split('|')[0],
     experiments =
       q.comparisonMode === 'scenario'
@@ -1724,6 +2430,7 @@ function comparisonDescription(q) {
   return `${model} · ${experiments} · ${q.method ? 'Seasonal V2.1' : 'Annual V1'} · wetting ${q.a.toFixed(2)} / drying ${q.b.toFixed(2)} / threshold ${q.th.toFixed(2)}`;
 }
 function syncComparisonControls() {
+  if (syncEnsembleControls()) return;
   const scenario = $('comparisonMode').value === 'scenario';
   $('temporalYears').hidden = scenario;
   $('temporalScenario').hidden = scenario;
@@ -1742,15 +2449,25 @@ function syncComparisonControls() {
   );
 }
 function temporalSignature() {
-  return JSON.stringify(temporalConfig());
+  const q = temporalConfig();
+  if (q.comparisonMode === 'ensemble') delete q.metric;
+  return JSON.stringify(q);
 }
 function updateTemporalParameters() {
+  if (ensembleMode()) {
+    set(
+      'comparisonParameters',
+      `All 60 annual simulations use the shared parameters above: wetting ${(+$('alpha').value).toFixed(2)}, drying ${(+$('beta').value).toFixed(2)}, threshold ${(+$('threshold').value).toFixed(2)}. Longest wet period and peak moisture period results are means of annual maxima, not decade maxima.`,
+    );
+    return;
+  }
   set(
     'comparisonParameters',
     `Both ${$('comparisonMode').value === 'scenario' ? 'scenarios' : 'years'} use the Simulation parameters above: wetting ${(+$('alpha').value).toFixed(2)}, drying ${(+$('beta').value).toFixed(2)}, threshold ${(+$('threshold').value).toFixed(2)}.`,
   );
 }
 function leaveTemporal(clear = false) {
+  cancelEnsembleRequest();
   if (!clear && !temporal.active && !temporal.want && !temporal.historyWant) return;
   temporal.version++;
   temporal.active = false;
@@ -1775,6 +2492,7 @@ function invalidateTemporal() {
   if (active && data) run();
 }
 function startTemporal() {
+  if (ensembleMode()) return startEnsemble();
   if (!data) return;
   clearTimeout(debounce);
   pausePlayback();
@@ -1816,21 +2534,32 @@ function pumpTemporal() {
   temporal.request = req;
   busy = true;
   activeTask = req.type;
+  if (req.type === 'ensemble') $('cancelEnsemble').disabled = false;
   worker.postMessage({ ...req.q, type: req.type, id: req.id, face: req.face });
   return true;
 }
 function onTemporalWorker(m) {
   const req = temporal.request;
   if (!req || m.id !== req.id) return;
+  if (m.progress) {
+    if (temporal.active && req.version === temporal.version && req.sig === temporalSignature())
+      set('comparisonStatus', m.progress);
+    return;
+  }
+  if (req.type === 'ensemble') $('cancelEnsemble').disabled = true;
   temporal.request = null;
   busy = false;
   activeTask = null;
   if (temporal.active && req.version === temporal.version && req.sig === temporalSignature()) {
-    if (m.error) {
+    if (m.cancelled) {
+      set('comparisonStatus', 'Multi-year calculation cancelled.');
+    } else if (m.error) {
       set('comparisonStatus', 'Comparison failed: ' + m.error);
       set('error', m.error);
       if (req.type === 'compareHistory')
         set('historyStatus', 'Comparison history unavailable: ' + m.error);
+    } else if (req.type === 'ensemble') {
+      acceptEnsembleResult(m, req);
     } else if (req.type === 'compare') {
       temporal.result = { ...m, q: req.q, sig: req.sig };
       $('comparisonResults').hidden = false;
@@ -1853,6 +2582,7 @@ function roundedShares(s) {
   return out.map((x) => (x / 100).toFixed(2) + '%');
 }
 function fillTemporalStats() {
+  if (isEnsembleResult()) return fillEnsembleStats();
   const t = temporal.result,
     q = t.q,
     c = temporalMetrics[q.metric],
@@ -1888,6 +2618,7 @@ function fillTemporalStats() {
   );
 }
 function paintTemporal() {
+  if (isEnsembleResult()) return paintEnsemble();
   const t = temporal.result;
   if (!t || !temporal.active) return;
   const q = t.q,
@@ -1932,6 +2663,7 @@ function paintTemporal() {
   syncTimeline();
 }
 function requestTemporalHistory() {
+  if (isEnsembleResult()) return renderEnsembleHistory();
   const t = temporal.result;
   if (!t || selected < 0) return;
   $('moistureHistory').hidden = false;
@@ -2055,6 +2787,7 @@ function temporalChartKey(e) {
   temporal.cursor = Math.max(0, Math.min(365, d));
   updateTemporalCursor();
 }
+initializeEnsembleControls();
 for (const id of ['referenceYear', 'comparisonYear', 'scenarioYear'])
   for (let y = 2026; y <= 2046; y++) $(id).append(new Option(String(y), String(y)));
 $('referenceYear').value = '2026';
@@ -2071,7 +2804,10 @@ for (const id of [
   'comparisonSolar',
   'comparisonMetric',
 ])
-  $(id).addEventListener('change', invalidateTemporal);
+  $(id).addEventListener('change', () => {
+    if (id === 'comparisonMetric' && refreshEnsembleMetric()) return;
+    invalidateTemporal();
+  });
 $('comparisonMode').onchange = () => {
   syncComparisonControls();
   invalidateTemporal();
