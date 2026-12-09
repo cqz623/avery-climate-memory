@@ -1,0 +1,345 @@
+V7.1 — Parameter Sensitivity Analysis
+Report prepared 2026-12-09 05:17 EST
+
+PREREQUISITES
+Verified PR #7 merged before development. Started branch
+feature/v7-1-parameter-sensitivity from latest main:
+477d2605cf9a1ac58ed1042fb33a9f01417b48f4.
+Read existing source, V6.3 validation report and scientific tests before changes.
+Verified the deployed https://cqz623.github.io/avery-climate-memory/ first:
+HTTP 200; live HTML SHA256 exactly matched merged V6.3; spatial JSON HTTP 200,
+29,468 faces and original hash. Chrome DPR2 PNG confirmed full centered scene,
+1050x1000 CSS viewer / 2100x2000 actual WebGL buffer, sidebar 390px at x1050,
+timeline inside viewer, no page scrolling or errors. Evidence:
+deployed-v6.3-baseline.json and deployed-v6.3-baseline-dpr2.png.
+Review PR only; no automatic merge or deployment. No V7.2, V7.3 or V8.
+
+RESEARCH SCOPE / FIXED EXPERIMENT
+This quantifies exploratory parameter responses while holding climate inputs
+constant. It prepares for physical monitoring and future calibration; field
+measurements and model calibration have not been completed. Sensitivity is not
+statistical uncertainty, measured material moisture content or deterioration
+probability, and does not introduce a deterioration prediction model.
+
+Default climate: ACCESS-CM2 / SSP5-8.5 / 2046 / Seasonal V2.1.
+The existing model/scenario/year/solar controls are reused. The existing single-
+year selector remains 2026–2046. All three models and both scenarios are
+available. No automatic expansion to V6.3's 60 annual outputs.
+
+Factorial levels alpha={0.10,0.15,0.20}, beta={0.15,0.20,0.25}, threshold 0.40.
+Separate threshold levels={0.30,0.40,0.50}, alpha 0.15/beta 0.20.
+Baseline alpha 0.15/beta 0.20/threshold 0.40 is the shared center cell, simulated
+once. The fixed experiment is independent of the ordinary single-analysis
+parameter sliders; this is explicitly stated in the panel and result context.
+Every combination uses identical climate, geometry, experiment-specific
+normalization and original independent preceding-year warm-up. Each simulation
+starts with the original recurrence convention, rather than continuing another
+parameter case's end state.
+
+SCIENTIFIC DEFINITIONS
+Let Y(a,b,t) be an original annual metric for one original face, selected climate
+and year. Let B=Y(0.15,0.20,0.40).
+  alpha lower = Y(0.10,0.20,0.40) - B
+  alpha upper = Y(0.20,0.20,0.40) - B
+  beta lower  = Y(0.15,0.15,0.40) - B
+  beta upper  = Y(0.15,0.25,0.40) - B
+  minimum / maximum = extrema of the nine factorial annual values at t=0.40
+  response range = factorial maximum - factorial minimum
+  interaction = [Y(0.20,0.25,0.40)-Y(0.20,0.15,0.40)]
+                -[Y(0.10,0.25,0.40)-Y(0.10,0.15,0.40)]
+  threshold lower = Y(0.15,0.20,0.30) - B
+  threshold upper = Y(0.15,0.20,0.50) - B
+
+Interaction is an unnormalized corner difference-in-differences. It is not a
+derivative, elasticity, significance test or probability. It uses the same
+metric units as the signed responses. Mean/peak use index units; persistence
+absolute values use percent and changes/ranges/interaction use percentage
+points (not relative percentages); longest wet period uses days.
+
+The four annual metrics are original annual mean moisture, wetness persistence,
+longest continuous wet period and annual peak moisture. Threshold affects the
+classification metrics, not moisture-state recurrence, mean or peak. Original
+wetness uses M>=threshold. Wetting events count target-year dry-to-wet
+transitions after the first target day; an initially wet Jan1 is not a new event.
+Events are shown as context in the threshold table, not a new primary metric.
+
+THRESHOLD PRECISION / REUSE DECISION
+Nine original simulate() calls produce the factorial, with all four metrics
+together. The center result also supplies the threshold 0.40 baseline. Only two
+additional original calls produce threshold 0.30/0.50: 11 total, history=false.
+No redundant baseline or per-metric recurrence runs, no full daily histories
+allocated for this experiment, no fabricated or precomputed default results.
+
+The legacy daily cache stores Float32 moisture values; classification in the
+original simulator uses Float64 recurrence states. Reclassifying rounded cache
+values can change boundary days. An explicitly labeled IEEE-754 test diagnostic
+(not climate data) demonstrates this: double0.29999999899999996 <0.30 rounds to
+Float32 0.30000001192092896 >=0.30. Thus full-precision original threshold calls
+are scientifically appropriate; rounded history reuse is not. simulate() was
+not modified or instrumented. Independent tests compare 10,755,820 original
+daily Float32 states per threshold comparison, byte-identical to baseline,
+plus exact Float64 mean/peak and selected-face Float64 classification/events.
+
+UI / SCALES / PERFORMANCE
+A collapsible Parameter sensitivity V7.1 panel reuses the existing single
+WebGL viewer, generic Results cards, face picking and selected-face SVG/table.
+There are 11 maps: baseline, lower/upper alpha, lower/upper beta, minimum,
+maximum, range, interaction and lower/upper threshold. Full context identifies
+model, scenario, year, solar and fixed parameter levels. A 3x3 actual-value
+heatmap/table outlines the baseline; threshold rows show actual values, signed
+responses and original event counts. All seven supplied monitoring sites are
+preserved; the two primary UI sites are exercised explicitly.
+
+Fixed absolute baseline/minimum/maximum scales: index 0..1, persistence 0..100%,
+longest 0..366days. Nonnegative range scales: index 0..1, persistence 0..100pp,
+longest 0..366days. Fixed signed response/interaction scales: +/-0.25index,
++/-25pp, +/-60days; blue decrease, white zero, red increase. Colors clip outside
+endpoints while values/statistics remain actual. Threshold mean/peak maps are
+exact zero and labeled threshold-independent. Camera is unchanged on map
+switching; no new geometry/canvas is accumulated.
+
+The existing worker and shared request scheduler report 11 progress steps,
+process cancellation between annual calls and reject stale results by settings
+signature/version. Switching maps or any of the four metrics reuses the same
+completed bundle. Climate settings changes invalidate or exit the old result.
+Existing temporal/scenario/ensemble modes and daily chart/playback restore
+their original behavior.
+
+Final isolated Chrome 159.0.8154.58 / Apple M3 native Metal / DPR2:
+2.650s wall / 2.573s worker; 11 calls; six cached summaries; zero histories
+requested and zero retained histories in this fresh experiment. Existing warm
+cache history limits remain unchanged; no expansion of the six-summary/two-
+history legacy cache. Raw four-metric annual matrices:10,372,736B; event matrix:
+648,296B; derived maps:9,429,760B; unique result buffers:20,450,792B (19.50MiB).
+The baseline is a view of the new raw matrix and its buffer is deduplicated.
+Buffers are transferred without detaching original cached simulation arrays.
+
+CDP backing storage sampled every 150ms plus explicit before/after: main
+36,410,523B before ->41,502,636B after/peak; worker 4,628,243B before ->15,014,011B
+after, sampled peak 28,654,291B. These are target V8/backing-store measurements,
+not total browser/GPU/native memory or guaranteed instantaneous peaks. GC can
+retain temporaries after transfer; before/after differences are not the result
+buffer size. The isolated benchmark records final source SHA, all progress and
+all four numerical summaries. Native Node algorithm timing was2.19s; its memory
+samples include test/source/geometry allocations and exclude GPU/browser costs.
+
+DEFAULT AREA-WEIGHTED RESULTS
+ACCESS-CM2/SSP5-8.5/2046/Seasonal V2.1. All building means use original face
+areas; total 46502.70309410289 source area units across 29,468 original faces.
+MinimumMean/maximumMean below average each face's extrema, not extrema of
+building-level means. Full-precision results and all site examples are in JSON.
+
+mean · index
+  baseline         0.246925028095
+  alphaLower      -0.045132983678
+  alphaUpper       0.033249517046
+  betaLower        0.039166079811
+  betaUpper       -0.029423971905
+  minimum          0.176540437921
+  maximum          0.322546466251
+  range            0.146006028330
+  interaction     -0.015199390978
+  thresholdLower   0.000000000000
+  thresholdUpper   0.000000000000
+  Factorial area means: columns beta 0.15 / 0.20 / 0.25; rows alpha:
+    0.10 0.235890821 / 0.201792044 / 0.176540438
+    0.15 0.286091108 / 0.246925028 / 0.217501056
+    0.20 0.322546466 / 0.280174545 / 0.247996692
+  Threshold area means (0.30 / 0.40 / 0.50): 0.246925028 / 0.246925028 / 0.246925028
+persistence · means %, signed responses/range/interaction pp
+  baseline         22.575614443281
+  alphaLower      -7.391098192327
+  alphaUpper       5.364418160806
+  betaLower        5.905312353078
+  betaUpper       -4.443251057299
+  minimum          11.987653429054
+  maximum          34.511498119094
+  range            22.523844690041
+  interaction     -3.727627802572
+  thresholdLower   11.034133277977
+  thresholdUpper  -8.965925318700
+  Factorial area means: columns beta 0.15 / 0.20 / 0.25; rows alpha:
+    0.10 19.707726492 / 15.184516251 / 11.987653429
+    0.15 28.480926796 / 22.575614443 / 18.132363386
+    0.20 34.511498119 / 27.940032604 / 23.063797253
+  Threshold area means (0.30 / 0.40 / 0.50): 33.609747721 / 22.575614443 / 13.609689125
+longest · days
+  baseline         18.843592057058
+  alphaLower      -7.560128413799
+  alphaUpper       4.540706892281
+  betaLower        6.895544742436
+  betaUpper       -7.020449843339
+  minimum          9.466736411965
+  maximum          29.080753498114
+  range            19.614017086148
+  interaction     -5.915544597565
+  thresholdLower   10.231717618965
+  thresholdUpper  -9.578347338130
+  Factorial area means: columns beta 0.15 / 0.20 / 0.25; rows alpha:
+    0.10 16.885430907 / 11.283463643 / 9.466736412
+    0.15 25.739136799 / 18.843592057 / 11.823142214
+    0.20 29.080753498 / 23.384298949 / 15.746514406
+  Threshold area means (0.30 / 0.40 / 0.50): 29.075309676 / 18.843592057 / 9.265244719
+peak · index
+  baseline         0.754140750368
+  alphaLower      -0.065286615044
+  alphaUpper       0.038993806889
+  betaLower        0.020274637256
+  betaUpper       -0.018531659190
+  minimum          0.667694214867
+  maximum          0.809216700960
+  range            0.141522486093
+  interaction      0.013530610359
+  thresholdLower   0.000000000000
+  thresholdUpper   0.000000000000
+  Factorial area means: columns beta 0.15 / 0.20 / 0.25; rows alpha:
+    0.10 0.712237922 / 0.688854135 / 0.667694215
+    0.15 0.774415388 / 0.754140750 / 0.735609091
+    0.20 0.809216701 / 0.793134557 / 0.778203604
+  Threshold area means (0.30 / 0.40 / 0.50): 0.754140750 / 0.754140750 / 0.754140750
+
+REPRESENTATIVE ORIGINAL FACES AND MONITORING SITES
+Units follow the definitions above; threshold event counts are integers.
+Original face 23308 · Grasshopper reference face
+  mean         baseline 0.302914483; range 0.173582801; interaction -0.016012284
+    Threshold values 0.30 / 0.40 / 0.50: 0.302914483 / 0.302914483 / 0.302914483
+  persistence  baseline 27.397260274; range 29.589041096; interaction -6.849315068
+    Threshold values 0.30 / 0.40 / 0.50: 43.561643836 / 27.397260274 / 17.260273973
+  longest      baseline 20.000000000; range 30.000000000; interaction -18.000000000
+    Threshold values 0.30 / 0.40 / 0.50: 44.000000000 / 20.000000000 / 14.000000000
+  peak         baseline 0.876650592; range 0.105086854; interaction 0.018785109
+    Threshold values 0.30 / 0.40 / 0.50: 0.876650592 / 0.876650592 / 0.876650592
+  Actual mean-moisture factorial grid (beta columns 0.15 / 0.20 / 0.25):
+    alpha 0.10: 0.290980611 / 0.249208628 / 0.218133675
+    alpha 0.15: 0.350054437 / 0.302914483 / 0.267248446
+    alpha 0.20: 0.391716477 / 0.341399068 / 0.302857256
+  Threshold wetting events 0.30 / 0.40 / 0.50: 18 / 17 / 13
+Original face 27916 · primary monitoring site
+  mean         baseline 0.171634525; range 0.132703279; interaction -0.020572497
+    Threshold values 0.30 / 0.40 / 0.50: 0.171634525 / 0.171634525 / 0.171634525
+  persistence  baseline 9.315068493; range 14.246575342; interaction -2.739726027
+    Threshold values 0.30 / 0.40 / 0.50: 16.986301370 / 9.315068493 / 4.931506849
+  longest      baseline 6.000000000; range 14.000000000; interaction -9.000000000
+    Threshold values 0.30 / 0.40 / 0.50: 17.000000000 / 6.000000000 / 4.000000000
+  peak         baseline 0.739528757; range 0.228394100; interaction 0.008936710
+    Threshold values 0.30 / 0.40 / 0.50: 0.739528757 / 0.739528757 / 0.739528757
+  Actual mean-moisture factorial grid (beta columns 0.15 / 0.20 / 0.25):
+    alpha 0.10: 0.158652510 / 0.130634478 / 0.110981089
+    alpha 0.15: 0.206491816 / 0.171634525 / 0.146816294
+    alpha 0.20: 0.243684368 / 0.204014613 / 0.175440451
+  Threshold wetting events 0.30 / 0.40 / 0.50: 12 / 10 / 9
+Original face 10650 · primary monitoring site
+  mean         baseline 0.200206375; range 0.143815528; interaction -0.019655481
+    Threshold values 0.30 / 0.40 / 0.50: 0.200206375 / 0.200206375 / 0.200206375
+  persistence  baseline 13.972602740; range 17.534246575; interaction -2.191780822
+    Threshold values 0.30 / 0.40 / 0.50: 22.465753425 / 13.972602740 / 7.123287671
+  longest      baseline 14.000000000; range 15.000000000; interaction 4.000000000
+    Threshold values 0.30 / 0.40 / 0.50: 19.000000000 / 14.000000000 / 5.000000000
+  peak         baseline 0.756512240; range 0.219755503; interaction 0.009516961
+    Threshold values 0.30 / 0.40 / 0.50: 0.756512240 / 0.756512240 / 0.756512240
+  Actual mean-moisture factorial grid (beta columns 0.15 / 0.20 / 0.25):
+    alpha 0.10: 0.183637156 / 0.154045000 / 0.132728117
+    alpha 0.15: 0.236339517 / 0.200206375 / 0.173781628
+    alpha 0.20: 0.276543645 / 0.235983455 / 0.205979124
+  Threshold wetting events 0.30 / 0.40 / 0.50: 10 / 10 / 7
+
+VALIDATION ACTUALLY PERFORMED
+New scientific suite:13/13 distinct tests passed, plus a focused rerun that
+strengthens an existing threshold-state test (not a fourteenth distinct test).
+All 11 experiments x4 metrics x29,468 faces and all event outputs exactly match
+independent original simulations. Every signed response, extrema/range,
+interaction and original-area mean is independently checked; identical
+comparisons give exact zero. Threshold recurrence/mean/peak invariance and
+event convention are checked. Additional MRI-ESM2-0/SSP2-4.5/leap2032/Annual V1
+and MIROC6/SSP5-8.5/2030/Seasonal cases match original outputs at every face.
+All 4,400 zero-WDR faces (7.869891900437469% of original area) retain zero
+states/metrics/responses/events. All seven supplied sites are validated
+scientifically. Invalid key/year/solar/metric/experimental levels, cache-safe
+copies, cancellation after 1/11 and supplied Grasshopper references pass.
+
+All 31 existing scientific tests rerun unchanged: V6.1 8/8, V6.2 11/11,
+V6.3 12/12. Total44 distinct scientific tests passed.
+
+New browser suite:47 checks passed at native Chrome DPR1/2, zero page errors.
+All 11 maps use actual screenshot raster comparisons; displayed buffers and
+original-area statistics match independent calculations. Four-metric reuse,
+actual face picking, both primary sites' complete3x3/threshold/event tables,
+SVG cells, responsive1280/1000/900/768/767 widths, edited MRI245/leap2028/
+Annual V1, cancellation/stale rejection and legacy transitions are covered.
+Screenshots were visually inspected for full building, timeline/sidebar and
+legible values. All 127 prior browser checks rerun:23 temporal,33 scenario,
+33 ensemble,38 legacy. Total174 browser checks passed. Ordinary orbit/zoom/
+pan, all original visualization modes, playback1/5/10, scrubbing, leap years,
+layers/ground, monitoring sites and fixed priority remain operational.
+
+All 82 actual-pixel rendering records rerun and passed (41 scene states plus
+41 coverage probes): native Metal/software GL; DPR1/1.25/1.5/2; stock desktop
+resolutions, resizes/DPR transitions, controlled viewport/scissor corruption,
+actual Chrome zoom80/100/125/150/175/200%. Assertions use compositor PNGs and
+WebGL readPixels plus buffer/viewport/scene bounds, not DOM existence alone.
+Minimum coverage99.8091% reflects fractional edge rounding. At1440x900/DPR2,
+viewer 1050x900 CSS / actual buffer2100x1800 / full GLviewport, sidebar 390px,
+scissor disabled, diagnostic raster coverage100%.
+
+Static repository-subpath JSON loading returned HTTP200. All inline JavaScript
+parses; diff checks pass. Source-integrity audit proves original spatial JSON,
+embedded geometry, six climates, entire original V6.3 worker (including all
+legacy formulas/Mode 10), CSS, renderer/camera/resize, registration, fit() and
+paint() byte-identical to main. Hashes and equality flags: source-integrity.json.
+
+GRASSHOPPER REFERENCE REGRESSION
+ACCESS-CM2/SSP5-8.5/2046-10-03/SeasonalV2.1/0.15/0.20/0.40.
+This is a daily reference, distinct from annual sensitivity baselines above.
+Field         Actual result        Supplied target  Actual minus target
+weighted      0.276187687556767  0.276188 -0.000000312443
+faceMean      0.258359880896708  0.258360 -0.000000119103
+minimum       0.000000000000000  0.000000 +0.000000000000
+maximum       0.466405570507050  0.466406 -0.000000429493
+face 23308     0.344047248363495  0.344047 +0.000000248363
+face 3359      0.344928592443466  0.344929 -0.000000407557
+face 21876     0.000000000000000  0.000000 +0.000000000000
+face 28342     0.000000000000000  0.000000 +0.000000000000
+priority      37.511797570326038  37.511798 -0.000000429674
+All agree at supplied six-decimal precision. Small differences shown are
+against rounded targets; no formulas changed to force agreement. Grasshopper
+itself was not executed here.
+
+TEST COMMANDS / CHANGED FILES
+Serve repository parent with static HTTP; open /avery-climate-memory/.
+New:
+  node --test tests/parameter-sensitivity.test.cjs
+  node tests/parameter-sensitivity-browser.cjs
+Unchanged regression suites:
+  node --test tests/temporal-comparison.test.cjs
+  node --test tests/scenario-comparison.test.cjs
+  node --test tests/ensemble-comparison.test.cjs
+  node tests/temporal-browser.cjs
+  node tests/scenario-browser.cjs
+  node tests/ensemble-browser.cjs
+  TEST_DPR=2 NATIVE_GL=1 node tests/browser.cjs
+  node tests/high-dpi-rendering.cjs
+Scientific tests use Node built-ins. Browser tests use externally installed
+Playwright; raster tests also use pngjs. PLAYWRIGHT_MODULE/PNG_MODULE,
+CHROME_PATH/BASE_URL override local dependency/browser/server locations.
+No deployed runtime dependency, backend, API key or build system was added.
+
+Changed product file: index.html. New tests: parameter-sensitivity.test.cjs and
+parameter-sensitivity-browser.cjs. validation/v7.1/ contains this report,
+numerical/test/performance/integrity records, logs, live prerequisite evidence
+and screenshots. Original data and existing test files are unchanged.
+
+KNOWN LIMITATIONS
+This is one climate experiment/year and fixed exploratory parameter levels,
+not a multi-year sensitivity ensemble, completed monitoring campaign or
+calibrated prediction. Index normalization and original proxy/model limitations
+remain. Only modern Chrome on this Mac completed page-level tests; other
+physical platforms were not tested.
+Installed Playwright WebKit was attempted but MiniBrowser crashed before any
+page could load (Bus error10, exit138). Native SafariDriver was attempted but
+session creation reported Safari's Allow Remote Automation setting disabled.
+No preferences were changed. Thus Safari/WebKit page behavior is not validated;
+browser-platform-availability.json records these precise startup limitations.
+The unmerged branch is not deployed to main Pages. Baseline deployed V6.3 was
+verified before changes; new-feature repository-subpath hosting was tested
+locally. Packed climates have a fixed indexed calendar rather than separate
+timestamp columns; original data completeness/reference limits remain.
