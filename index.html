@@ -20,15 +20,18 @@
 <h2>03 / Climate & time</h2><div class="pair"><div class="ctl"><label for="model">Climate model</label><select id="model"><option>ACCESS-CM2</option><option>MRI-ESM2-0</option><option>MIROC6</option></select></div><div class="ctl"><label for="scenario">Scenario</label><select id="scenario"><option value="ssp245">SSP2-4.5</option><option value="ssp585" selected>SSP5-8.5</option></select></div></div>
 <div class="ctl"><label for="year">Year <span class="val" id="yearVal">2046</span></label><input id="year" type="range" min="2026" max="2046" value="2046" step="1"><div class="ends"><span>2026</span><span>2046</span></div></div><div class="ctl"><label for="day">Day <span class="val" id="dayVal"></span></label><input id="day" type="range" min="1" max="365" value="276" step="1"><div class="ends"><span>Jan 1</span><span>Dec 31</span></div></div>
 <div class="ctl"><label for="solar">Solar transfer</label><select id="solar"><option value="0">Annual (V1)</option><option value="1" selected>Seasonal (V2.1)</option></select></div><details><summary>Simulation parameters</summary><div class="ctl"><label for="alpha">Wetting rate <span id="alphaVal" class="val">0.15</span></label><input id="alpha" type="range" min="0" max="0.5" step="0.01" value="0.15"></div><div class="ctl"><label for="beta">Drying rate <span id="betaVal" class="val">0.20</span></label><input id="beta" type="range" min="0" max="0.5" step="0.01" value="0.20"></div><div class="ctl"><label for="threshold">Wetness threshold <span id="thresholdVal" class="val">0.40</span></label><input id="threshold" type="range" min="0.05" max="0.95" step="0.01" value="0.4"></div><p>Fixed priority and six-experiment maps use the original 0.15 / 0.20 / 0.40 parameters and 2046 comparison year.</p></details><button class="primary" id="run" disabled>Run selected analysis</button><p class="note" id="runNote">Load spatial data first. Climate records are already included.</p>
-<details id="temporalPanel"><summary>Temporal comparison <span class="version">V6.1</span></summary>
-<p class="note">Compare two individual simulated years using the same dataset, solar transfer and parameters. Difference = comparison − reference; this is separate from Mode 10.</p>
-<div class="pair"><div class="ctl"><label for="referenceYear">Reference year</label><select id="referenceYear"></select></div><div class="ctl"><label for="comparisonYear">Comparison year</label><select id="comparisonYear"></select></div></div>
-<div class="pair"><div class="ctl"><label for="comparisonModel">Climate model</label><select id="comparisonModel"><option>ACCESS-CM2</option><option>MRI-ESM2-0</option><option>MIROC6</option></select></div><div class="ctl"><label for="comparisonScenario">Emissions scenario</label><select id="comparisonScenario"><option value="ssp245">SSP2-4.5</option><option value="ssp585" selected>SSP5-8.5</option></select></div></div>
+<details id="temporalPanel"><summary>Climate comparison <span class="version">V6.2</span></summary>
+<div class="ctl"><label for="comparisonMode">Comparison mode</label><select id="comparisonMode"><option value="temporal">Temporal Comparison</option><option value="scenario">Scenario Comparison</option><option value="model" disabled>Model Comparison · future</option></select></div>
+<p id="comparisonIntro" class="note">Compare two individual simulated years using the same dataset, solar transfer and parameters. Difference = comparison − reference; this is separate from Mode 10.</p>
+<div id="temporalYears" class="pair"><div class="ctl"><label for="referenceYear">Reference year</label><select id="referenceYear"></select></div><div class="ctl"><label for="comparisonYear">Comparison year</label><select id="comparisonYear"></select></div></div>
+<div class="pair"><div class="ctl"><label for="comparisonModel">Climate model</label><select id="comparisonModel"><option>ACCESS-CM2</option><option>MRI-ESM2-0</option><option>MIROC6</option></select></div><div id="temporalScenario" class="ctl"><label for="comparisonScenario">Emissions scenario</label><select id="comparisonScenario"><option value="ssp245">SSP2-4.5</option><option value="ssp585" selected>SSP5-8.5</option></select></div></div>
+<div id="scenarioControls" hidden><div class="pair"><div class="ctl"><label for="scenarioReference">Reference scenario</label><select id="scenarioReference"><option value="ssp245" selected>SSP2-4.5</option><option value="ssp585">SSP5-8.5</option></select></div><div class="ctl"><label for="scenarioComparison">Comparison scenario</label><select id="scenarioComparison"><option value="ssp245">SSP2-4.5</option><option value="ssp585" selected>SSP5-8.5</option></select></div></div><div class="ctl"><label for="scenarioYear">Shared year</label><select id="scenarioYear"></select></div></div>
+<p id="comparisonNormalization" class="note">Each climate experiment is normalized using its own 2021–2031 reference statistics for rain × wind, horizontal solar and vapor-pressure deficit. Differences compare modeled indices, not absolute physical moisture content.</p>
 <div class="ctl"><label for="comparisonSolar">Solar transfer method</label><select id="comparisonSolar"><option value="0">Annual (V1)</option><option value="1" selected>Seasonal (V2.1)</option></select></div>
 <div class="ctl"><label for="comparisonMetric">Comparison metric</label><select id="comparisonMetric"><option value="mean">Annual mean moisture index</option><option value="persistence">Annual wetness persistence</option><option value="longest">Longest continuous wet period</option><option value="peak">Annual peak moisture index</option></select></div>
 <p id="comparisonParameters" class="note"></p><button id="runComparison" class="primary" disabled>Run comparison</button><p id="comparisonStatus" class="note" role="status">Load spatial data first.</p>
-<div id="comparisonResults" hidden><div class="ctl"><label for="comparisonView">Spatial view</label><select id="comparisonView"><option value="reference">Reference year</option><option value="comparison">Comparison year</option><option value="difference" selected>Difference</option></select></div><button id="exitComparison">Return to selected display metric</button><p id="comparisonContext" class="note"></p><table id="comparisonStats"><tbody></tbody></table></div>
-<p class="note">Two individual simulated years do not establish a long-term climate trend. The moisture index is a simplified modeled indicator, not measured material moisture content or a validated deterioration probability. Imported six-experiment monitoring priority scores remain fixed.</p>
+<div id="comparisonResults" hidden><div class="ctl"><label for="comparisonView">Spatial view</label><select id="comparisonView"><option value="reference">Reference</option><option value="comparison">Comparison</option><option value="difference" selected>Difference</option></select></div><button id="exitComparison">Return to selected display metric</button><p id="comparisonContext" class="note"></p><table id="comparisonStats"><tbody></tbody></table></div>
+<p id="comparisonCaveat" class="note">Two individual simulated years do not establish a long-term climate trend. The moisture index is a simplified modeled indicator, not measured material moisture content or a validated deterioration probability. Imported six-experiment monitoring priority scores remain fixed.</p>
 </details>
 <h2>04 / Results</h2><div class="stats"><div class="stat mainstat"><div class="k" id="statLabel">Area-weighted mean</div><div class="v" id="mean">—</div></div><div class="stat"><div class="k">Minimum</div><div class="v" id="min">—</div></div><div class="stat"><div class="k">Maximum</div><div class="v" id="max">—</div></div><div class="stat"><div class="k">Analysis faces</div><div class="v" id="faces">—</div></div><div class="stat"><div class="k" id="areaLabel">High priority area</div><div class="v" id="areaStat">—</div></div></div><p class="note" id="resultContext" style="margin-top:8px">No spatial results loaded.</p>
 <h2>05 / Selected surface</h2><div id="faceInfo" class="small">Click a face on the analysis mesh to see its values.</div><div id="siteList"></div><section id="moistureHistory" hidden aria-label="Selected face annual moisture history"><h3>Annual moisture history <span class="version">V5.2</span></h3><p id="historyContext" class="note"></p><p id="historyStatus" class="note" role="status"></p><svg id="moistureChart" viewBox="0 0 340 155" role="slider" tabindex="0" aria-label="Selected face simulated daily moisture; click or use arrow keys to change date" aria-valuemin="1" aria-valuemax="365" hidden></svg><table id="historyStats"><tbody></tbody></table><p class="note">Dynamic simulation for the selected settings. Dashed line = wetness threshold; vertical line = selected date. Click the chart or use arrow keys to select a day. Annual statistics retain the original recurrence and event-count convention.</p></section>
@@ -1101,7 +1104,7 @@ const persistence=new Float64Array(N);for(let i=0;i<N;i++){sum[i]/=days;persiste
 function diff(a,b){return Float64Array.from(a,(v,i)=>v-b[i])}
 function response(key,y,a,b,th){let s=simulate(key,y,1,a,b,th,false),sb=simulate(key,2026,1,a,b,th,false),u=simulate(key,y,0,a,b,th,false),ub=simulate(key,2026,0,a,b,th,false);return Float64Array.from(s.persistence,(v,i)=>(v-sb.persistence[i])-(u.persistence[i]-ub.persistence[i]));}
 function multi(id){if(ensemble)return ensemble;const all=[];let keys=Object.keys(climates);for(let j=0;j<keys.length;j++){postMessage({id,progress:`Computing experiment ${j+1} / ${keys.length} · ${keys[j]}`});all.push(response(keys[j],2046,.15,.20,.4))}let abs=new Float64Array(N),signed=new Float64Array(N),spread=new Float64Array(N),robust=new Float64Array(N);for(let i=0;i<N;i++){let m=0,ab=0,k=0;for(let a of all){m+=a[i];ab+=Math.abs(a[i]);if(Math.abs(a[i])>=1-1e-6)k++}m/=all.length;signed[i]=m;abs[i]=ab/all.length;robust[i]=k;spread[i]=Math.sqrt(all.reduce((v,a)=>v+(a[i]-m)**2,0)/all.length)}return ensemble={abs,signed,spread,robust};}
-// V6.1 compares two annual outputs from the unchanged recurrence.
+// Climate comparison reuses two annual outputs from the unchanged recurrence.
 let comparisonAreas = null;
 function validateComparison(q) {
   if (!['mean', 'persistence', 'longest', 'peak'].includes(q.metric))
@@ -1110,14 +1113,29 @@ function validateComparison(q) {
     ![q.referenceYear, q.comparisonYear].every((y) => Number.isInteger(y) && y >= 2026 && y <= 2046)
   )
     throw Error('Comparison years must be 2026–2046');
+  const mode = q.comparisonMode || 'temporal',
+    other = q.comparisonKey || q.key;
+  if (!['temporal', 'scenario'].includes(mode)) throw Error('Comparison mode is not implemented');
+  if (
+    !Object.prototype.hasOwnProperty.call(climates, q.key) ||
+    !Object.prototype.hasOwnProperty.call(climates, other)
+  )
+    throw Error('Unsupported climate experiment');
+  if (
+    mode === 'scenario' &&
+    (q.referenceYear !== q.comparisonYear || q.key.split('|')[0] !== other.split('|')[0])
+  )
+    throw Error('Scenario comparison requires one shared year and climate model');
+  if (mode === 'temporal' && other !== q.key)
+    throw Error('Temporal comparison requires one shared climate experiment');
   if (!comparisonAreas || comparisonAreas.length !== N)
     throw Error('Original face areas are required');
 }
 function temporalComparison(q) {
   validateComparison(q);
-  const annual = (y) => simulate(q.key, y, q.method, q.a, q.b, q.th, false);
-  const r = annual(q.referenceYear),
-    c = annual(q.comparisonYear);
+  const annual = (key, y) => simulate(key, y, q.method, q.a, q.b, q.th, false);
+  const r = annual(q.key, q.referenceYear),
+    c = annual(q.comparisonKey || q.key, q.comparisonYear);
   const reference = Float64Array.from(r[q.metric]),
     comparison = Float64Array.from(c[q.metric]);
   const difference = diff(comparison, reference);
@@ -1168,12 +1186,12 @@ function temporalHistory(q) {
   if (!Number.isInteger(q.face) || q.face < 0 || q.face >= N)
     throw Error('Invalid original face ID');
   // Copy each face series before another simulate call can evict a full history.
-  const series = (y) => {
-    const r = simulate(q.key, y, q.method, q.a, q.b, q.th, true);
+  const series = (key, y) => {
+    const r = simulate(key, y, q.method, q.a, q.b, q.th, true);
     return Float32Array.from({ length: r.days }, (_, d) => r.history[d * N + q.face]);
   };
-  const reference = series(q.referenceYear),
-    comparison = series(q.comparisonYear);
+  const reference = series(q.key, q.referenceYear),
+    comparison = series(q.comparisonKey || q.key, q.comparisonYear);
   return {
     face: q.face,
     reference,
@@ -1507,7 +1525,7 @@ function syncTimeline() {
   set(
     'timelineNote',
     temporal.active
-      ? 'Annual temporal comparison · playback disabled. Return to the selected display metric for daily playback.'
+      ? 'Annual climate comparison · playback disabled. Return to the selected display metric for daily playback.'
       : !data
       ? 'Load spatial data to enable daily playback.'
       : !enabled
@@ -1633,11 +1651,11 @@ for (const k of ['model', 'scenario', 'year', 'day', 'solar', 'alpha', 'beta', '
 updateClock();
 syncTimeline();
 
-function inspect(i,focus){if(!data)return;selected=i;let f=data.face_data,g=data.geometry,site=data.monitoring_sites.find(s=>s.face_id===i);let rows=[['Original face ID',i],['Orientation',groups[f.orientation_ids[i]]],['Face area',fmt(g.face_areas[i],2)+' model units²'],['WDR proxy',fmt(f.wdr_base[i],2)],['Annual solar',fmt(f.sr_base[i],2)+' kWh/m²'],['Monitoring priority',fmt(f.monitoring_priority[i],2)]];if(values&&shownMode)rows.unshift([configs[shownMode][0],shownMode==='orientation'?groups[values[i]]:fmt(values[i])+' '+configs[shownMode][3]]);if(temporal.active&&temporal.result){const t=temporal.result,q=t.q,u=temporalMetrics[q.metric].unit;rows.unshift([q.referenceYear+' reference',fmt(t.reference[i],6)+' '+u],[q.comparisonYear+' comparison',fmt(t.comparison[i],6)+' '+u],['Temporal difference',fmt(t.difference[i],6)+' '+temporalMetrics[q.metric].differenceUnit]);} $('faceInfo').replaceChildren();if(site){let p=document.createElement('p');p.textContent='Monitoring site: '+site.label;$('faceInfo').append(p)}let table=document.createElement('table');for(let [a,b] of rows){let r=table.insertRow();r.insertCell().textContent=a;r.insertCell().textContent=b}$('faceInfo').append(table);let center=new THREE.Vector3(...displayPoint(...g.face_centers.slice(i*3,i*3+3)));let r=new THREE.Box3().setFromObject(mesh).getSize(new THREE.Vector3()).length()*.005;if(!selectedMark){selectedMark=new THREE.Mesh(new THREE.SphereGeometry(r,12,8),new THREE.MeshBasicMaterial({color:0x253e53,wireframe:true,depthTest:false}));scene.add(selectedMark)}selectedMark.position.copy(center);selectedMark.visible=mesh.visible;requestHistory();if(focus){let delta=center.clone().sub(controls.target);controls.target.copy(center);camera.position.add(delta);controls.update()}}
+function inspect(i,focus){if(!data)return;selected=i;let f=data.face_data,g=data.geometry,site=data.monitoring_sites.find(s=>s.face_id===i);let rows=[['Original face ID',i],['Orientation',groups[f.orientation_ids[i]]],['Face area',fmt(g.face_areas[i],2)+' model units²'],['WDR proxy',fmt(f.wdr_base[i],2)],['Annual solar',fmt(f.sr_base[i],2)+' kWh/m²'],['Monitoring priority',fmt(f.monitoring_priority[i],2)]];if(values&&shownMode)rows.unshift([configs[shownMode][0],shownMode==='orientation'?groups[values[i]]:fmt(values[i])+' '+configs[shownMode][3]]);if(temporal.active&&temporal.result){const t=temporal.result,q=t.q,u=temporalMetrics[q.metric].unit;rows.unshift(['Comparison settings',comparisonDescription(q)],[comparisonEndpoint(q,'reference')+' reference',fmt(t.reference[i],6)+' '+u],[comparisonEndpoint(q,'comparison')+' comparison',fmt(t.comparison[i],6)+' '+u],[comparisonKind(q)+' difference',fmt(t.difference[i],6)+' '+temporalMetrics[q.metric].differenceUnit]);} $('faceInfo').replaceChildren();if(site){let p=document.createElement('p');p.textContent='Monitoring site: '+site.label;$('faceInfo').append(p)}let table=document.createElement('table');for(let [a,b] of rows){let r=table.insertRow();r.insertCell().textContent=a;r.insertCell().textContent=b}$('faceInfo').append(table);let center=new THREE.Vector3(...displayPoint(...g.face_centers.slice(i*3,i*3+3)));let r=new THREE.Box3().setFromObject(mesh).getSize(new THREE.Vector3()).length()*.005;if(!selectedMark){selectedMark=new THREE.Mesh(new THREE.SphereGeometry(r,12,8),new THREE.MeshBasicMaterial({color:0x253e53,wireframe:true,depthTest:false}));scene.add(selectedMark)}selectedMark.position.copy(center);selectedMark.visible=mesh.visible;requestHistory();if(focus){let delta=center.clone().sub(controls.target);controls.target.copy(center);camera.position.add(delta);controls.update()}}
 let down=null;renderer.domElement.addEventListener('pointerdown',e=>{if(e.button===0)down=[e.clientX,e.clientY]});renderer.domElement.addEventListener('pointerup',e=>{if(!down||!data)return;let d=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(d>4||e.button!==0)return;let rect=renderer.domElement.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);let hits=ray.intersectObjects([...(mesh.visible?[mesh]:[]),...(siteGroup.visible?siteGroup.children:[])],false);if(hits.length){let h=hits[0];inspect(h.object===mesh?data.geometry.triangle_face_ids[h.faceIndex]:h.object.userData.face,false)}});
 $('file').onchange=async()=>{let f=$('file').files[0];if(!f)return;try{load(JSON.parse(await f.text()))}catch(e){set('error','Spatial data: '+e.message)}finally{$('file').value=''}};document.querySelector('.filelabel').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}});
 if(location.protocol==='http:'||location.protocol==='https:'){(async()=>{for(let path of ['avery_spatial_data.json','Website_Data/avery_spatial_data.json']){try{let r=await fetch(path);if(!r.ok)continue;let d=await r.json();if(!data)load(d);break}catch(e){if(data)break}}})()}
-// V6.1: one viewer, paired annual outputs, independent of Mode 10.
+// Climate comparison: one viewer, paired annual outputs, independent of Mode 10.
 const temporalMetrics = {
   mean: {
     label: 'Annual mean moisture index',
@@ -1669,10 +1687,16 @@ const temporalMetrics = {
   },
 };
 function temporalConfig() {
+  const mode = $('comparisonMode').value,
+    model = $('comparisonModel').value;
+  const scenario = mode === 'scenario',
+    referenceScenario = scenario ? $('scenarioReference').value : $('comparisonScenario').value;
   return {
-    key: $('comparisonModel').value + '|' + $('comparisonScenario').value,
-    referenceYear: +$('referenceYear').value,
-    comparisonYear: +$('comparisonYear').value,
+    comparisonMode: mode,
+    key: model + '|' + referenceScenario,
+    comparisonKey: model + '|' + (scenario ? $('scenarioComparison').value : referenceScenario),
+    referenceYear: +$(scenario ? 'scenarioYear' : 'referenceYear').value,
+    comparisonYear: +$(scenario ? 'scenarioYear' : 'comparisonYear').value,
     method: +$('comparisonSolar').value,
     metric: $('comparisonMetric').value,
     a: +$('alpha').value,
@@ -1680,13 +1704,50 @@ function temporalConfig() {
     th: +$('threshold').value,
   };
 }
+function comparisonKind(q) {
+  return q.comparisonMode === 'scenario' ? 'Scenario' : 'Temporal';
+}
+function scenarioLabel(key) {
+  return key.split('|')[1] === 'ssp245' ? 'SSP2-4.5' : 'SSP5-8.5';
+}
+function comparisonEndpoint(q, side) {
+  const year = side === 'reference' ? q.referenceYear : q.comparisonYear,
+    key = side === 'reference' ? q.key : q.comparisonKey || q.key;
+  return q.comparisonMode === 'scenario' ? scenarioLabel(key) + ' · ' + year : String(year);
+}
+function comparisonDescription(q) {
+  const model = q.key.split('|')[0],
+    experiments =
+      q.comparisonMode === 'scenario'
+        ? `${q.referenceYear} · ${scenarioLabel(q.key)} → ${scenarioLabel(q.comparisonKey)}`
+        : `${scenarioLabel(q.key)} · ${q.referenceYear} → ${q.comparisonYear}`;
+  return `${model} · ${experiments} · ${q.method ? 'Seasonal V2.1' : 'Annual V1'} · wetting ${q.a.toFixed(2)} / drying ${q.b.toFixed(2)} / threshold ${q.th.toFixed(2)}`;
+}
+function syncComparisonControls() {
+  const scenario = $('comparisonMode').value === 'scenario';
+  $('temporalYears').hidden = scenario;
+  $('temporalScenario').hidden = scenario;
+  $('scenarioControls').hidden = !scenario;
+  set(
+    'comparisonIntro',
+    scenario
+      ? 'Compare two scenario realizations under one year and model, using identical solar transfer and simulation parameters. Difference = comparison scenario − reference scenario.'
+      : 'Compare two individual simulated years using the same dataset, solar transfer and parameters. Difference = comparison − reference; this is separate from Mode 10.',
+  );
+  set(
+    'comparisonCaveat',
+    scenario
+      ? 'Differences between two individual scenario-year realizations include interannual weather variability and cannot isolate the long-term effect of emissions forcing. SSP5-8.5 does not necessarily produce greater moisture or deterioration risk. The moisture index is not calibrated material moisture content or a validated deterioration probability. Imported six-experiment monitoring priority scores remain fixed.'
+      : 'Two individual simulated years do not establish a long-term climate trend. The moisture index is a simplified modeled indicator, not measured material moisture content or a validated deterioration probability. Imported six-experiment monitoring priority scores remain fixed.',
+  );
+}
 function temporalSignature() {
   return JSON.stringify(temporalConfig());
 }
 function updateTemporalParameters() {
   set(
     'comparisonParameters',
-    `Both years use the Simulation parameters above: wetting ${(+$('alpha').value).toFixed(2)}, drying ${(+$('beta').value).toFixed(2)}, threshold ${(+$('threshold').value).toFixed(2)}.`,
+    `Both ${$('comparisonMode').value === 'scenario' ? 'scenarios' : 'years'} use the Simulation parameters above: wetting ${(+$('alpha').value).toFixed(2)}, drying ${(+$('beta').value).toFixed(2)}, threshold ${(+$('threshold').value).toFixed(2)}.`,
   );
 }
 function leaveTemporal(clear = false) {
@@ -1799,11 +1860,11 @@ function fillTemporalStats() {
     p = roundedShares(s);
   const rows = [
     [
-      'Reference ' + q.referenceYear + ' · area-weighted mean',
+      'Reference ' + comparisonEndpoint(q, 'reference') + ' · area-weighted mean',
       fmt(s.referenceMean, 6) + ' ' + c.unit,
     ],
     [
-      'Comparison ' + q.comparisonYear + ' · area-weighted mean',
+      'Comparison ' + comparisonEndpoint(q, 'comparison') + ' · area-weighted mean',
       fmt(s.comparisonMean, 6) + ' ' + c.unit,
     ],
     ['Area-weighted signed difference', fmt(s.signedMean, 6) + ' ' + c.differenceUnit],
@@ -1823,7 +1884,7 @@ function fillTemporalStats() {
   }
   set(
     'comparisonContext',
-    `${q.key.replace('|', ' · ')} · ${q.referenceYear} → ${q.comparisonYear} · ${q.method ? 'Seasonal V2.1' : 'Annual V1'} · wetting ${q.a.toFixed(2)} / drying ${q.b.toFixed(2)} / threshold ${q.th.toFixed(2)} · ${data.metadata.face_count.toLocaleString()} original faces`,
+    `${comparisonDescription(q)} · ${data.metadata.face_count.toLocaleString()} original faces`,
   );
 }
 function paintTemporal() {
@@ -1834,10 +1895,10 @@ function paintTemporal() {
     view = $('comparisonView').value;
   const isDifference = view === 'difference',
     label = isDifference
-      ? `${q.comparisonYear} − ${q.referenceYear}`
-      : String(view === 'reference' ? q.referenceYear : q.comparisonYear);
+      ? `${comparisonEndpoint(q, 'comparison')} − ${comparisonEndpoint(q, 'reference')}`
+      : comparisonEndpoint(q, view);
   configs.temporal = [
-    `Temporal ${c.label} · ${label}`,
+    `${comparisonKind(q)} ${c.label} · ${label}`,
     isDifference ? -c.delta : 0,
     isDifference ? c.delta : c.max,
     isDifference ? c.differenceUnit : c.unit,
@@ -1846,26 +1907,27 @@ function paintTemporal() {
   paint(t[view], { ...current(), mode: 'temporal' });
   set(
     'resultContext',
-    `Temporal comparison · ${q.referenceYear} → ${q.comparisonYear} · ${q.key.replace('|', ' · ')} · ${c.label}. Difference = comparison − reference; separate from Mode 10.`,
+    `${comparisonKind(q)} comparison · ${comparisonDescription(q)} · ${c.label}. Difference = comparison − reference; separate from Mode 10.`,
   );
   set(
     'legendNote',
     isDifference
       ? 'Blue = decrease · white = zero · red = increase. Fixed symmetric range; colors clip beyond the endpoints.'
-      : 'Both years use the same fixed absolute color scale; colors clip beyond the endpoints.',
+      : 'Reference and comparison use the same fixed absolute color scale; colors clip beyond the endpoints.',
   );
+  set('legendNote', $('legendNote').textContent + ' ' + comparisonDescription(q));
   $('fixedNote').hidden = false;
   set(
     'fixedNote',
-    'Dynamic temporal simulation. Imported six-experiment monitoring priority scores remain unchanged.',
+    'Dynamic climate comparison. Imported six-experiment monitoring priority scores remain unchanged.',
   );
   set(
     'comparisonStatus',
-    `Showing ${isDifference ? 'difference' : view + ' year'} · completed annual comparison.`,
+    `Showing ${isDifference ? 'difference' : view} · completed ${comparisonKind(q).toLowerCase()} comparison.`,
   );
   set(
     'runNote',
-    'Annual temporal comparison displayed. Return to the selected display metric for daily playback.',
+    'Annual climate comparison displayed. Return to the selected display metric for daily playback.',
   );
   syncTimeline();
 }
@@ -1881,7 +1943,7 @@ function requestTemporalHistory() {
   $('historyStats').hidden = true;
   set(
     'historyContext',
-    `Face ${selected} · ${t.q.referenceYear} reference / ${t.q.comparisonYear} comparison · ${t.q.key.replace('|', ' · ')} · ${t.q.method ? 'Seasonal V2.1' : 'Annual V1'}`,
+    `Face ${selected} · ${comparisonDescription(t.q)} · blue: ${comparisonEndpoint(t.q, 'reference')} reference; red: ${comparisonEndpoint(t.q, 'comparison')} comparison`,
   );
   set('historyStatus', 'Computing the two actual daily moisture histories…');
   if (
@@ -1930,14 +1992,14 @@ function renderTemporalHistory() {
   $('historyStats').hidden = false;
   set(
     'historyContext',
-    `Face ${h.face} · ${q.key.replace('|', ' · ')} · blue: ${q.referenceYear} reference; red: ${q.comparisonYear} comparison · ${q.method ? 'Seasonal V2.1' : 'Annual V1'}`,
+    `Face ${h.face} · ${comparisonDescription(q)} · blue: ${comparisonEndpoint(q, 'reference')} reference; red: ${comparisonEndpoint(q, 'comparison')} comparison`,
   );
   set(
     'historyStatus',
     'Actual daily moisture, aligned by month/day. February 29 has no value in non-leap years (line gap). The cursor changes the chart only; annual maps stay fixed.',
   );
   $('moistureChart').innerHTML =
-    `<title>Face ${h.face}: ${q.referenceYear} and ${q.comparisonYear} daily simulated moisture</title><path d="M28 14V126H332" stroke="#D6D2C9" fill="none"/><path d="M28 ${y(q.th)}H332" stroke="#A58A64" stroke-dasharray="4 3"/><path id="temporalReferencePath" d="${path(h.reference, q.referenceYear)}" fill="none" stroke="#3169BE" stroke-width="1.3"/><path id="temporalComparisonPath" d="${path(h.comparison, q.comparisonYear)}" fill="none" stroke="#CD3741" stroke-width="1.3"/><path id="temporalCursor" stroke="#806747"/><text x="18" y="20">1</text><text x="18" y="129">0</text><text x="28" y="146">Jan</text><text x="332" y="146" text-anchor="end">Dec</text>`;
+    `<title>Face ${h.face}: ${comparisonEndpoint(q, 'reference')} and ${comparisonEndpoint(q, 'comparison')} daily simulated moisture · ${comparisonDescription(q)}</title><path d="M28 14V126H332" stroke="#D6D2C9" fill="none"/><path d="M28 ${y(q.th)}H332" stroke="#A58A64" stroke-dasharray="4 3"/><path id="temporalReferencePath" d="${path(h.reference, q.referenceYear)}" fill="none" stroke="#3169BE" stroke-width="1.3"/><path id="temporalComparisonPath" d="${path(h.comparison, q.comparisonYear)}" fill="none" stroke="#CD3741" stroke-width="1.3"/><path id="temporalCursor" stroke="#806747"/><text x="18" y="20">1</text><text x="18" y="129">0</text><text x="28" y="146">Jan</text><text x="332" y="146" text-anchor="end">Dec</text>`;
   updateTemporalCursor();
 }
 function updateTemporalCursor() {
@@ -1952,8 +2014,8 @@ function updateTemporalCursor() {
   $('temporalCursor').setAttribute('d', `M${28 + (slot / 365) * 304} 14V126`);
   const rows = [
     ['Calendar date', date],
-    [q.referenceYear + ' daily moisture', value(r)],
-    [q.comparisonYear + ' daily moisture', value(c)],
+    [comparisonEndpoint(q, 'reference') + ' daily moisture', value(r)],
+    [comparisonEndpoint(q, 'comparison') + ' daily moisture', value(c)],
     ['Daily difference', r === null || c === null ? 'No shared date' : fmt(c - r, 6) + ' index'],
   ];
   const body = $('historyStats').tBodies[0];
@@ -1967,7 +2029,11 @@ function updateTemporalCursor() {
   $('moistureChart').setAttribute('aria-valuenow', slot + 1);
   $('moistureChart').setAttribute(
     'aria-valuetext',
-    date + ' calendar cursor; two-year daily moisture overlay',
+    date +
+      ' calendar cursor; ' +
+      comparisonKind(q) +
+      ' daily moisture overlay; ' +
+      comparisonDescription(q),
   );
 }
 function temporalChartClick(e) {
@@ -1989,19 +2055,28 @@ function temporalChartKey(e) {
   temporal.cursor = Math.max(0, Math.min(365, d));
   updateTemporalCursor();
 }
-for (const id of ['referenceYear', 'comparisonYear'])
+for (const id of ['referenceYear', 'comparisonYear', 'scenarioYear'])
   for (let y = 2026; y <= 2046; y++) $(id).append(new Option(String(y), String(y)));
 $('referenceYear').value = '2026';
 $('comparisonYear').value = '2046';
+$('scenarioYear').value = '2046';
 for (const id of [
   'referenceYear',
   'comparisonYear',
+  'scenarioReference',
+  'scenarioComparison',
+  'scenarioYear',
   'comparisonModel',
   'comparisonScenario',
   'comparisonSolar',
   'comparisonMetric',
 ])
   $(id).addEventListener('change', invalidateTemporal);
+$('comparisonMode').onchange = () => {
+  syncComparisonControls();
+  invalidateTemporal();
+};
+syncComparisonControls();
 $('comparisonView').onchange = () => {
   if (temporal.active && temporal.result) paintTemporal();
 };
