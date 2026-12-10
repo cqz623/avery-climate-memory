@@ -1,0 +1,1142 @@
+{
+  "startedUtc": "2026-12-10T06:29:26.395Z",
+  "source": {
+    "sourceRevision": "d3ce1fe1c59f2f9c15dbc34b71a83d662d76f42f",
+    "workerSha256": "d60b2c8b99383a2450ef6c209f2a04fa318220ed5fd0c4744dd68c5e37801dfe",
+    "spatialSha256": "c6579a0e9a38ee9a709a7eec04e297066eca7f8faaf43822afe1d3fd00a9f7ad",
+    "climateBlockSha256": "22c1ac1b5a6a57de0a107cf53e090b4b00cf127f57bd1a41e6b4754f0865f8d8",
+    "geometryBlockSha256": "7ab418a2ce228bc2fff3f5e326df7f322ab69130d02fdd4bbe43e5176da2d267",
+    "datasetChecksums": {
+      "ACCESS-CM2|ssp245": "2e25a623e4fc577555dd6e53b97c7285497c96948d121d54b300900463f0acbd",
+      "MRI-ESM2-0|ssp245": "08b073c1ea9fcee82ddc7d359dc1eb9c8b61ea51e1b3ee83b8aa26cd05497821",
+      "MRI-ESM2-0|ssp585": "63c4b59f2c382509c28165ef10ceb59a9211bb95afea026dc7a3a61bb19e85f8",
+      "MIROC6|ssp245": "50abe0beb3ff156794911d0d71e625fe3cb3d8d3ba3afb94b6170276a7ac51b8",
+      "ACCESS-CM2|ssp585": "a21722e36cb4ead364a7a199dd4de7ae3a7aa9627a0464b247d247380f219fe6",
+      "MIROC6|ssp585": "f934bbf0f6c3133d0bb6b74f344964dece5c5e1f93f80f1272f9aceae89e3218"
+    },
+    "implementation": "Exact unchanged inline workerCode from index.html executed in native lexical scope; adapter only",
+    "units": {
+      "area": "ft²",
+      "mean": "dimensionless index",
+      "peak": "dimensionless index",
+      "persistence": "percent of days (differences percentage points)",
+      "longest": "days",
+      "events": "dry-to-wet events per analysis year"
+    }
+  },
+  "fixtures": [
+    {
+      "config": {
+        "key": "ACCESS-CM2|ssp585",
+        "year": 2046,
+        "method": 1,
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4
+      },
+      "normalization": {
+        "browser": {
+          "rainWind": 21.060709784664127,
+          "solar": 4.586674652578249,
+          "vpd": 0.39251901248653237
+        },
+        "batch": {
+          "rainWind": 21.060709784664127,
+          "solar": 4.586674652578249,
+          "vpd": 0.3925190124865323
+        },
+        "comparison": {
+          "values": 3,
+          "exactlyEqual": 2,
+          "maximumAbsoluteDifference": 5.551115123125783e-17,
+          "worstIndex": 2,
+          "batchSha256": "476f40bb3b84e63d025f6625ea81fa3a6f2964a0d5b7d47fdc1e2516519f687c",
+          "browserSha256": "06a3067a540ddb24210068938cbb58fa2975785384714e4ce77457fd72a657a5"
+        }
+      },
+      "metrics": {
+        "mean": {
+          "values": 29468,
+          "exactlyEqual": 20059,
+          "maximumAbsoluteDifference": 2.7755575615628914e-16,
+          "worstIndex": 18983,
+          "batchSha256": "310d02de3b1c6ce2d068ae34ab614630b333b915e067641475747de7fe59d5d2",
+          "browserSha256": "fe2b1e9b8fed15a094441fb4c34f00563483bd87c28ab6faed49f38a22ab4637"
+        },
+        "peak": {
+          "values": 29468,
+          "exactlyEqual": 26011,
+          "maximumAbsoluteDifference": 2.220446049250313e-16,
+          "worstIndex": 473,
+          "batchSha256": "a9f7f1b595ecf1815e51e0b39a6755eb75cab483562f2600678d76428bd9f258",
+          "browserSha256": "589543205b76ce58012925e420882665daf65f6fb5cdc06cb4ce1038642b283e"
+        },
+        "persistence": {
+          "values": 29468,
+          "exactlyEqual": 29468,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "b113830e5d1e58df52a7f28d3e8f3d334ca43f63596505b04a1eacc093ef9ee5",
+          "browserSha256": "b113830e5d1e58df52a7f28d3e8f3d334ca43f63596505b04a1eacc093ef9ee5"
+        },
+        "longest": {
+          "values": 29468,
+          "exactlyEqual": 29468,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "b4acabb493bafedff29d2007cadbfbc1162723d39b3e7deacd0b935579fdad09",
+          "browserSha256": "b4acabb493bafedff29d2007cadbfbc1162723d39b3e7deacd0b935579fdad09"
+        },
+        "events": {
+          "values": 29468,
+          "exactlyEqual": 29468,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "66ee10c9e100b45dc49e598118a18571fd44ac45dc73e99affcad73db0bec1b5",
+          "browserSha256": "66ee10c9e100b45dc49e598118a18571fd44ac45dc73e99affcad73db0bec1b5"
+        }
+      },
+      "histories": [
+        {
+          "faceId": 27916,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "4a7cb8d919e2cef923856818dfc6ee4c6aed49709006bc98e1b79607c05abc43",
+          "browserSha256": "4a7cb8d919e2cef923856818dfc6ee4c6aed49709006bc98e1b79607c05abc43"
+        },
+        {
+          "faceId": 10650,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "2e32f71ae2d0761db5419ff2341b2c97e7e34efd50e4772771ca015eefe082ea",
+          "browserSha256": "2e32f71ae2d0761db5419ff2341b2c97e7e34efd50e4772771ca015eefe082ea"
+        },
+        {
+          "faceId": 15665,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "52c2b552e9904054b0df2c652ec617e70bb6a357110592fd1289d864ae647261",
+          "browserSha256": "52c2b552e9904054b0df2c652ec617e70bb6a357110592fd1289d864ae647261"
+        },
+        {
+          "faceId": 2750,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "c5eb259c4f9d803f769e0231a6763c6ab7650d0c0e38c6fe6c90c9098e51c090",
+          "browserSha256": "c5eb259c4f9d803f769e0231a6763c6ab7650d0c0e38c6fe6c90c9098e51c090"
+        },
+        {
+          "faceId": 15238,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "c4783f8c6e99f15b3ec3a2ca5bd0aa1aa5ab9a75995f80e3b2108d6ae6d738b1",
+          "browserSha256": "c4783f8c6e99f15b3ec3a2ca5bd0aa1aa5ab9a75995f80e3b2108d6ae6d738b1"
+        },
+        {
+          "faceId": 9693,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "4bb3ac62265e11b3cf8b19e1b2257d08647fdbda4db400f0ee5d0a434cf40b37",
+          "browserSha256": "4bb3ac62265e11b3cf8b19e1b2257d08647fdbda4db400f0ee5d0a434cf40b37"
+        },
+        {
+          "faceId": 13450,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "6796a2e11bbbd95f3cfffa7d8f2d20580057bcdcc33aff8411179dd2af7382f5",
+          "browserSha256": "6796a2e11bbbd95f3cfffa7d8f2d20580057bcdcc33aff8411179dd2af7382f5"
+        }
+      ]
+    },
+    {
+      "config": {
+        "key": "MRI-ESM2-0|ssp245",
+        "year": 2026,
+        "method": 0,
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4
+      },
+      "normalization": {
+        "browser": {
+          "rainWind": 21.1030894904255,
+          "solar": 4.605822323583333,
+          "vpd": 0.36050465017683525
+        },
+        "batch": {
+          "rainWind": 21.1030894904255,
+          "solar": 4.605822323583333,
+          "vpd": 0.36050465017683525
+        },
+        "comparison": {
+          "values": 3,
+          "exactlyEqual": 3,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "4879b65059de68cd10bd0c8f4882be38450c4d485a3177d1ae61ae66cea50fca",
+          "browserSha256": "4879b65059de68cd10bd0c8f4882be38450c4d485a3177d1ae61ae66cea50fca"
+        }
+      },
+      "metrics": {
+        "mean": {
+          "values": 29468,
+          "exactlyEqual": 21864,
+          "maximumAbsoluteDifference": 1.6653345369377348e-16,
+          "worstIndex": 3396,
+          "batchSha256": "8ab9b10de3697c2adb1d914881cdba7d4bd98b79890732a73aef14307e529daa",
+          "browserSha256": "fca3d32764264f5eaae2bd3dbfd1606f36aa60fd5aa0c6e9dc456413cc3e2a49"
+        },
+        "peak": {
+          "values": 29468,
+          "exactlyEqual": 27885,
+          "maximumAbsoluteDifference": 2.220446049250313e-16,
+          "worstIndex": 910,
+          "batchSha256": "08582323e2572b1ee34607c20cadaf96fb2c130e3fc6c7f3281aa9bc2382642d",
+          "browserSha256": "cc638f3093563171a8e3ac323392593c87966c43a8b6962e4780906ef14022ac"
+        },
+        "persistence": {
+          "values": 29468,
+          "exactlyEqual": 29468,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "3e5771de5f5cd451b653becac899a46dcb20d12312fdd0708d57aefb8b52ef5a",
+          "browserSha256": "3e5771de5f5cd451b653becac899a46dcb20d12312fdd0708d57aefb8b52ef5a"
+        },
+        "longest": {
+          "values": 29468,
+          "exactlyEqual": 29468,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "0ea8015607338b1665d83a4420e660089e54cdb2fa41502815421e3dd4608356",
+          "browserSha256": "0ea8015607338b1665d83a4420e660089e54cdb2fa41502815421e3dd4608356"
+        },
+        "events": {
+          "values": 29468,
+          "exactlyEqual": 29468,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "8a2e3c4eb2a3f8aa6418421eabb9ddbc7f148e90ec22763a1dff10704f754598",
+          "browserSha256": "8a2e3c4eb2a3f8aa6418421eabb9ddbc7f148e90ec22763a1dff10704f754598"
+        }
+      },
+      "histories": [
+        {
+          "faceId": 27916,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "4fc2ead630998be07f0384f9b6116c5a00092182d239824970f40550567134ae",
+          "browserSha256": "4fc2ead630998be07f0384f9b6116c5a00092182d239824970f40550567134ae"
+        },
+        {
+          "faceId": 10650,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "ae56e9adfae98387a6c403c8f20d5576fb418fef2aa8adb53bea5f84d0fd5cd0",
+          "browserSha256": "ae56e9adfae98387a6c403c8f20d5576fb418fef2aa8adb53bea5f84d0fd5cd0"
+        },
+        {
+          "faceId": 15665,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "ab5fe65c2cc64bc9e2a3519a877837ddfbe2a400f1cb3bd3ab21cafb24ca5893",
+          "browserSha256": "ab5fe65c2cc64bc9e2a3519a877837ddfbe2a400f1cb3bd3ab21cafb24ca5893"
+        },
+        {
+          "faceId": 2750,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "c87c44b436fbf42eedc373dac989fe59ad76e3f0e9af14375f2a67975b70fec5",
+          "browserSha256": "c87c44b436fbf42eedc373dac989fe59ad76e3f0e9af14375f2a67975b70fec5"
+        },
+        {
+          "faceId": 15238,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "4a8bc30dfaf096170dc50ee08aabebdfcf6f833f672753cb1eb5cc696169ce9e",
+          "browserSha256": "4a8bc30dfaf096170dc50ee08aabebdfcf6f833f672753cb1eb5cc696169ce9e"
+        },
+        {
+          "faceId": 9693,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "99437570ef6f4a7074d08231915ae0dd1fc266275537c1f78e39e8c5292a3dbd",
+          "browserSha256": "99437570ef6f4a7074d08231915ae0dd1fc266275537c1f78e39e8c5292a3dbd"
+        },
+        {
+          "faceId": 13450,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "3f1fad73c4186695b22d8880220ab0a2ed93f1d49290a8935a91d6c8b7bf290d",
+          "browserSha256": "3f1fad73c4186695b22d8880220ab0a2ed93f1d49290a8935a91d6c8b7bf290d"
+        }
+      ]
+    },
+    {
+      "config": {
+        "key": "MIROC6|ssp585",
+        "year": 2032,
+        "method": 1,
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4
+      },
+      "normalization": {
+        "browser": {
+          "rainWind": 22.471121072512044,
+          "solar": 4.474401047060618,
+          "vpd": 0.34580882780549715
+        },
+        "batch": {
+          "rainWind": 22.471121072512044,
+          "solar": 4.474401047060618,
+          "vpd": 0.34580882780549715
+        },
+        "comparison": {
+          "values": 3,
+          "exactlyEqual": 3,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "e032b93e444841ad06426d3f97b66d5d7ef85ae9689a38947e5b81d5660bbb47",
+          "browserSha256": "e032b93e444841ad06426d3f97b66d5d7ef85ae9689a38947e5b81d5660bbb47"
+        }
+      },
+      "metrics": {
+        "mean": {
+          "values": 29468,
+          "exactlyEqual": 21379,
+          "maximumAbsoluteDifference": 1.6653345369377348e-16,
+          "worstIndex": 1414,
+          "batchSha256": "0251ba707719742b0bbf3adade7af81a0a49721b1661ba7917692bdfb7e0e236",
+          "browserSha256": "2cb6b55cb9ea3093e0ed0a0b8fc0c50fb83dcd52cf05896cca428ffc541ebe5e"
+        },
+        "peak": {
+          "values": 29468,
+          "exactlyEqual": 24735,
+          "maximumAbsoluteDifference": 3.3306690738754696e-16,
+          "worstIndex": 19879,
+          "batchSha256": "dba12a959e844b4041766ad576b63c7c4b7f5523f5e66c4c8ad216f17ee4fffa",
+          "browserSha256": "d804b947881674ec62009e5379d824a7283869e34fbb170f34ddd43f21df77d7"
+        },
+        "persistence": {
+          "values": 29468,
+          "exactlyEqual": 29468,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "89db9ea8e17a33f64598b6b560c4a9b8cd2a4f2c9fbbd29955900e44d5e0bc84",
+          "browserSha256": "89db9ea8e17a33f64598b6b560c4a9b8cd2a4f2c9fbbd29955900e44d5e0bc84"
+        },
+        "longest": {
+          "values": 29468,
+          "exactlyEqual": 29468,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "b4411e3a1edc6d595b5aa03ebdddab96533d9fff2feb1abd43a12235c49c4391",
+          "browserSha256": "b4411e3a1edc6d595b5aa03ebdddab96533d9fff2feb1abd43a12235c49c4391"
+        },
+        "events": {
+          "values": 29468,
+          "exactlyEqual": 29468,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "7646a64cec0443167807678ae11dc5427724565a90e095c52e109f723488c260",
+          "browserSha256": "7646a64cec0443167807678ae11dc5427724565a90e095c52e109f723488c260"
+        }
+      },
+      "histories": [
+        {
+          "faceId": 27916,
+          "days": 366,
+          "values": 366,
+          "exactlyEqual": 366,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "8cd08313c40bf23b7e60c7b6a2d0fbb7f1cdf07c3bd4ecac15e6244dc39dadf3",
+          "browserSha256": "8cd08313c40bf23b7e60c7b6a2d0fbb7f1cdf07c3bd4ecac15e6244dc39dadf3"
+        },
+        {
+          "faceId": 10650,
+          "days": 366,
+          "values": 366,
+          "exactlyEqual": 366,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "2be8f1cf2c33ab15acf4e5e974af111938ab8d34fd643049bc503604faf7b85d",
+          "browserSha256": "2be8f1cf2c33ab15acf4e5e974af111938ab8d34fd643049bc503604faf7b85d"
+        },
+        {
+          "faceId": 15665,
+          "days": 366,
+          "values": 366,
+          "exactlyEqual": 366,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "217bf7435a2b406880860432303a86535307c6b38d763547b127b4c46fc9361a",
+          "browserSha256": "217bf7435a2b406880860432303a86535307c6b38d763547b127b4c46fc9361a"
+        },
+        {
+          "faceId": 2750,
+          "days": 366,
+          "values": 366,
+          "exactlyEqual": 366,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "b0ab6a61add20f68f808c286d76814b66d5acd38fb10234005e7369ec2b3f9cc",
+          "browserSha256": "b0ab6a61add20f68f808c286d76814b66d5acd38fb10234005e7369ec2b3f9cc"
+        },
+        {
+          "faceId": 15238,
+          "days": 366,
+          "values": 366,
+          "exactlyEqual": 366,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "a81b5a6e1849f7d7a8593c2935fef0f30cbd13918aad06da318478deb9211a57",
+          "browserSha256": "a81b5a6e1849f7d7a8593c2935fef0f30cbd13918aad06da318478deb9211a57"
+        },
+        {
+          "faceId": 9693,
+          "days": 366,
+          "values": 366,
+          "exactlyEqual": 366,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "e91f5900b0ffd09c233c01e302a1d24d9efbcd8caa22a3bf12455c001f0c7eda",
+          "browserSha256": "e91f5900b0ffd09c233c01e302a1d24d9efbcd8caa22a3bf12455c001f0c7eda"
+        },
+        {
+          "faceId": 13450,
+          "days": 366,
+          "values": 366,
+          "exactlyEqual": 366,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "dc62b874ec00bd1541ad278726fc431b5fc9dce218f27994568f683624589f39",
+          "browserSha256": "dc62b874ec00bd1541ad278726fc431b5fc9dce218f27994568f683624589f39"
+        }
+      ]
+    },
+    {
+      "config": {
+        "key": "ACCESS-CM2|ssp245",
+        "year": 2046,
+        "method": 0,
+        "a": 0.1,
+        "b": 0.25,
+        "th": 0.3
+      },
+      "normalization": {
+        "browser": {
+          "rainWind": 19.412772537659922,
+          "solar": 4.600206965474253,
+          "vpd": 0.38509597203159124
+        },
+        "batch": {
+          "rainWind": 19.412772537659922,
+          "solar": 4.600206965474253,
+          "vpd": 0.38509597203159124
+        },
+        "comparison": {
+          "values": 3,
+          "exactlyEqual": 3,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "5e5cbe5d4a71b5a93f7e27ea830e96c5ee4f644774262115364473fc0d075433",
+          "browserSha256": "5e5cbe5d4a71b5a93f7e27ea830e96c5ee4f644774262115364473fc0d075433"
+        }
+      },
+      "metrics": {
+        "mean": {
+          "values": 29468,
+          "exactlyEqual": 22102,
+          "maximumAbsoluteDifference": 1.6653345369377348e-16,
+          "worstIndex": 2561,
+          "batchSha256": "1d40e64615a497002c7701dc0363b8000c1230911bc451956167a4fc622c9143",
+          "browserSha256": "a4d64b8e6cff878353eb7f29946cda59b15e57b137305189c2ac9b2da2c4e77c"
+        },
+        "peak": {
+          "values": 29468,
+          "exactlyEqual": 25849,
+          "maximumAbsoluteDifference": 3.3306690738754696e-16,
+          "worstIndex": 984,
+          "batchSha256": "cb6bddee7dd9ebc6cf6d38f7945b1995d623dcf97c4301cdcce6fc48ab9832a7",
+          "browserSha256": "a184e30f9f2898f66b548d2ef682070215bd0ceab56c98fa31b74d24ff874b67"
+        },
+        "persistence": {
+          "values": 29468,
+          "exactlyEqual": 29468,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "0b8a4d36334b97b2c017c1d5960a06bf7516c6810473ffa0fa818a1eb10f9f39",
+          "browserSha256": "0b8a4d36334b97b2c017c1d5960a06bf7516c6810473ffa0fa818a1eb10f9f39"
+        },
+        "longest": {
+          "values": 29468,
+          "exactlyEqual": 29468,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "f1acb68103991fc48b30699d37c5599f9c4a4c89bd16b6c7bd7c889d627e79ad",
+          "browserSha256": "f1acb68103991fc48b30699d37c5599f9c4a4c89bd16b6c7bd7c889d627e79ad"
+        },
+        "events": {
+          "values": 29468,
+          "exactlyEqual": 29468,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "2158521d052dc37a05bfb46f85b7f094dcfda8a58ed9e599dad871de0a2f8f57",
+          "browserSha256": "2158521d052dc37a05bfb46f85b7f094dcfda8a58ed9e599dad871de0a2f8f57"
+        }
+      },
+      "histories": [
+        {
+          "faceId": 27916,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "2d2383c5851f7631afd1b5578eadfb52937c77b9f802d871d2357c89e1ba0b10",
+          "browserSha256": "2d2383c5851f7631afd1b5578eadfb52937c77b9f802d871d2357c89e1ba0b10"
+        },
+        {
+          "faceId": 10650,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "43789ffc97e54d5d824710e87561ed2addf59387f7cd91cd5fa7524e923c5198",
+          "browserSha256": "43789ffc97e54d5d824710e87561ed2addf59387f7cd91cd5fa7524e923c5198"
+        },
+        {
+          "faceId": 15665,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "a1cb0f4a3d2554041bc9778991e7be7e3c040320733d666122bdc7331be8b3af",
+          "browserSha256": "a1cb0f4a3d2554041bc9778991e7be7e3c040320733d666122bdc7331be8b3af"
+        },
+        {
+          "faceId": 2750,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "d37a94dcaea75ad1b5ff612497890391b4b6c3629c56ac9c31b162a1fa7c1478",
+          "browserSha256": "d37a94dcaea75ad1b5ff612497890391b4b6c3629c56ac9c31b162a1fa7c1478"
+        },
+        {
+          "faceId": 15238,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "2d8a57c83d187f1bd3b663c0df8182e7e72e24ee2de82b9274a49652a8b9722d",
+          "browserSha256": "2d8a57c83d187f1bd3b663c0df8182e7e72e24ee2de82b9274a49652a8b9722d"
+        },
+        {
+          "faceId": 9693,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "75d403d099c89e594d3c526ad3bc13901a1e1e81e930c8403cf43a8b1fe2f14e",
+          "browserSha256": "75d403d099c89e594d3c526ad3bc13901a1e1e81e930c8403cf43a8b1fe2f14e"
+        },
+        {
+          "faceId": 13450,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "4df1bd2395641896ddc27efe88e34becd7d70152019bae350fe498179e852d09",
+          "browserSha256": "4df1bd2395641896ddc27efe88e34becd7d70152019bae350fe498179e852d09"
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "name": "Actual DOM worker source and original spatial IDs match authoritative batch inputs",
+      "detail": {
+        "faces": 29468,
+        "workerSha256": "d60b2c8b99383a2450ef6c209f2a04fa318220ed5fd0c4744dd68c5e37801dfe"
+      }
+    },
+    {
+      "name": "ACCESS-CM2|ssp585/2046/1: every original face mean matches browser worker",
+      "detail": {
+        "values": 29468,
+        "exactlyEqual": 20059,
+        "maximumAbsoluteDifference": 2.7755575615628914e-16,
+        "worstIndex": 18983,
+        "batchSha256": "310d02de3b1c6ce2d068ae34ab614630b333b915e067641475747de7fe59d5d2",
+        "browserSha256": "fe2b1e9b8fed15a094441fb4c34f00563483bd87c28ab6faed49f38a22ab4637"
+      }
+    },
+    {
+      "name": "ACCESS-CM2|ssp585/2046/1: every original face peak matches browser worker",
+      "detail": {
+        "values": 29468,
+        "exactlyEqual": 26011,
+        "maximumAbsoluteDifference": 2.220446049250313e-16,
+        "worstIndex": 473,
+        "batchSha256": "a9f7f1b595ecf1815e51e0b39a6755eb75cab483562f2600678d76428bd9f258",
+        "browserSha256": "589543205b76ce58012925e420882665daf65f6fb5cdc06cb4ce1038642b283e"
+      }
+    },
+    {
+      "name": "ACCESS-CM2|ssp585/2046/1: every original face persistence matches browser worker",
+      "detail": {
+        "values": 29468,
+        "exactlyEqual": 29468,
+        "maximumAbsoluteDifference": 0,
+        "worstIndex": -1,
+        "batchSha256": "b113830e5d1e58df52a7f28d3e8f3d334ca43f63596505b04a1eacc093ef9ee5",
+        "browserSha256": "b113830e5d1e58df52a7f28d3e8f3d334ca43f63596505b04a1eacc093ef9ee5"
+      }
+    },
+    {
+      "name": "ACCESS-CM2|ssp585/2046/1: every original face longest matches browser worker",
+      "detail": {
+        "values": 29468,
+        "exactlyEqual": 29468,
+        "maximumAbsoluteDifference": 0,
+        "worstIndex": -1,
+        "batchSha256": "b4acabb493bafedff29d2007cadbfbc1162723d39b3e7deacd0b935579fdad09",
+        "browserSha256": "b4acabb493bafedff29d2007cadbfbc1162723d39b3e7deacd0b935579fdad09"
+      }
+    },
+    {
+      "name": "ACCESS-CM2|ssp585/2046/1: every original face events matches browser worker",
+      "detail": {
+        "values": 29468,
+        "exactlyEqual": 29468,
+        "maximumAbsoluteDifference": 0,
+        "worstIndex": -1,
+        "batchSha256": "66ee10c9e100b45dc49e598118a18571fd44ac45dc73e99affcad73db0bec1b5",
+        "browserSha256": "66ee10c9e100b45dc49e598118a18571fd44ac45dc73e99affcad73db0bec1b5"
+      }
+    },
+    {
+      "name": "ACCESS-CM2|ssp585/2046/1: seven original-site daily histories match browser exactly",
+      "detail": [
+        {
+          "faceId": 27916,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "4a7cb8d919e2cef923856818dfc6ee4c6aed49709006bc98e1b79607c05abc43",
+          "browserSha256": "4a7cb8d919e2cef923856818dfc6ee4c6aed49709006bc98e1b79607c05abc43"
+        },
+        {
+          "faceId": 10650,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "2e32f71ae2d0761db5419ff2341b2c97e7e34efd50e4772771ca015eefe082ea",
+          "browserSha256": "2e32f71ae2d0761db5419ff2341b2c97e7e34efd50e4772771ca015eefe082ea"
+        },
+        {
+          "faceId": 15665,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "52c2b552e9904054b0df2c652ec617e70bb6a357110592fd1289d864ae647261",
+          "browserSha256": "52c2b552e9904054b0df2c652ec617e70bb6a357110592fd1289d864ae647261"
+        },
+        {
+          "faceId": 2750,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "c5eb259c4f9d803f769e0231a6763c6ab7650d0c0e38c6fe6c90c9098e51c090",
+          "browserSha256": "c5eb259c4f9d803f769e0231a6763c6ab7650d0c0e38c6fe6c90c9098e51c090"
+        },
+        {
+          "faceId": 15238,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "c4783f8c6e99f15b3ec3a2ca5bd0aa1aa5ab9a75995f80e3b2108d6ae6d738b1",
+          "browserSha256": "c4783f8c6e99f15b3ec3a2ca5bd0aa1aa5ab9a75995f80e3b2108d6ae6d738b1"
+        },
+        {
+          "faceId": 9693,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "4bb3ac62265e11b3cf8b19e1b2257d08647fdbda4db400f0ee5d0a434cf40b37",
+          "browserSha256": "4bb3ac62265e11b3cf8b19e1b2257d08647fdbda4db400f0ee5d0a434cf40b37"
+        },
+        {
+          "faceId": 13450,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "6796a2e11bbbd95f3cfffa7d8f2d20580057bcdcc33aff8411179dd2af7382f5",
+          "browserSha256": "6796a2e11bbbd95f3cfffa7d8f2d20580057bcdcc33aff8411179dd2af7382f5"
+        }
+      ]
+    },
+    {
+      "name": "MRI-ESM2-0|ssp245/2026/0: every original face mean matches browser worker",
+      "detail": {
+        "values": 29468,
+        "exactlyEqual": 21864,
+        "maximumAbsoluteDifference": 1.6653345369377348e-16,
+        "worstIndex": 3396,
+        "batchSha256": "8ab9b10de3697c2adb1d914881cdba7d4bd98b79890732a73aef14307e529daa",
+        "browserSha256": "fca3d32764264f5eaae2bd3dbfd1606f36aa60fd5aa0c6e9dc456413cc3e2a49"
+      }
+    },
+    {
+      "name": "MRI-ESM2-0|ssp245/2026/0: every original face peak matches browser worker",
+      "detail": {
+        "values": 29468,
+        "exactlyEqual": 27885,
+        "maximumAbsoluteDifference": 2.220446049250313e-16,
+        "worstIndex": 910,
+        "batchSha256": "08582323e2572b1ee34607c20cadaf96fb2c130e3fc6c7f3281aa9bc2382642d",
+        "browserSha256": "cc638f3093563171a8e3ac323392593c87966c43a8b6962e4780906ef14022ac"
+      }
+    },
+    {
+      "name": "MRI-ESM2-0|ssp245/2026/0: every original face persistence matches browser worker",
+      "detail": {
+        "values": 29468,
+        "exactlyEqual": 29468,
+        "maximumAbsoluteDifference": 0,
+        "worstIndex": -1,
+        "batchSha256": "3e5771de5f5cd451b653becac899a46dcb20d12312fdd0708d57aefb8b52ef5a",
+        "browserSha256": "3e5771de5f5cd451b653becac899a46dcb20d12312fdd0708d57aefb8b52ef5a"
+      }
+    },
+    {
+      "name": "MRI-ESM2-0|ssp245/2026/0: every original face longest matches browser worker",
+      "detail": {
+        "values": 29468,
+        "exactlyEqual": 29468,
+        "maximumAbsoluteDifference": 0,
+        "worstIndex": -1,
+        "batchSha256": "0ea8015607338b1665d83a4420e660089e54cdb2fa41502815421e3dd4608356",
+        "browserSha256": "0ea8015607338b1665d83a4420e660089e54cdb2fa41502815421e3dd4608356"
+      }
+    },
+    {
+      "name": "MRI-ESM2-0|ssp245/2026/0: every original face events matches browser worker",
+      "detail": {
+        "values": 29468,
+        "exactlyEqual": 29468,
+        "maximumAbsoluteDifference": 0,
+        "worstIndex": -1,
+        "batchSha256": "8a2e3c4eb2a3f8aa6418421eabb9ddbc7f148e90ec22763a1dff10704f754598",
+        "browserSha256": "8a2e3c4eb2a3f8aa6418421eabb9ddbc7f148e90ec22763a1dff10704f754598"
+      }
+    },
+    {
+      "name": "MRI-ESM2-0|ssp245/2026/0: seven original-site daily histories match browser exactly",
+      "detail": [
+        {
+          "faceId": 27916,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "4fc2ead630998be07f0384f9b6116c5a00092182d239824970f40550567134ae",
+          "browserSha256": "4fc2ead630998be07f0384f9b6116c5a00092182d239824970f40550567134ae"
+        },
+        {
+          "faceId": 10650,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "ae56e9adfae98387a6c403c8f20d5576fb418fef2aa8adb53bea5f84d0fd5cd0",
+          "browserSha256": "ae56e9adfae98387a6c403c8f20d5576fb418fef2aa8adb53bea5f84d0fd5cd0"
+        },
+        {
+          "faceId": 15665,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "ab5fe65c2cc64bc9e2a3519a877837ddfbe2a400f1cb3bd3ab21cafb24ca5893",
+          "browserSha256": "ab5fe65c2cc64bc9e2a3519a877837ddfbe2a400f1cb3bd3ab21cafb24ca5893"
+        },
+        {
+          "faceId": 2750,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "c87c44b436fbf42eedc373dac989fe59ad76e3f0e9af14375f2a67975b70fec5",
+          "browserSha256": "c87c44b436fbf42eedc373dac989fe59ad76e3f0e9af14375f2a67975b70fec5"
+        },
+        {
+          "faceId": 15238,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "4a8bc30dfaf096170dc50ee08aabebdfcf6f833f672753cb1eb5cc696169ce9e",
+          "browserSha256": "4a8bc30dfaf096170dc50ee08aabebdfcf6f833f672753cb1eb5cc696169ce9e"
+        },
+        {
+          "faceId": 9693,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "99437570ef6f4a7074d08231915ae0dd1fc266275537c1f78e39e8c5292a3dbd",
+          "browserSha256": "99437570ef6f4a7074d08231915ae0dd1fc266275537c1f78e39e8c5292a3dbd"
+        },
+        {
+          "faceId": 13450,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "3f1fad73c4186695b22d8880220ab0a2ed93f1d49290a8935a91d6c8b7bf290d",
+          "browserSha256": "3f1fad73c4186695b22d8880220ab0a2ed93f1d49290a8935a91d6c8b7bf290d"
+        }
+      ]
+    },
+    {
+      "name": "MIROC6|ssp585/2032/1: every original face mean matches browser worker",
+      "detail": {
+        "values": 29468,
+        "exactlyEqual": 21379,
+        "maximumAbsoluteDifference": 1.6653345369377348e-16,
+        "worstIndex": 1414,
+        "batchSha256": "0251ba707719742b0bbf3adade7af81a0a49721b1661ba7917692bdfb7e0e236",
+        "browserSha256": "2cb6b55cb9ea3093e0ed0a0b8fc0c50fb83dcd52cf05896cca428ffc541ebe5e"
+      }
+    },
+    {
+      "name": "MIROC6|ssp585/2032/1: every original face peak matches browser worker",
+      "detail": {
+        "values": 29468,
+        "exactlyEqual": 24735,
+        "maximumAbsoluteDifference": 3.3306690738754696e-16,
+        "worstIndex": 19879,
+        "batchSha256": "dba12a959e844b4041766ad576b63c7c4b7f5523f5e66c4c8ad216f17ee4fffa",
+        "browserSha256": "d804b947881674ec62009e5379d824a7283869e34fbb170f34ddd43f21df77d7"
+      }
+    },
+    {
+      "name": "MIROC6|ssp585/2032/1: every original face persistence matches browser worker",
+      "detail": {
+        "values": 29468,
+        "exactlyEqual": 29468,
+        "maximumAbsoluteDifference": 0,
+        "worstIndex": -1,
+        "batchSha256": "89db9ea8e17a33f64598b6b560c4a9b8cd2a4f2c9fbbd29955900e44d5e0bc84",
+        "browserSha256": "89db9ea8e17a33f64598b6b560c4a9b8cd2a4f2c9fbbd29955900e44d5e0bc84"
+      }
+    },
+    {
+      "name": "MIROC6|ssp585/2032/1: every original face longest matches browser worker",
+      "detail": {
+        "values": 29468,
+        "exactlyEqual": 29468,
+        "maximumAbsoluteDifference": 0,
+        "worstIndex": -1,
+        "batchSha256": "b4411e3a1edc6d595b5aa03ebdddab96533d9fff2feb1abd43a12235c49c4391",
+        "browserSha256": "b4411e3a1edc6d595b5aa03ebdddab96533d9fff2feb1abd43a12235c49c4391"
+      }
+    },
+    {
+      "name": "MIROC6|ssp585/2032/1: every original face events matches browser worker",
+      "detail": {
+        "values": 29468,
+        "exactlyEqual": 29468,
+        "maximumAbsoluteDifference": 0,
+        "worstIndex": -1,
+        "batchSha256": "7646a64cec0443167807678ae11dc5427724565a90e095c52e109f723488c260",
+        "browserSha256": "7646a64cec0443167807678ae11dc5427724565a90e095c52e109f723488c260"
+      }
+    },
+    {
+      "name": "MIROC6|ssp585/2032/1: seven original-site daily histories match browser exactly",
+      "detail": [
+        {
+          "faceId": 27916,
+          "days": 366,
+          "values": 366,
+          "exactlyEqual": 366,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "8cd08313c40bf23b7e60c7b6a2d0fbb7f1cdf07c3bd4ecac15e6244dc39dadf3",
+          "browserSha256": "8cd08313c40bf23b7e60c7b6a2d0fbb7f1cdf07c3bd4ecac15e6244dc39dadf3"
+        },
+        {
+          "faceId": 10650,
+          "days": 366,
+          "values": 366,
+          "exactlyEqual": 366,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "2be8f1cf2c33ab15acf4e5e974af111938ab8d34fd643049bc503604faf7b85d",
+          "browserSha256": "2be8f1cf2c33ab15acf4e5e974af111938ab8d34fd643049bc503604faf7b85d"
+        },
+        {
+          "faceId": 15665,
+          "days": 366,
+          "values": 366,
+          "exactlyEqual": 366,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "217bf7435a2b406880860432303a86535307c6b38d763547b127b4c46fc9361a",
+          "browserSha256": "217bf7435a2b406880860432303a86535307c6b38d763547b127b4c46fc9361a"
+        },
+        {
+          "faceId": 2750,
+          "days": 366,
+          "values": 366,
+          "exactlyEqual": 366,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "b0ab6a61add20f68f808c286d76814b66d5acd38fb10234005e7369ec2b3f9cc",
+          "browserSha256": "b0ab6a61add20f68f808c286d76814b66d5acd38fb10234005e7369ec2b3f9cc"
+        },
+        {
+          "faceId": 15238,
+          "days": 366,
+          "values": 366,
+          "exactlyEqual": 366,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "a81b5a6e1849f7d7a8593c2935fef0f30cbd13918aad06da318478deb9211a57",
+          "browserSha256": "a81b5a6e1849f7d7a8593c2935fef0f30cbd13918aad06da318478deb9211a57"
+        },
+        {
+          "faceId": 9693,
+          "days": 366,
+          "values": 366,
+          "exactlyEqual": 366,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "e91f5900b0ffd09c233c01e302a1d24d9efbcd8caa22a3bf12455c001f0c7eda",
+          "browserSha256": "e91f5900b0ffd09c233c01e302a1d24d9efbcd8caa22a3bf12455c001f0c7eda"
+        },
+        {
+          "faceId": 13450,
+          "days": 366,
+          "values": 366,
+          "exactlyEqual": 366,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "dc62b874ec00bd1541ad278726fc431b5fc9dce218f27994568f683624589f39",
+          "browserSha256": "dc62b874ec00bd1541ad278726fc431b5fc9dce218f27994568f683624589f39"
+        }
+      ]
+    },
+    {
+      "name": "ACCESS-CM2|ssp245/2046/0: every original face mean matches browser worker",
+      "detail": {
+        "values": 29468,
+        "exactlyEqual": 22102,
+        "maximumAbsoluteDifference": 1.6653345369377348e-16,
+        "worstIndex": 2561,
+        "batchSha256": "1d40e64615a497002c7701dc0363b8000c1230911bc451956167a4fc622c9143",
+        "browserSha256": "a4d64b8e6cff878353eb7f29946cda59b15e57b137305189c2ac9b2da2c4e77c"
+      }
+    },
+    {
+      "name": "ACCESS-CM2|ssp245/2046/0: every original face peak matches browser worker",
+      "detail": {
+        "values": 29468,
+        "exactlyEqual": 25849,
+        "maximumAbsoluteDifference": 3.3306690738754696e-16,
+        "worstIndex": 984,
+        "batchSha256": "cb6bddee7dd9ebc6cf6d38f7945b1995d623dcf97c4301cdcce6fc48ab9832a7",
+        "browserSha256": "a184e30f9f2898f66b548d2ef682070215bd0ceab56c98fa31b74d24ff874b67"
+      }
+    },
+    {
+      "name": "ACCESS-CM2|ssp245/2046/0: every original face persistence matches browser worker",
+      "detail": {
+        "values": 29468,
+        "exactlyEqual": 29468,
+        "maximumAbsoluteDifference": 0,
+        "worstIndex": -1,
+        "batchSha256": "0b8a4d36334b97b2c017c1d5960a06bf7516c6810473ffa0fa818a1eb10f9f39",
+        "browserSha256": "0b8a4d36334b97b2c017c1d5960a06bf7516c6810473ffa0fa818a1eb10f9f39"
+      }
+    },
+    {
+      "name": "ACCESS-CM2|ssp245/2046/0: every original face longest matches browser worker",
+      "detail": {
+        "values": 29468,
+        "exactlyEqual": 29468,
+        "maximumAbsoluteDifference": 0,
+        "worstIndex": -1,
+        "batchSha256": "f1acb68103991fc48b30699d37c5599f9c4a4c89bd16b6c7bd7c889d627e79ad",
+        "browserSha256": "f1acb68103991fc48b30699d37c5599f9c4a4c89bd16b6c7bd7c889d627e79ad"
+      }
+    },
+    {
+      "name": "ACCESS-CM2|ssp245/2046/0: every original face events matches browser worker",
+      "detail": {
+        "values": 29468,
+        "exactlyEqual": 29468,
+        "maximumAbsoluteDifference": 0,
+        "worstIndex": -1,
+        "batchSha256": "2158521d052dc37a05bfb46f85b7f094dcfda8a58ed9e599dad871de0a2f8f57",
+        "browserSha256": "2158521d052dc37a05bfb46f85b7f094dcfda8a58ed9e599dad871de0a2f8f57"
+      }
+    },
+    {
+      "name": "ACCESS-CM2|ssp245/2046/0: seven original-site daily histories match browser exactly",
+      "detail": [
+        {
+          "faceId": 27916,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "2d2383c5851f7631afd1b5578eadfb52937c77b9f802d871d2357c89e1ba0b10",
+          "browserSha256": "2d2383c5851f7631afd1b5578eadfb52937c77b9f802d871d2357c89e1ba0b10"
+        },
+        {
+          "faceId": 10650,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "43789ffc97e54d5d824710e87561ed2addf59387f7cd91cd5fa7524e923c5198",
+          "browserSha256": "43789ffc97e54d5d824710e87561ed2addf59387f7cd91cd5fa7524e923c5198"
+        },
+        {
+          "faceId": 15665,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "a1cb0f4a3d2554041bc9778991e7be7e3c040320733d666122bdc7331be8b3af",
+          "browserSha256": "a1cb0f4a3d2554041bc9778991e7be7e3c040320733d666122bdc7331be8b3af"
+        },
+        {
+          "faceId": 2750,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "d37a94dcaea75ad1b5ff612497890391b4b6c3629c56ac9c31b162a1fa7c1478",
+          "browserSha256": "d37a94dcaea75ad1b5ff612497890391b4b6c3629c56ac9c31b162a1fa7c1478"
+        },
+        {
+          "faceId": 15238,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "2d8a57c83d187f1bd3b663c0df8182e7e72e24ee2de82b9274a49652a8b9722d",
+          "browserSha256": "2d8a57c83d187f1bd3b663c0df8182e7e72e24ee2de82b9274a49652a8b9722d"
+        },
+        {
+          "faceId": 9693,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "75d403d099c89e594d3c526ad3bc13901a1e1e81e930c8403cf43a8b1fe2f14e",
+          "browserSha256": "75d403d099c89e594d3c526ad3bc13901a1e1e81e930c8403cf43a8b1fe2f14e"
+        },
+        {
+          "faceId": 13450,
+          "days": 365,
+          "values": 365,
+          "exactlyEqual": 365,
+          "maximumAbsoluteDifference": 0,
+          "worstIndex": -1,
+          "batchSha256": "4df1bd2395641896ddc27efe88e34becd7d70152019bae350fe498179e852d09",
+          "browserSha256": "4df1bd2395641896ddc27efe88e34becd7d70152019bae350fe498179e852d09"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "limits": [
+    "Chrome native Web Worker versus unchanged worker source in the external batch adapter; agreement is software consistency, not physical validation.",
+    "Float64 annual values use1e-12 absolute comparison tolerance; exact equality and maximum discrepancy are separately recorded. Legacy daily histories are Float32 and compared exactly."
+  ],
+  "browser": "159.0.8154.58",
+  "passed": true,
+  "finishedUtc": "2026-12-10T06:29:31.952Z"
+}

@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: V6.1 retains original spatial data, all face IDs, six datasets and recurrence
+ok 1 - V6.1 retains original spatial data, all face IDs, six datasets and recurrence
+  ---
+  duration_ms: 18.97875
+  type: 'test'
+  ...
+# Subtest: all four temporal metrics align every original face with original annual outputs and original-area statistics
+ok 2 - all four temporal metrics align every original face with original annual outputs and original-area statistics
+  ---
+  duration_ms: 7885.446916
+  type: 'test'
+  ...
+# Subtest: existing Grasshopper daily reference and imported priority remain unchanged
+ok 3 - existing Grasshopper daily reference and imported priority remain unchanged
+  ---
+  duration_ms: 4207.256416
+  type: 'test'
+  ...
+# Subtest: identical years produce zero differences, zero absolute mean, and 100% unchanged area for all metrics
+ok 4 - identical years produce zero differences, zero absolute mean, and 100% unchanged area for all metrics
+  ---
+  duration_ms: 48.101459
+  type: 'test'
+  ...
+# Subtest: reversing years reverses every face difference and swaps increasing/decreasing area
+ok 5 - reversing years reverses every face difference and swaps increasing/decreasing area
+  ---
+  duration_ms: 100.155666
+  type: 'test'
+  ...
+# Subtest: comparison parameters and solar method apply identically to both years; wetness differences are percentage points
+ok 6 - comparison parameters and solar method apply identically to both years; wetness differences are percentage points
+  ---
+  duration_ms: 8326.243833
+  type: 'test'
+  ...
+# Subtest: comparison histories are actual continuous simulated values and preserve leap-day lengths
+ok 7 - comparison histories are actual continuous simulated values and preserve leap-day lengths
+  ---
+  duration_ms: 7734.664167
+  type: 'test'
+  ...
+# Subtest: comparison response transfers independent arrays without detaching or mutating cached simulation summaries
+ok 8 - comparison response transfers independent arrays without detaching or mutating cached simulation summaries
+  ---
+  duration_ms: 20.853459
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28455.648167

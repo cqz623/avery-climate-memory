@@ -1,0 +1,128 @@
+{
+  "schema_version": "avery-normalization-profile/1.0",
+  "profile_id": "weather-reference-nasa-power-avery-utc-2023-2024-2023-01-01-2023-12-31",
+  "profile_type": "explicit_reference_weather",
+  "reference_dataset_id": "nasa-power-avery-utc-2023-2024",
+  "source_dataset_checksum": "61e67f7e03ae8898ab2c8c51ee68b7e15620a0555eff01cfcb15e4e7fcdc56a4",
+  "reference_start": "2023-01-01",
+  "reference_end": "2023-12-31",
+  "valid_reference_day_count": 365,
+  "denominators": {
+    "rain_wind": 15.390313972602742,
+    "solar": 3.983876986301372,
+    "vpd": 0.3170312225826907
+  },
+  "source_type": "reanalysis",
+  "units": {
+    "rain_wind": "mm·m/s",
+    "solar": "kWh/m²/day",
+    "vpd": "kPa"
+  },
+  "mean_convention": "Equal daily arithmetic mean of P×daily mean wind, daily horizontal irradiation and original-formula daily VPD; no clipping.",
+  "quality_control_policy": {
+    "accepted_flags": [
+      "source_value_available"
+    ],
+    "rejected_flags": [
+      "invalid",
+      "rejected",
+      "missing",
+      "suspect"
+    ],
+    "missing_sentinel": -999,
+    "policy": "Reject missing/nonfinite values and physically invalid values. No infilling. source_value_available is an availability screen, not a per-record upstream QC classification."
+  },
+  "provenance": {
+    "source_name": "NASA POWER actual-date reanalysis + satellite-derived solar; NOT Avery Hall station observations",
+    "station_or_grid_id": "POWER point requested at Columbia Avery map coordinates; native MERRA-2 0.5°×0.625° and CERES 1° grids (not a point station)",
+    "variable_provenance": {
+      "precipitation_mm": {
+        "provider": "NASA Langley Research Center / POWER",
+        "product": "POWER Daily API actual-date daily time series",
+        "api_version": "v2.10.5",
+        "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+        "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+        "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+        "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+        "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+        "source_type": "reanalysis",
+        "source_variable": "PRECTOTCORR",
+        "source_units": "mm/day",
+        "output_units": "mm",
+        "method": "MERRA-2 reanalysis corrected precipitation, native 0.5° latitude × 0.625° longitude grid",
+        "transformation": "Daily rate mm/day over a UTC 24-hour day is numerically mm accumulated in that day; no missing/trace replacement."
+      },
+      "wind_speed_m_s": {
+        "provider": "NASA Langley Research Center / POWER",
+        "product": "POWER Daily API actual-date daily time series",
+        "api_version": "v2.10.5",
+        "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+        "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+        "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+        "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+        "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+        "source_type": "reanalysis",
+        "source_variable": "WS10M",
+        "source_units": "m/s",
+        "output_units": "m/s",
+        "method": "MERRA-2 reanalysis scalar wind at 10m above grid-average elevation",
+        "transformation": "Provider daily mean, unchanged. Not a facade wind measurement; original fixed GH WDR spatial proxy is retained."
+      },
+      "ghi_kwh_m2_day": {
+        "provider": "NASA Langley Research Center / POWER",
+        "product": "POWER Daily API actual-date daily time series",
+        "api_version": "v2.10.5",
+        "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+        "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+        "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+        "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+        "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+        "source_type": "satellite_or_modeled_solar",
+        "source_variable": "ALLSKY_SFC_SW_DWN",
+        "source_units": "kW-hr/m^2/day",
+        "output_units": "kWh/m²/day",
+        "method": "CERES SYN1deg satellite-informed radiative-transfer solar estimate, native 1° grid",
+        "transformation": "Provider daily horizontal irradiation already in kWh/m²/day; unchanged, never multiplied as if instantaneous irradiance."
+      },
+      "air_temperature_c": {
+        "provider": "NASA Langley Research Center / POWER",
+        "product": "POWER Daily API actual-date daily time series",
+        "api_version": "v2.10.5",
+        "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+        "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+        "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+        "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+        "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+        "source_type": "reanalysis",
+        "source_variable": "T2M",
+        "source_units": "C",
+        "output_units": "°C",
+        "method": "MERRA-2 reanalysis 2m air temperature",
+        "transformation": "Provider daily mean Celsius, unchanged."
+      },
+      "relative_humidity_pct": {
+        "provider": "NASA Langley Research Center / POWER",
+        "product": "POWER Daily API actual-date daily time series",
+        "api_version": "v2.10.5",
+        "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+        "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+        "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+        "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+        "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+        "source_type": "reanalysis",
+        "source_variable": "RH2M",
+        "source_units": "%",
+        "output_units": "%",
+        "method": "MERRA-2 reanalysis 2m relative humidity",
+        "transformation": "Provider daily mean relative humidity %, unchanged. Not inferred from daily-mean dew point."
+      }
+    },
+    "timezone_or_day_boundary": "UTC"
+  },
+  "limitations": [
+    "Explicit selected reference period; not automatically representative observed climatology.",
+    "Frozen profile applies unchanged across every analysis window."
+  ],
+  "created_at": "2026-12-10T07:12:20.310Z",
+  "checksum": "d0356bc9bf8b367ec4a3e384b54a8f6b88e11e6455cbea10d13da9a021ef155f"
+}

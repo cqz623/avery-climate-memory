@@ -1,0 +1,35 @@
+{
+  "checkedUtc": "2026-12-10T07:29:03.352142+00:00",
+  "chrome": {
+    "browser": "159.0.8154.58",
+    "dpr": 2,
+    "viewport": [
+      1440,
+      1000
+    ],
+    "logicalCores": 8,
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)"
+  },
+  "safari": {
+    "checkedUtc": "2026-12-10T06:22:50.829Z",
+    "purpose": "Read-only Safari remote-automation availability probe; no preferences changed.",
+    "httpStatus": 500,
+    "response": {
+      "value": {
+        "error": "session not created",
+        "message": "Could not create a session: You must enable the 'Allow Remote Automation' option in Safari's Develop menu to control Safari via WebDriver.",
+        "stacktrace": ""
+      }
+    },
+    "available": false,
+    "driverLog": ""
+  },
+  "webkit": {
+    "url": "https://cqz623.github.io/avery-climate-memory/",
+    "checkedUtc": "2026-12-10T06:22:49.832Z",
+    "errors": [],
+    "passed": false,
+    "error": "browserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /Users/cqz/Library/Caches/ms-playwright/webkit_mac14_arm64_special-2251/pw_run.sh --inspector-pipe --headless --no-startup-window\n<launched> pid=76644\n[pid=76644][err] /Users/cqz/Library/Caches/ms-playwright/webkit_mac14_arm64_special-2251/pw_run.sh: line 7: 76650 Bus error: 10           DYLD_FRAMEWORK_PATH=\"$DYLIB_PATH\" DYLD_LIBRARY_PATH=\"$DYLIB_PATH\" \"$PLAYWRIGHT\" \"$@\"\nCall log:\n\u001b[2m  - <launching> /Users/cqz/Library/Caches/ms-playwright/webkit_mac14_arm64_special-2251/pw_run.sh --inspector-pipe --headless --no-startup-window\u001b[22m\n\u001b[2m  - <launched> pid=76644\u001b[22m\n\u001b[2m  - [pid=76644][err] /Users/cqz/Library/Caches/ms-playwright/webkit_mac14_arm64_special-2251/pw_run.sh: line 7: 76650 Bus error: 10           DYLD_FRAMEWORK_PATH=\"$DYLIB_PATH\" DYLD_LIBRARY_PATH=\"$DYLIB_PATH\" \"$PLAYWRIGHT\" \"$@\"\u001b[22m\n\u001b[2m  - [pid=76644] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=76644] <kill>\u001b[22m\n\u001b[2m  - [pid=76644] <will force kill>\u001b[22m\n\u001b[2m  - [pid=76644] exception while trying to kill process: Error: kill ESRCH\u001b[22m\n\u001b[2m  - [pid=76644] <process did exit: exitCode=138, signal=null>\u001b[22m\n\u001b[2m  - [pid=76644] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=76644] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=76644] <gracefully close end>\u001b[22m\n"
+  }
+}

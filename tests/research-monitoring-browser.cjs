@@ -1,0 +1,26 @@
+// E6 executed primary source and all four budget-six decisions versus original browser code.
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const root=path.resolve(__dirname,'..'),out=process.env.V92_OUTPUT || path.join(root,'validation/v9.2'),base=process.env.BASE_URL || 'http://127.0.0.1:8765/avery-climate-memory/';
+const load=file=>JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root,'research/results/monitoring',file))));
+const source=load('e6-primary-spatial.json.gz'),details=load('e6-plan-details.json.gz');
+const expected=details.sources.find(s=>s.sourceId===source.configuration.id).plans.filter(p=>p.constraints.budget===6);
+const report={startedUtc:new Date().toISOString(),config:source.configuration,records:[],errors:[],scope:'Validate browser composition/selection using actual executed primary source vectors, not a new monitoring algorithm or field information claim.'};
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--no-sandbox']});
+ try{
+  const context=await browser.newContext({viewport:{width:1440,height:1000},deviceScaleFactor:2}),page=await context.newPage();page.on('pageerror',e=>report.errors.push(e.message));await page.goto(base,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#faces')?.textContent==='29,468');
+  const actual=await page.evaluate(async({source,plans})=>{
+   const spatial=await(await fetch('avery_spatial_data.json')).json(),code=document.querySelector('#workerCode').textContent;
+   const diagnostic=`\nconst __researchPrevious=onmessage;onmessage=e=>{if(e.data.type==='researchComposition'){const q=e.data;const presets=[['Balanced',[25,25,25,25]],['Exposure',[70,10,10,10]],['Climate',[10,70,10,10]],['Calibration',[10,10,70,10]],['Solar',[10,10,10,70]]];const composition=monitoringCompose(q.normalized,q.areas,[25,25,25,25],10,20),strategies=presets.map(([name,w])=>({name,classes:monitoringCompose(q.normalized,q.areas,w,10,20).classes}));postMessage({id:q.id,composition,strategies});}else __researchPrevious(e);};`;
+   const url=URL.createObjectURL(new Blob([code,diagnostic],{type:'text/javascript'})),worker=new Worker(url);URL.revokeObjectURL(url);worker.postMessage({type:'init',face:spatial.face_data,areas:spatial.geometry.face_areas,climates:{}});
+   const reply=await new Promise((resolve,reject)=>{worker.onmessage=({data})=>{if(data.progress)return;data.error?reject(Error(data.error)):resolve(data);};worker.postMessage({id:1,type:'researchComposition',normalized:source.normalized,areas:spatial.geometry.face_areas});});worker.terminate();
+   const c=reply.composition,ctx=SiteSelection.buildContext({spatial,metric:'persistence',raw:source.raw,normalized:source.normalized,sourceContext:source.sourceContext,priority:c.priority,classes:c.classes,contributions:c.contributions,weights:c.weights,strategies:reply.strategies,completed:true,sourceSignature:'research-browser-composition-parity',sourceConfig:source.configuration});
+   return {priority:Array.from(c.priority),classes:Array.from(c.classes),responses:{scaleAlpha:ctx.responses.scaleAlpha,scaleBeta:ctx.responses.scaleBeta},plans:plans.map(p=>{const r=SiteSelection.select(ctx,p.constraints,p.method);return {method:r.method,ids:r.ids,feasible:r.feasible,violations:r.hardConstraintViolations,statistics:r.statistics};})};
+  },{source,plans:expected.map(p=>({method:p.method,constraints:p.constraints}))});
+  let priorityMax=0;for(let i=0;i<29468;i++){priorityMax=Math.max(priorityMax,Math.abs(source.priority[i]-actual.priority[i]));assert.equal(source.classes[i],actual.classes[i]);}assert.ok(priorityMax<=1e-12);report.records.push({name:'E6 actual primary original-face priority and tie-aware classes match original browser composition',detail:{faces:29468,maximumPriorityDifference:priorityMax,classesExact:true}});
+  for(const plan of actual.plans){const original=expected.find(p=>p.method===plan.method);assert.deepEqual(plan.ids,original.ids);assert.equal(plan.feasible,original.feasible);assert.deepEqual(plan.violations,[]);for(const key of ['meanPriority','minPairwiseDistance','meanPairwiseDistance'])if(Number.isFinite(original.statistics[key]))assert.ok(Math.abs(plan.statistics[key]-original.statistics[key])<=1e-10);report.records.push({name:'E6 Method '+plan.method+' budget-six selected original IDs and geometric statistics match browser algorithm',detail:{ids:plan.ids,feasible:plan.feasible,hardConstraintViolations:plan.violations}});}
+  report.browser=await browser.version();assert.deepEqual(report.errors,[]);report.passed=true;
+ }finally{await browser.close();}
+})().catch(e=>{report.passed=false;report.error=e.stack || e.message;process.exitCode=1;console.error(e);}).finally(()=>{report.finishedUtc=new Date().toISOString();fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'research-monitoring-browser-results.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({passed:report.passed,records:report.records.length,error:report.error}));});

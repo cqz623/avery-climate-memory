@@ -1,0 +1,75 @@
+{
+  "schema_version": "avery-normalization-profile/1.0",
+  "profile_id": "weather-reference-synthetic-browser-leap-2016-2016-02-01-2016-03-20",
+  "profile_type": "explicit_reference_weather",
+  "reference_dataset_id": "synthetic-browser-leap-2016",
+  "source_dataset_checksum": "a6ace70c40ad9dbdde6e0f197512cda15e58d60c7a2c2bc8e2c8512f0cb70199",
+  "reference_start": "2016-02-01",
+  "reference_end": "2016-03-20",
+  "valid_reference_day_count": 49,
+  "denominators": {
+    "rain_wind": 19.86938775510204,
+    "solar": 3,
+    "vpd": 0.5265143038511292
+  },
+  "source_type": "synthetic_test_fixture",
+  "units": {
+    "rain_wind": "mm·m/s",
+    "solar": "kWh/m²/day",
+    "vpd": "kPa"
+  },
+  "mean_convention": "Equal daily arithmetic mean of P×daily mean wind, daily horizontal irradiation and original-formula daily VPD; no clipping.",
+  "quality_control_policy": {
+    "accepted_flags": [
+      "good",
+      ""
+    ],
+    "rejected_flags": [
+      "rejected"
+    ]
+  },
+  "provenance": {
+    "source_name": "Explicit synthetic browser mathematical fixture; no weather observations",
+    "station_or_grid_id": "SYNTHETIC-NO-STATION",
+    "variable_provenance": {
+      "precipitation_mm": {
+        "provider": "Software test fixture",
+        "product": "Deterministic synthetic input",
+        "method": "Invented values solely for regression testing, not observations",
+        "variable": "precipitation_mm"
+      },
+      "wind_speed_m_s": {
+        "provider": "Software test fixture",
+        "product": "Deterministic synthetic input",
+        "method": "Invented values solely for regression testing, not observations",
+        "variable": "wind_speed_m_s"
+      },
+      "ghi_kwh_m2_day": {
+        "provider": "Software test fixture",
+        "product": "Deterministic synthetic input",
+        "method": "Invented values solely for regression testing, not observations",
+        "variable": "ghi_kwh_m2_day"
+      },
+      "air_temperature_c": {
+        "provider": "Software test fixture",
+        "product": "Deterministic synthetic input",
+        "method": "Invented values solely for regression testing, not observations",
+        "variable": "air_temperature_c"
+      },
+      "relative_humidity_pct": {
+        "provider": "Software test fixture",
+        "product": "Deterministic synthetic input",
+        "method": "Invented values solely for regression testing, not observations",
+        "variable": "relative_humidity_pct"
+      }
+    },
+    "timezone_or_day_boundary": "UTC"
+  },
+  "limitations": [
+    "Explicit selected reference period; not automatically representative observed climatology.",
+    "Short reference period below365days; event-based normalization is not a climatological baseline.",
+    "Frozen profile applies unchanged across every analysis window."
+  ],
+  "created_at": "2026-12-10T06:38:31.280Z",
+  "checksum": "71983b7c7f354c5ee4d14c3cfff34770492453347465a5a9907e919f01dc717d"
+}

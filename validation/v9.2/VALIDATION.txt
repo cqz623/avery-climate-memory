@@ -1,0 +1,200 @@
+V9.2 — COMPUTATIONAL EXPERIMENTS AND RESEARCH FINDINGS
+Validation and preservation report · 2026-12-10 · America/New_York
+Repository: https://github.com/cqz623/avery-climate-memory
+Branch: feature/v9-2-computational-research-findings
+Scientific baseline: d3ce1fe1c59f2f9c15dbc34b71a83d662d76f42f (merged PR #12)
+
+1. EXECUTED OUTCOME AND SCOPE
+All required prior suites were rerun:166 original scientific,7 foundation,22 documentation,
+495 original browser,82 actual-pixel,64 methodology-interface and3 methodology-download
+checks passed. New validation passed19 legacy experiments,22 events/monitoring,9 findings
+and29 publication checks;179 new research browser records passed, including50 findings UI.
+These establish computational consistency within tested environments, not physical validity.
+The work uses existing engines; no original equation, material parameter, climate record,
+geometry, spatial registration, monitoring algorithm or methodology document is modified.
+No observations, sensors, virtual sensing, synthetic observations, inversion or calibration.
+
+2. MERGE AND DEPLOYMENT PREREQUISITES
+PR #12 was confirmed merged before V9.2; latest main was d3ce1fe1c59f2f9c15dbc34b71a83d662d76f42f.
+Published V9.1 Pages HTML matched SHA010e77db4aee1b6542b41f91972d01a44c51efc0b62561aca09a26c77db17d1c.
+All sixteen checked runtime/methodology/package assets and original spatial data matched.
+Native Chrome159 /AppleM3Metal /DPR2: CSS viewer1050×1000, canvas/drawing buffer/WebGL viewport
+2100×2000, scissor disabled, independently scrollable390px sidebar and in-view timeline.
+Actual screenshot pixels show the centered building; no quarter-view Retina regression.
+Evidence: deployed-prerequisite.json and deployed-v9.1-baseline-dpr2.png.
+
+3. PREREGISTERED EXPERIMENT DESIGN
+The complete E1–E6 matrix was sealed before experiment execution. SHA256:
+19717eddf3137d5381a6f2767afcdd873cf467ea63528d25fc579313dc681e86
+Legacy protocol SHA0b2b3bc8ccb35929e8c6da55300238ff6a3c04d4fca7d3b01d584a55e6194484.
+Every configuration records ID, question/objective, data/checksum, model/scenario, periods,
+solar representation, parameters, fixed normalization, initial state/warm-up, controls,
+comparison variables, metric definitions, source revision and reproduction commands.
+E1–E3: all six original model/scenario experiments ×both transfers ×21years2026–2046.
+Matched individual years2026/2046; equal ten-year periods2026–2035 versus2037–2046.
+Each annual run independently starts zero and uses the full preceding calendar year.
+E4:24 source/year/transfer designs, each using the unchanged V7 eleven-run method.
+E5:four historical arms, with forcing-selected event definitions declared before response.
+E6:eight source configurations ×four budgets ×four preserved methods =128 proposals.
+No sealed input was changed after results were inspected. Source files identify the
+separate, explicitly post hoc persistent-ranking description introduced afterwards.
+
+4. AUTHORITATIVE CALCULATION AND DATA IDENTITY
+The batch adapter extracts exact original workerCode from index.html and executes it in
+native lexical scope, following existing scientific-test architecture; it does not copy
+or replace the recurrence. Historical runs call original observed-weather.js. Monitoring
+uses original worker source and site-selection.js. Extra code performs orchestration,
+statistical aggregation, serialization, publication and existing-control configuration.
+Original spatial SHA c6579a0e9a38ee9a709a7eec04e297066eca7f8faaf43822afe1d3fd00a9f7ad.
+Climate block SHA22c1ac1b5a6a57de0a107cf53e090b4b00cf127f57bd1a41e6b4754f0865f8d8;
+legacy worker SHAd60b2c8b99383a2450ef6c209f2a04fa318220ed5fd0c4744dd68c5e37801dfe.
+All29,468 original IDs, triangle ownership, supplied centers,46502.70309410289ft² original
+area, display registration, six climate experiments and seven original sites are retained.
+Model units are supplied Feet/RhinoZ-up; this is not an independent geometric survey.
+
+5. FIXED NORMALIZATION, PERIODS AND PRECISION
+Each CMIP6 experiment retains its own first4017daily records,2021–2031, for original mean
+rain×wind, GHI and VPD denominators. Years/transfers/parameter arms never renormalize.
+Cross-model/scenario outputs are independently reference-normalized indices, not absolute
+physical moisture differences. Model/scenario structure remains three models ×two scenarios.
+Period summaries equally average annual metrics. Peak means face-level annual maxima;
+longest means face-level annual longest runs. Neither is a maximum of building mean history.
+Daily legacy trajectories preserve the original Float32 cache; annual metrics use original
+Float64/Uint16 results. Historical trajectories retain original Float64 precision.
+Wetness persistence differences are percentage points, never relative percentages.
+
+6. EXECUTED E1–E4 RESULTS AND DETERMINISTIC REPEAT
+The first batch executed252 baseline annual calls and24×11 unchanged sensitivity calls.
+A completely independent second batch repeated all516 calls. All53 scientific vector,
+CSV and history files were byte-identical; numerical summaries matched after excluding
+only execution timestamps/output-root paths. No numerical fields were excluded.
+Evidence: research-determinism.json, research-legacy-execution.log/repeat.log.
+Canonical ACCESS-CM2/SSP5-8.5/Seasonal2026–35→2037–46: mean0.2520151242960196→0.24008360070649207;
+persistence22.080450146688264→20.99291698885063% (−1.0875331578377252pp).
+The corresponding individual-year persistence change is+1.981786460739601pp; this does not
+establish a long-term trend and illustrates why the comparison design must remain explicit.
+Seasonal persistence ensemble change:SSP2-4.5 −1.8328759651354551pp,SSP5-8.5 −0.6340129095318329pp.
+All-three-decrease area is7.8924420372504045%/36.67123277624136%; mixed directions84.23766606231138%/
+55.45887532332024%. This agreement is descriptive, not calibrated probability.
+Seasonal-minus-Annual future persistence is−0.2749006309to−0.2062976481pp across source pairs;
+no claim that either representation is physically more accurate follows.
+Across24 sensitivity configurations, minimum highest-area ranking Jaccard is0.9749604170401398
+for mean index and0.7174023071609901 for persistence. Ranges are computational assumptions.
+Full precision, all metric tables and each numerical source pointer:research/findings-data.json.
+
+7. WETNESS TRANSITIONS AND EXPLORATORY DESCRIPTION
+No original annual wetness categories exist; no annual category thresholds were invented.
+The registered daily wet/dry comparison uses October3,2026 versus2046 and originalθ0.40.
+Float32 values within±1e−7 of threshold would be excluded as precision-ambiguous; all twelve
+executed comparisons have zero ambiguous faces. The matrix is a single-date comparison.
+A separate post hoc persistent-ranking criterion uses the unchanged original-area tie-safe
+highest10% ranking in both periods. It is explicitly exploratory, not a preregistered test,
+physical wetness category or evidence of field vulnerability. It is applied to all12 cases.
+Canonical intersection9.735698840516338% original area /3474faces; full IDs/paired values
+are exported. Exact ties stay together, so nominal area targets need not be exactly met.
+Evidence:research/config/exploratory-persistent-ranking.json;results/derived/persistent-ranking.json.
+
+8. E5 HISTORICAL EVENTS AND E6 MONITORING EXECUTION
+NASA POWER forcing is gridded MERRA-2 meteorology plus satellite/model solar; it is not
+Avery weather-station or masonry observation. Four historical arms retain complete2023
+warm-up,2024leap-year analysis, both solar transfers and the two existing frozen profiles.
+Weather-only rules select maximum one-/three-day rain and longest≥1mm/<1mm daily sequences;
+ties choose the earliest start. Maximum-day and three-day selections overlap, not independent.
+Maximum daily rain2024-03-23=72.86mm; primary seasonal building mean before/event/follow-up
+is0.16614702085539507/0.6644856092892778/0.39963910040086065. Follow-up weather is not controlled.
+Longest rainy period2024-07-11–18 has47.2mm but primary modeled event persistence0%; longest
+low-precipitation run2024-10-15–11-10 lasts27days. These are simulated responses, not drying rates.
+All128 monitoring proposals met their declared computational constraints. Same-budget methods
+share spatial constraints; all budgets4/6/8/12 and all8 source configurations are disclosed.
+Preregistered D6 illustration IDs23277,23166,22960,22366,8880,23469; fieldVerified=false.
+Primary A/B/C/D mean nearest-site distances53.64870775/29.92737105/33.64021202/31.85898948ft
+are geometric descriptors, not measurement footprints or evidence of optimal information.
+Controlled stability compares192 source pairs differing in exactly one registered factor;
+pooled multi-factor overlap remains separately descriptive. Original fixed-baseline monitoring
+rejects nonbaseline parameters: selected-site factorial responses do not invent reselection.
+E5 scientific payloads and all8 sources/128 plans reproduced identically after metadata-only
+wrapper fixes;4 extra selection replays and controlled statistics were independently checked.
+
+9. ORIGINAL SCIENTIFIC AND DOCUMENTATION REGRESSIONS
+166/166 original scientific checks passed:temporal8,scenario11,ensemble12,parameter13,
+dynamic16,selection44,historical42,preprocess16,actual source4. Original tests are unchanged.
+7/7 additional original foundation checks passed, including all14 original worker modes.
+22/22 preserved V9.1 registry/package/documentation checks passed with unchanged methodology.
+Evidence:scientific-execution.json,foundation-scientific-execution.json and methodology-regression-tests.log.
+
+10. NEW NODE VALIDATION —79/79 PASSED
+19 executed legacy-experiment checks:sealed sources/design, all-face values, normalization,
+areas/counts, period aggregation, distributions, threshold ambiguity, model ensemble,
+transfer differences, representatives, actual histories, native sensitivity parity and repeat.
+22 E5/E6 checks:weather-only selection, full recurrence/history boundaries, fixed profiles,
+all proposals/constraints/coverage/overlap, deterministic selection and controlled stability.
+9 findings checks:all439 numerical assertions/evidence pointers and checksums, all table
+cells, A/B/C separation, event dates, post hoc labeling, seven gaps and exact regeneration.
+29 publication checks:all17 chart source arrays,27 maps/pixel counters/scales/clipping,
+44 figure contexts/links, findings tables, exact artifact manifest and core ZIP membership.
+Tests:research-experiments.test.cjs,research-events-monitoring.test.cjs,
+research-findings.test.cjs,research-publication.test.cjs; logs and JSON records retained.
+11. ORIGINAL BROWSER AND PIXEL REGRESSIONS
+495/495 original browser records,64/64 methodology UI and3/3 original methodology downloads
+passed. Original tests remain byte-identical. Playback/date scrubbing/leap dates/parameters,
+face and site picking, all original modes, histories, layers, charts, monitoring and subpath
+spatial JSON loading remain operational. Native focused benchmarks ran after correctness
+batches; no performance-improvement claim is made for this research/publication stage.
+82/82 separate scene/coverage pixel records passed, including fractional DPR1/1.25/1.5/2,
+real Chrome page zoom, resize/DPR transitions, viewport/scissor drift and fallback contexts.
+Before/after V9.1→V9.2 building ROI:3,570,000 pixels, zero changed pixels/channels; sidebar
+and bottom timeline are excluded from that identical-scene comparison and tested separately.
+12. NEW RESEARCH BROWSER PARITY —179/179 PASSED
+Legacy25 records:four fixtures compare589,360 full-face metric values with max difference
+3.33e−16 at Float64 tolerance1e−12;10,227 original Float32 selected histories compare exactly.
+Ensemble53 records:actual original browser ensemble and model-period outputs agree with
+batch vectors/summary; exact count/sign classes and explicit floating-point error recorded.
+Historical35 records:actual browser worker full-face metrics,366day building/selected histories
+and forcing-selected event results agree with exported actual-date runs at available precision.
+Configuration11 records:valid controls and leap day match original worker; invalid/ambiguous
+inputs are rejected before mutating controls. Notes distinguish single years from period results.
+Monitoring5 records:all-face primary priority/classes and four primary site sets match browser.
+Findings50 records:navigation,439 assertion sources, decoded figures, tables,191 local HTTP
+paths, six simulator configuration links, responsive1440/1024/800/390 CSS widths,DPR1/2,
+actual Chrome100/125/150/200% zoom and nonblank pixel assertions. No uncaught browser errors.
+Total browser records included here:741; final new research-package downloads are separate.
+13. PUBLICATION FIGURES AND ACTUAL RENDERING
+17 publication charts export SVG and high-resolution PNG;27 spatial maps use the original
+viewer/camera/registration/paint pipeline through a temporary capture-only HTTP-response hook.
+No persistent second viewer or alternative simulation engine is introduced. Native captures
+check fixed framing, full buffer/viewport, nonblank ink and864 actual face-color samples.
+Map source vectors are lossless Float64; comparable absolute/difference scales match the
+sealed policy. Nonnegative scales use the declared common-group rule; clipping/extrema logged.
+Semantic review confirms units, mean-face peak versus peak-building mean, area versus site
+weighting, supplied orientation IDs, profile provenance and conditional interpretations.
+Evidence:research-semantic-review.json;chart/map manifests;rendering-measurements.json.
+14. INTERFACE, DOWNLOADS AND REPOSITORY-SUBPATH HOSTING
+New findings.html is a publication-style companion; simulator remains primary. Methodology
+is linked without changing its files. The original viewer remains single and interactive.
+Desktop/mobile/E1/E5/E6/DPR screenshots and four real-zoom screenshots were reviewed manually.
+Core package includes report, matrix/configs, source references, summaries, selected CSV/JSON,
+figures, generator tools, limitations and verification records. Forty-six optional full-face
+bundles remain separately linked; original large climate/geometry assets are not duplicated.
+The committed site requires no backend, API key, Node runtime or build step for Pages hosting.
+See research/reproduction.txt and artifact-manifest.json for exact commands/contents.
+Final research ZIP/TXT/CSV actual-browser downloads are verified AFTER final packaging in
+research-final-download-verification.json. That external record is intentionally excluded
+from this report/package checksum graph; no pre-execution pass is asserted here.
+15. FULL PRESERVATION, LIMITATIONS AND CHANGED FILES
+All815 baseline tracked blobs audited:814 byte-identical; only index.html has three additions
+(findings link, hidden configuration-status note, findings-config.js import). Removing them
+recovers the original index exactly, including all original CSS/Three.js/scientific code.
+Every original geometry/climate/profile/worker/site/monitoring/methodology/old-test file is
+unchanged. Existing imported six-experiment priority remains fixed and is not recalculated.
+Seven original provenance gaps remain:GH/Python records; directional WDR; solar solver/EPW/
+coefficient construction; recurrence/constants; material calibration; exact CMIP6 export
+processing; imported priority derivation. Their unresolved register is preserved verbatim.
+No direct masonry measurements, physical calibration, independent field validation or
+validated deterioration probability is claimed. Conditional conservation proposals require
+future site/material/access/heritage review. V9.3 remains future consolidation/publication.
+SafariDriver:Allow Remote Automation disabled, so no Safari page executed. Installed WebKit
+crashes before opening a page (Buserror10/exit138). No settings changed or page-pass claimed.
+New product files:findings.html/css/js,findings-config.js; one existing index with tiny additions.
+New research/config/result/figure/report/package files, optional tools and tests are documented
+in manifests. Local work scratch/repeat copies are not product inputs or duplicated exports.
+Source syntax checks pass; the final staged diff is checked before the new review commit. No auto-merge/deployment.

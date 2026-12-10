@@ -1,0 +1,346 @@
+{
+  "schemaVersion": "avery-research-determinism/1.0",
+  "matrixSha256": "19717eddf3137d5381a6f2767afcdd873cf467ea63528d25fc579313dc681e86",
+  "checkedUtc": "2026-12-10T06:39:36.020Z",
+  "primary": "research/results/legacy",
+  "repeated": "../v92-repeat-legacy",
+  "primaryExecution": {
+    "startedUtc": "2026-12-10T06:31:10.786Z",
+    "annualBaseRuns": 252,
+    "sensitivityConfigurations": 24,
+    "finishedUtc": "2026-12-10T06:34:44.389Z",
+    "note": "Correctness batch may overlap other correctness suites; elapsed time is not an isolated performance benchmark."
+  },
+  "repeatedExecution": {
+    "startedUtc": "2026-12-10T06:35:31.558Z",
+    "annualBaseRuns": 252,
+    "sensitivityConfigurations": 24,
+    "finishedUtc": "2026-12-10T06:39:28.193Z",
+    "note": "Correctness batch may overlap other correctness suites; elapsed time is not an isolated performance benchmark."
+  },
+  "checkedFiles": 53,
+  "differingFiles": [],
+  "numericSummaryIdentical": true,
+  "policy": "Full independently executed E1–E4 batches; every scientific result gzip/CSV/history byte compared. Only execution timestamps and output-root paths are excluded from semantic summary comparison. Manifest file paths and summary-timestamp hash are not scientific results.",
+  "records": [
+    {
+      "path": "E1-ACCESS-CM2-ssp585-seasonal-faces.csv",
+      "bytes": 3774455,
+      "sha256": "6f37a848972cbdf90d9b8db4625e551247dbbdb1bafd409c98a2d87d4e7b3cfd",
+      "identical": true
+    },
+    {
+      "path": "E1-summary.csv",
+      "bytes": 34358,
+      "sha256": "f39030b0182a0a0ac8013653faee8b96064bdb87284c37a611b2b03109fac1d9",
+      "identical": true
+    },
+    {
+      "path": "E2-summary.csv",
+      "bytes": 5804,
+      "sha256": "5bffcf93219c46a2670679bbf6481219a3c98b1222ef4ce6a3a682c59a1bdf00",
+      "identical": true
+    },
+    {
+      "path": "E3-summary.csv",
+      "bytes": 28452,
+      "sha256": "3f2a498effce8905f0c68d96d74822b8366bed55dcb4d19770468c2066ca5984",
+      "identical": true
+    },
+    {
+      "path": "E4-parameter-response.csv",
+      "bytes": 42178,
+      "sha256": "894ff7d2085ecca1797bfa457211fdee7f945c41348a0fe1d645f6dd09841d6b",
+      "identical": true
+    },
+    {
+      "path": "annual-building-series.csv",
+      "bytes": 30847,
+      "sha256": "1ffad1372c12e817da27943cdab9d734fb8d2745be697e7bdca372acd4fa04d1",
+      "identical": true
+    },
+    {
+      "path": "histories.json",
+      "bytes": 4638557,
+      "sha256": "a77ef6907a3af819e99042cfb5a0f76994f29796cba251762ba22428e0d792ac",
+      "identical": true
+    },
+    {
+      "path": "vectors/E1-ACCESS-CM2-ssp245-0.json.gz",
+      "bytes": 2709089,
+      "sha256": "d646a4bf48f8b715297df9af6209b949be2260066b956ecb0733ab7e79fc4097",
+      "identical": true
+    },
+    {
+      "path": "vectors/E1-ACCESS-CM2-ssp245-1.json.gz",
+      "bytes": 2841287,
+      "sha256": "52c7ecc500433290f95e8e240cc15c0fe1c83ff6d2ebbd80623a565602a0b4f1",
+      "identical": true
+    },
+    {
+      "path": "vectors/E1-ACCESS-CM2-ssp585-0.json.gz",
+      "bytes": 2707361,
+      "sha256": "603f5fd8fad581e22952d203ae0deb11c95f1a8d50ba37e7b22747718f6fc24c",
+      "identical": true
+    },
+    {
+      "path": "vectors/E1-ACCESS-CM2-ssp585-1.json.gz",
+      "bytes": 2838121,
+      "sha256": "26da908685fb69abf26ac8dd40c7f89499aa520cdb1a1126251021daab87df61",
+      "identical": true
+    },
+    {
+      "path": "vectors/E1-MIROC6-ssp245-0.json.gz",
+      "bytes": 2652974,
+      "sha256": "b58133061605a1ad599d819c5bc5888936b1e12103a9e421b066f6fe9c691e4a",
+      "identical": true
+    },
+    {
+      "path": "vectors/E1-MIROC6-ssp245-1.json.gz",
+      "bytes": 2771145,
+      "sha256": "9bc87eb6a2fb8c551afcecab6b3bb751ba06189da73bfcaea96dd581ded6cd4c",
+      "identical": true
+    },
+    {
+      "path": "vectors/E1-MIROC6-ssp585-0.json.gz",
+      "bytes": 2683553,
+      "sha256": "c1fb40f70d60b46163f06b40d574afc0dec29031a1880ba9cad6ffb2b5351f86",
+      "identical": true
+    },
+    {
+      "path": "vectors/E1-MIROC6-ssp585-1.json.gz",
+      "bytes": 2787881,
+      "sha256": "c4c604e9d6b9effabfe1e9e91704d5f54076750299f99321f2a0f30d2139cfc4",
+      "identical": true
+    },
+    {
+      "path": "vectors/E1-MRI-ESM2-0-ssp245-0.json.gz",
+      "bytes": 2695489,
+      "sha256": "c1f9848684a0be976c285237638d571248a91367951b00ac294029063cd3726b",
+      "identical": true
+    },
+    {
+      "path": "vectors/E1-MRI-ESM2-0-ssp245-1.json.gz",
+      "bytes": 2820243,
+      "sha256": "70b0c1efb193732a68357c29762ab60f53168a8a7fe95d4131b6d3fdbe1ebff2",
+      "identical": true
+    },
+    {
+      "path": "vectors/E1-MRI-ESM2-0-ssp585-0.json.gz",
+      "bytes": 2687411,
+      "sha256": "41742a9d1dd2736221a3faea6a9896be7163602f1e7a2443b4fd5ff06d3f5331",
+      "identical": true
+    },
+    {
+      "path": "vectors/E1-MRI-ESM2-0-ssp585-1.json.gz",
+      "bytes": 2809130,
+      "sha256": "bd4153c77612126774d676e558fb1e409facdbe522223ce1e80596aa727a577c",
+      "identical": true
+    },
+    {
+      "path": "vectors/E2-ssp245-0.json.gz",
+      "bytes": 2988057,
+      "sha256": "6eb619f4c41829aa2039213504272acbfd67e37420fe19aa90330d2a5949622d",
+      "identical": true
+    },
+    {
+      "path": "vectors/E2-ssp245-1.json.gz",
+      "bytes": 3237750,
+      "sha256": "e17506df61a5df62a8ba001fab7ef1ea3ef8ab8478c2fe06332039a010318c72",
+      "identical": true
+    },
+    {
+      "path": "vectors/E2-ssp585-0.json.gz",
+      "bytes": 3009488,
+      "sha256": "b28bb9c610d5448858189797f190fb44dde3630440d9d9a8e9d894aba3418d03",
+      "identical": true
+    },
+    {
+      "path": "vectors/E2-ssp585-1.json.gz",
+      "bytes": 3235641,
+      "sha256": "c58ede17b71a310a584982e4020667737e3eae006ad83c3144a4e84c33ae675b",
+      "identical": true
+    },
+    {
+      "path": "vectors/E3-ACCESS-CM2-ssp245.json.gz",
+      "bytes": 1441329,
+      "sha256": "cf99ecdfae757771101cbb8c56bd84d3d1c893a5b2e1c9baae8da6d63870212b",
+      "identical": true
+    },
+    {
+      "path": "vectors/E3-ACCESS-CM2-ssp585.json.gz",
+      "bytes": 1431783,
+      "sha256": "dcde2da5210955c7d289ab0cf4e915a8eaec5bfc20078a6f50496c4ec752f652",
+      "identical": true
+    },
+    {
+      "path": "vectors/E3-MIROC6-ssp245.json.gz",
+      "bytes": 1404287,
+      "sha256": "1da55e8c7a302de9a225c364f9a8e95af60654fcc8f609ef2a9955b6261f3801",
+      "identical": true
+    },
+    {
+      "path": "vectors/E3-MIROC6-ssp585.json.gz",
+      "bytes": 1412552,
+      "sha256": "71cc75e39c613afe50db086d10f447e099bc90dc9e46480c4c06fa61127163ca",
+      "identical": true
+    },
+    {
+      "path": "vectors/E3-MRI-ESM2-0-ssp245.json.gz",
+      "bytes": 1427606,
+      "sha256": "028c5cd9772cdc31caf14bd86526cf62d28e06910ae7eee31b52f28e2c87a87e",
+      "identical": true
+    },
+    {
+      "path": "vectors/E3-MRI-ESM2-0-ssp585.json.gz",
+      "bytes": 1428596,
+      "sha256": "e5e755de4c54b4a1503cac77b9fc9fbf0b489f64be31e35dff7326dea4036bd6",
+      "identical": true
+    },
+    {
+      "path": "vectors/E4-ACCESS-CM2-ssp245-0-2026.json.gz",
+      "bytes": 1412099,
+      "sha256": "389b14b8a4be2c926e118d04bd12f97b7bb4bd40ee6c156c5bc7c2b21a6994cd",
+      "identical": true
+    },
+    {
+      "path": "vectors/E4-ACCESS-CM2-ssp245-0-2046.json.gz",
+      "bytes": 1397065,
+      "sha256": "26984fc06b695359fa1f15141cb92715a7e39da7b7903e3c8a1560495cada701",
+      "identical": true
+    },
+    {
+      "path": "vectors/E4-ACCESS-CM2-ssp245-1-2026.json.gz",
+      "bytes": 1442554,
+      "sha256": "38c46ffcfd823f1b56c906fc8fab13ca93303cc4d9533a54bcd4a9d8c609d19e",
+      "identical": true
+    },
+    {
+      "path": "vectors/E4-ACCESS-CM2-ssp245-1-2046.json.gz",
+      "bytes": 1425341,
+      "sha256": "db0cfcd28187fbb5255741bfc147dec1fd39c39f7508c63bb6dab4596be54e26",
+      "identical": true
+    },
+    {
+      "path": "vectors/E4-ACCESS-CM2-ssp585-0-2026.json.gz",
+      "bytes": 1422694,
+      "sha256": "ba17ecb0a3ad07bd5c92b3fcaffadbcb80d69388f6f6276652ca0ccf5672655d",
+      "identical": true
+    },
+    {
+      "path": "vectors/E4-ACCESS-CM2-ssp585-0-2046.json.gz",
+      "bytes": 1383701,
+      "sha256": "aa66a847b666a2c004da51a273ca86c94d0f714ddfeba34befb33775ad936fba",
+      "identical": true
+    },
+    {
+      "path": "vectors/E4-ACCESS-CM2-ssp585-1-2026.json.gz",
+      "bytes": 1450671,
+      "sha256": "9d2889155eca671b1f23f67488f1f459c5f72d7b3d659e04c9a60fa210d84fb8",
+      "identical": true
+    },
+    {
+      "path": "vectors/E4-ACCESS-CM2-ssp585-1-2046.json.gz",
+      "bytes": 1416443,
+      "sha256": "b8b7e5a3a2f9dccae8d8811bc257257592a30c50bd79eaca1a9313632439102a",
+      "identical": true
+    },
+    {
+      "path": "vectors/E4-MIROC6-ssp245-0-2026.json.gz",
+      "bytes": 1381080,
+      "sha256": "807bb8b4cd05b6304e6e670361ab2b53696cd6ef7ab4987d4e3ef9d5594ff090",
+      "identical": true
+    },
+    {
+      "path": "vectors/E4-MIROC6-ssp245-0-2046.json.gz",
+      "bytes": 1386030,
+      "sha256": "1eddf197e84f0b262dfc4d182f8123f8a43ae7302d1470df6398fa5d1e98c892",
+      "identical": true
+    },
+    {
+      "path": "vectors/E4-MIROC6-ssp245-1-2026.json.gz",
+      "bytes": 1405289,
+      "sha256": "bde7a5b14cd9a6f2237628f0b490f4c4e4e78627ca2d2afe9d70a90e3622e551",
+      "identical": true
+    },
+    {
+      "path": "vectors/E4-MIROC6-ssp245-1-2046.json.gz",
+      "bytes": 1410643,
+      "sha256": "793bc83ffa4fd497ecef56e399547b87dc3d2094d35879759e4f7de7020a0e39",
+      "identical": true
+    },
+    {
+      "path": "vectors/E4-MIROC6-ssp585-0-2026.json.gz",
+      "bytes": 1387274,
+      "sha256": "b676e2571e20202e75857141def26ea6aa455e967a94bfefdd4f6ce13c9ceb4c",
+      "identical": true
+    },
+    {
+      "path": "vectors/E4-MIROC6-ssp585-0-2046.json.gz",
+      "bytes": 1396061,
+      "sha256": "b8dbede6b9a184ffcaf6cf91d56427fc5ebb392c53e60e82b527c99006d74822",
+      "identical": true
+    },
+    {
+      "path": "vectors/E4-MIROC6-ssp585-1-2026.json.gz",
+      "bytes": 1411959,
+      "sha256": "9a8bfed11064295e46c772d0effbf49aa617f2dd95173f288f0c69969ea9db87",
+      "identical": true
+    },
+    {
+      "path": "vectors/E4-MIROC6-ssp585-1-2046.json.gz",
+      "bytes": 1423676,
+      "sha256": "b4d97ed6044ef93e529cbc0abdde92381bc0876919d540827e73d0d88d848916",
+      "identical": true
+    },
+    {
+      "path": "vectors/E4-MRI-ESM2-0-ssp245-0-2026.json.gz",
+      "bytes": 1391033,
+      "sha256": "1c5a887a1a8a2beb5b26db1366cd1ad3f3cc59a0fd7480c322b83a46ef0fdb96",
+      "identical": true
+    },
+    {
+      "path": "vectors/E4-MRI-ESM2-0-ssp245-0-2046.json.gz",
+      "bytes": 1401589,
+      "sha256": "0e0a8c10b4b1da1e1df6dc780b3ba981a5b204c00eb44b6574c2546957fd9d35",
+      "identical": true
+    },
+    {
+      "path": "vectors/E4-MRI-ESM2-0-ssp245-1-2026.json.gz",
+      "bytes": 1421871,
+      "sha256": "c3e215dc46666f23b2ca431554353b48b6380f48febf425e496abb16a1f31d5d",
+      "identical": true
+    },
+    {
+      "path": "vectors/E4-MRI-ESM2-0-ssp245-1-2046.json.gz",
+      "bytes": 1434341,
+      "sha256": "cd50cccec3cd71c287cc6ae32fcb8d1deeb36f4501598b8bfb8263d3e544991d",
+      "identical": true
+    },
+    {
+      "path": "vectors/E4-MRI-ESM2-0-ssp585-0-2026.json.gz",
+      "bytes": 1396537,
+      "sha256": "bec32a245f1ba788b0382e7a144143865d6e93ee227e2719dc15aca1d83d8443",
+      "identical": true
+    },
+    {
+      "path": "vectors/E4-MRI-ESM2-0-ssp585-0-2046.json.gz",
+      "bytes": 1371676,
+      "sha256": "a63ef46b5fae6521aef0da59a1831c71812274b96e1a8e6cbc61e3e09cea59e1",
+      "identical": true
+    },
+    {
+      "path": "vectors/E4-MRI-ESM2-0-ssp585-1-2026.json.gz",
+      "bytes": 1425852,
+      "sha256": "b7188eab43486b15142478312a2b223017173c9655ba4c83baf51f08168efc03",
+      "identical": true
+    },
+    {
+      "path": "vectors/E4-MRI-ESM2-0-ssp585-1-2046.json.gz",
+      "bytes": 1398841,
+      "sha256": "c9c46554244c49a1cc4d6575ac1d5e301b7396894b6fe34f8aaeaf34b1fa6b87",
+      "identical": true
+    }
+  ],
+  "passed": true
+}

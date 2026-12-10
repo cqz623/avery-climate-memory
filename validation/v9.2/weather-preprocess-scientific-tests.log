@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: Synthetic: explicit UTC and New York day bounds distinguish actual local dates
+ok 1 - Synthetic: explicit UTC and New York day bounds distinguish actual local dates
+  ---
+  duration_ms: 17.872
+  type: 'test'
+  ...
+# Subtest: Synthetic: leap day is valid and invalid calendar dates reject
+ok 2 - Synthetic: leap day is valid and invalid calendar dates reject
+  ---
+  duration_ms: 1.097959
+  type: 'test'
+  ...
+# Subtest: Synthetic: spring and autumn local days integrate exactly 23 and 25 hours
+ok 3 - Synthetic: spring and autumn local days integrate exactly 23 and 25 hours
+  ---
+  duration_ms: 12.3445
+  type: 'test'
+  ...
+# Subtest: Synthetic: irregular interval durations weight scalar wind, temperature and humidity
+ok 4 - Synthetic: irregular interval durations weight scalar wind, temperature and humidity
+  ---
+  duration_ms: 0.64575
+  type: 'test'
+  ...
+# Subtest: Synthetic: GHI converts interval means W/m2 to kWh/m2 without treating them as instantaneous
+ok 5 - Synthetic: GHI converts interval means W/m2 to kWh/m2 without treating them as instantaneous
+  ---
+  duration_ms: 5.711667
+  type: 'test'
+  ...
+# Subtest: Synthetic: overlapping or duplicate precipitation accumulations are rejected
+ok 6 - Synthetic: overlapping or duplicate precipitation accumulations are rejected
+  ---
+  duration_ms: 0.801083
+  type: 'test'
+  ...
+# Subtest: Synthetic: unknown rain timing across a day boundary is never silently distributed
+ok 7 - Synthetic: unknown rain timing across a day boundary is never silently distributed
+  ---
+  duration_ms: 0.506416
+  type: 'test'
+  ...
+# Subtest: Synthetic: circular wind direction near 0/360 does not become arithmetic 180 degrees
+ok 8 - Synthetic: circular wind direction near 0/360 does not become arithmetic 180 degrees
+  ---
+  duration_ms: 9.714208
+  type: 'test'
+  ...
+# Subtest: Synthetic: missing forcing and invalid source flags withhold days rather than zero fill
+ok 9 - Synthetic: missing forcing and invalid source flags withhold days rather than zero fill
+  ---
+  duration_ms: 45.221375
+  type: 'test'
+  ...
+# Subtest: Synthetic: true zero precipitation remains a valid measured zero
+ok 10 - Synthetic: true zero precipitation remains a valid measured zero
+  ---
+  duration_ms: 5.512917
+  type: 'test'
+  ...
+# Subtest: Synthetic: missing intervals and entire missing days are explicitly reported
+ok 11 - Synthetic: missing intervals and entire missing days are explicitly reported
+  ---
+  duration_ms: 7.527334
+  type: 'test'
+  ...
+# Subtest: Synthetic: explicit offsets are required and input order is never silently repaired
+ok 12 - Synthetic: explicit offsets are required and input order is never silently repaired
+  ---
+  duration_ms: 1
+  type: 'test'
+  ...
+# Subtest: Synthetic: nonfinite, negative and invalid humidity values cannot produce canonical days
+ok 13 - Synthetic: nonfinite, negative and invalid humidity values cannot produce canonical days
+  ---
+  duration_ms: 38.229458
+  type: 'test'
+  ...
+# Subtest: Synthetic: source timezone/boundary/statistics and accepted flags must be declared
+ok 14 - Synthetic: source timezone/boundary/statistics and accepted flags must be declared
+  ---
+  duration_ms: 1.642208
+  type: 'test'
+  ...
+# Subtest: Synthetic: historical periods are not restricted to CMIP6 2021–2051 dates
+ok 15 - Synthetic: historical periods are not restricted to CMIP6 2021–2051 dates
+  ---
+  duration_ms: 8.732833
+  type: 'test'
+  ...
+# Subtest: Synthetic: aggregation preserves source objects and quality flags without mutation
+ok 16 - Synthetic: aggregation preserves source objects and quality flags without mutation
+  ---
+  duration_ms: 13.222583
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 245.072208
