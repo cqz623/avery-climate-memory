@@ -1,0 +1,84 @@
+/* V7.3 additions are scoped to the new panel; existing layout/render CSS is unchanged. */
+#siteSelectionPanel {
+  min-width: 0;
+}
+#siteSelectionPanel input[type='number'],
+#siteSelectionPanel input[type='text'],
+#siteSelectionPanel textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: inherit;
+  font: inherit;
+  min-width: 0;
+}
+#siteSelectionPanel textarea {
+  min-height: 44px;
+  resize: vertical;
+}
+#siteSelectionPanel .ss-checks {
+  display: flex;
+  gap: 5px 9px;
+  flex-wrap: wrap;
+  margin: 7px 0;
+}
+#siteSelectionPanel .ss-checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+}
+#siteSelectionPanel .ss-checks input {
+  margin: 0;
+}
+#siteSelectionPanel table {
+  table-layout: fixed;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+#siteSelectionPanel th {
+  text-align: left;
+  font-weight: 500;
+}
+#siteSelectionPanel .ss-matrix td,
+#siteSelectionPanel .ss-matrix th {
+  font-size: 9px;
+  padding: 5px 1px;
+}
+#siteSelectionPanel .ss-matrix th:first-child {
+  width: 48px;
+}
+#siteSelectionPanel .ss-card {
+  margin: 9px 0;
+  border-top: 1px solid var(--line);
+  padding-top: 7px;
+}
+#siteSelectionPanel .ss-card button {
+  font-size: 10px;
+  padding: 5px 7px;
+  margin: 4px 3px 3px 0;
+}
+#siteSelectionPanel svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+#siteSelectionPanel .ss-warning {
+  color: #8c4837;
+}
+#siteSelectionPanel .ss-grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+#siteSelectionPanel .ss-grid3 label {
+  font-size: 10px;
+}
+#siteSelectionPanel summary {
+  cursor: pointer;
+}
+#siteSelectionPanel details details {
+  margin-top: 9px;
+}

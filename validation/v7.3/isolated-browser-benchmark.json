@@ -1,0 +1,1321 @@
+{
+  "createdUtc": "2026-12-10T00:39:03.802Z",
+  "purpose": "Isolated native DPR2 selection runtime and sampled memory; focused original-site and worker-startup regression checks.",
+  "sourceHashes": {
+    "index.html": "55cc690516f507e6b8ab92b7e3e80a95190d09a26a7e40e1cb29016ef2abe16c",
+    "site-selection.js": "b4b5d37949c1b7030a9507fc049f35cbb4cc4c4d96906e34bc0975084d1e8a22",
+    "site-selection-ui.js": "8964107b485f3a173f3ec96862bf8be3400953b9c96244db95bd7937c2797246",
+    "site-selection-worker.js": "821453c0e654d272f1fc23ba2ca3af38f1912aedb954a93a9eed35b8a937d1d8",
+    "site-selection.css": "dc955d6983d22dd81d3ca8461bca433db91da77979139833752b7c268aaaebc7"
+  },
+  "errors": [],
+  "records": [
+    {
+      "name": "isolated runtime and actual sampled main/selection-worker memory recorded",
+      "detail": {
+        "methods": {
+          "A": {
+            "operation": "select",
+            "wallMs": 88.69999992847443,
+            "workerMs": 37.700000047683716,
+            "sourceSignature": "{\"source\":\"{\\\"analysis\\\":\\\"dynamicPriority\\\",\\\"scenario\\\":\\\"ssp585\\\",\\\"referenceStart\\\":2022,\\\"futureStart\\\":2042,\\\"model\\\":\\\"ACCESS-CM2\\\",\\\"year\\\":2026,\\\"method\\\":1}\",\"metric\":\"persistence\",\"weights\":[0.25,0.25,0.25,0.25],\"targets\":{\"highest\":10,\"elevated\":20,\"remaining\":70},\"geometry\":\"f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c\"}"
+          },
+          "B": {
+            "operation": "select",
+            "wallMs": 85.80000007152557,
+            "workerMs": 38.60000002384186,
+            "sourceSignature": "{\"source\":\"{\\\"analysis\\\":\\\"dynamicPriority\\\",\\\"scenario\\\":\\\"ssp585\\\",\\\"referenceStart\\\":2022,\\\"futureStart\\\":2042,\\\"model\\\":\\\"ACCESS-CM2\\\",\\\"year\\\":2026,\\\"method\\\":1}\",\"metric\":\"persistence\",\"weights\":[0.25,0.25,0.25,0.25],\"targets\":{\"highest\":10,\"elevated\":20,\"remaining\":70},\"geometry\":\"f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c\"}"
+          },
+          "C": {
+            "operation": "select",
+            "wallMs": 152.10000002384186,
+            "workerMs": 110.39999997615814,
+            "sourceSignature": "{\"source\":\"{\\\"analysis\\\":\\\"dynamicPriority\\\",\\\"scenario\\\":\\\"ssp585\\\",\\\"referenceStart\\\":2022,\\\"futureStart\\\":2042,\\\"model\\\":\\\"ACCESS-CM2\\\",\\\"year\\\":2026,\\\"method\\\":1}\",\"metric\":\"persistence\",\"weights\":[0.25,0.25,0.25,0.25],\"targets\":{\"highest\":10,\"elevated\":20,\"remaining\":70},\"geometry\":\"f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c\"}"
+          },
+          "D": {
+            "operation": "select",
+            "wallMs": 121.29999995231628,
+            "workerMs": 83.20000004768372,
+            "sourceSignature": "{\"source\":\"{\\\"analysis\\\":\\\"dynamicPriority\\\",\\\"scenario\\\":\\\"ssp585\\\",\\\"referenceStart\\\":2022,\\\"futureStart\\\":2042,\\\"model\\\":\\\"ACCESS-CM2\\\",\\\"year\\\":2026,\\\"method\\\":1}\",\"metric\":\"persistence\",\"weights\":[0.25,0.25,0.25,0.25],\"targets\":{\"highest\":10,\"elevated\":20,\"remaining\":70},\"geometry\":\"f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c\"}"
+          }
+        },
+        "workerSamples": [
+          13
+        ]
+      }
+    },
+    {
+      "name": "original sites retain exact registered positions and a locked original adds distinct pink-ring and locked-color pixels",
+      "detail": {
+        "faceId": 27916,
+        "point": [
+          673.9570263095055,
+          279.9184478597896
+        ],
+        "added": {
+          "pink": 222,
+          "locked": 151
+        },
+        "originalPositionsMatched": 7
+      }
+    },
+    {
+      "name": "selection worker startup failure leaves controls usable and preserves the prior plan without climate requests",
+      "detail": {
+        "busy": false,
+        "error": "Intentional browser test fixture: selection Worker startup failed",
+        "ids": [
+          27916,
+          15238,
+          15665,
+          9693,
+          2750,
+          10650
+        ],
+        "generateDisabled": false,
+        "status": "Selection rejected: Intentional browser test fixture: selection Worker startup failed"
+      }
+    }
+  ],
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "hardwareConcurrency": 8,
+    "dpr": 2,
+    "viewport": [
+      1440,
+      1000
+    ],
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)"
+  },
+  "browser": "159.0.8154.58",
+  "source": {
+    "signature": "{\"source\":\"{\\\"analysis\\\":\\\"dynamicPriority\\\",\\\"scenario\\\":\\\"ssp585\\\",\\\"referenceStart\\\":2022,\\\"futureStart\\\":2042,\\\"model\\\":\\\"ACCESS-CM2\\\",\\\"year\\\":2026,\\\"method\\\":1}\",\"metric\":\"persistence\",\"weights\":[0.25,0.25,0.25,0.25],\"targets\":{\"highest\":10,\"elevated\":20,\"remaining\":70},\"geometry\":\"f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c\"}",
+    "config": {
+      "analysis": "dynamicPriority",
+      "scenario": "ssp585",
+      "referenceStart": 2022,
+      "futureStart": 2042,
+      "model": "ACCESS-CM2",
+      "year": 2026,
+      "method": 1,
+      "metric": "persistence",
+      "alpha": 0.15,
+      "beta": 0.2,
+      "threshold": 0.4,
+      "description": "SSP5-8.5 · reference 2022–2031 / future 2042–2051 · three equally weighted models · representative ACCESS-CM2, 2026 · Seasonal V2.1 · baseline α 0.15 / β 0.20 / threshold 0.40",
+      "sourceSignatures": {
+        "ensemble": {
+          "signature": "[\"ssp585\",2022,2042,1,0.15,0.2,0.4]",
+          "config": {
+            "scenario": "ssp585",
+            "referenceStart": 2022,
+            "futureStart": 2042,
+            "method": 1,
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4
+          },
+          "reused": false
+        },
+        "parameter": {
+          "signature": "[\"ACCESS-CM2|ssp585\",2026,1,[0.1,0.15,0.2],[0.15,0.2,0.25],[0.3,0.4,0.5]]",
+          "config": {
+            "key": "ACCESS-CM2|ssp585",
+            "year": 2026,
+            "method": 1,
+            "alphas": [
+              0.1,
+              0.15,
+              0.2
+            ],
+            "betas": [
+              0.15,
+              0.2,
+              0.25
+            ],
+            "thresholds": [
+              0.3,
+              0.4,
+              0.5
+            ]
+          },
+          "reused": false
+        },
+        "solar": {
+          "signature": "[\"ACCESS-CM2|ssp585\",2026,0.15,0.2,0.4,[0,1]]",
+          "config": {
+            "key": "ACCESS-CM2|ssp585",
+            "year": 2026,
+            "methods": [
+              0,
+              1
+            ],
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4
+          },
+          "reused": false
+        }
+      }
+    },
+    "n": 29468,
+    "typedPayloadBytes": 6954448,
+    "mainSelectionDerivedTypedBytes": 1119784,
+    "rawNote": "Unique typed buffers only; original spatial JS-number arrays and general object/JS heap overhead excluded."
+  },
+  "runtime": {
+    "methods": {
+      "A": {
+        "driverObservedMs": 127.21849999999904,
+        "last": {
+          "operation": "select",
+          "wallMs": 88.69999992847443,
+          "workerMs": 37.700000047683716,
+          "sourceSignature": "{\"source\":\"{\\\"analysis\\\":\\\"dynamicPriority\\\",\\\"scenario\\\":\\\"ssp585\\\",\\\"referenceStart\\\":2022,\\\"futureStart\\\":2042,\\\"model\\\":\\\"ACCESS-CM2\\\",\\\"year\\\":2026,\\\"method\\\":1}\",\"metric\":\"persistence\",\"weights\":[0.25,0.25,0.25,0.25],\"targets\":{\"highest\":10,\"elevated\":20,\"remaining\":70},\"geometry\":\"f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c\"}"
+        },
+        "ids": [
+          21211,
+          23469,
+          21395,
+          28836,
+          16103,
+          15714
+        ],
+        "statistics": {
+          "count": 6,
+          "ids": [
+            21211,
+            23469,
+            21395,
+            28836,
+            16103,
+            15714
+          ],
+          "weighting": "Site-weighted arithmetic summaries; each proposed location counts once, not weighted by mesh face area",
+          "meanPriority": 0.7680619865034505,
+          "minPriority": 0.02673029107641553,
+          "orientations": {
+            "0": 5,
+            "4": 1
+          },
+          "orientationCoverage": [
+            "0",
+            "4"
+          ],
+          "minPairwiseDistance": 15.5985987028695,
+          "meanPairwiseDistance": 63.81441294435079,
+          "elevationBands": [
+            4,
+            2,
+            0
+          ],
+          "meanRaw": {
+            "E": 39.927514534521045,
+            "C": 0.7404981133291865,
+            "P": 37.67123287671234,
+            "S": 0.9132420091324237
+          },
+          "meanNormalized": {
+            "E": 0.8174187391232856,
+            "C": 0.6773154136708032,
+            "P": 0.8181076798014297,
+            "S": 0.7594061134182838
+          },
+          "primaryRoles": {
+            "priority": 5,
+            "control": 1
+          },
+          "responses": {
+            "H": [
+              [
+                10.46920830240947,
+                -10.088142421009342
+              ],
+              [
+                -10.088142421009342,
+                9.742783554670368
+              ]
+            ],
+            "determinant": 0.22861297256521596,
+            "eigenvalues": [
+              20.200674761226978,
+              0.011317095852858042
+            ],
+            "minimumEigenvalue": 0.011317095852858042,
+            "numericalRank": 2,
+            "rankTolerance": 2.020067476122698e-9,
+            "rankDeficient": false,
+            "conditionNumber": 1784.9698388942654,
+            "conditionStatus": "Finite unregularized condition number",
+            "lambda": 0.000001,
+            "regularizedDeterminant": 0.22863318455806336,
+            "regularizedLogDet": -1.475636373860711,
+            "meanPairwiseSignedResponseAngleDegrees": 4.799487810787002,
+            "responseAnglePairs": 15,
+            "scaling": {
+              "alpha": 181.11139023669816,
+              "beta": 134.21666287459533,
+              "zeroAlpha": false,
+              "zeroBeta": false,
+              "definition": "Signed central finite difference /0.10. Fixed original-area RMS over all original faces; zero RMS maps that component to zero. Threshold remains 0.40."
+            },
+            "regularizationDiagnostics": [
+              {
+                "H": [
+                  [
+                    10.46920830240947,
+                    -10.088142421009342
+                  ],
+                  [
+                    -10.088142421009342,
+                    9.742783554670368
+                  ]
+                ],
+                "determinant": 0.22861297256521596,
+                "eigenvalues": [
+                  20.200674761226978,
+                  0.011317095852858042
+                ],
+                "minimumEigenvalue": 0.011317095852858042,
+                "numericalRank": 2,
+                "rankTolerance": 2.020067476122698e-9,
+                "rankDeficient": false,
+                "conditionNumber": 1784.9698388942654,
+                "conditionStatus": "Finite unregularized condition number",
+                "lambda": 1e-8,
+                "regularizedDeterminant": 0.22861317468515097,
+                "regularizedLogDet": -1.4757238972386308
+              },
+              {
+                "H": [
+                  [
+                    10.46920830240947,
+                    -10.088142421009342
+                  ],
+                  [
+                    -10.088142421009342,
+                    9.742783554670368
+                  ]
+                ],
+                "determinant": 0.22861297256521596,
+                "eigenvalues": [
+                  20.200674761226978,
+                  0.011317095852858042
+                ],
+                "minimumEigenvalue": 0.011317095852858042,
+                "numericalRank": 2,
+                "rankTolerance": 2.020067476122698e-9,
+                "rankDeficient": false,
+                "conditionNumber": 1784.9698388942654,
+                "conditionStatus": "Finite unregularized condition number",
+                "lambda": 0.000001,
+                "regularizedDeterminant": 0.22863318455806336,
+                "regularizedLogDet": -1.475636373860711
+              },
+              {
+                "H": [
+                  [
+                    10.46920830240947,
+                    -10.088142421009342
+                  ],
+                  [
+                    -10.088142421009342,
+                    9.742783554670368
+                  ]
+                ],
+                "determinant": 0.22861297256521596,
+                "eigenvalues": [
+                  20.200674761226978,
+                  0.011317095852858042
+                ],
+                "minimumEigenvalue": 0.011317095852858042,
+                "numericalRank": 2,
+                "rankTolerance": 2.020067476122698e-9,
+                "rankDeficient": false,
+                "conditionNumber": 1784.9698388942654,
+                "conditionStatus": "Finite unregularized condition number",
+                "lambda": 0.0001,
+                "regularizedDeterminant": 0.230634181750915,
+                "regularizedLogDet": -1.46692245250971
+              }
+            ]
+          },
+          "elevationBandDefinition": "Three equal original bounding-box elevation intervals: low, middle, high (upper endpoint included)"
+        },
+        "sourceRequests": 2,
+        "mainAfter": {
+          "usedSize": 16695508,
+          "totalSize": 26001408,
+          "embedderHeapUsedSize": 6278032,
+          "backingStorageSize": 48545559
+        }
+      },
+      "B": {
+        "driverObservedMs": 132.2236669999984,
+        "last": {
+          "operation": "select",
+          "wallMs": 85.80000007152557,
+          "workerMs": 38.60000002384186,
+          "sourceSignature": "{\"source\":\"{\\\"analysis\\\":\\\"dynamicPriority\\\",\\\"scenario\\\":\\\"ssp585\\\",\\\"referenceStart\\\":2022,\\\"futureStart\\\":2042,\\\"model\\\":\\\"ACCESS-CM2\\\",\\\"year\\\":2026,\\\"method\\\":1}\",\"metric\":\"persistence\",\"weights\":[0.25,0.25,0.25,0.25],\"targets\":{\"highest\":10,\"elevated\":20,\"remaining\":70},\"geometry\":\"f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c\"}"
+        },
+        "ids": [
+          21211,
+          23469,
+          14731,
+          20809,
+          16103,
+          17529
+        ],
+        "statistics": {
+          "count": 6,
+          "ids": [
+            21211,
+            23469,
+            14731,
+            20809,
+            16103,
+            17529
+          ],
+          "weighting": "Site-weighted arithmetic summaries; each proposed location counts once, not weighted by mesh face area",
+          "meanPriority": 0.7371749838876017,
+          "minPriority": 0.02673029107641553,
+          "orientations": {
+            "0": 2,
+            "1": 2,
+            "4": 1,
+            "8": 1
+          },
+          "orientationCoverage": [
+            "0",
+            "1",
+            "4",
+            "8"
+          ],
+          "minPairwiseDistance": 52.42591022360438,
+          "meanPairwiseDistance": 92.06976875227551,
+          "elevationBands": [
+            4,
+            1,
+            1
+          ],
+          "meanRaw": {
+            "E": 37.32630519583136,
+            "C": 0.8247274611944032,
+            "P": 37.26027397260274,
+            "S": 0.8219178082191819
+          },
+          "meanNormalized": {
+            "E": 0.7487358740550666,
+            "C": 0.7107233425780645,
+            "P": 0.7696245739317643,
+            "S": 0.7196161449855111
+          },
+          "primaryRoles": {
+            "priority": 5,
+            "control": 1
+          },
+          "responses": {
+            "H": [
+              [
+                9.978128061601362,
+                -9.66541003734354
+              ],
+              [
+                -9.66541003734354,
+                9.403607016585447
+              ]
+            ],
+            "determinant": 0.41024386248146527,
+            "eigenvalues": [
+              19.360545392971098,
+              0.02118968521570707
+            ],
+            "minimumEigenvalue": 0.02118968521570707,
+            "numericalRank": 2,
+            "rankTolerance": 1.93605453929711e-9,
+            "rankDeficient": false,
+            "conditionNumber": 913.6778199338183,
+            "conditionStatus": "Finite unregularized condition number",
+            "lambda": 0.000001,
+            "regularizedDeterminant": 0.410263244217532,
+            "regularizedLogDet": -0.8909562662483421,
+            "meanPairwiseSignedResponseAngleDegrees": 5.784691515083192,
+            "responseAnglePairs": 15,
+            "scaling": {
+              "alpha": 181.11139023669816,
+              "beta": 134.21666287459533,
+              "zeroAlpha": false,
+              "zeroBeta": false,
+              "definition": "Signed central finite difference /0.10. Fixed original-area RMS over all original faces; zero RMS maps that component to zero. Threshold remains 0.40."
+            },
+            "regularizationDiagnostics": [
+              {
+                "H": [
+                  [
+                    9.978128061601362,
+                    -9.66541003734354
+                  ],
+                  [
+                    -9.66541003734354,
+                    9.403607016585447
+                  ]
+                ],
+                "determinant": 0.41024386248146527,
+                "eigenvalues": [
+                  19.360545392971098,
+                  0.02118968521570707
+                ],
+                "minimumEigenvalue": 0.02118968521570707,
+                "numericalRank": 2,
+                "rankTolerance": 1.93605453929711e-9,
+                "rankDeficient": false,
+                "conditionNumber": 913.6778199338183,
+                "conditionStatus": "Finite unregularized condition number",
+                "lambda": 1e-8,
+                "regularizedDeterminant": 0.4102440562988363,
+                "regularizedLogDet": -0.8910030371148996
+              },
+              {
+                "H": [
+                  [
+                    9.978128061601362,
+                    -9.66541003734354
+                  ],
+                  [
+                    -9.66541003734354,
+                    9.403607016585447
+                  ]
+                ],
+                "determinant": 0.41024386248146527,
+                "eigenvalues": [
+                  19.360545392971098,
+                  0.02118968521570707
+                ],
+                "minimumEigenvalue": 0.02118968521570707,
+                "numericalRank": 2,
+                "rankTolerance": 1.93605453929711e-9,
+                "rankDeficient": false,
+                "conditionNumber": 913.6778199338183,
+                "conditionStatus": "Finite unregularized condition number",
+                "lambda": 0.000001,
+                "regularizedDeterminant": 0.410263244217532,
+                "regularizedLogDet": -0.8909562662483421
+              },
+              {
+                "H": [
+                  [
+                    9.978128061601362,
+                    -9.66541003734354
+                  ],
+                  [
+                    -9.66541003734354,
+                    9.403607016585447
+                  ]
+                ],
+                "determinant": 0.41024386248146527,
+                "eigenvalues": [
+                  19.360545392971098,
+                  0.02118968521570707
+                ],
+                "minimumEigenvalue": 0.02118968521570707,
+                "numericalRank": 2,
+                "rankTolerance": 1.93605453929711e-9,
+                "rankDeficient": false,
+                "conditionNumber": 913.6778199338183,
+                "conditionStatus": "Finite unregularized condition number",
+                "lambda": 0.0001,
+                "regularizedDeterminant": 0.4121820459892831,
+                "regularizedLogDet": -0.8862901680263477
+              }
+            ]
+          },
+          "elevationBandDefinition": "Three equal original bounding-box elevation intervals: low, middle, high (upper endpoint included)"
+        },
+        "sourceRequests": 2,
+        "mainAfter": {
+          "usedSize": 17486312,
+          "totalSize": 26820608,
+          "embedderHeapUsedSize": 8203776,
+          "backingStorageSize": 48639102
+        }
+      },
+      "C": {
+        "driverObservedMs": 188.5726250000007,
+        "last": {
+          "operation": "select",
+          "wallMs": 152.10000002384186,
+          "workerMs": 110.39999997615814,
+          "sourceSignature": "{\"source\":\"{\\\"analysis\\\":\\\"dynamicPriority\\\",\\\"scenario\\\":\\\"ssp585\\\",\\\"referenceStart\\\":2022,\\\"futureStart\\\":2042,\\\"model\\\":\\\"ACCESS-CM2\\\",\\\"year\\\":2026,\\\"method\\\":1}\",\"metric\":\"persistence\",\"weights\":[0.25,0.25,0.25,0.25],\"targets\":{\"highest\":10,\"elevated\":20,\"remaining\":70},\"geometry\":\"f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c\"}"
+        },
+        "ids": [
+          20550,
+          23469,
+          17506,
+          15124,
+          17365,
+          23428
+        ],
+        "statistics": {
+          "count": 6,
+          "ids": [
+            20550,
+            23469,
+            17506,
+            15124,
+            17365,
+            23428
+          ],
+          "weighting": "Site-weighted arithmetic summaries; each proposed location counts once, not weighted by mesh face area",
+          "meanPriority": 0.4979139114239222,
+          "minPriority": 0.02673029107641553,
+          "orientations": {
+            "1": 3,
+            "2": 1,
+            "4": 2
+          },
+          "orientationCoverage": [
+            "1",
+            "2",
+            "4"
+          ],
+          "minPairwiseDistance": 18.71672126300794,
+          "meanPairwiseDistance": 98.77667770618783,
+          "elevationBands": [
+            2,
+            3,
+            1
+          ],
+          "meanRaw": {
+            "E": 24.788182748209692,
+            "C": 0.7001096706125148,
+            "P": 31.506849315068497,
+            "S": 0.5936073059360728
+          },
+          "meanNormalized": {
+            "E": 0.5236401350456662,
+            "C": 0.5811687448500512,
+            "P": 0.5413404815584363,
+            "S": 0.3455062842415351
+          },
+          "primaryRoles": {
+            "priority": 5,
+            "control": 1
+          },
+          "responses": {
+            "H": [
+              [
+                7.763003769419424,
+                -7.783031212780546
+              ],
+              [
+                -7.783031212780546,
+                8.200238660333287
+              ]
+            ],
+            "determinant": 3.0829087711899703,
+            "eigenvalues": [
+              15.76772219332342,
+              0.19552023642929076
+            ],
+            "minimumEigenvalue": 0.19552023642929076,
+            "numericalRank": 2,
+            "rankTolerance": 1.576772219332342e-9,
+            "rankDeficient": false,
+            "conditionNumber": 80.64496279916153,
+            "conditionStatus": "Finite unregularized condition number",
+            "lambda": 0.000001,
+            "regularizedDeterminant": 3.082924734433398,
+            "regularizedLogDet": 1.1258787355127233,
+            "meanPairwiseSignedResponseAngleDegrees": 10.73680553912502,
+            "responseAnglePairs": 15,
+            "scaling": {
+              "alpha": 181.11139023669816,
+              "beta": 134.21666287459533,
+              "zeroAlpha": false,
+              "zeroBeta": false,
+              "definition": "Signed central finite difference /0.10. Fixed original-area RMS over all original faces; zero RMS maps that component to zero. Threshold remains 0.40."
+            },
+            "regularizationDiagnostics": [
+              {
+                "H": [
+                  [
+                    7.763003769419424,
+                    -7.783031212780546
+                  ],
+                  [
+                    -7.783031212780546,
+                    8.200238660333287
+                  ]
+                ],
+                "determinant": 3.0829087711899703,
+                "eigenvalues": [
+                  15.76772219332342,
+                  0.19552023642929076
+                ],
+                "minimumEigenvalue": 0.19552023642929076,
+                "numericalRank": 2,
+                "rankTolerance": 1.576772219332342e-9,
+                "rankDeficient": false,
+                "conditionNumber": 80.64496279916153,
+                "conditionStatus": "Finite unregularized condition number",
+                "lambda": 1e-8,
+                "regularizedDeterminant": 3.0829089308223985,
+                "regularizedLogDet": 1.1258736093248096
+              },
+              {
+                "H": [
+                  [
+                    7.763003769419424,
+                    -7.783031212780546
+                  ],
+                  [
+                    -7.783031212780546,
+                    8.200238660333287
+                  ]
+                ],
+                "determinant": 3.0829087711899703,
+                "eigenvalues": [
+                  15.76772219332342,
+                  0.19552023642929076
+                ],
+                "minimumEigenvalue": 0.19552023642929076,
+                "numericalRank": 2,
+                "rankTolerance": 1.576772219332342e-9,
+                "rankDeficient": false,
+                "conditionNumber": 80.64496279916153,
+                "conditionStatus": "Finite unregularized condition number",
+                "lambda": 0.000001,
+                "regularizedDeterminant": 3.082924734433398,
+                "regularizedLogDet": 1.1258787355127233
+              },
+              {
+                "H": [
+                  [
+                    7.763003769419424,
+                    -7.783031212780546
+                  ],
+                  [
+                    -7.783031212780546,
+                    8.200238660333287
+                  ]
+                ],
+                "determinant": 3.0829087711899703,
+                "eigenvalues": [
+                  15.76772219332342,
+                  0.19552023642929076
+                ],
+                "minimumEigenvalue": 0.19552023642929076,
+                "numericalRank": 2,
+                "rankTolerance": 1.576772219332342e-9,
+                "rankDeficient": false,
+                "conditionNumber": 80.64496279916153,
+                "conditionStatus": "Finite unregularized condition number",
+                "lambda": 0.0001,
+                "regularizedDeterminant": 3.084505105432939,
+                "regularizedLogDet": 1.1263912248559889
+              }
+            ]
+          },
+          "elevationBandDefinition": "Three equal original bounding-box elevation intervals: low, middle, high (upper endpoint included)"
+        },
+        "sourceRequests": 2,
+        "mainAfter": {
+          "usedSize": 19841648,
+          "totalSize": 27115520,
+          "embedderHeapUsedSize": 10141288,
+          "backingStorageSize": 48673659
+        }
+      },
+      "D": {
+        "driverObservedMs": 155.8705000000009,
+        "last": {
+          "operation": "select",
+          "wallMs": 121.29999995231628,
+          "workerMs": 83.20000004768372,
+          "sourceSignature": "{\"source\":\"{\\\"analysis\\\":\\\"dynamicPriority\\\",\\\"scenario\\\":\\\"ssp585\\\",\\\"referenceStart\\\":2022,\\\"futureStart\\\":2042,\\\"model\\\":\\\"ACCESS-CM2\\\",\\\"year\\\":2026,\\\"method\\\":1}\",\"metric\":\"persistence\",\"weights\":[0.25,0.25,0.25,0.25],\"targets\":{\"highest\":10,\"elevated\":20,\"remaining\":70},\"geometry\":\"f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c\"}"
+        },
+        "ids": [
+          23277,
+          20705,
+          17506,
+          20158,
+          21340,
+          23469
+        ],
+        "statistics": {
+          "count": 6,
+          "ids": [
+            23277,
+            20705,
+            17506,
+            20158,
+            21340,
+            23469
+          ],
+          "weighting": "Site-weighted arithmetic summaries; each proposed location counts once, not weighted by mesh face area",
+          "meanPriority": 0.5517272799473478,
+          "minPriority": 0.02673029107641553,
+          "orientations": {
+            "1": 2,
+            "2": 1,
+            "4": 2,
+            "8": 1
+          },
+          "orientationCoverage": [
+            "1",
+            "2",
+            "4",
+            "8"
+          ],
+          "minPairwiseDistance": 13.07246835140305,
+          "meanPairwiseDistance": 95.14550403907987,
+          "elevationBands": [
+            3,
+            2,
+            1
+          ],
+          "meanRaw": {
+            "E": 28.159235139024048,
+            "C": 0.7478471637697982,
+            "P": 32.69406392694064,
+            "S": 1.0045662100456623
+          },
+          "meanNormalized": {
+            "E": 0.5739986609818448,
+            "C": 0.5974499929255753,
+            "P": 0.5515275700140181,
+            "S": 0.4839328958679528
+          },
+          "primaryRoles": {
+            "exposure": 1,
+            "climate": 1,
+            "parameter": 2,
+            "solar": 1,
+            "control": 1
+          },
+          "responses": {
+            "H": [
+              [
+                7.878794357419845,
+                -7.6783516816901844
+              ],
+              [
+                -7.6783516816901844,
+                7.710641077716845
+              ]
+            ],
+            "determinant": 1.7934708674906616,
+            "eigenvalues": [
+              15.473529697886864,
+              0.11590573724982647
+            ],
+            "minimumEigenvalue": 0.11590573724982647,
+            "numericalRank": 2,
+            "rankTolerance": 1.5473529697886864e-9,
+            "rankDeficient": false,
+            "conditionNumber": 133.50098161693916,
+            "conditionStatus": "Finite unregularized condition number",
+            "lambda": 0.000001,
+            "regularizedDeterminant": 1.7934864569271056,
+            "regularizedLogDet": 0.5841614667640855,
+            "meanPairwiseSignedResponseAngleDegrees": 8.932751363923813,
+            "responseAnglePairs": 15,
+            "scaling": {
+              "alpha": 181.11139023669816,
+              "beta": 134.21666287459533,
+              "zeroAlpha": false,
+              "zeroBeta": false,
+              "definition": "Signed central finite difference /0.10. Fixed original-area RMS over all original faces; zero RMS maps that component to zero. Threshold remains 0.40."
+            },
+            "regularizationDiagnostics": [
+              {
+                "H": [
+                  [
+                    7.878794357419845,
+                    -7.6783516816901844
+                  ],
+                  [
+                    -7.6783516816901844,
+                    7.710641077716845
+                  ]
+                ],
+                "determinant": 1.7934708674906616,
+                "eigenvalues": [
+                  15.473529697886864,
+                  0.11590573724982647
+                ],
+                "minimumEigenvalue": 0.11590573724982647,
+                "numericalRank": 2,
+                "rankTolerance": 1.5473529697886864e-9,
+                "rankDeficient": false,
+                "conditionNumber": 133.50098161693916,
+                "conditionStatus": "Finite unregularized condition number",
+                "lambda": 1e-8,
+                "regularizedDeterminant": 1.7934710233850168,
+                "regularizedLogDet": 0.5841528613974676
+              },
+              {
+                "H": [
+                  [
+                    7.878794357419845,
+                    -7.6783516816901844
+                  ],
+                  [
+                    -7.6783516816901844,
+                    7.710641077716845
+                  ]
+                ],
+                "determinant": 1.7934708674906616,
+                "eigenvalues": [
+                  15.473529697886864,
+                  0.11590573724982647
+                ],
+                "minimumEigenvalue": 0.11590573724982647,
+                "numericalRank": 2,
+                "rankTolerance": 1.5473529697886864e-9,
+                "rankDeficient": false,
+                "conditionNumber": 133.50098161693916,
+                "conditionStatus": "Finite unregularized condition number",
+                "lambda": 0.000001,
+                "regularizedDeterminant": 1.7934864569271056,
+                "regularizedLogDet": 0.5841614667640855
+              },
+              {
+                "H": [
+                  [
+                    7.878794357419845,
+                    -7.6783516816901844
+                  ],
+                  [
+                    -7.6783516816901844,
+                    7.710641077716845
+                  ]
+                ],
+                "determinant": 1.7934708674906616,
+                "eigenvalues": [
+                  15.473529697886864,
+                  0.11590573724982647
+                ],
+                "minimumEigenvalue": 0.11590573724982647,
+                "numericalRank": 2,
+                "rankTolerance": 1.5473529697886864e-9,
+                "rankDeficient": false,
+                "conditionNumber": 133.50098161693916,
+                "conditionStatus": "Finite unregularized condition number",
+                "lambda": 0.0001,
+                "regularizedDeterminant": 1.795029821034177,
+                "regularizedLogDet": 0.5850216351917541
+              }
+            ]
+          },
+          "elevationBandDefinition": "Three equal original bounding-box elevation intervals: low, middle, high (upper endpoint included)"
+        },
+        "sourceRequests": 2,
+        "mainAfter": {
+          "usedSize": 22199840,
+          "totalSize": 28590080,
+          "embedderHeapUsedSize": 12323688,
+          "backingStorageSize": 48767108
+        }
+      }
+    },
+    "note": "No concurrent heavy test work. UI wall time covers worker creation, structured cloning, source validation and selection up to receipt; workerMs is the actual selection operation, excluding source init and main rendering. Driver-observed time also includes browser automation/DOM waits.",
+    "before": {
+      "usedSize": 15143516,
+      "totalSize": 25853952,
+      "embedderHeapUsedSize": 4510704,
+      "backingStorageSize": 48480036
+    },
+    "after": {
+      "usedSize": 22199840,
+      "totalSize": 28590080,
+      "embedderHeapUsedSize": 12323688,
+      "backingStorageSize": 48767108
+    }
+  },
+  "sampledMemory": {
+    "main": {
+      "samples": [
+        {
+          "at": 21389.271042,
+          "usedSize": 18873284,
+          "totalSize": 27557888,
+          "embedderHeapUsedSize": 13721016,
+          "backingStorageSize": 48745758
+        },
+        {
+          "at": 21410.756459,
+          "usedSize": 18941536,
+          "totalSize": 27557888,
+          "embedderHeapUsedSize": 13721016,
+          "backingStorageSize": 48745792
+        },
+        {
+          "at": 21430.80725,
+          "usedSize": 18411372,
+          "totalSize": 28082176,
+          "embedderHeapUsedSize": 13950120,
+          "backingStorageSize": 48745792
+        },
+        {
+          "at": 21454.439834,
+          "usedSize": 18424068,
+          "totalSize": 28082176,
+          "embedderHeapUsedSize": 13950120,
+          "backingStorageSize": 48745792
+        },
+        {
+          "at": 21476.523917,
+          "usedSize": 18638124,
+          "totalSize": 28082176,
+          "embedderHeapUsedSize": 13950120,
+          "backingStorageSize": 48745792
+        },
+        {
+          "at": 21498.340667,
+          "usedSize": 18668360,
+          "totalSize": 28082176,
+          "embedderHeapUsedSize": 13950120,
+          "backingStorageSize": 48745792
+        },
+        {
+          "at": 21520.08225,
+          "usedSize": 18680388,
+          "totalSize": 28082176,
+          "embedderHeapUsedSize": 13950120,
+          "backingStorageSize": 48745792
+        },
+        {
+          "at": 21541.660542,
+          "usedSize": 18691372,
+          "totalSize": 28082176,
+          "embedderHeapUsedSize": 13950120,
+          "backingStorageSize": 48745792
+        },
+        {
+          "at": 21562.449834,
+          "usedSize": 18702356,
+          "totalSize": 28082176,
+          "embedderHeapUsedSize": 13950120,
+          "backingStorageSize": 48745792
+        },
+        {
+          "at": 21584.212,
+          "usedSize": 18724324,
+          "totalSize": 28082176,
+          "embedderHeapUsedSize": 13950120,
+          "backingStorageSize": 48745792
+        },
+        {
+          "at": 21605.819,
+          "usedSize": 18735308,
+          "totalSize": 28082176,
+          "embedderHeapUsedSize": 13950120,
+          "backingStorageSize": 48745792
+        },
+        {
+          "at": 21627.402084,
+          "usedSize": 18747888,
+          "totalSize": 28082176,
+          "embedderHeapUsedSize": 13950120,
+          "backingStorageSize": 48745792
+        },
+        {
+          "at": 21648.637334,
+          "usedSize": 18769856,
+          "totalSize": 28082176,
+          "embedderHeapUsedSize": 13950120,
+          "backingStorageSize": 48745792
+        },
+        {
+          "at": 21670.189709,
+          "usedSize": 18780840,
+          "totalSize": 28082176,
+          "embedderHeapUsedSize": 13950120,
+          "backingStorageSize": 48745792
+        },
+        {
+          "at": 21691.714875,
+          "usedSize": 18791832,
+          "totalSize": 28082176,
+          "embedderHeapUsedSize": 13950120,
+          "backingStorageSize": 48745792
+        },
+        {
+          "at": 21744.049959,
+          "usedSize": 19845792,
+          "totalSize": 28082176,
+          "embedderHeapUsedSize": 16538656,
+          "backingStorageSize": 48868737
+        }
+      ],
+      "peaks": {
+        "usedSize": 19845792,
+        "totalSize": 28082176,
+        "backingStorageSize": 48868737,
+        "embedderHeapUsedSize": 16538656
+      }
+    },
+    "workers": [
+      {
+        "targetId": "9F938616EA4517C73CF0789AE81A617A",
+        "url": "http://127.0.0.1:8765/avery-climate-memory/site-selection-worker.js",
+        "samples": [
+          {
+            "at": 21429.218292,
+            "usedSize": 324792,
+            "totalSize": 786432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 56202
+          },
+          {
+            "at": 21454.661667,
+            "usedSize": 14612716,
+            "totalSize": 22069248,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 7010650
+          },
+          {
+            "at": 21476.327667,
+            "usedSize": 18632116,
+            "totalSize": 32047104,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 8042030
+          },
+          {
+            "at": 21498.15825,
+            "usedSize": 18270136,
+            "totalSize": 32194560,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 8071498
+          },
+          {
+            "at": 21519.931084,
+            "usedSize": 22162380,
+            "totalSize": 32342016,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 8100966
+          },
+          {
+            "at": 21541.522709,
+            "usedSize": 16740160,
+            "totalSize": 32489472,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 8100966
+          },
+          {
+            "at": 21562.320542,
+            "usedSize": 14949700,
+            "totalSize": 33046528,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 8130434
+          },
+          {
+            "at": 21583.946709,
+            "usedSize": 20901164,
+            "totalSize": 33046528,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 8130434
+          },
+          {
+            "at": 21605.685584,
+            "usedSize": 20737900,
+            "totalSize": 33193984,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 8159902
+          },
+          {
+            "at": 21627.258292,
+            "usedSize": 23482872,
+            "totalSize": 34816000,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 8218838
+          },
+          {
+            "at": 21648.396709,
+            "usedSize": 23838704,
+            "totalSize": 35078144,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 8218838
+          },
+          {
+            "at": 21670.0585,
+            "usedSize": 17568832,
+            "totalSize": 34635776,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 8248306
+          },
+          {
+            "at": 21691.596084,
+            "usedSize": 19633940,
+            "totalSize": 34750464,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 8277774
+          }
+        ],
+        "peaks": {
+          "usedSize": 23838704,
+          "totalSize": 35078144,
+          "backingStorageSize": 8277774,
+          "embedderHeapUsedSize": 773712
+        }
+      }
+    ],
+    "note": "20ms CDP target samples; main and short-lived selection worker are separate targets. Sampling can miss transient peaks and excludes full browser/GPU/native memory. Workers are observed without pausing or delaying production execution; terminated targets can end the final sample.",
+    "operation": {
+      "operation": "compare",
+      "wallMs": 277,
+      "workerMs": 230.10000002384186,
+      "sourceSignature": "{\"source\":\"{\\\"analysis\\\":\\\"dynamicPriority\\\",\\\"scenario\\\":\\\"ssp585\\\",\\\"referenceStart\\\":2022,\\\"futureStart\\\":2042,\\\"model\\\":\\\"ACCESS-CM2\\\",\\\"year\\\":2026,\\\"method\\\":1}\",\"metric\":\"persistence\",\"weights\":[0.25,0.25,0.25,0.25],\"targets\":{\"highest\":10,\"elevated\":20,\"remaining\":70},\"geometry\":\"f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c\"}"
+    }
+  },
+  "originalSites": [
+    {
+      "faceId": 27916,
+      "label": "G2-H",
+      "sourcePosition": [
+        113.39744567871094,
+        63.45204544067383,
+        58.35606002807617
+      ],
+      "actualDisplay": [
+        7.69325605107764,
+        72.50102390736431,
+        58.439393361409174
+      ],
+      "expectedDisplay": [
+        7.69325605107764,
+        72.50102390736431,
+        58.439393361409174
+      ]
+    },
+    {
+      "faceId": 10650,
+      "label": "G2-L",
+      "sourcePosition": [
+        139.48524475097656,
+        -0.23231589794158936,
+        57.363372802734375
+      ],
+      "actualDisplay": [
+        34.7026704727151,
+        9.202029664623923,
+        57.44670613606738
+      ],
+      "expectedDisplay": [
+        34.7026704727151,
+        9.202029664623923,
+        57.44670613606738
+      ]
+    },
+    {
+      "faceId": 15665,
+      "label": "G1-H",
+      "sourcePosition": [
+        62.71707534790039,
+        -30.77264404296875,
+        24.99903106689453
+      ],
+      "actualDisplay": [
+        -41.61412610915628,
+        -22.449353183311914,
+        25.082364400227533
+      ],
+      "expectedDisplay": [
+        -41.61412610915628,
+        -22.449353183311914,
+        25.082364400227533
+      ]
+    },
+    {
+      "faceId": 2750,
+      "label": "G1-L",
+      "sourcePosition": [
+        101.15564727783203,
+        -73.78990173339844,
+        30.405258178710938
+      ],
+      "actualDisplay": [
+        -2.5552180792077195,
+        -64.90415237875483,
+        30.48859151204394
+      ],
+      "expectedDisplay": [
+        -2.5552180792077195,
+        -64.90415237875483,
+        30.48859151204394
+      ]
+    },
+    {
+      "faceId": 15238,
+      "label": "G0-H",
+      "sourcePosition": [
+        55.4719123840332,
+        -43.287174224853516,
+        33.09011459350586
+      ],
+      "actualDisplay": [
+        -48.676880363871085,
+        -35.06772686551856,
+        33.17344792683886
+      ],
+      "expectedDisplay": [
+        -48.676880363871085,
+        -35.06772686551856,
+        33.17344792683886
+      ]
+    },
+    {
+      "faceId": 9693,
+      "label": "G0-L",
+      "sourcePosition": [
+        154.65232849121094,
+        27.042573928833008,
+        33.09011459350586
+      ],
+      "actualDisplay": [
+        49.47226781405523,
+        36.69419288654322,
+        33.17344792683886
+      ],
+      "expectedDisplay": [
+        49.47226781405523,
+        36.69419288654322,
+        33.17344792683886
+      ]
+    },
+    {
+      "faceId": 13450,
+      "label": "G3-L-Reference",
+      "sourcePosition": [
+        92.80320739746094,
+        -84.69476318359375,
+        37.56910705566406
+      ],
+      "actualDisplay": [
+        -10.748496568564619,
+        -75.92909876406712,
+        37.652440388997064
+      ],
+      "expectedDisplay": [
+        -10.748496568564619,
+        -75.92909876406712,
+        37.652440388997064
+      ]
+    }
+  ],
+  "lockedOriginalPixelCheck": {
+    "faceId": 27916,
+    "point": [
+      673.9570263095055,
+      279.9184478597896
+    ],
+    "added": {
+      "pink": 222,
+      "locked": 151
+    },
+    "originalPositionsMatched": 7
+  },
+  "sourceRequestsUnchanged": true,
+  "passed": true
+}

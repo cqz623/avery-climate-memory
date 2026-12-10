@@ -1,0 +1,951 @@
+V7.3 — Monitoring Site Selection & Experimental Design
+Prepared 2026-12-09 19:42 EST
+
+PREREQUISITES / SCOPE
+Verified V7.2 PR #9 merged, latest main/base fd482bc68208863148e0614d2f921c2e4eaab281.
+Branch feature/v7-3-monitoring-site-selection. This is a review PR; no automatic merge or
+deployment. V8 is not implemented.
+Read existing source and V6.3/V7.1/V7.2 reports before implementation. Deployed Pages verified
+before changes: https://cqz623.github.io/avery-climate-memory/. HTTP 200, merged V7.2 HTML SHA256
+69f15aac4d27b50a7f49e2db9f5507c19d67efe75442f4be4dc1b81a6cf4042d exactly matched; original JSON HTTP
+200/29,468 faces/hash unchanged. Native Chrome DPR 2 actual PNG confirmed centered full scene,
+1050x1000 CSS viewer, 2100x2000 WebGL drawing buffer/viewport, 390 px independently scrollable
+sidebar, in-view timeline, no scrolling/errors. Evidence: deployed-v7.2-baseline.json and -dpr2.png.
+
+SOURCE PROVENANCE / PRESERVATION
+Requires a completed compatible V7.2 analysis. Defaults SSP5-8.5; reference 2022–2031, future
+2042–2051; three equal climate models (ACCESS-CM2, MRI-ESM2-0, MIROC6); representative
+ACCESS-CM2/2026; Seasonal V2.1; alpha 0.15 / beta 0.20 / threshold 0.40; wetness persistence;
+Balanced 25/25/25/25. No standalone defaults changed.
+E is original V6.3 reference-period ensemble mean, C is population SD of three model period changes,
+P is original V7.1 nine-cell factorial range at threshold 0.40, S is absolute representative-year
+seasonal−annual difference. All four raw/area-normalized vectors, individual signed alpha/beta
+responses, future exposure, interannual variability, thresholds and all four representative baseline
+metrics reuse the actual completed V7.2 result. No climate records or recurrence are copied into the
+new selection worker.
+Original six experiments retain their own 2021–2031 reference climate normalization and independent
+annual warm-up. No physical moisture-content interpretation, statistical confidence, calibrated
+observation model or deterioration probability is introduced. Imported six-experiment priority
+remains selectable and unchanged.
+Source signature includes original geometry identity, V7.2 source configuration, metric, normalized
+weights and class targets. Changing incompatible V7.2 inputs, class targets, invalid weights or
+active legacy mode clears proposals and terminates pending selection. Site-only edits make zero
+climate simulation requests. Worker job IDs/signatures reject stale replies; cancellation terminates
+the selection-only worker. Manual edits clear old comparison cards to prevent restoring obsolete
+locks/exclusions. Every manual edit refreshes candidate counts and all plan statistics.
+
+SPATIAL SCHEMA / UNITS
+Original metadata explicitly declares model_units=Feet and coordinate_system=Rhino Z-up.
+Distances/elevations are feet, face areas square feet according to that source declaration; this is
+not a field survey or validated sensor clearance. All 29,468 original Face IDs remain
+array-aligned; total original area 46502.70309410289 ft². Geometry identity
+f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c.
+Use supplied geometry.face_centers unchanged. The supplied convention closely matches unique vertex
+means (maximum discrepancy 1.54e-5 ft); it is not generally the triangle-area centroid (maximum
+0.129473839591 ft difference). Do not replace authoritative supplied centers. If absent in a
+mathematical input fixture, a documented area-weighted original-triangle centroid fallback is
+available. No normals are supplied; original orientation groups are used. Missing orientations/units
+stay explicitly unknown rather than invented.
+Original available orientation groups 0, 1, 2, 3, 4, 5, 6, 8; counts 4838, 7470, 4846, 7430, 204,
+2388, 1992, 300 respectively. Groups 7/9 are absent. Original vertex-bounding-box diagonal
+212.40756554996332 ft; default minimum spacing 0.03×diagonal=6.372226966498899 ft. Three-dimensional
+Euclidean supplied-center distances, not façade geodesics or walking-access routes. Elevation bands
+split original bounding-box Z into equal thirds; top endpoint included.
+Display-only marker registration is the unchanged displayPoint() function: Z rotation 0.831664°,
+translation [−6.97125225, +0.00972549, +0.083333333333] ft, then existing viewer origin subtraction.
+Original coordinates alone are used in selection. Exports contain original and display coordinates
+separately. Browser-generated canonical example exports execute the exact existing display function.
+An independent execution cross-check is in example-display-provenance.json.
+Seven supplied sites preserved verbatim: 27916, 10650, 15665, 2750, 15238, 9693, 13450. Original
+site positions equal supplied face centers exactly. They are not automatically approved, accessible
+or field verified.
+
+OVERLAP / FIXED STRATEGY MAP
+For each of five existing presets, reuse V7.2 monitoringCompose and unchanged exact-tie
+descending-area-midrank highest class, with current highest/next targets. A_s=Σa_i I(class_s,
+i=highest); I_st=Σa_i I(s and t); U_st=A_s+A_t−I_st; J_st=I_st/U_st. U=0 returns unavailable/null,
+never forced 0 or 1. Count map Σ_s I_s uses fixed 0–5. This agreement is exploratory strategy
+membership, not confidence.
+Actual default original-area Jaccard %, order Balanced, Exposure, Climate, Calibration, Solar:
+  Balanced    100.000000 18.733449 46.604974 18.749310 54.231903
+  Exposure    18.733449 100.000000 3.023348 64.130459 11.230802
+  Climate     46.604974 3.023348 100.000000 2.867680 31.648549
+  Calibration 18.749310 64.130459 2.867680 100.000000 10.836961
+  Solar       54.231903 11.230802 31.648549 10.836961 100.000000
+Actual selected highest areas / %:
+  Balanced: 4648.776803217 ft² / 9.996788345%
+  Exposure: 4651.233330882 ft² / 10.002070894%
+  Climate: 4648.404718244 ft² / 9.995988209%
+  Calibration: 4648.241861293 ft² / 9.995638000%
+  Solar: 4648.903621927 ft² / 9.997061058%
+Pairwise intersections / unions, ft² (upper triangle including diagonal):
+  Balanced / Balanced: 4648.776803217 / 4648.776803217
+  Balanced / Exposure: 1467.330978744 / 7832.679155355
+  Balanced / Climate: 2955.526616358 / 6341.654905103
+  Balanced / Calibration: 1467.904830224 / 7829.113834285
+  Balanced / Solar: 3269.303501947 / 6028.376923197
+  Exposure / Exposure: 4651.233330882 / 4651.233330882
+  Exposure / Climate: 272.909449773 / 9026.728599354
+  Exposure / Calibration: 3633.570617530 / 5665.904574645
+  Exposure / Solar: 939.020404045 / 8361.116548764
+  Climate / Climate: 4648.404718244 / 4648.404718244
+  Climate / Calibration: 259.166029179 / 9037.480550358
+  Climate / Solar: 2235.089743102 / 7062.218597069
+  Calibration / Calibration: 4648.241861293 / 4648.241861293
+  Calibration / Solar: 909.018081209 / 8388.127402010
+  Solar / Solar: 4648.903621927 / 4648.903621927
+Area selected by exactly 0, 1, 2, 3, 4, 5 strategies:
+  0: 34734.424073181 ft² / 74.693344176%
+  1: 4913.146494317 ft² / 10.565292268%
+  2: 3367.006046728 ft² / 7.240452324%
+  3: 2529.492012997 ft² / 5.439451569%
+  4: 783.246625602 ft² / 1.684303435%
+  5: 175.387841278 ft² / 0.377156229%
+Common to all five: 175.387841278 ft² / 0.377156229%.
+
+CANDIDATE FILTERS / HARD CONSTRAINTS
+Ordered counts before→after each filter: allowed supplied orientation; original Z range; minimum
+original area; allowed V7.2 priority classes; minimum dynamic priority; explicit included-ID
+allowlist; excluded IDs; original-site status(all/only/exclude); manually approved-only option.
+Included IDs are an allowlist when nonempty, not permission to bypass any filter. Locks/manual
+additions obey the same filters and count toward budget. Default all 29,468 faces remain
+computationally eligible; field feasibility is unknown. Full pool is used with no candidate
+reduction or dense N×N distance matrix.
+Default total budget 6, maximum 6 per orientation, no required orientation quotas, all
+classes/orientations, no exclusions/locks/approvals, original full Z range, area/priority minima0.
+Budgets 4/8/12 tested. Minimum separation and max-per-orientation never relax. Required unavailable
+groups, conflicting locks, exhausted spacing/budget and missing controls/roles are explicit issues.
+Return a feasible subset with requested constraints marked unfulfilled; a greedy shortfall is not
+proof of global mathematical infeasibility. No manual hard-constraint override is implemented.
+Accessibility/material/contact/obstruction/restriction/notes and field-verification status are user
+inputs. Approval does not imply field verification. Explicit fieldVerified is false for every
+default proposal. Original monitoring identity does not confer feasibility.
+
+SELECTION METHODS / RESPONSE EQUATIONS
+Every candidate tie resolves to smallest original Face ID. Required locks/orientations are processed
+first. Controls are allocated explicitly; if matching is enabled and no initial anchor exists, A/B/C
+select one main-method anchor first when budget permits, then a qualifying control, then remaining
+main sites. D follows exposure, climate, parameter, solar, control primary allocations, reserving
+qualifying controls so other roles do not consume the final needed control candidate. Optional
+matching prefers same orientation and original-Z difference within 10% of bounding-box height;
+unavailable matching is disclosed and never changes the requested control definition.
+A: highest current dynamic priority under constraints. B: greedy normalized weighted criterion
+0.50×priority +0.35×min(1, nearest-selected-distance/diagonal)
++0.15/(1+selected-count-in-candidate-orientation); initial no-selected distance=1. Trade-offs are
+editable and normalized; no global optimum claim.
+g_alpha=[Y(.20,.20,.40)−Y(.10,.20,.40)]/.10=(alphaUpper−alphaLower)/.10; g_beta=[Y(.15,.25,.40)−Y(.15,.15,.40)]/.10=(betaUpper−betaLower)/.10. Inputs are signed baseline deltas, so baseline cancels; unsigned factorial range is never substituted. Threshold is not a recurrence parameter.
+Fixed component scale s_k=sqrt(Σ_original a_i*g_ki² /Σ_original a_i), over all valid original faces,
+independent of candidate filters/selected sites. Scaled vector=(g_alpha/s_alpha, g_beta/s_beta);
+zero scale explicitly flags axis and maps that axis to 0. Default persistence scales:
+alpha=181.111390236698, beta=134.216662874595 percentage points per parameter unit.
+C: sensitivity-based complementary site selection; H(S)=Σ_sites g_i*g_iᵀ with scaled signed vectors
+and equal site weights. At each greedy step maximize ΔJ=logdet(H+g_i*g_iᵀ+λI)−logdet(H+λI), λ=1e-6.
+Report actual sequence/gains. D: default primary allocations: 1 exposure / 1 climate / 2 parameter /
+1 solar / 1 control, unique IDs; parameter slots use same incremental objective. Secondary research
+roles may overlap while a site counts once. General control count and D control allocation must
+agree; conflicting requests are rejected.
+Compute unregularized determinant/eigenvalues/rank/condition separately. Rank tolerance=max(1e-12,
+largestEigenvalue×1e-10); rank<2 returns null condition, with explicit
+singular/numerical-rank-deficiency status. Logdet uses eigenvalue form for numerical stability. C
+and D actually rerun selections at λ = 1e-8 / 1e-6 / 1e-4; A/B report same-set diagnostic
+alternatives. Regularization does not hide unregularized rank deficiency. Mean pairwise signed
+vector angle excludes zero-vector pairs and is descriptive only.
+Low-positive control: bottom 20% of positive E by original-area ascending exact-tie midrank; include
+whole ties only when group midrank<=.20. A large first tie can leave no eligible control; report
+unavailable. Prefer minimum positive E under constraints. Optional explicit zero-WDR diagnostic is a
+different control type, never a confirmed physically dry or low-risk surface. Match preference is
+soft; eligibility, distance and orientation constraints remain hard.
+Response map is actual prospective incremental logdet gain relative to current selected H and
+entered λ; already selected faces are 0 because duplicates are forbidden. Fixed 0–40 color range;
+only colors clip. Selected-face SVG shows both signed fixed-scaled axes, all proposals and current
+inspected face. Other maps: unchanged priority 0–1; strategy count 0–5; candidate eligibility;
+proposed markers; explicit primary research-role categories.
+
+ACTUAL DEFAULT SIX-SITE PROPOSALS / COMPARISON
+All values below are actual original simulations and new design calculations, not sensor
+measurements. Site summaries give every location equal weight; building-area overlap/normalization
+uses original face areas. All four 6/6 proposals feasible under default constraints; all unverified.
+No superiority beyond the stated design proxies is inferred.
+
+A — Priority-only baseline
+  Original Face IDs / order: 21211, 23469, 21395, 28836, 16103, 15714
+  Mean/min priority 0.768061987 / 0.026730291; orientation counts { "0" : 5, "4" : 1};
+    elevation-band counts [4, 2, 0]
+  Min/mean pairwise distance 15.598598703 / 63.814412944 ft. Site mean raw E/C/P/S { "E" :
+    39.927514534521045, "C" : 0.7404981133291865, "P" : 37.67123287671234, "S" :
+    0.9132420091324237}; normalized { "E" : 0.8174187391232856, "C" : 0.6773154136708032, "P" :
+    0.8181076798014297, "S" : 0.7594061134182838}
+  H=[[10.46920830240947, -10.088142421009342], [-10.088142421009342, 9.742783554670368]];
+    det=0.228612972565; eigenvalues=[20.200674761226978, 0.011317095852858042]; rank=2;
+    condition=1784.969838894; regularized logdet=-1.475636373861
+  Mean pairwise signed response angle 4.799487811°; role counts { "priority" : 5, "control" : 1};
+    issues []; hard unmet constraints []
+  Actual lambda comparison [{ "H" : [[10.46920830240947, -10.088142421009342], [-10.088142421009342,
+    9.742783554670368]], "determinant" : 0.22861297256521596, "eigenvalues" : [20.200674761226978,
+    0.011317095852858042], "minimumEigenvalue" : 0.011317095852858042, "numericalRank" : 2,
+    "rankTolerance" : 2.020067476122698e-09, "rankDeficient" : false, "conditionNumber" :
+    1784.9698388942654, "conditionStatus" : "Finite unregularized condition number" , "lambda" :
+    1e-08, "regularizedDeterminant" : 0.22861317468515097, "regularizedLogDet" :
+    -1.4757238972386308}, { "H" : [[10.46920830240947, -10.088142421009342], [-10.088142421009342,
+    9.742783554670368]], "determinant" : 0.22861297256521596, "eigenvalues" : [20.200674761226978,
+    0.011317095852858042], "minimumEigenvalue" : 0.011317095852858042, "numericalRank" : 2,
+    "rankTolerance" : 2.020067476122698e-09, "rankDeficient" : false, "conditionNumber" :
+    1784.9698388942654, "conditionStatus" : "Finite unregularized condition number" , "lambda" :
+    1e-06, "regularizedDeterminant" : 0.22863318455806336, "regularizedLogDet" :
+    -1.475636373860711}, { "H" : [[10.46920830240947, -10.088142421009342], [-10.088142421009342,
+    9.742783554670368]], "determinant" : 0.22861297256521596, "eigenvalues" : [20.200674761226978,
+    0.011317095852858042], "minimumEigenvalue" : 0.011317095852858042, "numericalRank" : 2,
+    "rankTolerance" : 2.020067476122698e-09, "rankDeficient" : false, "conditionNumber" :
+    1784.9698388942654, "conditionStatus" : "Finite unregularized condition number" , "lambda" :
+    0.0001, "regularizedDeterminant" : 0.230634181750915, "regularizedLogDet" : -1.46692245250971}]
+  Site F21211 · order 1 · group 0 · original XYZ=[142.0656534830729, 0.6356811126073201,
+    10.20678965250651] ft · area=0.925926491304 ft²
+    Primary role: priority; secondary [ "high-exposure" , "climate-disagreement" ,
+      "parameter-sensitivity" , "solar-sensitivity" ]; priority=0.923532978091 / class 3
+    Raw E/C/P/S { "E" : 47.05317264266288, "C" : 0.82945731442417, "P" : 42.73972602739727, "S" :
+      1.0958904109589085}; normalized { "E" : 0.9815891117755733, "C" : 0.8100248956293342, "P" :
+      0.9912305688588889, "S" : 0.9112873361019405}; weighted contributions { "E" :
+      0.24539727794389332, "C" : 0.20250622390733355, "P" : 0.24780764221472223, "S" :
+      0.22782183402548511}
+    Signed responses { "alpha" : 260.2739726027398, "beta" : -183.5616438356164, "scaledAlpha" :
+      1.4370933394226748, "scaledBeta" : -1.367651675314907}; marginal logdet gain=15.185601695924
+    Selection reason: Priority-only baseline main research anchor before optional
+      orientation/elevation-matched control
+    Baseline simulated annual metrics { "mean" : 0.4133776472370313, "persistence" :
+      48.76712328767123, "longest" : 34, "peak" : 0.9031292912832181}; future
+      exposure=42.662624447938
+    Threshold low/baseline/high [67.94520547945206, 48.76712328767123, 30.958904109589042]; field
+      status: Field feasibility unknown
+  Site F23469 · order 2 · group 4 · original XYZ=[155.75332641601562, 46.84898376464844,
+    30.83333396911621] ft · area=1.453327506054 ft²
+    Primary role: control; secondary [ "low-positive-exposure control" ]; priority=0.026730291076 /
+      class 1
+    Raw E/C/P/S { "E" : 4.454549991266811, "C" : 0.35077153885172113, "P" : 12.602739726027398, "S"
+      : 0}; normalized { "E" : 1.696108843814817e-05, "C" : 0.10594311196046119, "P" :
+      0.0009610912567627944, "S" : 0}; weighted contributions { "E" : 4.240272109537043e-06, "C" :
+      0.026485777990115297, "P" : 0.0002402728141906986, "S" : 0}
+    Signed responses { "alpha" : 68.4931506849315, "beta" : -30.136986301369863, "scaledAlpha" :
+      0.37818245774280906, "scaledBeta" : -0.22453982729050717}; marginal logdet gain=9.171264584178
+    Selection reason: Lowest 20% positive modeled exposure by original-area exact-tie midrank
+      (orientation/elevation matching unavailable or disabled)
+    Baseline simulated annual metrics { "mean" : 0.1568734273194256, "persistence" :
+      3.0136986301369864, "longest" : 3, "peak" : 0.5368042333266644}; future
+      exposure=5.440526985553
+    Threshold low/baseline/high [11.506849315068493, 3.0136986301369864, 0.547945205479452]; field
+      status: Field feasibility unknown
+  Site F21395 · order 3 · group 0 · original XYZ=[149.17349243164062, 13.846355438232422,
+    14.481481552124023] ft · area=1.967593369785 ft²
+    Primary role: priority; secondary [ "high-exposure" , "parameter-sensitivity" ,
+      "solar-sensitivity" ]; priority=0.918557603700 / class 3
+    Raw E/C/P/S { "E" : 47.05312273872795, "C" : 0.8179772842448405, "P" : 42.73972602739727, "S" :
+      1.0958904109589085}; normalized { "E" : 0.9815177430360182, "C" : 0.7901947668047336, "P" :
+      0.9912305688588889, "S" : 0.9112873361019405}; weighted contributions { "E" :
+      0.24537943575900456, "C" : 0.1975486917011834, "P" : 0.24780764221472223, "S" :
+      0.22782183402548511}
+    Signed responses { "alpha" : 260.2739726027398, "beta" : -189.0410958904109, "scaledAlpha" :
+      1.4370933394226748, "scaledBeta" : -1.4084770984586357}; marginal logdet gain=0.813572868815
+    Selection reason: Priority-only baseline greedy criterion; deterministic original Face ID
+      tie-break
+    Baseline simulated annual metrics { "mean" : 0.41338597590395404, "persistence" :
+      48.76712328767123, "longest" : 34, "peak" : 0.9033772959692812}; future
+      exposure=42.680864336153
+    Threshold low/baseline/high [67.94520547945206, 48.76712328767123, 30.684931506849317]; field
+      status: Field feasibility unknown
+  Site F28836 · order 4 · group 0 · original XYZ=[133.10546875, -14.620019276936848,
+    17.861109415690102] ft · area=1.041655754775 ft²
+    Primary role: priority; secondary [ "high-exposure" , "parameter-sensitivity" ,
+      "solar-sensitivity" ]; priority=0.914336537165 / class 3
+    Raw E/C/P/S { "E" : 47.08051999900192, "C" : 0.8070979942151241, "P" : 42.73972602739727, "S" :
+      1.0958904109589085}; normalized { "E" : 0.9817307819566089, "C" : 0.7730974617445474, "P" :
+      0.9912305688588889, "S" : 0.9112873361019405}; weighted contributions { "E" :
+      0.24543269548915222, "C" : 0.19327436543613685, "P" : 0.24780764221472223, "S" :
+      0.22782183402548511}
+    Signed responses { "alpha" : 260.2739726027398, "beta" : -189.0410958904109, "scaledAlpha" :
+      1.4370933394226748, "scaledBeta" : -1.4084770984586357}; marginal logdet gain=0.442586514948
+    Selection reason: Priority-only baseline greedy criterion; deterministic original Face ID
+      tie-break
+    Baseline simulated annual metrics { "mean" : 0.4134989592336166, "persistence" :
+      48.76712328767123, "longest" : 34, "peak" : 0.9034137641319541}; future
+      exposure=42.662599495970
+    Threshold low/baseline/high [67.67123287671232, 48.76712328767123, 30.958904109589042]; field
+      status: Field feasibility unknown
+  Site F16103 · order 5 · group 0 · original XYZ=[69.91000366210938, -17.323226928710938,
+    21.762596130371094] ft · area=0.809108845308 ft²
+    Primary role: priority; secondary [ "high-exposure" , "parameter-sensitivity" ,
+      "solar-sensitivity" ]; priority=0.914198854948 / class 3
+    Raw E/C/P/S { "E" : 46.93452603737805, "C" : 0.8086252332687739, "P" : 42.73972602739727, "S" :
+      1.0958904109589085}; normalized { "E" : 0.9794024646690136, "C" : 0.7748750501637056, "P" :
+      0.9912305688588889, "S" : 0.9112873361019405}; weighted contributions { "E" :
+      0.2448506161672534, "C" : 0.1937187625409264, "P" : 0.24780764221472223, "S" :
+      0.22782183402548511}
+    Signed responses { "alpha" : 260.2739726027398, "beta" : -183.5616438356164, "scaledAlpha" :
+      1.4370933394226748, "scaledBeta" : -1.367651675314907}; marginal logdet gain=0.290081509057
+    Selection reason: Priority-only baseline greedy criterion; deterministic original Face ID
+      tie-break
+    Baseline simulated annual metrics { "mean" : 0.41276119094828184, "persistence" :
+      48.76712328767123, "longest" : 34, "peak" : 0.9028373104841819}; future
+      exposure=42.571300247024
+    Threshold low/baseline/high [67.94520547945206, 48.76712328767123, 29.863013698630137]; field
+      status: Field feasibility unknown
+  Site F15714 · order 6 · group 0 · original XYZ=[62.86307907104492, -29.99567413330078,
+    34.70833206176758] ft · area=0.809109798984 ft²
+    Primary role: priority; secondary [ "high-exposure" , "climate-disagreement" ,
+      "parameter-sensitivity" , "solar-sensitivity" ]; priority=0.911015654039 / class 3
+    Raw E/C/P/S { "E" : 46.98919579808868, "C" : 0.8290593149704893, "P" : 42.465753424657535, "S" :
+      1.0958904109589085}; normalized { "E" : 0.9802553722140608, "C" : 0.8097571957220369, "P" :
+      0.9427627121162604, "S" : 0.9112873361019405}; weighted contributions { "E" :
+      0.2450638430535152, "C" : 0.20243929893050921, "P" : 0.2356906780290651, "S" :
+      0.22782183402548511}
+    Signed responses { "alpha" : 260.2739726027398, "beta" : -189.0410958904109, "scaledAlpha" :
+      1.4370933394226748, "scaledBeta" : -1.4084770984586357}; marginal logdet gain=0.252277569145
+    Selection reason: Priority-only baseline greedy criterion; deterministic original Face ID
+      tie-break
+    Baseline simulated annual metrics { "mean" : 0.4130369098041096, "persistence" :
+      48.76712328767123, "longest" : 34, "peak" : 0.9032660492464006}; future
+      exposure=42.635252139631
+    Threshold low/baseline/high [67.94520547945206, 48.76712328767123, 30.41095890410959]; field
+      status: Field feasibility unknown
+
+B — Spatially distributed priority
+  Original Face IDs / order: 21211, 23469, 14731, 20809, 16103, 17529
+  Mean/min priority 0.737174984 / 0.026730291; orientation counts { "0" : 2, "1" : 2, "4" : 1, "8" :
+    1}; elevation-band counts [4, 1, 1]
+  Min/mean pairwise distance 52.425910224 / 92.069768752 ft. Site mean raw E/C/P/S { "E" :
+    37.32630519583136, "C" : 0.8247274611944032, "P" : 37.26027397260274, "S" : 0.8219178082191819};
+    normalized { "E" : 0.7487358740550666, "C" : 0.7107233425780645, "P" : 0.7696245739317643, "S" :
+    0.7196161449855111}
+  H=[[9.978128061601362, -9.66541003734354], [-9.66541003734354, 9.403607016585447]];
+    det=0.410243862481; eigenvalues=[19.360545392971098, 0.02118968521570707]; rank=2;
+    condition=913.677819934; regularized logdet=-0.890956266248
+  Mean pairwise signed response angle 5.784691515°; role counts { "priority" : 5, "control" : 1};
+    issues []; hard unmet constraints []
+  Actual lambda comparison [{ "H" : [[9.978128061601362, -9.66541003734354], [-9.66541003734354,
+    9.403607016585447]], "determinant" : 0.41024386248146527, "eigenvalues" : [19.360545392971098,
+    0.02118968521570707], "minimumEigenvalue" : 0.02118968521570707, "numericalRank" : 2,
+    "rankTolerance" : 1.93605453929711e-09, "rankDeficient" : false, "conditionNumber" :
+    913.6778199338183, "conditionStatus" : "Finite unregularized condition number" , "lambda" :
+    1e-08, "regularizedDeterminant" : 0.4102440562988363, "regularizedLogDet" :
+    -0.8910030371148996}, { "H" : [[9.978128061601362, -9.66541003734354], [-9.66541003734354,
+    9.403607016585447]], "determinant" : 0.41024386248146527, "eigenvalues" : [19.360545392971098,
+    0.02118968521570707], "minimumEigenvalue" : 0.02118968521570707, "numericalRank" : 2,
+    "rankTolerance" : 1.93605453929711e-09, "rankDeficient" : false, "conditionNumber" :
+    913.6778199338183, "conditionStatus" : "Finite unregularized condition number" , "lambda" :
+    1e-06, "regularizedDeterminant" : 0.410263244217532, "regularizedLogDet" : -0.8909562662483421},
+    { "H" : [[9.978128061601362, -9.66541003734354], [-9.66541003734354, 9.403607016585447]],
+    "determinant" : 0.41024386248146527, "eigenvalues" : [19.360545392971098, 0.02118968521570707],
+    "minimumEigenvalue" : 0.02118968521570707, "numericalRank" : 2, "rankTolerance" :
+    1.93605453929711e-09, "rankDeficient" : false, "conditionNumber" : 913.6778199338183,
+    "conditionStatus" : "Finite unregularized condition number" , "lambda" : 0.0001,
+    "regularizedDeterminant" : 0.4121820459892831, "regularizedLogDet" : -0.8862901680263482}]
+  Site F21211 · order 1 · group 0 · original XYZ=[142.0656534830729, 0.6356811126073201,
+    10.20678965250651] ft · area=0.925926491304 ft²
+    Primary role: priority; secondary [ "high-exposure" , "climate-disagreement" ,
+      "parameter-sensitivity" , "solar-sensitivity" ]; priority=0.923532978091 / class 3
+    Raw E/C/P/S { "E" : 47.05317264266288, "C" : 0.82945731442417, "P" : 42.73972602739727, "S" :
+      1.0958904109589085}; normalized { "E" : 0.9815891117755733, "C" : 0.8100248956293342, "P" :
+      0.9912305688588889, "S" : 0.9112873361019405}; weighted contributions { "E" :
+      0.24539727794389332, "C" : 0.20250622390733355, "P" : 0.24780764221472223, "S" :
+      0.22782183402548511}
+    Signed responses { "alpha" : 260.2739726027398, "beta" : -183.5616438356164, "scaledAlpha" :
+      1.4370933394226748, "scaledBeta" : -1.367651675314907}; marginal logdet gain=15.185601695924
+    Selection reason: Spatially distributed priority main research anchor before optional
+      orientation/elevation-matched control
+    Baseline simulated annual metrics { "mean" : 0.4133776472370313, "persistence" :
+      48.76712328767123, "longest" : 34, "peak" : 0.9031292912832181}; future
+      exposure=42.662624447938
+    Threshold low/baseline/high [67.94520547945206, 48.76712328767123, 30.958904109589042]; field
+      status: Field feasibility unknown
+  Site F23469 · order 2 · group 4 · original XYZ=[155.75332641601562, 46.84898376464844,
+    30.83333396911621] ft · area=1.453327506054 ft²
+    Primary role: control; secondary [ "low-positive-exposure control" ]; priority=0.026730291076 /
+      class 1
+    Raw E/C/P/S { "E" : 4.454549991266811, "C" : 0.35077153885172113, "P" : 12.602739726027398, "S"
+      : 0}; normalized { "E" : 1.696108843814817e-05, "C" : 0.10594311196046119, "P" :
+      0.0009610912567627944, "S" : 0}; weighted contributions { "E" : 4.240272109537043e-06, "C" :
+      0.026485777990115297, "P" : 0.0002402728141906986, "S" : 0}
+    Signed responses { "alpha" : 68.4931506849315, "beta" : -30.136986301369863, "scaledAlpha" :
+      0.37818245774280906, "scaledBeta" : -0.22453982729050717}; marginal logdet gain=9.171264584178
+    Selection reason: Lowest 20% positive modeled exposure by original-area exact-tie midrank
+      (orientation/elevation matching unavailable or disabled)
+    Baseline simulated annual metrics { "mean" : 0.1568734273194256, "persistence" :
+      3.0136986301369864, "longest" : 3, "peak" : 0.5368042333266644}; future
+      exposure=5.440526985553
+    Threshold low/baseline/high [11.506849315068493, 3.0136986301369864, 0.547945205479452]; field
+      status: Field feasibility unknown
+  Site F14731 · order 3 · group 1 · original XYZ=[47.329681396484375, -57.414894104003906,
+    63.70138931274414] ft · area=2.885498276161 ft²
+    Primary role: priority; secondary [ "climate-disagreement" , "solar-sensitivity" ];
+      priority=0.854178108450 / class 3
+    Raw E/C/P/S { "E" : 38.290989844549244, "C" : 1.2813186602201905, "P" : 40.273972602739725, "S"
+      : 1.0958904109589085}; normalized { "E" : 0.7627614790100159, "C" : 0.9989300994209228, "P" :
+      0.7437335192668193, "S" : 0.9112873361019405}; weighted contributions { "E" :
+      0.19069036975250397, "C" : 0.2497325248552307, "P" : 0.18593337981670482, "S" :
+      0.22782183402548511}
+    Signed responses { "alpha" : 232.8767123287671, "beta" : -180.82191780821915, "scaledAlpha" :
+      1.2858203563255508, "scaledBeta" : -1.3472389637430429}; marginal logdet gain=1.138128944852
+    Selection reason: Spatially distributed priority greedy criterion; deterministic original Face
+      ID tie-break
+    Baseline simulated annual metrics { "mean" : 0.36426698112143974, "persistence" :
+      38.9041095890411, "longest" : 32, "peak" : 0.8924681591660527}; future
+      exposure=35.315118397086
+    Threshold low/baseline/high [58.082191780821915, 38.9041095890411, 22.73972602739726]; field
+      status: Field feasibility unknown
+  Site F20809 · order 4 · group 8 · original XYZ=[104.4762471516927, -66.96113077799478,
+    22.885297139485676] ft · area=0.752285003944 ft²
+    Primary role: priority; secondary [ "high-exposure" , "parameter-sensitivity" ];
+      priority=0.823321231141 / class 3
+    Raw E/C/P/S { "E" : 46.82508670808693, "C" : 0.694147793889942, "P" : 43.01369863013699, "S" :
+      0.5479452054794578}; normalized { "E" : 0.9775481843267433, "C" : 0.6451518609832108, "P" :
+      0.9980373537503268, "S" : 0.6725475255053043}; weighted contributions { "E" :
+      0.24438704608168582, "C" : 0.1612879652458027, "P" : 0.2495093384375817, "S" :
+      0.16813688137632607}
+    Signed responses { "alpha" : 268.4931506849315, "beta" : -183.56164383561648, "scaledAlpha" :
+      1.4824752343518115, "scaledBeta" : -1.3676516753149077}; marginal logdet gain=0.589273487441
+    Selection reason: Spatially distributed priority greedy criterion; deterministic original Face
+      ID tie-break
+    Baseline simulated annual metrics { "mean" : 0.41198546758375176, "persistence" :
+      49.31506849315068, "longest" : 33, "peak" : 0.900721870656435}; future
+      exposure=42.297402500187
+    Threshold low/baseline/high [68.4931506849315, 49.31506849315068, 29.863013698630137]; field
+      status: Field feasibility unknown
+  Site F16103 · order 5 · group 0 · original XYZ=[69.91000366210938, -17.323226928710938,
+    21.762596130371094] ft · area=0.809108845308 ft²
+    Primary role: priority; secondary [ "high-exposure" , "parameter-sensitivity" ,
+      "solar-sensitivity" ]; priority=0.914198854948 / class 3
+    Raw E/C/P/S { "E" : 46.93452603737805, "C" : 0.8086252332687739, "P" : 42.73972602739727, "S" :
+      1.0958904109589085}; normalized { "E" : 0.9794024646690136, "C" : 0.7748750501637056, "P" :
+      0.9912305688588889, "S" : 0.9112873361019405}; weighted contributions { "E" :
+      0.2448506161672534, "C" : 0.1937187625409264, "P" : 0.24780764221472223, "S" :
+      0.22782183402548511}
+    Signed responses { "alpha" : 260.2739726027398, "beta" : -183.5616438356164, "scaledAlpha" :
+      1.4370933394226748, "scaledBeta" : -1.367651675314907}; marginal logdet gain=0.295564470559
+    Selection reason: Spatially distributed priority greedy criterion; deterministic original Face
+      ID tie-break
+    Baseline simulated annual metrics { "mean" : 0.41276119094828184, "persistence" :
+      48.76712328767123, "longest" : 34, "peak" : 0.9028373104841819}; future
+      exposure=42.571300247024
+    Threshold low/baseline/high [67.94520547945206, 48.76712328767123, 29.863013698630137]; field
+      status: Field feasibility unknown
+  Site F17529 · order 6 · group 1 · original XYZ=[109.76278686523438, 54.858238220214844,
+    0.745039701461792] ft · area=2.754334986207 ft²
+    Primary role: priority; secondary [ "climate-disagreement" , "parameter-sensitivity" ,
+      "solar-sensitivity" ]; priority=0.881088439618 / class 3
+    Raw E/C/P/S { "E" : 40.39950595104424, "C" : 0.9840442265116215, "P" : 42.19178082191782, "S" :
+      1.0958904109589085}; normalized { "E" : 0.7910970434606156, "C" : 0.9294150373107524, "P" :
+      0.8925543415988993, "S" : 0.9112873361019405}; weighted contributions { "E" :
+      0.1977742608651539, "C" : 0.2323537593276881, "P" : 0.22313858539972484, "S" :
+      0.22782183402548511}
+    Signed responses { "alpha" : 246.5753424657534, "beta" : -186.30136986301372, "scaledAlpha" :
+      1.3614568478741127, "scaledBeta" : -1.388064386886772}; marginal logdet gain=0.360231666726
+    Selection reason: Spatially distributed priority greedy criterion; deterministic original Face
+      ID tie-break
+    Baseline simulated annual metrics { "mean" : 0.37712905836303, "persistence" : 41.0958904109589,
+      "longest" : 32, "peak" : 0.8911133235079466}; future exposure=37.049180327869
+    Threshold low/baseline/high [60.273972602739725, 41.0958904109589, 24.65753424657534]; field
+      status: Field feasibility unknown
+
+C — Sensitivity-based complementary site selection
+  Original Face IDs / order: 20550, 23469, 17506, 15124, 17365, 23428
+  Mean/min priority 0.497913911 / 0.026730291; orientation counts { "1" : 3, "2" : 1, "4" : 2};
+    elevation-band counts [2, 3, 1]
+  Min/mean pairwise distance 18.716721263 / 98.776677706 ft. Site mean raw E/C/P/S { "E" :
+    24.788182748209692, "C" : 0.7001096706125148, "P" : 31.506849315068497, "S" :
+    0.5936073059360728}; normalized { "E" : 0.5236401350456662, "C" : 0.5811687448500512, "P" :
+    0.5413404815584363, "S" : 0.3455062842415351}
+  H=[[7.763003769419424, -7.783031212780546], [-7.783031212780546, 8.200238660333287]];
+    det=3.082908771190; eigenvalues=[15.76772219332342, 0.19552023642929076]; rank=2;
+    condition=80.644962799; regularized logdet=1.125878735513
+  Mean pairwise signed response angle 10.736805539°; role counts { "priority" : 5, "control" : 1};
+    issues []; hard unmet constraints []
+  Actual lambda comparison [{ "lambda" : 1e-08, "ids" : [20550, 23469, 17506, 15124, 17365, 23428],
+    "numericalRank" : 2, "determinant" : 3.0829087711899703, "regularizedLogDet" :
+    1.1258736093248096}, { "lambda" : 1e-06, "ids" : [20550, 23469, 17506, 15124, 17365, 23428],
+    "numericalRank" : 2, "determinant" : 3.0829087711899703, "regularizedLogDet" :
+    1.1258787355127233}, { "lambda" : 0.0001, "ids" : [20550, 23469, 17506, 15124, 17365, 23428],
+    "numericalRank" : 2, "determinant" : 3.0829087711899703, "regularizedLogDet" :
+    1.1263912248559889}]
+  Site F20550 · order 1 · group 1 · original XYZ=[76.55593872070312, -78.22966003417969,
+    17.66666603088379] ft · area=1.874988989849 ft²
+    Primary role: priority; secondary [ "high-exposure" , "parameter-sensitivity" ];
+      priority=0.578367020976 / class 1
+    Raw E/C/P/S { "E" : 44.91733413179629, "C" : 0.5697914636267734, "P" : 42.465753424657535, "S" :
+      0}; normalized { "E" : 0.8786051234115826, "C" : 0.492100248377864, "P" : 0.9427627121162604,
+      "S" : 0}; weighted contributions { "E" : 0.21965128085289565, "C" : 0.123025062094466, "P" :
+      0.2356906780290651, "S" : 0}
+    Signed responses { "alpha" : 273.97260273972597, "beta" : -205.4794520547945, "scaledAlpha" :
+      1.512729830971236, "scaledBeta" : -1.5309533678898217}; marginal logdet gain=15.348536162204
+    Selection reason: Sensitivity-based complementary site selection main research anchor before
+      optional orientation/elevation-matched control
+    Baseline simulated annual metrics { "mean" : 0.4016300378867579, "persistence" :
+      46.3013698630137, "longest" : 34, "peak" : 0.8984185102360907}; future
+      exposure=40.627067894303
+    Threshold low/baseline/high [65.47945205479452, 46.3013698630137, 27.671232876712327]; field
+      status: Field feasibility unknown
+  Site F23469 · order 2 · group 4 · original XYZ=[155.75332641601562, 46.84898376464844,
+    30.83333396911621] ft · area=1.453327506054 ft²
+    Primary role: control; secondary [ "low-positive-exposure control" ]; priority=0.026730291076 /
+      class 1
+    Raw E/C/P/S { "E" : 4.454549991266811, "C" : 0.35077153885172113, "P" : 12.602739726027398, "S"
+      : 0}; normalized { "E" : 1.696108843814817e-05, "C" : 0.10594311196046119, "P" :
+      0.0009610912567627944, "S" : 0}; weighted contributions { "E" : 4.240272109537043e-06, "C" :
+      0.026485777990115297, "P" : 0.0002402728141906986, "S" : 0}
+    Signed responses { "alpha" : 68.4931506849315, "beta" : -30.136986301369863, "scaledAlpha" :
+      0.37818245774280906, "scaledBeta" : -0.22453982729050717}; marginal logdet gain=9.422591693184
+    Selection reason: Lowest 20% positive modeled exposure by original-area exact-tie midrank
+      (orientation/elevation matching unavailable or disabled)
+    Baseline simulated annual metrics { "mean" : 0.1568734273194256, "persistence" :
+      3.0136986301369864, "longest" : 3, "peak" : 0.5368042333266644}; future
+      exposure=5.440526985553
+    Threshold low/baseline/high [11.506849315068493, 3.0136986301369864, 0.547945205479452]; field
+      status: Field feasibility unknown
+  Site F17506 · order 3 · group 1 · original XYZ=[115.74559020996094, 65.6170654296875,
+    60.38789749145508] ft · area=2.885498276161 ft²
+    Primary role: priority; secondary [ "climate-disagreement" , "solar-sensitivity" ];
+      priority=0.815298390801 / class 3
+    Raw E/C/P/S { "E" : 33.9556603538189, "C" : 0.938084539908266, "P" : 39.726027397260275, "S" :
+      1.9178082191780845}; normalized { "E" : 0.6644801266765971, "C" : 0.9070442315686499, "P" :
+      0.6976503246927067, "S" : 0.9920188802677655}; weighted contributions { "E" :
+      0.16612003166914927, "C" : 0.22676105789216247, "P" : 0.17441258117317668, "S" :
+      0.24800472006694138}
+    Signed responses { "alpha" : 221.91780821917808, "beta" : -205.47945205479456, "scaledAlpha" :
+      1.2253111630867015, "scaledBeta" : -1.530953367889822}; marginal logdet gain=1.790522119140
+    Selection reason: Sensitivity-based complementary site selection greedy criterion; deterministic
+      original Face ID tie-break
+    Baseline simulated annual metrics { "mean" : 0.34510109554337975, "persistence" :
+      33.97260273972603, "longest" : 17, "peak" : 0.868505285608653}; future
+      exposure=31.800933203583
+    Threshold low/baseline/high [53.97260273972603, 33.97260273972603, 20]; field status: Field
+      feasibility unknown
+  Site F15124 · order 4 · group 2 · original XYZ=[54.742919921875, -44.59811782836914,
+    21.762596130371094] ft · area=0.809107345287 ft²
+    Primary role: priority; secondary []; priority=0.282434407554 / class 1
+    Raw E/C/P/S { "E" : 12.980038426029893, "C" : 0.3927873841048688, "P" : 25.753424657534246, "S"
+      : 0}; normalized { "E" : 0.4959662884293156, "C" : 0.1369838145859875, "P" :
+      0.49678752719919234, "S" : 0}; weighted contributions { "E" : 0.1239915721073289, "C" :
+      0.03424595364649687, "P" : 0.12419688179979808, "S" : 0}
+    Signed responses { "alpha" : 197.26027397260273, "beta" : -104.10958904109587, "scaledAlpha" :
+      1.0891654782992901, "scaledBeta" : -0.7756830397308428}; marginal logdet gain=1.168134890904
+    Selection reason: Sensitivity-based complementary site selection greedy criterion; deterministic
+      original Face ID tie-break
+    Baseline simulated annual metrics { "mean" : 0.226231403553954, "persistence" :
+      12.876712328767123, "longest" : 8, "peak" : 0.6493706922392605}; future
+      exposure=13.710756793173
+    Threshold low/baseline/high [27.397260273972602, 12.876712328767123, 3.5616438356164384]; field
+      status: Field feasibility unknown
+  Site F17365 · order 5 · group 1 · original XYZ=[111.51338958740234, 58.00632095336914,
+    43.820438385009766] ft · area=2.885504920090 ft²
+    Primary role: priority; secondary [ "climate-disagreement" , "solar-sensitivity" ];
+      priority=0.749457089226 / class 3
+    Raw E/C/P/S { "E" : 32.74164732889188, "C" : 0.8652064771657759, "P" : 38.9041095890411, "S" :
+      1.3698630136986267}; normalized { "E" : 0.603329000533285, "C" : 0.862058316945039, "P" :
+      0.6104379239509162, "S" : 0.9220031154735973}; weighted contributions { "E" :
+      0.15083225013332124, "C" : 0.21551457923625975, "P" : 0.15260948098772906, "S" :
+      0.23050077886839931}
+    Signed responses { "alpha" : 210.95890410958904, "beta" : -197.26027397260273, "scaledAlpha" :
+      1.164801969847852, "scaledBeta" : -1.4697152331742287}; marginal logdet gain=0.527437096712
+    Selection reason: Sensitivity-based complementary site selection greedy criterion; deterministic
+      original Face ID tie-break
+    Baseline simulated annual metrics { "mean" : 0.3383138537862881, "persistence" :
+      31.506849315068493, "longest" : 13, "peak" : 0.8685445068845772}; future
+      exposure=30.815305536842
+    Threshold low/baseline/high [53.15068493150685, 31.506849315068493, 18.904109589041095]; field
+      status: Field feasibility unknown
+  Site F23428 · order 6 · group 4 · original XYZ=[58.43048858642578, -67.06736755371094,
+    36.08333206176758] ft · area=2.906665408437 ft²
+    Primary role: priority; secondary [ "climate-disagreement" ]; priority=0.535196268910 / class 1
+    Raw E/C/P/S { "E" : 19.679866257454403, "C" : 1.084016620017684, "P" : 29.58904109589041, "S" :
+      0.27397260273972535}; normalized { "E" : 0.49944331013477883, "C" : 0.9828827456623055, "P" :
+      0.4994433101347796, "S" : 0.15901570970784823}; weighted contributions { "E" :
+      0.12486082753369471, "C" : 0.24572068641557637, "P" : 0.1248608275336949, "S" :
+      0.03975392742696206}
+    Signed responses { "alpha" : 205.4794520547945, "beta" : -112.32876712328768, "scaledAlpha" :
+      1.1345473732284272, "scaledBeta" : -0.8369211744464359}; marginal logdet gain=0.499677889298
+    Selection reason: Sensitivity-based complementary site selection greedy criterion; deterministic
+      original Face ID tie-break
+    Baseline simulated annual metrics { "mean" : 0.26597959918470776, "persistence" :
+      20.82191780821918, "longest" : 22, "peak" : 0.7384794669205255}; future
+      exposure=20.200464106595
+    Threshold low/baseline/high [34.794520547945204, 20.82191780821918, 8.21917808219178]; field
+      status: Field feasibility unknown
+
+D — Research-balanced design
+  Original Face IDs / order: 23277, 20705, 17506, 20158, 21340, 23469
+  Mean/min priority 0.551727280 / 0.026730291; orientation counts { "1" : 2, "2" : 1, "4" : 2, "8" :
+    1}; elevation-band counts [3, 2, 1]
+  Min/mean pairwise distance 13.072468351 / 95.145504039 ft. Site mean raw E/C/P/S { "E" :
+    28.159235139024048, "C" : 0.7478471637697982, "P" : 32.69406392694064, "S" :
+    1.0045662100456623}; normalized { "E" : 0.5739986609818448, "C" : 0.5974499929255753, "P" :
+    0.5515275700140181, "S" : 0.4839328958679528}
+  H=[[7.878794357419845, -7.6783516816901844], [-7.6783516816901844, 7.710641077716845]];
+    det=1.793470867491; eigenvalues=[15.473529697886864, 0.11590573724982647]; rank=2;
+    condition=133.500981617; regularized logdet=0.584161466764
+  Mean pairwise signed response angle 8.932751364°; role counts { "exposure" : 1, "climate" : 1,
+    "parameter" : 2, "solar" : 1, "control" : 1}; issues []; hard unmet constraints []
+  Actual lambda comparison [{ "lambda" : 1e-08, "ids" : [23277, 20705, 17506, 20158, 21340, 23469],
+    "numericalRank" : 2, "determinant" : 1.7934708674906616, "regularizedLogDet" :
+    0.5841528613974676}, { "lambda" : 1e-06, "ids" : [23277, 20705, 17506, 20158, 21340, 23469],
+    "numericalRank" : 2, "determinant" : 1.7934708674906616, "regularizedLogDet" :
+    0.5841614667640855}, { "lambda" : 0.0001, "ids" : [23277, 20705, 17506, 20158, 21340, 23469],
+    "numericalRank" : 2, "determinant" : 1.7934708674906616, "regularizedLogDet" :
+    0.5850216351917541}]
+  Site F23277 · order 1 · group 4 · original XYZ=[79.7933349609375, -78.94686889648438,
+    36.08333206176758] ft · area=2.906677894760 ft²
+    Primary exposure; secondary [ "high-exposure" , "parameter-sensitivity" ];
+      priority=0.739478795816 / class 3
+    Raw E/C/P/S { "E" : 51.233650223320105, "C" : 0.688778089812306, "P" : 41.64383561643836, "S" :
+      0.5479452054794507}; normalized { "E" : 0.9999660775560641, "C" : 0.6425013089957687, "P" :
+      0.8109565476062396, "S" : 0.5044912491070472}; weighted contributions { "E" :
+      0.24999151938901604, "C" : 0.16062532724894218, "P" : 0.2027391369015599, "S" :
+      0.1261228122767618}
+    Signed responses { "alpha" : 257.53424657534254, "beta" : -183.56164383561648, "scaledAlpha" :
+      1.4219660411129627, "scaledBeta" : -1.3676516753149077}; marginal logdet gain=15.174551784966
+    Selection reason: Research-balanced design · exposure primary research allocation
+    Baseline simulated annual metrics { "mean" : 0.43709553547673485, "persistence" :
+      54.52054794520548, "longest" : 34, "peak" : 0.9121557200244452}; future
+      exposure=46.459166105247
+    Threshold low/baseline/high [71.78082191780823, 54.52054794520548, 35.61643835616438]; field
+      status: Field feasibility unknown
+  Site F20705 · order 2 · group 8 · original XYZ=[98.46508026123047, -75.28467559814453,
+    22.010961532592773] ft · area=1.870044691593 ft²
+    Primary climate; secondary [ "climate-disagreement" ]; priority=0.499955637708 / class 1
+    Raw E/C/P/S { "E" : 26.361005065249397, "C" : 1.401343784133788, "P" : 34.24657534246575, "S" :
+      0}; normalized { "E" : 0.4999641367398323, "C" : 0.999978175605112, "P" : 0.4998802384872012,
+      "S" : 0}; weighted contributions { "E" : 0.12499103418495808, "C" : 0.249994543901278, "P" :
+      0.1249700596218003, "S" : 0}
+    Signed responses { "alpha" : 175.34246575342468, "beta" : -117.80821917808221, "scaledAlpha" :
+      0.9681470918215914, "scaledBeta" : -0.8777465975901646}; marginal logdet gain=7.302398887600
+    Selection reason: Research-balanced design · climate primary research allocation
+    Baseline simulated annual metrics { "mean" : 0.302867528715391, "persistence" :
+      26.575342465753426, "longest" : 23, "peak" : 0.8020941946322397}; future
+      exposure=25.695086957607
+    Threshold low/baseline/high [42.465753424657535, 26.575342465753426, 15.068493150684931]; field
+      status: Field feasibility unknown
+  Site F17506 · order 3 · group 1 · original XYZ=[115.74559020996094, 65.6170654296875,
+    60.38789749145508] ft · area=2.885498276161 ft²
+    Primary parameter; secondary [ "climate-disagreement" , "solar-sensitivity" ];
+      priority=0.815298390801 / class 3
+    Raw E/C/P/S { "E" : 33.9556603538189, "C" : 0.938084539908266, "P" : 39.726027397260275, "S" :
+      1.9178082191780845}; normalized { "E" : 0.6644801266765971, "C" : 0.9070442315686499, "P" :
+      0.6976503246927067, "S" : 0.9920188802677655}; weighted contributions { "E" :
+      0.16612003166914927, "C" : 0.22676105789216247, "P" : 0.17441258117317668, "S" :
+      0.24800472006694138}
+    Signed responses { "alpha" : 221.91780821917808, "beta" : -205.47945205479456, "scaledAlpha" :
+      1.2253111630867015, "scaledBeta" : -1.530953367889822}; marginal logdet gain=4.292103869828
+    Selection reason: Research-balanced design · parameter primary research allocation
+    Baseline simulated annual metrics { "mean" : 0.34510109554337975, "persistence" :
+      33.97260273972603, "longest" : 17, "peak" : 0.868505285608653}; future
+      exposure=31.800933203583
+    Threshold low/baseline/high [53.97260273972603, 33.97260273972603, 20]; field status: Field
+      feasibility unknown
+  Site F20158 · order 4 · group 2 · original XYZ=[79.40751139322916, -79.10022989908853,
+    23.017458597819008] ft · area=0.838627907733 ft²
+    Primary parameter; secondary []; priority=0.442094362947 / class 1
+    Raw E/C/P/S { "E" : 13.199116700351823, "C" : 0.49103641614251353, "P" : 26.575342465753426, "S"
+      : 0.2739726027397271}; normalized { "E" : 0.49639919783771236, "C" : 0.3666414441660343, "P" :
+      0.4982017070327186, "S" : 0.40713510275220915}; weighted contributions { "E" :
+      0.12409979945942809, "C" : 0.09166036104150857, "P" : 0.12455042675817965, "S" :
+      0.10178377568805229}
+    Signed responses { "alpha" : 202.73972602739724, "beta" : -106.84931506849317, "scaledAlpha" :
+      1.1194200749187149, "scaledBeta" : -0.7960957513027075}; marginal logdet gain=1.020233457202
+    Selection reason: Research-balanced design · parameter primary research allocation
+    Baseline simulated annual metrics { "mean" : 0.2278262718639746, "persistence" :
+      13.150684931506849, "longest" : 8, "peak" : 0.6509289061353075}; future
+      exposure=14.021109364473
+    Threshold low/baseline/high [27.671232876712327, 13.150684931506849, 3.8356164383561646]; field
+      status: Field feasibility unknown
+  Site F21340 · order 5 · group 1 · original XYZ=[146.5563761393229, 10.426053365071613,
+    20.79777399698893] ft · area=0.856901832976 ft²
+    Primary solar; secondary [ "parameter-sensitivity" , "solar-sensitivity" ];
+      priority=0.786806201335 / class 3
+    Raw E/C/P/S { "E" : 39.751428500137244, "C" : 0.6170686137701942, "P" : 41.369863013698634, "S"
+      : 3.2876712328767113}; normalized { "E" : 0.7831654659924249, "C" : 0.5625916852574262, "P" :
+      0.80151551100848, "S" : 0.9999521430806949}; weighted contributions { "E" :
+      0.19579136649810622, "C" : 0.14064792131435655, "P" : 0.20037887775212, "S" :
+      0.24998803577017373}
+    Signed responses { "alpha" : 257.5342465753424, "beta" : -191.78082191780823, "scaledAlpha" :
+      1.421966041112962, "scaledBeta" : -1.4288898100305003}; marginal logdet gain=0.310177161563
+    Selection reason: Research-balanced design · solar primary research allocation
+    Baseline simulated annual metrics { "mean" : 0.3763917702494951, "persistence" : 40, "longest" :
+      23, "peak" : 0.8804986100822723}; future exposure=36.218554283005
+    Threshold low/baseline/high [61.64383561643836, 40, 24.10958904109589]; field status: Field
+      feasibility unknown
+  Site F23469 · order 6 · group 4 · original XYZ=[155.75332641601562, 46.84898376464844,
+    30.83333396911621] ft · area=1.453327506054 ft²
+    Primary role: control; secondary [ "low-positive-exposure control" ]; priority=0.026730291076 /
+      class 1
+    Raw E/C/P/S { "E" : 4.454549991266811, "C" : 0.35077153885172113, "P" : 12.602739726027398, "S"
+      : 0}; normalized { "E" : 1.696108843814817e-05, "C" : 0.10594311196046119, "P" :
+      0.0009610912567627944, "S" : 0}; weighted contributions { "E" : 4.240272109537043e-06, "C" :
+      0.026485777990115297, "P" : 0.0002402728141906986, "S" : 0}
+    Signed responses { "alpha" : 68.4931506849315, "beta" : -30.136986301369863, "scaledAlpha" :
+      0.37818245774280906, "scaledBeta" : -0.22453982729050717}; marginal logdet gain=0.115717421534
+    Selection reason: Low-positive-exposure control matched by original orientation/elevation to
+      Face 23277
+    Baseline simulated annual metrics { "mean" : 0.1568734273194256, "persistence" :
+      3.0136986301369864, "longest" : 3, "peak" : 0.5368042333266644}; future
+      exposure=5.440526985553
+    Threshold low/baseline/high [11.506849315068493, 3.0136986301369864, 0.547945205479452]; field
+      status: Field feasibility unknown
+
+Computed differences versus A, site-weighted / design-proxy units (not measured improvement):
+  A: { "meanPriorityDifference" : 0, "determinantDifference" : 0, "logDetDifference" : 0,
+    "minPairDistanceDifference" : 0}
+  B: { "meanPriorityDifference" : -0.030887002615848758, "determinantDifference" :
+    0.18163088991624932, "logDetDifference" : 0.5846801076123689, "minPairDistanceDifference" :
+    36.82731152073488}
+  C: { "meanPriorityDifference" : -0.27014807507952826, "determinantDifference" :
+    2.8542957986247544, "logDetDifference" : 2.6015151093734343, "minPairDistanceDifference" :
+    3.11812256013844}
+  D: { "meanPriorityDifference" : -0.21633470655610265, "determinantDifference" :
+    1.5648578949254457, "logDetDifference" : 2.0597978406247965, "minPairDistanceDifference" :
+    -2.526130351466451}
+Alternative budgets / actual constraints:
+  4 sites: [20550, 23469, 17506, 15124]; issues []
+  8 sites: [20550, 23469, 17506, 15124, 17365, 23428, 15049, 13484]; issues []
+  12 sites: [20550, 23469, 17506, 15124, 17365, 23428, 15049, 13484, 16214, 13014, 28663, 13531];
+    issues []
+Locked existing-site example { "ids" : [27916, 10650, 21211, 21687, 21395, 28836], "issues" : []}
+Explicit infeasible/partial example { "ids" : [10650], "issues" : [
+"Required orientation 99 unavailable under candidate filters" ,
+"Unmet control allocation: no remaining candidate satisfies control type, eligibility, budget, separation and orientation constraints"
+,
+"Partial feasible proposal: 1 of 6 sites; no remaining candidate meets all hard constraints. Greedy selection is not proof of global infeasibility."
+, "Unmet control allocation: 0 of 1 qualifying low-positive-exposure control locations" ], "filter"
+: [{ "filter" : "Allowed original orientation groups" , "before" : 29468, "after" : 29468, "removed"
+: 0}, { "filter" : "Original-coordinate elevation range" , "before" : 29468, "after" : 29468,
+"removed" : 0}, { "filter" : "Minimum original face area" , "before" : 29468, "after" : 29468,
+"removed" : 0}, { "filter" : "Selected V7.2 priority classes" , "before" : 29468, "after" : 29468,
+"removed" : 0}, { "filter" : "Minimum V7.2 priority score" , "before" : 29468, "after" : 29468,
+"removed" : 0}, { "filter" : "Explicit candidate Face ID allowlist" , "before" : 29468, "after" : 2,
+"removed" : 29466}, { "filter" : "User-excluded Face IDs" , "before" : 2, "after" : 2, "removed" :
+0}, { "filter" : "Existing supplied monitoring-site status" , "before" : 2, "after" : 2, "removed" :
+0}, { "filter" : "Manually approved candidates only" , "before" : 2, "after" : 2, "removed" : 0}]}
+
+SEVEN ORIGINAL SITE COMPARISON
+  G2-H · original face 27916 · group 2 · XYZ [113.39744567871094, 63.45204544067383,
+    58.35606002807617] ft; priority 0.220019367869; raw { "E" : 6.188911345659604, "C" :
+    0.2390185209617448, "P" : 14.52054794520548, "S" : 0.8219178082191778}; signed { "alpha" :
+    98.63013698630137, "beta" : -41.09589041095891, "scaledAlpha" : 0.5445827391496451, "scaledBeta"
+    : -0.30619067357796437}; Field feasibility unknown
+  G2-L · original face10650 · group 2 · XYZ [139.48524475097656, -0.23231589794158936,
+    57.363372802734375] ft; priority 0.524065239134; raw { "E" : 9.091523816652943, "C" :
+    0.6461218453277993, "P" : 21.095890410958905, "S" : 0.5479452054794525}; signed { "alpha" :
+    128.7671232876712, "beta" : -79.45205479452054, "scaledAlpha" : 0.710983020556481, "scaledBeta"
+    : -0.5919686355840643}; Field feasibility unknown
+  G1-H · original face15665 · group 1 · XYZ [62.71707534790039, -30.77264404296875,
+    24.99903106689453] ft; priority 0.680014770289; raw { "E" : 39.824562716770224, "C" :
+    1.2361226354025456, "P" : 40.82191780821918, "S" : 0.27397260273972535}; signed { "alpha" :
+    235.6164383561644, "beta" : -194.5205479452055, "scaledAlpha" : 1.3009476546352634, "scaledBeta"
+    : -1.4493025216023647}; Field feasibility unknown
+  G1-L · original face2750 · group 1 · XYZ [101.15564727783203, -73.78990173339844,
+    30.405258178710938] ft; priority 0.534636186580; raw { "E" : 34.03755271103126, "C" :
+    0.7928018719228794, "P" : 40, "S" : 0}; signed { "alpha" : 221.9178082191781, "beta" :
+    -186.30136986301372, "scaledAlpha" : 1.2253111630867015, "scaledBeta" : -1.388064386886772};
+    Field feasibility unknown
+  G0-H · original face15238 · group 0 · XYZ [55.4719123840332, -43.287174224853516,
+    33.09011459350586] ft; priority 0.906635243855; raw { "E" : 46.88883898495396, "C" :
+    0.8193015968919023, "P" : 42.465753424657535, "S" : 1.0958904109589085}; signed { "alpha" :
+    260.2739726027398, "beta" : -191.78082191780823, "scaledAlpha" : 1.4370933394226748,
+    "scaledBeta" : -1.4288898100305003}; Field feasibility unknown
+  G0-L · original face9693 · group 0 · XYZ [154.65232849121094, 27.042573928833008,
+    33.09011459350586] ft; priority 0.646239044131; raw { "E" : 49.99233974598897, "C" :
+    0.6619357131755373, "P" : 41.64383561643835, "S" : 0.27397260273972535}; signed { "alpha" :
+    265.7534246575342, "beta" : -189.04109589041084, "scaledAlpha" : 1.467347936042099, "scaledBeta"
+    : -1.4084770984586352}; Field feasibility unknown
+  G3-L-Reference · original face13450 · group 3 · XYZ [92.80320739746094, -84.69476318359375,
+    37.56910705566406] ft; priority 0.339308497043; raw { "E" : 10.113880779499466, "C" :
+    0.5104138211951432, "P" : 23.561643835616437, "S" : 0}; signed { "alpha" : 153.42465753424656,
+    "beta" : -79.45205479452054, "scaledAlpha" : 0.8471287053438923, "scaledBeta" :
+    -0.5919686355840643}; Field feasibility unknown
+Original seven min/mean centroid distance 15.49193293 / 85.95079890 ft, orientation groups 0/1/2
+each have 2 sites and group 3 has 1. These are descriptive comparisons, not a recommendation to
+delete, rename, replace or move any supplied site.
+
+EXPORTS / OBSERVATION TEMPLATE
+example-monitoring-plan.json and .csv contain default D actual selection with stable plan-specific
+face-based Site IDs, schema/application version, creation timestamp, original source
+signatures/geometry identity/configuration/periods/representative inputs, fixed parameters,
+metric/units/weights, constraints, roles/scaling/regularization, sequence, all site fields and
+limitations. Canonical example-monitoring-plan files are real browser-generated exports with full
+V7.2 source provenance; the independent scientific-results also retains its engine export fixture.
+Both coordinate frames are explicitly identified. All four baseline annual metric values are
+included. JSON contains no measurements and is sufficient to reproduce configuration/selection given
+the identical original source analysis.
+empty-observation-template.csv contains only the header: site_id, original_face_id,
+timestamp_iso8601, timezone, measurement_type, measurement_value, measurement_unit, instrument_id,
+quality_flag, notes. There are no invented sensor values. JSON futureObservationTemplate.rows is
+empty. No ingestion or calibration implemented. Browser-only user-input fixtures are separately
+labeled and must not be interpreted as field work.
+
+PERFORMANCE / MEMORY
+Node actual V7.2 source preparation { "elapsedMs" : 14668.615458, "memoryBefore" : { "rss" :
+156729344, "heapTotal" : 66600960, "heapUsed" : 52043576, "external" : 7097818, "arrayBuffers" :
+4632331}, "memoryAfter" : { "rss" : 208502784, "heapTotal" : 52707328, "heapUsed" : 40826040,
+"external" : 50089424, "arrayBuffers" : 47626143}, "performance" : { "elapsedMs" : 14593,
+"simulationCalls" : 72, "recurrenceRuns" : 72, "annualCacheHits" : 0, "stageCalls" : { "ensemble" :
+60, "parameter" : 11, "solar" : 1}, "sourceReuse" : { "ensemble" : false, "parameter" : false,
+"solar" : false}, "resultBytes" : 19036328, "sourceCacheBytes" : 14321448, "cacheEntries" : 6,
+"historyEntries" : 0, "requestedDailyHistories" : 0}, "note" :
+"Node native source calculations, not browser/GPU or physical-field performance" }
+Selection Node sample { "elapsedMs" : 284.58491700000013, "memoryBefore" : { "rss" : 216137728,
+"heapTotal" : 52510720, "heapUsed" : 40411552, "external" : 50089834, "arrayBuffers" : 47626143},
+"memoryAfter" : { "rss" : 246071296, "heapTotal" : 81149952, "heapUsed" : 55579968, "external" :
+50355046, "arrayBuffers" : 47891355}, "note" :
+"Four full-pool greedy methods, including C three-lambda selection sensitivity; Node process sample includes all fixtures and source results; no dense distance matrix or climate calls"
+}
+These are measured process heap/external/arrayBuffer/RSS snapshots under test execution, not total
+browser/GPU/system memory or guaranteed instantaneous peak. Source preparation is separately
+identified; no selection-only operation recomputes climate arrays. Native browser runtime/memory
+records are in site-selection-browser-results.json and browser benchmark artifacts. Repeated source
+buffers are compact V7.2 vectors, never full V6.3 annual-history matrices. Only a separate selection
+worker receives the spatial JSON and compact analysis inputs; it is released on
+success/cancel/error. Main retains one completed source context, one proposal and at most four
+compact comparison proposals. Markers share geometry/material resources and dispose them once when
+changed/cleared. No N×N matrix allocated; candidate checks are incremental over at most the
+requested site count.
+
+VALIDATION ACTUALLY PERFORMED
+New independent scientific suite: 44/44 passed. Synthetic mathematical fixtures explicitly labeled
+separately from real Avery tests. Coverage: original-area
+overlap/intersections/Jaccard/empty-union/counts; schema/unknowns/centroid fallback; all
+filters/counts; locks/exclusion/approval/orientation/distance/unique IDs/deterministic ties/partial
+infeasibility; signed central differences/fixed RMS/zero axes;
+H/det/eigenvalues/rank/singularity/logdet/marginal gain; controls/roles; manual
+edits/statistics/filter refresh; JSON configuration reproducibility/CSV escaping/empty template;
+exact seven original identities; real all-face context validation/all four methods/all four
+metrics/budgets 4/8/12. Actual source and real site outputs remain separate from synthetic fixtures.
+All 60 existing scientific tests passed unchanged: temporal 8 / scenario 11 / ensemble 12 /
+parameter 13 / dynamic 16. Total 104 scientific tests. All supplied Grasshopper results agree at six
+decimals: area-weighted daily 0.276188, face-average 0.258360, minimum 0 / maximum 0.466406; face
+23308=.344047, 3359=.344929, 21876=28342=0; imported priority 37.511798. Same unrounded values as
+previous reports; rounded-target discrepancies retained in legacy JSON. No formula forced to fit,
+and Grasshopper itself was not run.
+Grasshopper reference: current / supplied rounded target / current−target:
+  Area-weighted daily mean: 0.276187687556767 / 0.276188 / -0.000000312443233
+  Face-average daily mean: 0.258359880896708 / 0.258360 / -0.000000119103292
+  Minimum: 0.000000000000000 / 0.000000 / 0.000000000000000
+  Maximum: 0.466405570507050 / 0.466406 / -0.000000429492950
+  Face 23308: 0.344047248363495 / 0.344047 / 0.000000248363495
+  Face 3359: 0.344928592443466 / 0.344929 / -0.000000407556534
+  Face 21876: 0.000000000000000 / 0.000000 / 0.000000000000000
+  Face 28342: 0.000000000000000 / 0.000000 / 0.000000000000000
+  Imported priority area mean: 37.511797570326038 / 37.511798 / -0.000000429673960
+New browser execution: native Chrome on the Mac, DPR 1/2, real application and actual source arrays;
+detailed records in site-selection-browser-results.json.
+New browser recorded checks: 107; page errors: []
+New 107 browser checks plus 4 focused checks passed; preserved 243 checks passed.
+Total 354 browser checks. No uncaught errors. All six maps checked by actual PNG pixels, all 29,468
+prospective-response map values independently verified, paired marker-visible/hidden PNGs prove
+actual proposal/control marker rendering. Registered marker clicking and original mesh-face picking,
+SVG response vectors, all four methods, actual export contents, IDs/field-unknown status, manual
+annotations/locking/unlocking/removal/addition/exclusion, regenerated counts, candidate filters,
+budgets 4/8/12, partial/infeasible designs, source/class-target/weight/metric invalidation,
+stale/cancel handling and camera retention pass. Site-only operations generated zero new
+climate-worker requests. Repeated maps keep geometry counts stable; clear removes proposed
+resources.
+Existing browser breakdown: temporal 23, scenario 33, ensemble 33, parameter 47, dynamic 69, legacy
+38. Daily 1/5/10 playback, date scrub/leap years, parameter changes, monitoring sites, annual
+histories, all legacy modes/layers/ground/orbit/pan/zoom remain operational. New layout checks cover
+1440/1280/1000/900/768/767 CSS widths at both DPRs with measured sidebar bounds. At 768+ CSS pixels
+the preserved two-column desktop layout has 390/340/300 px sidebars and no page overflow; 767 px
+uses the preserved stacked mobile layout with allowed vertical page scrolling. All 82 actual-pixel
+records (41 scene + 41 coverage) passed: DPR 1/1.25/1.5/2, native Metal / software GL, window resize
+/ DPR transitions, controlled GL viewport / scissor drift, actual Chrome zoom
+80/100/125/150/175/200%. Minimum coverage 99.80913120663929% from fractional edge rounding; DPR 2
+full viewport correct.
+Focused original-site comparison: face 27916 adds 222 pink-ring pixels and 151 locked-color pixels
+in paired DPR 2 screenshots; all seven original THREE objects retain exact registered positions.
+Intentional selection-worker startup failure leaves controls usable, preserves previous plan and
+produces no extra climate request. Browser-input annotation fixtures are explicitly marked as
+fixtures, not physical observations.
+Final isolated browser environment: Chrome 159.0.8154.58; ANGLE (Apple, ANGLE Metal Renderer: Apple
+M3, Unspecified Version); 8 logical cores; DPR 2; CSS [1440, 1000]. Product file hashes match
+new-asset-integrity.json.
+  A native timing: 88.700 ms UI wall / 37.700 ms actual selection worker / 127.218 ms
+    automation-observed.
+  B native timing: 85.800 ms UI wall / 38.600 ms actual selection worker / 132.224 ms
+    automation-observed.
+  C native timing: 152.100 ms UI wall / 110.400 ms actual selection worker / 188.573 ms
+    automation-observed.
+  D native timing: 121.300 ms UI wall / 83.200 ms actual selection worker / 155.871 ms
+    automation-observed.
+Timing definitions: UI wall includes new worker creation, structured clone, source validation and
+selection up to response receipt; excludes main rendering after receipt. Worker time excludes source
+initialization. Automation adds waits. These are single measured native runs without concurrent
+heavy tests, not FPS or end-to-end compositor latency.
+20 ms CDP memory samples during a separate compare: 16 main samples; 13 selection-worker samples;
+workers observed without execution pauses. Main peaks { "usedSize" : 19845792, "totalSize" :
+28082176, "backingStorageSize" : 48868737, "embedderHeapUsedSize" : 16538656}; selection worker
+peaks [{ "usedSize" : 23838704, "totalSize" : 35078144, "backingStorageSize" : 8277774,
+"embedderHeapUsedSize" : 773712}]. Compare under sampling 277.000 ms UI wall / 230.100 ms worker. Main
+before/after four individual methods { "usedSize" : 15143516, "totalSize" : 25853952,
+"embedderHeapUsedSize" : 4510704, "backingStorageSize" : 48480036} / { "usedSize" : 22199840,
+"totalSize" : 28590080, "embedderHeapUsedSize" : 12323688, "backingStorageSize" : 48767108}.
+Unique typed buffers: source payload 6954448 B and new main selection-derived 1119784 B. These
+exclude original spatial JS number arrays and general JS objects. Main/worker samples are
+target-specific V8/backing storage, not summed total browser/GPU/native memory; short-lived worker
+termination and sampling may miss instantaneous peaks. Source buffers are unchanged and the
+selection worker is terminated after each operation.
+Preservation audit allProtectedUnchanged=True. Full original V7.2 worker—including every older
+scientific algorithm—byte-identical, as are all six climates, geometry, original JSON, legacy CSS,
+renderer/camera/resize, registration, fit(), paint() and all 14 existing test files. New external
+assets load relative to /avery-climate-memory/ under static HTTP. All scripts parse and git diff
+--check passes. New behavior is connected through a small adapter appended after existing
+initializers. The complete original 117495-byte V7.2 viewer/UI prefix is also byte-identical;
+source-integrity.json records its hash separately from the scientific worker.
+
+REPRODUCTION / CHANGED FILES
+New product files: site-selection.js (pure calculation/export engine),
+site-selection-worker.js (selection only), site-selection-ui.js (panel/markers/lifecycle),
+site-selection.css (scoped styles). index.html only adds static asset references and
+completion/selection/layer lifecycle adapter; protected functions are untouched. New tests:
+tests/site-selection.test.cjs, tests/site-selection-browser.cjs and
+tests/site-selection-benchmark.cjs. Evidence in validation/v7.3/. No backend, keys or build system.
+Serve repository parent; open /avery-climate-memory/. Node built-ins for scientific tests. Browser
+tests use externally installed Playwright/pngjs; PLAYWRIGHT_MODULE/PNG_MODULE/CHROME_PATH/BASE_URL
+may override local paths. No browser-test packages needed by deployed site.
+  node --test tests/site-selection.test.cjs
+  node tests/site-selection-browser.cjs
+  node tests/site-selection-benchmark.cjs
+  node --test tests/temporal-comparison.test.cjs
+  node --test tests/scenario-comparison.test.cjs
+  node --test tests/ensemble-comparison.test.cjs
+  node --test tests/parameter-sensitivity.test.cjs
+  node --test tests/dynamic-monitoring.test.cjs
+  node tests/temporal-browser.cjs
+  node tests/scenario-browser.cjs
+  node tests/ensemble-browser.cjs
+  node tests/parameter-sensitivity-browser.cjs
+  node tests/dynamic-monitoring-browser.cjs
+  TEST_DPR=2 NATIVE_GL=1 node tests/browser.cjs
+  node tests/high-dpi-rendering.cjs
+
+SCIENTIFIC AND TECHNICAL LIMITATIONS
+Every default proposed monitoring location still requires physical field verification: access,
+material, sensor contact, obstructions, permission and installation restrictions are unknown. All
+seven original supplied locations also remain unverified unless explicitly confirmed by the user.
+This tool has not completed actual physical sensing, field validation, material calibration,
+deterioration prediction or actual parameter identification. User annotations are statements, not
+algorithmically inferred facts.
+Greedy design is deterministic and interpretable but not a proven global optimization. Mesh-face
+centers are proposals, not surveyed installation points; model-declared feet do not establish real
+clearance. Discrete mesh resolution, priority classes/ties, eligibility filters, selected metric,
+normalized strategy weights, spacing, control definitions and lambda influence proposals. No sensor
+covariance, observational noise, calibrated moisture-to-measurement relation or validated utility
+model exists. H/logdet/angles are proxies. Better proxy values do not prove real-world
+identifiability or predictive benefit.
+Climate sampling remains three equal-weight models/two 10-year windows/one representative
+sensitivity year; per-experiment normalization remains unchanged. These are limited climate-model
+realizations, not observed weather or calibrated probabilities. Exploratory strategy agreement is
+not confidence, high SSP does not necessarily mean higher moisture, and modeled zero WDR is not a
+confirmed dry surface.
+Safari/WebKit attempts: installed WebKit crashed before page creation (Bus error 10 / exit 138);
+SafariDriver returned HTTP 500 / session-not-created because Allow Remote Automation is disabled. No
+system preferences changed. Safari/WebKit page behavior and other physical hardware are not
+validated. See availability JSON. Feature branch is not deployed to main Pages before review;
+repository-subpath behavior is tested through static HTTP. Memory samples exclude complete
+native/GPU costs and can miss transient peaks. No V8 implementation.
+
+Repository formatting: .gitattributes scopes the CR-at-EOL whitespace allowance to V7.3 CSV
+artifacts, preserving the actual browser-generated RFC 4180 CRLF records. Other whitespace
+checks remain enabled; no source data or runtime export bytes were changed.
