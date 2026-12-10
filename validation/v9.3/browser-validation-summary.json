@@ -1,0 +1,341 @@
+{
+  "createdUtc": "2026-12-10T16:51:11.694Z",
+  "passed": true,
+  "baselineRevision": "b2e123fb7c304b10b96fc7951e32d4ca862b93a4",
+  "environment": {
+    "browser": "159.0.8154.58",
+    "platform": "macOS Apple M3 native Metal; Chrome executable from Applications; no software-renderer flags",
+    "localBase": "http://127.0.0.1:8765/avery-climate-memory/"
+  },
+  "prerequisite": {
+    "report": "deployed-prerequisite.json",
+    "passed": true,
+    "verifiedBeforeProductEdits": true
+  },
+  "preservedBrowser": {
+    "total": 744,
+    "partitions": [
+      {
+        "name": "Original V8.1 functional/benchmark suite",
+        "records": 495
+      },
+      {
+        "name": "V9.1 methodology browser",
+        "records": 64
+      },
+      {
+        "name": "V9.1 actual downloads",
+        "records": 3
+      },
+      {
+        "name": "V9.2 numerical worker/aggregate/events/monitoring",
+        "records": 118
+      },
+      {
+        "name": "V9.2 original research configuration",
+        "records": 11
+      },
+      {
+        "name": "V9.2 Findings interface",
+        "records": 50
+      },
+      {
+        "name": "V9.2 final actual downloads",
+        "records": 3
+      }
+    ],
+    "jobResults": [
+      {
+        "name": "temporal",
+        "status": 0,
+        "signal": null,
+        "elapsedMs": 17218,
+        "records": 23,
+        "errors": []
+      },
+      {
+        "name": "scenario",
+        "status": 0,
+        "signal": null,
+        "elapsedMs": 20784,
+        "records": 33,
+        "errors": []
+      },
+      {
+        "name": "ensemble",
+        "status": 0,
+        "signal": null,
+        "elapsedMs": 42633,
+        "records": 33,
+        "errors": []
+      },
+      {
+        "name": "parameter",
+        "status": 0,
+        "signal": null,
+        "elapsedMs": 35620,
+        "records": 47,
+        "errors": []
+      },
+      {
+        "name": "dynamic",
+        "status": 0,
+        "signal": null,
+        "elapsedMs": 91451,
+        "records": 69,
+        "errors": []
+      },
+      {
+        "name": "site-selection",
+        "status": 0,
+        "signal": null,
+        "elapsedMs": 64519,
+        "records": 107,
+        "errors": []
+      },
+      {
+        "name": "legacy",
+        "status": 0,
+        "signal": null,
+        "elapsedMs": 23120,
+        "records": 38
+      },
+      {
+        "name": "observed-weather",
+        "status": 0,
+        "signal": null,
+        "elapsedMs": 36282,
+        "records": 134,
+        "errors": []
+      },
+      {
+        "name": "methodology",
+        "status": 0,
+        "signal": null,
+        "elapsedMs": 23817,
+        "records": 64,
+        "errors": []
+      },
+      {
+        "name": "methodology-download",
+        "status": 0,
+        "signal": null,
+        "elapsedMs": 1152,
+        "records": 3,
+        "errors": []
+      },
+      {
+        "name": "site-selection-benchmark",
+        "status": 0,
+        "signal": null,
+        "elapsedMs": 22098,
+        "records": 4,
+        "errors": []
+      },
+      {
+        "name": "observed-weather-benchmark",
+        "status": 0,
+        "signal": null,
+        "elapsedMs": 4766,
+        "records": 7,
+        "errors": []
+      }
+    ]
+  },
+  "actualPixelRegressions": {
+    "checks": 82,
+    "report": "rendering/measurements.json",
+    "devicePixelRatios": [
+      1,
+      1.25,
+      1.5,
+      2
+    ],
+    "actualChromeZoom": [
+      100,
+      125,
+      150,
+      200
+    ],
+    "includes": "Native Metal and software raster, controlled GL viewport/scissor drift, actual screenshot quadrants, window resize and DPR transitions"
+  },
+  "publicationMaps": {
+    "count": 27,
+    "facePaletteSamples": 864,
+    "totalComparedPixels": 96390000,
+    "changedPixels": 0,
+    "report": "publication-map-preservation.json",
+    "captures": "maps/rendering-measurements.json"
+  },
+  "defaultScene": {
+    "comparedPixels": 3570000,
+    "changedPixels": 0,
+    "report": "simulation-preserved-actual-pixels.json"
+  },
+  "newPublication": {
+    "integration": 121,
+    "resourceHttpAndDownloads": 37,
+    "performanceAndMemorySmoke": 4,
+    "total": 162,
+    "reportFiles": [
+      "publication-browser-results.json",
+      "publication-download-results.json",
+      "publication-performance-results.json"
+    ],
+    "supplementalComputedScreenshots": "publication-computed-screenshots.json"
+  },
+  "coverage": {
+    "viewports": [
+      [
+        1440,
+        1000
+      ],
+      [
+        1280,
+        800
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        800,
+        900
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "devicePixelRatios": [
+      1,
+      2
+    ],
+    "actualPageZoomPercent": [
+      100,
+      125,
+      150,
+      200
+    ],
+    "accessibility": "Native control naming, one primary heading, figure alternative text, visible keyboard focus/navigation, Enter/Space file-label activation, reduced-motion navigation and computed sampled text contrast; manual desktop/mobile screenshot review. This is not a complete WCAG or assistive-technology certification."
+  },
+  "limits": [
+    "Safari driver was attempted: remote automation is disabled; no Safari page pass is claimed.",
+    "Installed WebKit was attempted: bus error10/exit138 before a page opened; no WebKit rendering pass is claimed.",
+    "Paired performance samples are local single-device observations, not a universal performance guarantee. Main-V8 heap excludes worker/GPU heaps. Nine navigation cycles are a bounded smoke check, not proof of absence of all leaks.",
+    "Browser tests validate the implemented computational model and existing data; no field observations or physical model calibration are introduced."
+  ],
+  "sourceHashes": {
+    "index.html": "a33753bc857a50ed63ef7ef188281f695c6509e0aa33729969333399d28f2f73",
+    "methodology.html": "a55ca3321a0607519529eca5c4adbb45b792d66ecffc0bc174a6caa772931b62",
+    "findings.html": "dc1622fb584e184f5c7aa3ff3bb1566faaf46dec39ac9c994f504527f216c812",
+    "publication.css": "046fb4f9f935e16c0f448d7937654646a7486fb30b9b7a2b2c93101cca317ed3",
+    "publication.js": "11a261229e1077f026fe130ecec78a9f2d80d3ea933b9a8ecc1088d3de9b96e6",
+    "publication-config.js": "6ddd1a23ce28e02d8aa5212ecda0666fb16d6a135de9384b087b359bd2f02de5",
+    "findings-config.js": "6d41621ecbb69d9d7878e9dead17d257aa3df52dd81397b6a48403f06a8469b3",
+    "publication/configurations.json": "09ad02d60b035bfbea1db09497f56d41afaab4897cd20feaff520176e94ab8b2",
+    "publication/resources.json": "7a5d04ce6e2984b6eb5d3b2cb92e6c40286b9e3f7c76089c7ebc9f7359e104e8"
+  },
+  "unchangedOriginalBrowserTests": [
+    {
+      "file": "tests/temporal-browser.cjs",
+      "sha256": "e9c363cd7a27f9f063404bd3c7d9eb4efeedc1e14cb4bd3c20ddcd12fa07295b",
+      "unchanged": true
+    },
+    {
+      "file": "tests/scenario-browser.cjs",
+      "sha256": "d818b9ead21957e4effd2622d36ee3d44968e736d42752cb6d1e2cc784b781fb",
+      "unchanged": true
+    },
+    {
+      "file": "tests/ensemble-browser.cjs",
+      "sha256": "c6c65c573cd707035a4980d4f9fc9b8095039bdfe08fef1e53ff62d33476df84",
+      "unchanged": true
+    },
+    {
+      "file": "tests/parameter-sensitivity-browser.cjs",
+      "sha256": "e1e62d84ffdeea296fe9ec2b4e89bd48398f86ee574bd05be5fc497bfcb09dd4",
+      "unchanged": true
+    },
+    {
+      "file": "tests/dynamic-monitoring-browser.cjs",
+      "sha256": "51855a77a8db59671e53182acbda93c3fcd220e23a6128d8e2ab02abf89b2211",
+      "unchanged": true
+    },
+    {
+      "file": "tests/site-selection-browser.cjs",
+      "sha256": "470fd9665493e12e575932bfb8f7db2c2e2bab000c8da2d9e9b8e37fc3206790",
+      "unchanged": true
+    },
+    {
+      "file": "tests/site-selection-benchmark.cjs",
+      "sha256": "6bdf8a145f30303d032d1bd5ab44f4b9febe1697328868e5215a0918369926fd",
+      "unchanged": true
+    },
+    {
+      "file": "tests/browser.cjs",
+      "sha256": "9e0cb7aee141252dd4e7989f590323aff17be7a9f3c1a0f3900c934aa69b6bc3",
+      "unchanged": true
+    },
+    {
+      "file": "tests/high-dpi-rendering.cjs",
+      "sha256": "fa58c4af1800f840cd2077b98156d5dc0e023f52c602f6411e65fdfb83a255e5",
+      "unchanged": true
+    },
+    {
+      "file": "tests/observed-weather-browser.cjs",
+      "sha256": "a2634184beaaf3d082dda9d7db6b3ee94445ecfa24c9dac8b763a77af19c0201",
+      "unchanged": true
+    },
+    {
+      "file": "tests/observed-weather-benchmark.cjs",
+      "sha256": "82bd2aad8aea2c56f8faa61adace7d933f3de9e7b029eaa5b539072faf584ade",
+      "unchanged": true
+    },
+    {
+      "file": "tests/methodology-browser.cjs",
+      "sha256": "7a2136434a72a47048c53e446ee23e021b177391f5f0d9272ab46fb221403969",
+      "unchanged": true
+    },
+    {
+      "file": "tests/methodology-download.cjs",
+      "sha256": "256a0c37405e1b59dc960dd859d55cf666efb89be904709c1061931b6b67eb37",
+      "unchanged": true
+    },
+    {
+      "file": "tests/research-engine-browser.cjs",
+      "sha256": "7260283de104b88bea13fd235892c6733a1c0cdc751104e439bfa4b952b57058",
+      "unchanged": true
+    },
+    {
+      "file": "tests/research-aggregate-browser.cjs",
+      "sha256": "a250860a42463fdf7572499727e6fa479cf51887834a77f4e6f85a3f24aef85a",
+      "unchanged": true
+    },
+    {
+      "file": "tests/research-events-browser.cjs",
+      "sha256": "dc1d08a8e491b80e3990c8a34c92518489b701fd25ab93919d4c2fdc56a36b17",
+      "unchanged": true
+    },
+    {
+      "file": "tests/research-monitoring-browser.cjs",
+      "sha256": "e3f353a0312ccebc31ef23ca2fa279046c07e6072ed5fa23e66e51c7614b69b4",
+      "unchanged": true
+    },
+    {
+      "file": "tests/research-config-browser.cjs",
+      "sha256": "2fc9dcfb8699be7dcc3a247cfc669abc4c014a4fbd2de7a3cc3ef8d75a3484c4",
+      "unchanged": true
+    },
+    {
+      "file": "tests/research-browser.cjs",
+      "sha256": "ca275ec6f9ed3f3fe9f160d34f17c5789db692d2c07e3f8b9e1824bd9c42ca17",
+      "unchanged": true
+    },
+    {
+      "file": "tests/research-download.cjs",
+      "sha256": "186611219dc74dcd4566b1a554b757ee7433d62df5ec6dd8cf50753a38790f31",
+      "unchanged": true
+    }
+  ]
+}

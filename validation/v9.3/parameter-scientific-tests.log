@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: V7.1 preserves original data, face IDs, areas, normalization, recurrence and the complete V6.3 worker prefix
+ok 1 - V7.1 preserves original data, face IDs, areas, normalization, recurrence and the complete V6.3 worker prefix
+  ---
+  duration_ms: 20.432833
+  type: 'test'
+  ...
+# Subtest: one cold experiment produces all four metrics with eleven unique original annual simulations and bounded memory
+ok 2 - one cold experiment produces all four metrics with eleven unique original annual simulations and bounded memory
+  ---
+  duration_ms: 2537.052292
+  type: 'test'
+  ...
+# Subtest: every experiment metric and wetting-event count matches an independent original simulation at every face
+ok 3 - every experiment metric and wetting-event count matches an independent original simulation at every face
+  ---
+  duration_ms: 2300.402334
+  type: 'test'
+  ...
+# Subtest: signed alpha/beta responses, factorial extrema/range and corner interaction agree with independent all-face aggregation and original areas
+ok 4 - signed alpha/beta responses, factorial extrema/range and corner interaction agree with independent all-face aggregation and original areas
+  ---
+  duration_ms: 167.975167
+  type: 'test'
+  ...
+# Subtest: baseline agrees exactly with the original annual simulation and identical-parameter responses are exact zero
+ok 5 - baseline agrees exactly with the original annual simulation and identical-parameter responses are exact zero
+  ---
+  duration_ms: 214.82975
+  type: 'test'
+  ...
+# Subtest: threshold changes leave recurrence-dependent mean and peak exactly unchanged and alter only threshold-classified summaries
+ok 6 - threshold changes leave recurrence-dependent mean and peak exactly unchanged and alter only threshold-classified summaries
+  ---
+  duration_ms: 597.185334
+  type: 'test'
+  ...
+# Subtest: selected face and both monitoring sites retain actual Float64 threshold classification and original event-count convention
+ok 7 - selected face and both monitoring sites retain actual Float64 threshold classification and original event-count convention
+  ---
+  duration_ms: 4.729917
+  type: 'test'
+  ...
+# Subtest: all zero-WDR faces retain exact zero states, annual metrics, event counts and sensitivity responses
+ok 8 - all zero-WDR faces retain exact zero states, annual metrics, event counts and sensitivity responses
+  ---
+  duration_ms: 7.316709
+  type: 'test'
+  ...
+# Subtest: edited models/scenario/year/solar settings retain shared climate inputs and independent original simulation outputs
+ok 9 - edited models/scenario/year/solar settings retain shared climate inputs and independent original simulation outputs
+  ---
+  duration_ms: 8830.563041
+  type: 'test'
+  ...
+# Subtest: transferred sensitivity matrices/maps are independent of the original bounded annual cache
+ok 10 - transferred sensitivity matrices/maps are independent of the original bounded annual cache
+  ---
+  duration_ms: 380.636625
+  type: 'test'
+  ...
+# Subtest: invalid shared simulation settings are rejected without running a sensitivity experiment
+ok 11 - invalid shared simulation settings are rejected without running a sensitivity experiment
+  ---
+  duration_ms: 0.523541
+  type: 'test'
+  ...
+# Subtest: in-flight sensitivity calculation yields for cancellation and does not return stale experiment data
+ok 12 - in-flight sensitivity calculation yields for cancellation and does not return stale experiment data
+  ---
+  duration_ms: 198.417458
+  type: 'test'
+  ...
+# Subtest: Grasshopper daily reference and imported monitoring priority remain unchanged after sensitivity analysis
+ok 13 - Grasshopper daily reference and imported monitoring priority remain unchanged after sensitivity analysis
+  ---
+  duration_ms: 188.018125
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15578.518375

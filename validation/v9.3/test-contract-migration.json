@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "avery-historical-test-contract-migration/1.0",
+  "version": "V9.3",
+  "baselineCommit": "b2e123fb7c304b10b96fc7951e32d4ca862b93a4",
+  "createdUtc": "2026-12-10T16:50:41.886711+00:00",
+  "reason": "V9.3 consolidates current website presentation while the published V9.1 and V9.2 archives, manifests, previous validation records and scientific materials remain immutable. Historical snapshot contracts must identify the archived presentation; separate current-platform checks verify live integration.",
+  "changedTestFiles": [
+    {
+      "path": "tests/methodology-package.test.cjs",
+      "originalTestCount": 7,
+      "originalSourceSha256": "69cb3dd34e97336bbcc0ddad6c0e1fd795ea6e014ff08bc65cd626373118a994",
+      "currentSourceSha256": "8ba56199864ee6eecbf95ddc65ef83c9c27b193bbc9da8a74ca9e8031258b2ce",
+      "originalSourceCopy": "validation/v9.3/baseline-contract-tests/methodology-package.test.cjs"
+    },
+    {
+      "path": "tests/research-publication.test.cjs",
+      "originalTestCount": 29,
+      "originalSourceSha256": "68d13d7e21b29e417b9ded46dba9338c7b4a725b2cfa68c7e8fccf3d4a19cf67",
+      "currentSourceSha256": "2a98e4caf84e597b923694915bb4ebf314964f56e5b58cedc01d943e30046a77",
+      "originalSourceCopy": "validation/v9.3/baseline-contract-tests/research-publication.test.cjs"
+    }
+  ],
+  "methodologyContracts": {
+    "historical": "Exact published ZIP entries and every manifest byte/hash; archived HTML and package regeneration occur only in an isolated temporary extraction, preserving both current pages and original downloads.",
+    "current": "Current static methodology still retains the formula registry evidence and resolvable repository-subpath links."
+  },
+  "researchContracts": {
+    "historical": "The old rendering capture source hash is compared with baseline Git index.html; explicitly listed presentation members and the migrated test source are checked against exact ZIP members and the unchanged artifact manifest. The complete ZIP member list and bytes remain checked.",
+    "current": "Every non-presentation artifact, original CSS/JavaScript/generator, numerical assertion, table, vector, chart, map pixel/legend, full-face download and original scientific/source file remains checked against current files. Only findings.html and this migrated contract source use exact archived bytes in the V9.2 snapshot manifest test. No numerical or scientific tolerance was widened.",
+    "archivedPresentationAllowlist": [
+      "findings.html"
+    ],
+    "archivedContractAllowlist": [
+      "tests/research-publication.test.cjs"
+    ]
+  },
+  "unchangedContracts": "All other original test sources remain byte-identical, including every validated scientific engine test. The original 274-check count is preserved. New V9.3 tests and 27 fresh current-pipeline map captures are reported separately.",
+  "forbiddenActionsAvoided": [
+    "No scientific formula or tolerance changes",
+    "No modification of source spatial JSON, geometry, climate records or normalization",
+    "No new research experiment designs or results",
+    "No replacement of original 44 figures, ZIPs, manifests or historical validation",
+    "No archived generator execution against the live repository tree"
+  ]
+}

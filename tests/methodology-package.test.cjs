@@ -1,9 +1,10 @@
 'use strict';
 /* Documentation artifact checks. No scientific model is reimplemented here. */
-const {test} = require('node:test');
+const {test,after} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const os = require('node:os');
 const crypto = require('node:crypto');
 const {execFileSync} = require('node:child_process');
 const root = path.resolve(__dirname, '..');
@@ -12,12 +13,26 @@ const json = p => JSON.parse(read(p));
 const sha = value => crypto.createHash('sha256').update(value).digest('hex');
 const html = read('methodology.html').toString();
 const manifest = json('methodology/package-manifest.json');
+// V9.3 preserves the published V9.1 ZIP/manifest as an immutable snapshot while
+// consolidating the current website presentation. Run archived generators only
+// inside its exact extracted tree, never overwriting current pages or archives.
+const snapshotRoot = fs.mkdtempSync(path.join(os.tmpdir(),'avery-v91-snapshot-'));
+const archivePath = path.join(root,'methodology/avery-v9.1-traceability.zip');
+execFileSync('python3',['-c',`import zipfile,sys,pathlib
+z=zipfile.ZipFile(sys.argv[1])
+for n in z.namelist():
+ p=pathlib.PurePosixPath(n);assert not p.is_absolute() and '..' not in p.parts
+z.extractall(sys.argv[2])`,archivePath,snapshotRoot]);
+fs.copyFileSync(archivePath,path.join(snapshotRoot,'methodology/avery-v9.1-traceability.zip'));
+const snapshotRead = p => fs.readFileSync(path.join(snapshotRoot,p));
+after(()=>fs.rmSync(snapshotRoot,{recursive:true,force:true}));
 
-test('all declared package members match committed size and SHA-256',()=>{
+
+test('all declared V9.1 snapshot members match archived size and SHA-256',()=>{
  assert.equal(manifest.schemaVersion,'avery-methodology-package/1.0');
  assert.equal(new Set(manifest.files.map(f=>f.path)).size,manifest.files.length);
  assert.ok(manifest.files.length>=30);
- for(const f of manifest.files){const bytes=read(f.path);assert.equal(bytes.length,f.bytes,f.path);assert.equal(sha(bytes),f.sha256,f.path);}
+ for(const f of manifest.files){const bytes=snapshotRead(f.path);assert.equal(bytes.length,f.bytes,f.path);assert.equal(sha(bytes),f.sha256,f.path);}
 });
 
 test('ZIP central entries and uncompressed bytes exactly match package manifest',()=>{
@@ -41,17 +56,17 @@ test('standalone static HTML retains full registry evidence without JavaScript e
  assert.ok(!html.includes('<canvas'));
 });
 
-test('generator deterministically reproduces committed static HTML',()=>{
- const before=read('methodology.html');
- execFileSync(process.execPath,['tools/build-methodology.cjs'],{cwd:root,stdio:'pipe'});
- assert.deepEqual(read('methodology.html'),before);
+test('archived generator deterministically reproduces the V9.1 snapshot HTML in isolation',()=>{
+ const before=snapshotRead('methodology.html');
+ execFileSync(process.execPath,['tools/build-methodology.cjs'],{cwd:snapshotRoot,stdio:'pipe'});
+ assert.deepEqual(snapshotRead('methodology.html'),before);
 });
 
-test('package regeneration is deterministic and does not require a backend or API',()=>{
- const before = ['methodology/methodology.txt','methodology/package-manifest.json','methodology/avery-v9.1-traceability.zip'].map(read);
- execFileSync('python3',['tools/package-methodology.py'],{cwd:root,stdio:'pipe'});
- ['methodology/methodology.txt','methodology/package-manifest.json','methodology/avery-v9.1-traceability.zip'].forEach((p,i)=>assert.deepEqual(read(p),before[i],p));
- assert.ok(!read('methodology.js').toString().includes('fetch('));
+test('archived package regeneration is deterministic and needs no backend or API',()=>{
+ const before = ['methodology/methodology.txt','methodology/package-manifest.json','methodology/avery-v9.1-traceability.zip'].map(snapshotRead);
+ execFileSync('python3',['tools/package-methodology.py'],{cwd:snapshotRoot,stdio:'pipe'});
+ ['methodology/methodology.txt','methodology/package-manifest.json','methodology/avery-v9.1-traceability.zip'].forEach((p,i)=>assert.deepEqual(snapshotRead(p),before[i],p));
+ assert.ok(!snapshotRead('methodology.js').toString().includes('fetch('));
 });
 
 test('all shipped local methodology hrefs and images resolve in repository subpath',()=>{

@@ -1,0 +1,127 @@
+{
+  "startedUtc": "2026-12-10T16:43:19.934Z",
+  "records": [
+    {
+      "name": "Valid research configuration applies exact declared controls and matches original full-face worker output",
+      "detail": {
+        "config": {
+          "model": "ACCESS-CM2",
+          "scenario": "ssp585",
+          "year": 2046,
+          "solar": 1,
+          "metric": "2",
+          "alpha": 0.15,
+          "beta": 0.2,
+          "threshold": 0.4,
+          "day": 276
+        },
+        "dayMax": "365",
+        "date": "2046-10-03",
+        "maximumAbsoluteDifference": 0,
+        "faces": 29468,
+        "note": "Research configuration · ACCESS-CM2 · ssp585 · 2046 · Seasonal V2.1 · α 0.15 / β 0.2 / threshold 0.4. This is a single-year simulation; the report’s multi-year statistics are separate."
+      }
+    },
+    {
+      "name": "Valid research configuration applies exact declared controls and matches original full-face worker output",
+      "detail": {
+        "config": {
+          "model": "MIROC6",
+          "scenario": "ssp245",
+          "year": 2032,
+          "solar": 0,
+          "metric": "0",
+          "alpha": 0.1,
+          "beta": 0.25,
+          "threshold": 0.3,
+          "day": 366
+        },
+        "dayMax": "366",
+        "date": "2032-12-31",
+        "maximumAbsoluteDifference": 0,
+        "faces": 29468,
+        "note": "Research configuration · MIROC6 · ssp245 · 2032 · Annual V1 · α 0.1 / β 0.25 / threshold 0.3. This is a single-year simulation; the report’s multi-year statistics are separate."
+      }
+    },
+    {
+      "name": "Unsupported or ambiguous configuration is rejected before changing original controls",
+      "detail": {
+        "input": {
+          "year": 2031,
+          "day": 366
+        },
+        "note": "Research configuration could not be applied: unsupported day"
+      }
+    },
+    {
+      "name": "Unsupported or ambiguous configuration is rejected before changing original controls",
+      "detail": {
+        "input": {
+          "alpha": 0.154
+        },
+        "note": "Research configuration could not be applied: alpha must use the existing 0.01 control step"
+      }
+    },
+    {
+      "name": "Unsupported or ambiguous configuration is rejected before changing original controls",
+      "detail": {
+        "input": {
+          "beta": null
+        },
+        "note": "Research configuration could not be applied: unsupported beta"
+      }
+    },
+    {
+      "name": "Unsupported or ambiguous configuration is rejected before changing original controls",
+      "detail": {
+        "input": {
+          "threshold": 0.405
+        },
+        "note": "Research configuration could not be applied: threshold must use the existing 0.01 control step"
+      }
+    },
+    {
+      "name": "Unsupported or ambiguous configuration is rejected before changing original controls",
+      "detail": {
+        "input": {
+          "model": "unknown-model"
+        },
+        "note": "Research configuration could not be applied: unsupported model"
+      }
+    },
+    {
+      "name": "Unsupported or ambiguous configuration is rejected before changing original controls",
+      "detail": {
+        "input": {
+          "scenario": "rcp85"
+        },
+        "note": "Research configuration could not be applied: unsupported scenario"
+      }
+    },
+    {
+      "name": "Unsupported or ambiguous configuration is rejected before changing original controls",
+      "detail": {
+        "input": {
+          "year": 2051
+        },
+        "note": "Research configuration could not be applied: unsupported year"
+      }
+    },
+    {
+      "name": "Unsupported or ambiguous configuration is rejected before changing original controls",
+      "detail": {
+        "input": {
+          "metric": "10"
+        },
+        "note": "Research configuration could not be applied: unsupported metric"
+      }
+    },
+    {
+      "name": "Ordinary simulator URL leaves existing behavior and initial display unchanged"
+    }
+  ],
+  "errors": [],
+  "browser": "159.0.8154.58",
+  "passed": true,
+  "finishedUtc": "2026-12-10T16:43:26.862Z"
+}
