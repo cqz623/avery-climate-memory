@@ -1,0 +1,105 @@
+V8.1 canonical weather input and optional subdaily preprocessing
+
+DAILY JSON AND CSV
+JSON shape: {"metadata": {...}, "records": [{...}, ...]}.
+CSV uses the same record field names and a separate metadata JSON file. Source type is an explicit
+metadata choice; filenames do not determine observational status. Dates are YYYY-MM-DD labels in
+the declared output daily boundary, never implicitly converted from UTC to local time.
+
+Required daily fields and exact canonical units:
+  date                       ISO YYYY-MM-DD, one strictly ordered unique record per date
+  precipitation_mm           daily precipitation accumulation, mm, nonnegative
+  wind_speed_m_s             daily mean scalar wind speed, m/s, nonnegative
+  ghi_kwh_m2_day              daily horizontal irradiation, kWh/m²/day, nonnegative
+  air_temperature_c          daily mean air temperature, °C, finite and VPD-compatible
+  relative_humidity_pct      daily mean relative humidity, %, within 0–100
+Optional: wind_direction_deg, quality_flag, source_record_id, notes, interval_start, interval_end.
+Wind direction is contextual only. Original spatial GH WDR coefficients are never made directional.
+Missing values are not zero. A true zero precipitation measurement is preserved; trace precipitation
+with an unknown positive quantity must not be silently represented as zero. Preserve raw source
+quality flags, including rejected or suspect records. Report all gaps and choose a complete interval;
+continuous simulation cannot bridge unresolved missing/invalid forcing.
+
+Required metadata:
+  dataset_id, schema_version='avery-daily-weather/1.0', source_type, source_name,
+  station_or_grid_id, latitude, longitude, timezone_or_day_boundary, coverage_start, coverage_end,
+  variable_provenance (one explicit source per required weather variable), units, aggregation_method,
+  quality_control_policy (explicit accepted_flags whitelist and rejected_flags/policy).
+Supported source_type categories:
+  station_observed; on_site_measured; reanalysis; satellite_or_modeled_solar;
+  observation_based_hybrid; climate_model_realization; synthetic_test_fixture.
+The last two categories are useful for explicit software parity/test data, never real observations.
+For combined station observations and estimated radiation, use observation_based_hybrid and preserve
+variable-level source type. Reanalysis with satellite-informed radiation is still gridded historical
+forcing, not a direct station/Avery observation. Each variable's provider, product/version, URL,
+station/grid, resolution, original units, QC, retrieval and transformations should be documented.
+
+Empty templates are in templates/. They contain no weather or sensor values. Placeholder metadata
+must be completed before import. The NASA example is separate from these templates and from all
+synthetic mathematical fixtures in tests/.
+
+OPTIONAL OFFLINE SUBDAILY PROCESS
+This utility is a preprocessing option, not a backend or a required website build/dependency. The
+static website always accepts canonical daily CSV/JSON independently of this utility or remote APIs.
+Run with standard Node.js built-ins:
+  node tools/preprocess-weather.cjs original-interval-weather.json canonical-daily-weather.json
+Input shape: {"metadata":{...}, "preprocessing":{...}, "intervals":[{...}, ...]}.
+See templates/empty-interval-weather.json. The source input is never modified. The output preserves
+its filename/checksum and an audit report with source counts, rejected rows, per-variable interval
+coverage, incomplete dates and explicit temporal/statistical provenance.
+
+Every interval must use unambiguous interval_start/interval_end instants including Z or +/-HH:MM.
+Declare original source_timezone and output timezone (IANA, e.g. America/New_York or UTC). Intervals
+are chronologically ordered, non-overlapping, positive duration. Do not label instantaneous point
+samples as interval means: this utility requires irradiance_statistic='interval_mean' and
+precipitation_statistic='interval_accumulation'. An upstream procedure for creating interval means
+from instantaneous samples must itself be documented; it is not silently invented here.
+
+For a complete output day of actual duration D (23,24,25 hours in New York as applicable):
+  P_day = sum of valid non-overlapping interval precipitation accumulations (mm).
+  U_day,T_day,RH_day = sum(x_interval * duration_interval) / D.
+  GHI_day = sum(GHI_interval_mean_W_m2 * duration_interval_milliseconds) / 3,600,000,000.
+  Wind direction = atan2(sum(duration*sin(theta)),sum(duration*cos(theta))) modulo 360 degrees.
+An exact-zero circular resultant has no defined mean direction; omit the optional direction instead
+of inventing 180 degrees. Missing optional direction does not invalidate the five required variables.
+
+Every required variable must cover the entire declared local day. Unknown quantities, rejected flags
+and gaps make that day unavailable; no interpolation, missing-to-zero or CMIP6 fill is performed.
+Overlapping precipitation intervals reject preprocessing. An interval crossing the output midnight
+is rejected because unknown precipitation timing cannot be split honestly across days. Obtain
+finer non-overlapping accumulation intervals rather than assuming uniform rain within the interval.
+
+IANA midnight conversion uses Intl timezone rules; New York spring2024-03-10 is23hours and autumn
+2024-11-03 is25hours. Daily bounds are exported as exact UTC instants. This does not relabel already
+aggregated UTC day totals as New York local days. Cross-midnight or missing records require a
+supported source interval rather than silently changing the daily boundary.
+
+The moisture model remains daily and uses P_day * U_day, not sum(P_hour * U_hour). VPD is calculated
+from canonical daily T/RH using the unchanged legacy expression, not an invented hourly recurrence
+or average of hourly VPD. Imported wind direction does not alter the fixed WDR spatial proxy.
+A modeled daily state is an end-of-day interval result, not an instantaneous sensor reading.
+
+PREPROCESSING VALIDATION
+16 independent synthetic mathematical tests cover units/energy integration, duration-weighted
+means, precipitation overlap/boundary rejection, valid zeros vs missing values, explicit source/QC,
+leap dates, historical dates outside CMIP6 coverage, circular wind and both New York DST transitions.
+Run: node --test tests/weather-preprocess.test.cjs
+These fixtures are software tests, not historical weather observations or physical moisture data.
+
+For the NASA examples, forcing_label explicitly states Observation-based hybrid weather forcing,
+qualified as reanalysis meteorology plus satellite-derived/modeled solar with no station/on-site
+observations. Primary source_type remains reanalysis; source_components and each variable source
+remain explicit. The qualified label does not certify any direct meteorological measurement.
+
+OPTIONAL FIXED REFERENCE DATASET / PROFILE IMPORT
+The actual-date example remains nasa-power-avery-2023-2024.json with an explicit fixed 2023
+reference and preceding-year initialization for analysis in 2024. To explore a longer reference,
+import nasa-power-avery-reference-2014-2023.json through the existing reference-dataset input,
+choose its full 2014-01-01..2023-12-31 interval, and freeze the resulting profile. Alternatively,
+import reference-profiles/nasa-power-2014-2023-profile.json through the frozen-profile input.
+Keep the 2023–2024 dataset as the active forcing. The reference dataset can differ from the active
+forcing, but its identity, period, variables, units, method and fixed denominators remain explicit.
+Both reference choices are gridded reanalysis/satellite estimates rather than station climatology.
+The profile is not silently recomputed when the analysis or warm-up window changes. Explicitly
+selecting a different fixed profile legitimately changes the normalized moisture indicator; it
+does not establish which indicator better represents actual material moisture.

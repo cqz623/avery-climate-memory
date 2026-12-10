@@ -1,0 +1,374 @@
+{
+  "schema_version": "avery-observed-weather-prediction/1.0",
+  "run_id": "avery-weather-20261210T033000850Z",
+  "created_at": "2026-12-10T03:30:00.900Z",
+  "signature": "3597ada7dc2c4e1975aa7ae85ce3c5ac12b7c6e47ec64d72df879aae3081d3a4",
+  "weather_dataset_id": "synthetic-local-new-york-dst-2016",
+  "weather_checksum": "85da2688502dd4a287b1803a8d506a2f5df0e1a2fe2be1e755bea66c576462fe",
+  "weather_metadata": {
+    "dataset_id": "synthetic-local-new-york-dst-2016",
+    "schema_version": "avery-daily-weather/1.0",
+    "source_type": "synthetic_test_fixture",
+    "source_name": "Explicit synthetic browser mathematical fixture; no weather observations",
+    "station_or_grid_id": "SYNTHETIC-NO-STATION",
+    "latitude": 40.8086,
+    "longitude": -73.9629,
+    "timezone_or_day_boundary": "America/New_York",
+    "coverage_start": "2016-03-10",
+    "coverage_end": "2016-03-16",
+    "variable_provenance": {
+      "precipitation_mm": {
+        "provider": "Software test fixture",
+        "product": "Deterministic synthetic input",
+        "method": "Invented values solely for regression testing, not observations",
+        "variable": "precipitation_mm"
+      },
+      "wind_speed_m_s": {
+        "provider": "Software test fixture",
+        "product": "Deterministic synthetic input",
+        "method": "Invented values solely for regression testing, not observations",
+        "variable": "wind_speed_m_s"
+      },
+      "ghi_kwh_m2_day": {
+        "provider": "Software test fixture",
+        "product": "Deterministic synthetic input",
+        "method": "Invented values solely for regression testing, not observations",
+        "variable": "ghi_kwh_m2_day"
+      },
+      "air_temperature_c": {
+        "provider": "Software test fixture",
+        "product": "Deterministic synthetic input",
+        "method": "Invented values solely for regression testing, not observations",
+        "variable": "air_temperature_c"
+      },
+      "relative_humidity_pct": {
+        "provider": "Software test fixture",
+        "product": "Deterministic synthetic input",
+        "method": "Invented values solely for regression testing, not observations",
+        "variable": "relative_humidity_pct"
+      }
+    },
+    "units": {
+      "precipitation_mm": "mm",
+      "wind_speed_m_s": "m/s",
+      "ghi_kwh_m2_day": "kWh/m²/day",
+      "air_temperature_c": "°C",
+      "relative_humidity_pct": "%"
+    },
+    "aggregation_method": "Synthetic daily test records supplied directly; no aggregation or imputation",
+    "quality_control_policy": {
+      "accepted_flags": [
+        "good",
+        ""
+      ],
+      "rejected_flags": [
+        "rejected"
+      ]
+    },
+    "limitations": [
+      "SYNTHETIC SOFTWARE TEST FIXTURE. Not observations, reanalysis or physically validated weather."
+    ]
+  },
+  "normalization_profile_id": "weather-reference-synthetic-local-new-york-dst-2016-2016-03-10-2016-03-16",
+  "normalization_profile_checksum": "5311a15560ed044eb2a07b3b2abbbeb0532dad890a15dfda7608df272c004b9f",
+  "normalization_profile": {
+    "schema_version": "avery-normalization-profile/1.0",
+    "profile_id": "weather-reference-synthetic-local-new-york-dst-2016-2016-03-10-2016-03-16",
+    "profile_type": "explicit_reference_weather",
+    "reference_dataset_id": "synthetic-local-new-york-dst-2016",
+    "source_dataset_checksum": "85da2688502dd4a287b1803a8d506a2f5df0e1a2fe2be1e755bea66c576462fe",
+    "reference_start": "2016-03-10",
+    "reference_end": "2016-03-16",
+    "valid_reference_day_count": 7,
+    "denominators": {
+      "rain_wind": 22.514285714285712,
+      "solar": 3,
+      "vpd": 0.4179511485430768
+    },
+    "source_type": "synthetic_test_fixture",
+    "units": {
+      "rain_wind": "mm·m/s",
+      "solar": "kWh/m²/day",
+      "vpd": "kPa"
+    },
+    "mean_convention": "Equal daily arithmetic mean of P×daily mean wind, daily horizontal irradiation and original-formula daily VPD; no clipping.",
+    "quality_control_policy": {
+      "accepted_flags": [
+        "good",
+        ""
+      ],
+      "rejected_flags": [
+        "rejected"
+      ]
+    },
+    "provenance": {
+      "source_name": "Explicit synthetic browser mathematical fixture; no weather observations",
+      "station_or_grid_id": "SYNTHETIC-NO-STATION",
+      "variable_provenance": {
+        "precipitation_mm": {
+          "provider": "Software test fixture",
+          "product": "Deterministic synthetic input",
+          "method": "Invented values solely for regression testing, not observations",
+          "variable": "precipitation_mm"
+        },
+        "wind_speed_m_s": {
+          "provider": "Software test fixture",
+          "product": "Deterministic synthetic input",
+          "method": "Invented values solely for regression testing, not observations",
+          "variable": "wind_speed_m_s"
+        },
+        "ghi_kwh_m2_day": {
+          "provider": "Software test fixture",
+          "product": "Deterministic synthetic input",
+          "method": "Invented values solely for regression testing, not observations",
+          "variable": "ghi_kwh_m2_day"
+        },
+        "air_temperature_c": {
+          "provider": "Software test fixture",
+          "product": "Deterministic synthetic input",
+          "method": "Invented values solely for regression testing, not observations",
+          "variable": "air_temperature_c"
+        },
+        "relative_humidity_pct": {
+          "provider": "Software test fixture",
+          "product": "Deterministic synthetic input",
+          "method": "Invented values solely for regression testing, not observations",
+          "variable": "relative_humidity_pct"
+        }
+      },
+      "timezone_or_day_boundary": "America/New_York"
+    },
+    "limitations": [
+      "Explicit selected reference period; not automatically representative observed climatology.",
+      "Short reference period below365days; event-based normalization is not a climatological baseline.",
+      "Frozen profile applies unchanged across every analysis window."
+    ],
+    "created_at": "2026-12-10T03:30:00.783Z",
+    "checksum": "5311a15560ed044eb2a07b3b2abbbeb0532dad890a15dfda7608df272c004b9f"
+  },
+  "geometry_identity": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+  "monitoring_plan_id": "avery-v73-20261210T003220076Z-i3www",
+  "selection_plan_provenance": {
+    "sourceAnalysisSignature": "{\"source\":\"{\\\"analysis\\\":\\\"dynamicPriority\\\",\\\"scenario\\\":\\\"ssp585\\\",\\\"referenceStart\\\":2022,\\\"futureStart\\\":2042,\\\"model\\\":\\\"ACCESS-CM2\\\",\\\"year\\\":2026,\\\"method\\\":1}\",\"metric\":\"persistence\",\"weights\":[0.25,0.25,0.25,0.25],\"targets\":{\"highest\":10,\"elevated\":20,\"remaining\":70},\"geometry\":\"f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c\"}",
+    "climateConfiguration": {
+      "analysis": "dynamicPriority",
+      "scenario": "ssp585",
+      "referenceStart": 2022,
+      "futureStart": 2042,
+      "model": "ACCESS-CM2",
+      "year": 2026,
+      "method": 1,
+      "metric": "persistence",
+      "alpha": 0.15,
+      "beta": 0.2,
+      "threshold": 0.4,
+      "description": "SSP5-8.5 · reference 2022–2031 / future 2042–2051 · three equally weighted models · representative ACCESS-CM2, 2026 · Seasonal V2.1 · baseline α 0.15 / β 0.20 / threshold 0.40",
+      "sourceSignatures": {
+        "ensemble": {
+          "signature": "[\"ssp585\",2022,2042,1,0.15,0.2,0.4]",
+          "config": {
+            "scenario": "ssp585",
+            "referenceStart": 2022,
+            "futureStart": 2042,
+            "method": 1,
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4
+          },
+          "reused": false
+        },
+        "parameter": {
+          "signature": "[\"ACCESS-CM2|ssp585\",2026,1,[0.1,0.15,0.2],[0.15,0.2,0.25],[0.3,0.4,0.5]]",
+          "config": {
+            "key": "ACCESS-CM2|ssp585",
+            "year": 2026,
+            "method": 1,
+            "alphas": [
+              0.1,
+              0.15,
+              0.2
+            ],
+            "betas": [
+              0.15,
+              0.2,
+              0.25
+            ],
+            "thresholds": [
+              0.3,
+              0.4,
+              0.5
+            ]
+          },
+          "reused": false
+        },
+        "solar": {
+          "signature": "[\"ACCESS-CM2|ssp585\",2026,0.15,0.2,0.4,[0,1]]",
+          "config": {
+            "key": "ACCESS-CM2|ssp585",
+            "year": 2026,
+            "methods": [
+              0,
+              1
+            ],
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4
+          },
+          "reused": false
+        }
+      }
+    },
+    "notWeatherForcing": true
+  },
+  "analysis_start": "2016-03-12",
+  "analysis_end": "2016-03-14",
+  "warmup_start": "2016-03-10",
+  "warmup_end": "2016-03-11",
+  "warmup_days": 2,
+  "initial_state": 0,
+  "initialization_policy": "custom",
+  "solar_method": 1,
+  "alpha": 0.15,
+  "beta": 0.2,
+  "threshold": 0.4,
+  "model_formula_version": "Original GH-derived V2.1 recurrence, arbitrary-date forcing V8.1",
+  "output_precision": "Float64 recurrence, summaries and exported selected-site histories; no threshold reclassification from rounded display histories",
+  "daily_boundary": "America/New_York",
+  "end_of_day_convention": "End of declared daily calendar interval; [interval_start,interval_end), not instantaneous sensor moisture",
+  "data_quality": {
+    "imported": 7,
+    "valid": 7,
+    "rejected": 0,
+    "rejectedRecords": [],
+    "missingDates": [],
+    "missingIntervals": [],
+    "contiguousPeriods": [
+      {
+        "start": "2016-03-10",
+        "end": "2016-03-16",
+        "days": 7
+      }
+    ],
+    "coverageByVariable": {
+      "precipitation_mm": 7,
+      "wind_speed_m_s": 7,
+      "ghi_kwh_m2_day": 7,
+      "air_temperature_c": 7,
+      "relative_humidity_pct": 7
+    },
+    "errors": [],
+    "fatalErrors": [],
+    "noGapFilling": true
+  },
+  "limitations": [
+    "Modeled daily end-of-day dimensionless moisture-response index, not a material moisture measurement or deterioration probability.",
+    "Fixed original GH WDR and EPW-derived solar transfer coefficients are geometric approximations; wind direction is contextual only.",
+    "Each daily recurrence uses daily precipitation times daily mean scalar wind speed, not the sum of hourly rain-wind products.",
+    "Initial-condition convergence does not establish physical moisture equilibrium. No moisture sensing, material calibration, observation matching or parameter optimization is performed.",
+    "Explicit selected reference period; not automatically representative observed climatology.",
+    "Short reference period below365days; event-based normalization is not a climatological baseline.",
+    "Frozen profile applies unchanged across every analysis window."
+  ],
+  "sites": [
+    {
+      "siteId": "original-F27916",
+      "faceId": 27916,
+      "label": "G2-H",
+      "existing": true,
+      "proposed": false,
+      "fieldVerified": false,
+      "userApproved": false,
+      "periodMetrics": {
+        "mean": 0.16230771358603222,
+        "peak": 0.18253472469188153,
+        "persistence": 0,
+        "longest": 0,
+        "events": 0,
+        "wetDays": 0
+      },
+      "periodMetricParameters": {
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4,
+        "method": 1
+      },
+      "baselineMetrics": {
+        "mean": 0.16230771358603222,
+        "peak": 0.18253472469188153,
+        "persistence": 0,
+        "longest": 0,
+        "events": 0,
+        "wetDays": 0
+      },
+      "baselineMetricDefinition": "Same actual weather, initialization and selected period at original exploratory baseline0.15/0.20/0.40; not calibrated."
+    }
+  ],
+  "records": [
+    {
+      "site_id": "original-F27916",
+      "original_face_id": 27916,
+      "date": "2016-03-12",
+      "interval_start": "2016-03-12T05:00:00.000Z",
+      "interval_end": "2016-03-13T05:00:00.000Z",
+      "boundary_timezone": "America/New_York",
+      "predicted_moisture_index": 0.15203517870068112,
+      "precipitation_mm": 35,
+      "wind_speed_m_s": 3.2,
+      "ghi_kwh_m2_day": 2.5,
+      "air_temperature_c": 7,
+      "relative_humidity_pct": 55,
+      "vpd_kpa": 0.45083629168926836,
+      "normalized_rain_wind": 4.974619289340102,
+      "normalized_solar": 0.8333333333333334,
+      "normalized_vpd": 1.0786817867610243,
+      "quality_flag": "good",
+      "weather_dataset_id": "synthetic-local-new-york-dst-2016",
+      "normalization_profile_id": "weather-reference-synthetic-local-new-york-dst-2016-2016-03-10-2016-03-16",
+      "run_id": "avery-weather-20261210T033000850Z"
+    },
+    {
+      "site_id": "original-F27916",
+      "original_face_id": 27916,
+      "date": "2016-03-13",
+      "interval_start": "2016-03-13T05:00:00.000Z",
+      "interval_end": "2016-03-14T04:00:00.000Z",
+      "boundary_timezone": "America/New_York",
+      "predicted_moisture_index": 0.18253472469188153,
+      "precipitation_mm": 12,
+      "wind_speed_m_s": 3.8,
+      "ghi_kwh_m2_day": 3,
+      "air_temperature_c": 8,
+      "relative_humidity_pct": 60,
+      "vpd_kpa": 0.42910753035245053,
+      "normalized_rain_wind": 2.025380710659898,
+      "normalized_solar": 1,
+      "normalized_vpd": 1.026693028236107,
+      "quality_flag": "good",
+      "weather_dataset_id": "synthetic-local-new-york-dst-2016",
+      "normalization_profile_id": "weather-reference-synthetic-local-new-york-dst-2016-2016-03-10-2016-03-16",
+      "run_id": "avery-weather-20261210T033000850Z"
+    },
+    {
+      "site_id": "original-F27916",
+      "original_face_id": 27916,
+      "date": "2016-03-14",
+      "interval_start": "2016-03-14T04:00:00.000Z",
+      "interval_end": "2016-03-15T04:00:00.000Z",
+      "boundary_timezone": "America/New_York",
+      "predicted_moisture_index": 0.15235323736553394,
+      "precipitation_mm": 0,
+      "wind_speed_m_s": 4.4,
+      "ghi_kwh_m2_day": 3.5,
+      "air_temperature_c": 9,
+      "relative_humidity_pct": 65,
+      "vpd_kpa": 0.401821167292339,
+      "normalized_rain_wind": 0,
+      "normalized_solar": 1.1666666666666667,
+      "normalized_vpd": 0.9614070177651987,
+      "quality_flag": "good",
+      "weather_dataset_id": "synthetic-local-new-york-dst-2016",
+      "normalization_profile_id": "weather-reference-synthetic-local-new-york-dst-2016-2016-03-10-2016-03-16",
+      "run_id": "avery-weather-20261210T033000850Z"
+    }
+  ]
+}

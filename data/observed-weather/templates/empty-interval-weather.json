@@ -1,0 +1,27 @@
+{
+  "metadata": {
+    "dataset_id": "REQUIRED_unique_dataset_identifier",
+    "source_type": "REQUIRED_explicit_source_category",
+    "source_name": "REQUIRED_provider_and_product",
+    "station_or_grid_id": "REQUIRED",
+    "latitude": null,
+    "longitude": null,
+    "variable_provenance": {
+      "precipitation_mm": "REQUIRED_original_interval_accumulation_source",
+      "wind_speed_m_s": "REQUIRED_original_interval_mean_source",
+      "ghi_kwh_m2_day": "REQUIRED_original_interval_mean_irradiance_source",
+      "air_temperature_c": "REQUIRED_original_interval_mean_source",
+      "relative_humidity_pct": "REQUIRED_original_interval_mean_source"
+    }
+  },
+  "preprocessing": {
+    "source_timezone": "REQUIRED_original_source_timezone",
+    "timezone": "America/New_York",
+    "irradiance_statistic": "interval_mean",
+    "precipitation_statistic": "interval_accumulation",
+    "quality_control_policy": {"accepted_flags": ["valid"]}
+  },
+  "intervals": [],
+  "interval_fields": ["interval_start", "interval_end", "precipitation_mm", "wind_speed_m_s", "ghi_w_m2", "air_temperature_c", "relative_humidity_pct", "wind_direction_deg", "quality_flag", "source_record_id"],
+  "template_notice": "No records or measurements are supplied. Each interval must declare actual start/end instants with UTC Z or numeric offsets. Required weather variables must genuinely represent interval means except precipitation, which must be the non-overlapping interval accumulation."
+}

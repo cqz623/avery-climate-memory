@@ -1,0 +1,217 @@
+V8.1 actual-date weather source investigation and acquired records
+Retrieval snapshot: 2026-12-10 UTC (2026-12-09 America/New_York)
+
+The supplied demonstration is gridded reanalysis plus satellite-informed radiation, not direct
+station observations, not on-site weather and not synthetic test data. The Observed Weather mode
+supports actual-date imports of several explicit source categories. It does not make every import
+an observation. No CMIP 6 realization, reanalysis estimate or typical meteorological year is labeled
+as an actual Avery Hall measurement.
+
+LOCATION AND STATION PRIORITY
+Columbia Operations identifies Avery Hall at 40.8083479 N, -73.9611729 E (1172 Amsterdam Avenue).
+https://operations.cufo.columbia.edu/content/avery-hall
+This official map point is the requested NASA location and the reference for Haversine distances
+below, not a surveyed monitoring installation or sensor coordinate.
+
+The first sources investigated were NOAA/NCEI LaGuardia and Central Park, as requested. LaGuardia
+is GHCND:USW00014732 / WBAN14732 / USAF-WBAN72503014732 at 40.77945,-73.88027, elevation 3 m;
+it is 7.530537950 km from the Avery map point. Central Park is GHCND:USW00094728 at
+40.77898,-73.96925, elevation 42.7 m,3.335603417 km away. These are external station distances, not
+proof that their weather equals conditions at Avery's walls.
+https://www.ncei.noaa.gov/cdo-web/datasets/GHCND/stations/GHCND%3AUSW00014732/detail
+https://www.ncei.noaa.gov/cdo-web/datasets/GHCND/stations/GHCND%3AUSW00094728/detail
+
+NOAA/NCEI ACTUAL STATION RECORD AUDIT
+Successfully downloaded the original LaGuardia annual LCD access files over verified HTTPS:
+https://www.ncei.noaa.gov/data/local-climatological-data/access/2023/72503014732.csv
+https://www.ncei.noaa.gov/data/local-climatological-data/access/2024/72503014732.csv
+
+These are the original LCD access files, not relabeled LCDv2 files. The retrieved 2023 file contains
+13,643 hourly/special/daily/monthly rows,8,723,313 bytes, SHA 256:
+825562ad877bbc333ad9a3b85009cf103e4dfd13af6f10ae143efd5449714d69
+The 2024 file contains 13,418 rows,8,580,412 bytes, SHA 256:
+9efeea4475ec4326169e9e4ea0d69ea1ceefbd6a6c992f9e0b0b2d90062b924c
+All SOD daily-summary cell values and all source columns/flags are archived separately as
+source-records/noaa-lga-daily-summary-2023-2024.csv. The full remote-file URLs, checksums, retrieval
+and detailed invalid-date lists are in source-records/retrieval-manifest.json and
+validation/v8.1/weather-source-audit.json. Full hourly files remain intermediate research inputs;
+only the daily-row subset is redistributed. Standard CSV quoting/LF serialization changes formatting,
+not source cell values; its separate checksum/selection procedure is recorded in the audit JSON.
+
+The retrieved 2023 file has 364 SOD rows (Dec 31 absent in this file),30 missing daily RH values and
+42 non-numeric daily precipitation entries, all traces'T'. The 2024 file has 365 SOD rows (Dec 31 absent
+in this file),91 missing daily RH values and 50 non-numeric precipitation entries, all traces'T'.
+There are 3 suspect 2024 daily dry-bulb values with's' suffixes. Wind daily entries are numeric in all
+retrieved SOD rows. This is a snapshot audit, not a claim that NOAA has no alternate records or
+that the entire original hourly archive could never be processed independently.
+
+LCD source units are inches precipitation, mph wind, °F temperature and%RH. Daily summaries use
+local standard time without DST. The published daily average temperature is based on(Tmax+Tmin)/2,
+not an exact time-weighted mean temperature. A trace is an unknown positive amount below recording
+resolution, not a measured zero. These source rows have no measured GHI field; sunrise/sunset or
+sunshine information is not interchangeable with horizontal irradiation. The original NOAA rows
+are preserved; traces, blanks and suspect suffixes were not stripped, converted to zero, interpolated
+or replaced with CMIP 6 values. Their dates were not silently joined to UTC NASA daily totals.
+https://www.ncei.noaa.gov/data/local-climatological-data/doc/LCD_documentation.pdf
+https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00684/html
+
+Central Park daily station metadata and the official catalog were also investigated. No complete
+five-variable/actual-date GHI series was acquired for that station in this task. GSOD was checked as
+another NOAA path, but its mean dew point is not itself measured daily mean RH and it does not solve
+the missing actual-date radiation requirement. No unsupported psychrometric substitution was made.
+https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/2024/72503014732.csv
+
+For these reasons, the delivered full 2024 demonstration does not claim a complete NOAA-station
+forcing dataset. Users can import their own quality-controlled local/station weather in the same
+canonical format. A future properly documented station-plus-radiation combination must be labeled
+Observation-based hybrid weather forcing and preserve every variable's individual provenance.
+
+INDEPENDENT ACTUAL-DATE SOLAR SOURCE INVESTIGATION
+NASA POWER provides publicly accessible actual-date radiation time series, with explicit UTC or
+Local Solar Time(LST) requests. Its default LST is a solar-time convention, not America/New_York
+civil time. UTC was explicitly requested here for all variables. POWER radiation is inferred from
+satellite information through radiative-transfer modeling; it is not an airport pyranometer reading.
+The current provider methodology identifies historical CERES SYN1deg Edition 4.2 at native 1°solar
+resolution, and MERRA-2 meteorology at 0.5°latitude×0.625°longitude. The downloaded response lists
+SYN1DEG without an edition; the edition comes from provider documentation, not a fabricated header.
+https://power.larc.nasa.gov/docs/services/api/temporal/daily/
+https://power.larc.nasa.gov/docs/methodology/data/sources_fluxes/
+https://power.larc.nasa.gov/docs/methodology/data/sources_meteorology/
+https://power.larc.nasa.gov/docs/faqs/data/
+
+NSRDB was also investigated as a finer actual-date solar alternative. Its current products model
+solar radiation from satellite/cloud/atmospheric inputs; they are not automatically direct ground
+measurements. Its API query documents a developer API key, with other bulk/cloud access options.
+No NSRDB data were acquired and no mandatory API key was introduced. No TMY/typical EPW file was
+used as actual-date forcing. Existing EPW spatial transfer coefficients remain geometric proxies.
+https://developer.nlr.gov/docs/solar/nsrdb/
+https://developer.nlr.gov/docs/solar/nsrdb/nsrdb_data_query/
+https://nsrdb.nlr.gov/data-sets/how-to-access-data
+
+ACQUIRED NASA POWER DEMONSTRATION
+Request, exactly as used:
+https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC
+
+Provider: NASA Langley Research Center POWER project.
+Product: POWER Daily API v2.10.5, actual-date native-resolution daily response.
+Response sources: MERRA2,SYN1DEG,POWER. Coverage 2023-01-01..2024-12-31 inclusive,731 days.
+No-999 fill values were present in the five requested variables. The actual raw response is retained
+as source-records/nasa-power-2023-2024-utc-raw.json,61,562bytes, SHA256:
+69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f
+
+The point query uses the Columbia Avery map location(distance 0 by query definition), but its values
+represent coarse grid cells, not measurements at that point. The response returns rounded point
+coordinates[-73.961,40.808]and grid-average elevation 75.84 m. This is not measured Avery ground
+or facade elevation. Exact native grid-cell indices/centers are not given by this API response and
+are not invented. Each variable retains its source resolution and method in metadata.
+
+Canonical variable                 Original source/units              Transformation
+precipitation_mm                   MERRA-2 PRECTOTCORR,mm/day         UTC 24 h daily rate×1 day=mm; same numeric value
+wind_speed_m_s                     MERRA-2 WS10M,m/s                 Provider daily scalar mean at 10 m,unchanged
+ghi_kwh_m2_day                     CERES ALLSKY_SFC_SW_DWN,           Already daily energy;unchanged
+                                   kW-hr/m²/day
+ air_temperature_c                 MERRA-2 T2M,C                      Provider daily mean at 2 m,unchanged
+ relative_humidity_pct             MERRA-2 RH2M,%                     Provider daily mean at 2 m,unchanged
+
+The canonical dataset is nasa-power-avery-2023-2024.json. CSV plus separate metadata JSON contains
+the identical records. Explicit source_type='reanalysis'; the solar variable separately declares
+satellite_or_modeled_solar. This mixture is not labeled station-observed or on-site measured.
+The explicit forcing_label is "Observation-based hybrid weather forcing — gridded reanalysis
+meteorology + satellite-derived/modeled solar; no station or on-site observations." Its underlying
+source_components remain MERRA-2 reanalysis and CERES satellite/radiative-transfer solar. This
+qualified hybrid label acknowledges the different underlying products without implying direct
+station observations. The primary meteorological classification remains reanalysis.
+No values were estimated by this implementation, no source meteorological variables were changed,
+and no missing values were substituted. The API supplies no individual scientific QC flags;
+source_value_available means only that a value is finite, not the provider fill sentinel, and within
+the required ranges. It does not certify local weather accuracy or independent ground validation.
+
+UTC daily labels are preserved with intervals[00:00 Z,next 00:00 Z). Daily values cannot be shifted
+honestly to New York local dates from already aggregated daily data. The optional interval-based
+preprocessing utility demonstrates explicit New York boundaries and both DST transitions using
+clearly labeled synthetic mathematical fixtures; those are separate from this actual-date dataset.
+
+2023 available-source summary:365 days, precipitation 1487.27 mm, GHI 1454.1151 kWh/m², mean
+wind 3.006767123 m/s, temperature 12.038520548°C,RH 81.353342466%.
+2024 available-source summary:366 days(includingFeb 29), precipitation 1268.49 mm,
+GHI 1499.4658 kWh/m², mean wind 3.100163934 m/s, temperature 12.161830601°C,RH 78.956748634%.
+These are gridded product statistics, not station totals or measured material moisture.
+
+An independent computation of 2023 fixed reference means gives:
+R_ref=mean(P_day×U_day)=15.39031397260274 mm·m/s;
+S_ref=mean(GHI_day)=3.98387698630137 kWh/m²/day;
+V_ref=mean(0.6108 exp(17.27 T/(T+237.3))×(1−RH/100))=0.3170312225826907 kPa.
+This single-year reference is exploratory. It is not a representative multidecadal observed
+climatology and must not be described as such. The new engine freezes this profile explicitly;
+changing the event window cannot recompute its denominators silently. Full 2023 is also available
+as preceding-year initialization for a full 2024 analysis. No warm-up convergence proves physical
+equilibrium or observed moisture accuracy.
+
+OPTIONAL LONGER FIXED REFERENCE
+The separately acquired nasa-power-avery-reference-2014-2023.json contains all 3,652 daily records
+from 2014-01-01 through 2023-12-31, including the leap days in 2016 and 2020. All five required
+variables have complete finite records; no fill sentinel, interpolation or missing-value replacement
+was required. It uses the same provider, products, point, UTC daily boundary, variable units and
+qualified reanalysis/satellite hybrid classification as the demonstration above. It is a ten-year
+historical gridded reference, not a station-observed climatology or a standard 30-year climate normal.
+Exact acquisition request:
+https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20140101&end=20231231&format=JSON&time-standard=UTC
+The original 304,239-byte response is source-records/nasa-power-reference-2014-2023-utc-raw.json,
+SHA256 0a24c9c0673b559f5dcdad0d8453035135d7ef185c07c2de324db6676d1b57d5.
+The canonical imported dataset checksum is
+389f7628cf3e29d13e50c7c452b3fcfbe517f9c941f4bc891fc297c34aa97a5c.
+The frozen profile is reference-profiles/nasa-power-2014-2023-profile.json, checksum
+cfc7ef83f841ec59f3878d06319b8547aaf32aa8b89d8be78cb679c7f8732944.
+Its fixed denominators are R_ref=13.54341141840091 mm·m/s,
+S_ref=4.0227892113910215 kWh/m²/day and V_ref=0.3502929385699895 kPa.
+
+Use the existing reference-dataset/profile import controls to choose this alternative explicitly.
+The default demonstration remains the 2023 reference with 2023 warm-up and 2024 analysis. A separate
+reference period does not replace the active 2023–2024 forcing records or alter its weather values.
+
+A paired full-2024 run uses identical actual-date forcing, full preceding-year 2023 warm-up,
+initial state 0, Seasonal V2.1, wetting 0.15, drying 0.20 and threshold 0.40. Original face-area-weighted
+statistics differ only because the explicitly selected fixed normalization denominators differ:
+                                    2023 reference          2014–2023 reference
+Mean moisture index                 0.2279977755132501      0.24914938916677276
+Peak moisture index                 0.7682436481172227      0.787269080486638
+Wetness persistence (%)             22.58419636862389       26.376695027071502
+Longest wet period (days)            24.5694442868704        27.460640927666834
+Wetting events                      9.973078725978112       10.712730653459513
+This is a normalization-sensitivity illustration, not an accuracy ranking, parameter calibration,
+measured moisture comparison or physical prediction improvement. Daily states remain unclamped
+when normalized forcing exceeds one. All seven monitoring-site period metrics were independently
+recomputed from their simulated daily histories. Detailed values, source/profile identities and
+initialization diagnostics are in validation/v8.1/reference-profile-comparison.json.
+
+ACTUAL RAINFALL/DRYING EVENT CONTEXT
+A supported example event is 2024-03-20..2024-03-31. The NASA UTC product has 72.86 mm onMarch 23,
+0 mm onMarch 24/25, and GHI 0.8160/6.3074/6.1625 kWh/m²/day onMarch 23/24/25 respectively.
+These actual-date changes provide a rainfall/subsequent-drying forcing example, not a measurement
+of moisture response. NOAA LaGuardia's separately archived local-standard-day summary has 3.47 in
+onMarch 23; NOAA's regional spring climate report identifies a wettest-March-day event there.
+Different stations/grid cells and different daily boundaries prohibit treating the totals as the
+same observation or a direct accuracy validation of the moisture model.
+https://www.drought.gov/sites/default/files/2024-06/Northeast%20Spring%202024.pdf
+
+LICENSE, RETRIEVAL AND LIMITS
+NOAA generally places its data in the public domain, requests citation, disclaims warranties and
+prohibits implying NOAA endorsement. The transformed source audit is not an official NOAA product.
+https://www.noaa.gov/office-education/outreach-communication/faq
+https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00684/html
+NASA Earthdata support identifies POWER data as public-domain/free, requesting acknowledgment for
+research/publications/commercial use. NASA POWER and the originating MERRA-2/CERES sources are
+identified in every variable's metadata. No agency logo or endorsement claim is added.
+https://forum.earthdata.nasa.gov/viewtopic.php?t=506
+
+Retrieval occurred via system curl with normal HTTPS verification. Python's default CA bundle in
+this environment lacked issuer certificates, so it was not used to download or bypass TLS checks.
+An API HEAD probe returned 404 while GET returned 200; the archived actual GET response, header,
+units/checksum and finite-value audit—not a HEAD inference—establish the acquired data.
+All datasets, metadata and raw source snapshots are static local files. No API key or remote service
+is required to load them or import other canonical CSV/JSON files. Future upstream revisions may
+change download checksums; the preserved raw snapshot defines this demonstration reproducibly.
+
+There are no actual on-site weather observations, physical moisture measurements, sensor calibration,
+material-property identification, observation matching, parameter optimization, deterioration
+prediction or demonstrated predictive-accuracy improvement in this work. V8.2–V8.4 are not begun.

@@ -1,0 +1,40 @@
+{
+  "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+  "sources": [
+    {
+      "file": "noaa-lga-lcd-2023.csv",
+      "url": "https://www.ncei.noaa.gov/data/local-climatological-data/access/2023/72503014732.csv",
+      "status": "200",
+      "exitCode": 0,
+      "stderr": "",
+      "bytes": 8723313,
+      "sha256": "825562ad877bbc333ad9a3b85009cf103e4dfd13af6f10ae143efd5449714d69"
+    },
+    {
+      "file": "noaa-lga-lcd-2024.csv",
+      "url": "https://www.ncei.noaa.gov/data/local-climatological-data/access/2024/72503014732.csv",
+      "status": "200",
+      "exitCode": 0,
+      "stderr": "",
+      "bytes": 8580412,
+      "sha256": "9efeea4475ec4326169e9e4ea0d69ea1ceefbd6a6c992f9e0b0b2d90062b924c"
+    },
+    {
+      "file": "nasa-power-2023-2024-utc.json",
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+      "status": "200",
+      "exitCode": 0,
+      "stderr": "",
+      "bytes": 61562,
+      "sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f"
+    }
+  ],
+  "optional_reference": {
+    "file": "nasa-power-reference-2014-2023-utc-raw.json",
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20140101&end=20231231&format=JSON&time-standard=UTC",
+    "retrieved_utc": "2026-12-10T02:23:25.039639+00:00",
+    "status": 200,
+    "bytes": 304239,
+    "sha256": "0a24c9c0673b559f5dcdad0d8453035135d7ef185c07c2de324db6676d1b57d5"
+  }
+}

@@ -1,2 +1,6 @@
 # Browser-generated plan exports retain RFC 4180 CRLF record endings.
 validation/v7.3/*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# V8.1 weather records and prediction exports retain their declared CSV record endings.
+validation/v8.1/**/*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+data/observed-weather/**/*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

@@ -1,0 +1,34 @@
+{
+  "schema_version": "avery-daily-weather/1.0",
+  "dataset_id": "REQUIRED_unique_dataset_identifier",
+  "source_type": "REQUIRED_choose_one_explicit_source_type",
+  "source_name": "REQUIRED_provider_and_product",
+  "station_or_grid_id": "REQUIRED_station_or_grid_identity",
+  "latitude": null,
+  "longitude": null,
+  "timezone_or_day_boundary": "REQUIRED_explicit_IANA_daily_boundary",
+  "coverage_start": "YYYY-MM-DD",
+  "coverage_end": "YYYY-MM-DD",
+  "variable_provenance": {
+    "precipitation_mm": {"provider": "REQUIRED", "product": "REQUIRED", "source_type": "REQUIRED", "source_url": "REQUIRED", "original_units": "REQUIRED", "transformation": "REQUIRED"},
+    "wind_speed_m_s": {"provider": "REQUIRED", "product": "REQUIRED", "source_type": "REQUIRED", "source_url": "REQUIRED", "original_units": "REQUIRED", "transformation": "REQUIRED"},
+    "ghi_kwh_m2_day": {"provider": "REQUIRED", "product": "REQUIRED", "source_type": "REQUIRED", "source_url": "REQUIRED", "original_units": "REQUIRED", "transformation": "REQUIRED"},
+    "air_temperature_c": {"provider": "REQUIRED", "product": "REQUIRED", "source_type": "REQUIRED", "source_url": "REQUIRED", "original_units": "REQUIRED", "transformation": "REQUIRED"},
+    "relative_humidity_pct": {"provider": "REQUIRED", "product": "REQUIRED", "source_type": "REQUIRED", "source_url": "REQUIRED", "original_units": "REQUIRED", "transformation": "REQUIRED"}
+  },
+  "units": {
+    "precipitation_mm": "mm",
+    "wind_speed_m_s": "m/s",
+    "ghi_kwh_m2_day": "kWh/m²/day",
+    "air_temperature_c": "°C",
+    "relative_humidity_pct": "%"
+  },
+  "aggregation_method": "REQUIRED_original_resolution_daily_aggregation_and_actual_interval_convention",
+  "quality_control_policy": {
+    "accepted_flags": ["", "valid"],
+    "rejected_flags": ["invalid", "rejected", "missing", "suspect"],
+    "policy": "REQUIRED_define_what_each_flag_means_and_how_missing_values_are_identified"
+  },
+  "source_type_options": ["station_observed", "on_site_measured", "reanalysis", "satellite_or_modeled_solar", "observation_based_hybrid", "climate_model_realization", "synthetic_test_fixture"],
+  "template_notice": "This empty template is not a weather dataset. Fill required metadata and use actual records; observation status is never inferred from filenames."
+}

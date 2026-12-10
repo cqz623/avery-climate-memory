@@ -1,0 +1,24 @@
+✔ Synthetic: explicit UTC and New York day bounds distinguish actual local dates (11.52025ms)
+✔ Synthetic: leap day is valid and invalid calendar dates reject (0.976625ms)
+✔ Synthetic: spring and autumn local days integrate exactly 23 and 25 hours (8.712208ms)
+✔ Synthetic: irregular interval durations weight scalar wind, temperature and humidity (0.431416ms)
+✔ Synthetic: GHI converts interval means W/m2 to kWh/m2 without treating them as instantaneous (3.721084ms)
+✔ Synthetic: overlapping or duplicate precipitation accumulations are rejected (0.404667ms)
+✔ Synthetic: unknown rain timing across a day boundary is never silently distributed (0.254834ms)
+✔ Synthetic: circular wind direction near 0/360 does not become arithmetic 180 degrees (6.516417ms)
+✔ Synthetic: missing forcing and invalid source flags withhold days rather than zero fill (26.143083ms)
+✔ Synthetic: true zero precipitation remains a valid measured zero (3.157ms)
+✔ Synthetic: missing intervals and entire missing days are explicitly reported (3.207083ms)
+✔ Synthetic: explicit offsets are required and input order is never silently repaired (0.546458ms)
+✔ Synthetic: nonfinite, negative and invalid humidity values cannot produce canonical days (16.635292ms)
+✔ Synthetic: source timezone/boundary/statistics and accepted flags must be declared (0.662333ms)
+✔ Synthetic: historical periods are not restricted to CMIP6 2021–2051 dates (3.053333ms)
+✔ Synthetic: aggregation preserves source objects and quality flags without mutation (2.98625ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 131.659625

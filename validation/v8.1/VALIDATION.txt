@@ -1,0 +1,839 @@
+V8.1 — Observed Weather Integration
+Simulation → Sensing → Correction → Updated Prediction
+Validation report prepared 2026-12-09 22:31 EST
+
+This version establishes scientifically explicit, actual-date weather-forcing infrastructure. It
+does not complete physical moisture sensing, correction against measured material moisture,
+calibration or demonstrated predictive improvement. The research feedback loop is the framework;
+V8.1 is its weather-input foundation. Existing V7 monitoring-design algorithms are not expanded.
+
+01 / PREREQUISITES, BRANCH AND DEPLOYED BASELINE
+
+Verified V7.3 PR #10 merged before implementation. Latest main and expected merge commit were both
+51ea7863653b762cb442719aa5407593ce58df0b. Development branch:
+feature/v8-1-observed-weather-integration. Work starts from that merged baseline, including the
+responsive/Retina fixes and V6/V7 developments. This is a review branch, not an automatic merge or
+production deployment.
+
+Before product changes, verified https://cqz623.github.io/avery-climate-memory/. Deployed HTML and
+all four V7.3 external assets matched merged main exactly. HTML SHA-256 was
+55cc690516f507e6b8ab92b7e3e80a95190d09a26a7e40e1cb29016ef2abe16c. Original spatial JSON returned
+HTTP 200, contained all 29,468 original analysis faces and retained SHA-256
+c6579a0e9a38ee9a709a7eec04e297066eca7f8faaf43822afe1d3fd00a9f7ad. V7.2 Dynamic Monitoring Priority
+and V7.3 Monitoring Site Selection were present. No browser page errors occurred.
+
+Native Chrome 159.0.8154.58, Apple M3/Metal, DPR 2, 1440×1000 CSS: left canvas 1050×1000; actual
+drawing buffer/GL viewport 2100×2000; scissor disabled; right sidebar 390 px at x=1050; bottom
+timeline entirely inside left viewer; page bounds 1440×1000 without scrolling. Actual PNG showed the
+centered full building, not a quarter-viewport scene. See deployed-v7.3-baseline.json and
+deployed-v7.3-baseline-dpr2.png. Read the original climate()/simulate() implementation and relevant
+V6.3/V7.1/V7.2/V7.3 validation reports before the new engine was implemented.
+
+02 / RESEARCH OBJECTIVE AND SOURCE DISTINCTIONS
+
+Observed Weather Mode means actual-date forcing imports, not automatic observational authenticity.
+Every dataset explicitly declares one of: station_observed; on_site_measured; reanalysis;
+satellite_or_modeled_solar; observation_based_hybrid; climate_model_realization;
+synthetic_test_fixture. Provider/product/method and variable-level provenance remain visible.
+Filenames never assign observed status. A CMIP6 realization, reanalysis estimate, satellite solar
+estimate or synthetic fixture is never presented as a direct Avery Hall weather observation.
+
+The delivered historical demonstration is explicitly labeled “Observation-based hybrid weather
+forcing — gridded reanalysis meteorology + satellite-derived/modeled solar; no station or on-site
+observations.” Its primary source_type remains reanalysis, with component types preserved. This
+qualified label follows the requested hybrid terminology; it is not a claim that meteorological
+variables were directly measured at Avery Hall.
+
+No physical moisture measurement, moisture-observation mapping, sensor calibration,
+material-property identification, parameter optimization, deterioration prediction or measured
+predictive-accuracy improvement is performed. V8.2 sensor data, V8.3 matching and V8.4 correction
+are not implemented.
+
+03 / TWO INDEPENDENT SIMULATION MODES
+
+Climate Projection Mode — Legacy retains the original six embedded CMIP6 experiments, each
+experiment’s own normalization, annual warm-up, scientific formulas, Mode 10, six-experiment maps,
+V6 comparisons and V7 workflows. Uploaded weather never enters those keys or the original annual
+cache. The original climate()/simulate() bytes are unchanged.
+
+Observed Weather Mode — V8.1 uses a separate module/worker, dataset identity, fixed profile
+checksum, arbitrary actual dates and explicit initialization. It adds daily/period maps, actual-date
+site histories and selected-site prediction export while reusing one WebGL canvas, original mesh,
+face picking, right sidebar and bottom timeline. Camera position is retained when switching output
+maps or data modes. Active weather provenance replaces CMIP6 metadata while this mode is active;
+no-current-run state is explicitly neutral/unavailable. Returning to Legacy restores its controls,
+climate chart and original history behavior; incomplete asynchronous work cannot repaint an inactive
+mode.
+
+04 / AUTHORITATIVE SOURCE INVESTIGATION
+
+Columbia Operations supplies the Avery Hall map point 40.8083479°N,73.9611729°W at 1172 Amsterdam
+Avenue. It is used for source-query location and Haversine distances, not as a surveyed sensor or
+installation coordinate. Official location: https://operations.cufo.columbia.edu/content/avery-hall
+
+NOAA/NCEI LaGuardia was investigated first to follow the earlier GH research source:
+GHCNDUSW00014732 / WBAN14732 / USAF-WBAN72503014732;40.77945,−73.88027; elevation 3 m; distance
+7.530537950 km from the Columbia Avery point. Central Park GHCNDUSW00094728 is 40.77898,−73.96925;
+elevation 42.7 m; distance 3.335603417 km. Neither station’s conditions are identical to façade
+weather. Official station metadata:
+https://www.ncei.noaa.gov/cdo-web/datasets/GHCND/stations/GHCND%3AUSW00014732/detail and
+https://www.ncei.noaa.gov/cdo-web/datasets/GHCND/stations/GHCND%3AUSW00094728/detail .
+
+Retrieved original LCD access files:
+https://www.ncei.noaa.gov/data/local-climatological-data/access/2023/72503014732.csv and
+https://www.ncei.noaa.gov/data/local-climatological-data/access/2024/72503014732.csv . These are the
+downloaded original access files, not relabeled LCDv2. There were 13,643 total 2023 rows and 13,418
+total 2024 rows. Daily-summary rows numbered 364/365 respectively, each missing Dec 31 in that
+snapshot; daily RH was missing on 30/91 dates; precipitation had 42/50 unquantified trace “T”
+entries;2024 had 3 suspect dry-bulb “s” entries. Wind daily-summary cells were numeric. Trace is not
+zero, suspect suffixes are not silently stripped, and absent RH is not invented.
+
+LCD daily records use local standard days without DST. Daily average temperature is based
+on(Tmax+Tmin)/2, not an exact time-weighted daily mean. Original units are inches,mph,°F,%RH. There
+is no measured GHI field. Sunrise/sunset or sunshine records cannot substitute for daily GHI. The
+NOAA rows were therefore not silently joined to UTC radiation, filled from CMIP6 or used as a
+purported complete five-variable station forcing. Source documentation:
+https://www.ncei.noaa.gov/data/local-climatological-data/doc/LCD_documentation.pdf and
+https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00684/html .
+
+Central Park catalog metadata and NOAA GSOD were also investigated; no complete compatible
+five-variable/actual-date GHI station series was acquired in this task. Mean dew point was not
+relabeled as measured daily mean RH. This is an audit of the retrieved records, not proof that
+alternative station/hourly processing is impossible. Archived NOAA SOD rows preserve all source
+cells/flags in source-records/noaa-lga-daily-summary-2023-2024.csv. Full hourly files remain
+research intermediates; remote URLs/full-file SHA-256 and subset-serialization checksums are
+retained in retrieval-manifest.json and weather-source-audit.json.
+
+NASA POWER actual-date solar was investigated independently:
+https://power.larc.nasa.gov/docs/services/api/temporal/daily/ ;
+https://power.larc.nasa.gov/docs/methodology/data/sources_fluxes/ ;
+https://power.larc.nasa.gov/docs/methodology/data/sources_meteorology/ . Radiation is
+satellite-informed/model-derived, not an airport pyranometer measurement. NSRDB was investigated as
+an alternative (https://developer.nlr.gov/docs/solar/nsrdb/ and
+https://nsrdb.nlr.gov/data-sets/how-to-access-data); no NSRDB data or mandatory API key was
+introduced. No TMY EPW file was used as actual-date weather.
+
+05 / ACQUIRED HISTORICAL DATA, SOURCES AND REDISTRIBUTION
+
+NASA Langley POWER Daily API response version 2.10.5 supplies 731 dates from 2023-01-01 through
+2024-12-31, including 2024-02-29. Request explicitly selected UTC, avoiding POWER’s default Local
+Solar Time convention. Request URL:
+https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC
+.
+
+The request location is the Columbia Avery point(distance 0 by query definition); the data represent
+coarse native grid cells, not on-site measurements. The response rounds coordinates
+to[−73.961,40.808] and reports grid-average elevation 75.84 m, not measured Avery elevation. Exact
+native grid-cell indices/centers were not returned and are not invented. Provider documentation
+identifies MERRA-2 meteorology 0.5°latitude×0.625°longitude and historical CERES SYN1deg Edition 4.2
+solar at 1° resolution. The raw response lists MERRA2/SYN1DEG/POWER; the edition comes from provider
+documentation rather than a fabricated response header.
+
+  Canonical variable          Provider variable        Original units / treatment
+  precipitation_mm            MERRA-2 PRECTOTCORR     mm/day × UTC1day -> mm; numeric value unchanged
+  wind_speed_m_s              MERRA-2 WS10M            m/s daily scalar mean at10m; unchanged
+  ghi_kwh_m2_day               CERES ALLSKY_SFC_SW_DWN kW-hr/m²/day daily energy; unchanged
+  air_temperature_c           MERRA-2 T2M              °C daily mean at2m; unchanged
+  relative_humidity_pct       MERRA-2 RH2M             % daily mean at2m; unchanged
+
+No provider−999 fill values were present in these five series. Canonical
+quality_flag=source_value_available records only finite/non-fill/range validation. POWER supplies no
+individual ground-validation QC flag here; the flag does not certify local weather accuracy. Each
+variable’s provider/product/method/units/source URL, retrieval and transformation are in metadata.
+Original daily values were not altered, interpolated or replaced. CSV with separate metadata JSON
+contains identical records.
+
+  Raw NASA response SHA-256:
+    69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f
+  Canonical metadata+records checksum:
+    61e67f7e03ae8898ab2c8c51ee68b7e15620a0555eff01cfcb15e4e7fcdc56a4
+  Original spatial JSON SHA-256:
+    c6579a0e9a38ee9a709a7eec04e297066eca7f8faaf43822afe1d3fd00a9f7ad
+
+Raw source bytes are archived in
+data/observed-weather/source-records/nasa-power-2023-2024-utc-raw.json. Raw-file checksum and
+canonical dataset checksum intentionally differ: the latter identifies sorted-key canonical JSON
+containing explicit metadata and original records. Raw source text/checksum is also preserved on
+imports. Checksums detect content identity/change; they do not attest provider authenticity.
+Retrieval was 2026-12-10 UTC/2026-12-09 New York with normal HTTPS verification; no TLS bypass, API
+key or live service is required at runtime.
+
+NOAA generally places its data in the public domain, requests citation and disclaims
+warranty/endorsement: https://www.noaa.gov/office-education/outreach-communication/faq . NASA
+Earthdata identifies POWER data as public-domain/free and requests acknowledgement:
+https://forum.earthdata.nasa.gov/viewtopic.php?t=506 . NASA POWER/MERRA-2/CERES and the original
+NOAA sources are attributed; no agency endorsement is claimed. See SOURCE-INVESTIGATION.txt,
+retrieval-manifest.json and source records for detailed notices and source snapshots.
+
+2023 gridded product summary: 365 days; precipitation sum 1487.27 mm; GHI total 1454.1151 kWh/m²;
+mean wind 3.006767123 m/s; mean temperature 12.038520548°C; mean RH 81.353342466%. These are
+provider-grid statistics, not station observations or material-moisture measurements.
+
+2024 gridded product summary: 366 days; precipitation sum 1268.49 mm; GHI total 1499.4658 kWh/m²;
+mean wind 3.100163934 m/s; mean temperature 12.161830601°C; mean RH 78.956748634%. These are
+provider-grid statistics, not station observations or material-moisture measurements.
+
+06 / CANONICAL DAILY WEATHER SCHEMA AND EMPTY TEMPLATES
+
+JSON shape is {"metadata":{...},"records":[...]}. Plain CSV has the same daily column names and must
+be accompanied by explicit metadata JSON. Both import paths preserve source records and flags.
+Required records:
+
+  date                      ISO YYYY-MM-DD actual calendar date
+  precipitation_mm          nonnegative daily accumulation in mm
+  wind_speed_m_s            nonnegative daily mean scalar wind in m/s
+  ghi_kwh_m2_day            nonnegative daily horizontal irradiation in kWh/m²/day
+  air_temperature_c         finite °C compatible with the VPD expression
+  relative_humidity_pct     finite %,0–100 inclusive
+
+Optional record fields: wind_direction_deg, quality_flag, source_record_id, notes; known
+interval_start/end may also be retained. Mandatory metadata: dataset_id;
+schema_version=avery-daily-weather/1.0; source_type; source_name; station_or_grid_id; latitude;
+longitude; timezone_or_day_boundary; coverage_start/end; variable_provenance for all five variables;
+exact units; aggregation_method; quality_control_policy with explicit accepted_flags whitelist.
+Missing/empty variable provenance and unknown source categories are rejected. Dataset/source/station
+and profile identities must be nonempty strings; the aggregation method is nonempty documented text
+or a nonempty structured method object. Unit spelling is deliberately canonical; no implicit
+inches/mph/°F conversion occurs in the daily importer.
+
+Empty daily CSV and blank metadata templates are in data/observed-weather/templates/. Metadata has
+no invented station coordinates, source category or date coverage. Users must fill real provenance.
+The synthetic fixture is a separate clearly labeled source file. Import does not silently infer
+observational status from a filename or treat missing precipitation as zero.
+
+07 / REPRODUCIBLE SUBDAILY PREPROCESSING
+
+The daily model is unchanged. Optional offline Node preprocessing is supplied as
+weather-preprocess.js and tools/preprocess-weather.cjs. It accepts explicit non-overlapping source
+intervals with start/end instants carrying Z or numeric offsets, declared source timezone/output
+IANA day boundary, interval-mean wind/temperature/RH/irradiance and interval-accumulation
+precipitation. Instantaneous radiation is rejected unless upstream integration to valid interval
+means is documented. No required backend or build dependency is introduced.
+
+  node tools/preprocess-weather.cjs original-interval-weather.json canonical-daily-weather.json
+
+For a complete declared day with actual duration D: precipitation is the sum of non-overlapping
+valid interval accumulations; wind, temperature and RH are sum(value×duration)/D; GHI is
+sum(meanW/m²×intervalMilliseconds)/3,600,000,000 in kWh/m²/day. Thus 1 W/m² maintained for 24 hours
+gives 0.024 kWh/m². Wind direction uses atan2(sum(duration sinθ),sum(duration cosθ)) modulo 360°,
+not arithmetic averaging across 0/360. A zero circular resultant is undefined and the optional
+direction is omitted rather than invented.
+
+Each required variable must cover the full day. Overlap, invalid QC, unknown accumulation, missing
+intervals or cross-midnight accumulation with unknown within-interval timing prevent a valid daily
+result. Cross-midnight intervals are rejected rather than silently split with assumed uniform
+rainfall. The input is untouched; output retains source filename/checksum and a
+coverage/QC/aggregation audit. The recurrence uses P_day×U_day, not sum(P_hour×U_hour). No
+directional WDR or hourly physical moisture model is introduced.
+
+08 / TIMEZONE, CALENDAR AND INTERVAL CONVENTIONS
+
+Daily labels always use the explicitly declared boundary. UTC daily aggregates cannot be converted
+honestly into New York civil-day totals without subdaily records; no silent relabeling is performed.
+NASA examples remain UTC[00:00 Z,next 00:00 Z). Imported local New York dates are supported with
+IANA timezone metadata and exact exported boundaries. Subdaily conversion handles 2024-03-10 as 23
+hours and 2024-11-03 as 25 hours;2024-02-29 exists. Every modeled daily value is an end-of-day state
+for its preceding declared interval, not an instantaneous hourly sensor reading.
+
+Dates are not restricted to 2021–2051. Synthetic mathematical/browser tests deliberately use
+2010/2016 dates outside the original CMIP6 axis; they are labeled test data, not historical
+observations. No output is generated outside valid available forcing coverage. An interval_end on
+the midnight after the last covered date is the boundary of that covered daily record, not an extra
+forecast day.
+
+09 / IMPORT VALIDATION, QUALITY REPORT AND GAPS
+
+Before Run, imported/valid/rejected counts, rejected source rows/reasons, missing dates/intervals,
+variable coverage, complete contiguous periods, QC policy and source provenance are displayed.
+Validation checks required fields/metadata, ISO dates/leap validity, uniqueness, strict chronology,
+coverage consistency, missing/nonfinite values, canonical units, nonnegative precipitation/wind/GHI,
+RH 0–100, VPD-compatible temperature and explicit quality flags. Unknown or rejected QC flags
+quarantine the row; original values/flags remain accessible. Duplicate/out-of-order dates are fatal,
+not silently sorted.
+
+Valid measured zero is distinct from missing/trace/invalid precipitation. No automatic zeros,
+interpolation, hourly-rainfall redistribution or CMIP6 gap fill is applied. Continuous analysis and
+warm-up cannot cross unresolved gaps. Users may select a complete contiguous interval instead.
+Source records outside that selected interval remain preserved and reported. No optional imputation
+workflow is implemented. Checksums prevent edited input from reusing an old cache identity.
+
+10 / IMMUTABLE NORMALIZATION PROFILES
+
+Original climate() uses R_raw=P×U, S_raw=GHI, V_raw=0.6108×exp(17.27 T/(T+237.3))×(1−RH/100), with
+each original experiment’s own first 4017 days(2021–2031 inclusive) arithmetic means. Those original
+denominators remain byte-for-byte unchanged in Legacy mode. The new mode introduces schema
+avery-normalization-profile/1.0 with an explicit independent identity and checksum.
+
+  R_norm(t) = P(t)×U(t) / R_ref
+  S_norm(t) = GHI(t) / S_ref
+  V_norm(t) = VPD(T(t),RH(t)) / V_ref
+
+Profile fields include profile_id/schema_version/profile_type/source_type, reference dataset ID and
+checksum, explicit reference dates, valid complete-day count, three exact denominators, original
+units, mean convention, QC, provenance, limitations and checksum. Denominators must be finite and
+strictly positive. Units are mm·m/s, kWh/m²/day and kPa. Imported profiles validate
+schema/source/type/units/reference count/provenance/checksum and are cloned/deep-frozen. Changing
+analysis dates, selected face, output metric or event never modifies a frozen profile. Normalized
+extremes can exceed 1; there is no 0–1 forcing clamp. Nonfinite derived ratios are rejected
+explicitly rather than exported as null or silently clipped.
+
+Option A creates/fixes means from an explicitly selected complete weather/reference dataset
+interval. A short event is not representative climatology. Option B requires explicit selection of
+one of the six original CMIP6 experiments and freezes its exact 2021–2031 means; it is labeled
+climate-model-derived normalization, not observed climatology. No legacy experiment is chosen
+silently. Import/export preserves a frozen profile unchanged. Checksums identify profile content; a
+newly edited/rechecksummed profile is a different normalization identity, not a trusted provider
+signature.
+
+  Demonstration 2023 profile: nasa-power-reference-2023-frozen
+  Reference dates: 2023-01-01 .. 2023-12-31
+  Valid days: 365
+  rain_wind   15.390313972602742
+  solar       3.983876986301372
+  vpd         0.3170312225826907
+  Profile checksum: 4f9254b1abdcfaf9768074b2b1d0e874a7d4af39744e1d15682fe69e2bd2a93c
+
+The 2023 profile is a one-year gridded-product reference sample, not representative multidecadal
+observed climatology. Applying calibrated parameters to future climate projections with a shared
+profile belongs to later V9 work and is not implemented here; existing CMIP6 outputs keep their old
+normalization.
+
+  Optional separate2014–2023 reference profile:
+  rain_wind   13.54341141840091
+  solar       4.0227892113910215
+  vpd         0.3502929385699895
+  Complete reference days: 3652
+  Reference dataset checksum: 389f7628cf3e29d13e50c7c452b3fcfbe517f9c941f4bc891fc297c34aa97a5c
+  Saved profile checksum: cfc7ef83f841ec59f3878d06319b8547aaf32aa8b89d8be78cb679c7f8732944
+
+Optional reference raw source was retrieved 2026-12-10 02:23:25 UTC from
+https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20140101&end=20231231&format=JSON&time-standard=UTC
+. The 304,239-byte raw response has SHA-256
+0a24c9c0673b559f5dcdad0d8453035135d7ef185c07c2de324db6676d1b57d5; its archive and canonical
+reference JSON are separate files. Provider/product/units/grid/UTC/QC and license disclosures are
+the same as the main POWER acquisition, not a station dataset.
+
+The optional decade sample is separately acquired actual-date MERRA-2/CERES forcing with 3652
+complete days and the same qualified hybrid-source disclosure. It does not change standalone
+defaults. It is still gridded historical forcing, not station-observed climatology. Explicitly
+changing profiles changes model scaling; the comparison below demonstrates sensitivity to that
+choice, not improved physical accuracy.
+
+  2024 area-weighted result      Reference 2023     Reference 2014–2023    Difference
+  mean                             0.227997776         0.249149389    0.021151614
+  peak                             0.768243648         0.787269080    0.019025432
+  persistence                     22.584196369        26.376695027    3.792498658
+  longest                         24.569444287        27.460640928    2.891196641
+  events                           9.973078726        10.712730653    0.739651927
+  wetDays                         82.658158709        96.538703799   13.880545090
+
+Persistence differences in that table are percentage points, not relative percentages. Normalized
+2024 rain-wind maxima are 31.789903758(2023 profile) and 36.125063685(decadeprofile); solar maxima
+2.116506114/2.096033264; VPD maxima 3.819198063/3.456549927. These genuine above-one inputs remain
+unclamped. Full paired results/profiles/site values: reference-profile-comparison.json.
+
+11 / ORIGINAL COEFFICIENT PREPARATION AND MOISTURE RECURRENCE
+
+Original coefficient preparation is mirrored exactly: W_i=wdr_base_i/max(wdr_base);
+S_i=sr_base_i/max(sr_base); every entry of K=[k_annual,k_spring,k_summer,k_autumn,k_winter] is
+divided by the single original maximum of k_annual. Annual V1 uses S_i, not raw or normalized
+k_annual. Seasonal V2.1 uses K_spring for March–May, K_summer June–August, K_autumn
+September–November and K_winter December–February. Seasonal coefficients may exceed 1; they are not
+independently normalized or silently clipped.
+
+  r = alpha * (P*U) / R_ref
+  s = 0.5 * beta * GHI / S_ref
+  d = 0.03 + 0.5 * beta * VPD / V_ref
+  M_wet(i,t) = 1 - (1-M(i,t-1))*exp(-r*W_i)
+  M(i,t) = M_wet(i,t)*exp(-(d+s*k_i(t)))
+
+The new implementation preserves that exact multiplication/division/grouping order, including
+r=alpha×R/ref rather than re-associating alpha×(R/ref), for numerical parity. Defaults Seasonal
+V2.1,alpha 0.15,beta 0.20,threshold 0.40 are original exploratory values, not calibrated material
+properties. Float64 state/summary calculations remain independent of display precision. Output is a
+dimensionless 0–1 moisture-response index; it is not mass/volumetric water content, material
+relative humidity, masonry moisture percentage or deterioration probability.
+
+12 / INITIALIZATION, WARM-UP AND DIAGNOSTIC RESULTS
+
+Available forcing, warm-up and analyzed dates are separate. preceding_year applies the full
+preceding calendar year and requires a January 1 analysis start; custom applies the entered warm-up
+start through the day before analysis; none applies zero warm-up with the explicitly entered initial
+index. The UI requires an explicit initialization choice. Missing preceding weather is never
+invented or silently filled. Short/event initial conditions are labeled exploratory, not established
+material state; sensor readings are not used to initialize the model.
+
+For identical forcing/parameters, actual alternate initial states 0,0.5,1 are propagated in
+parallel. The implementation retains original-area weighted daily spread/mean diagnostics and
+selected-face trajectories, not multiple full-building history matrices. It reports initial index,
+applied warm-up, end-warm-up spread, maximum analysis-day spread and final spread. Warning is
+descriptive when max(end-warm-up spread,maximum analysis-day spread)>0.01 index; each selected face
+also has its own diagnostic. Later convergence cannot hide substantial early sensitivity.0.01 is not
+a calibrated sensor-error or material tolerance.
+
+  Actual full2024 demo initial index:0; warm-up2023-01-01..2023-12-31(365days).
+  End-warm-up area-weighted initial-state spread: 8.154971422319036e-18
+  Maximum during2024 analysis: 8.41231053157578e-18
+  End2024 analysis spread: 8.045049393797588e-18
+  Warning: False
+
+These very small modeled spreads demonstrate convergence of this recurrence under this forcing. They
+do not prove physical equilibrium, observed moisture accuracy or correct material parameters.
+Independent synthetic tests include no/short warm-up with substantial early sensitivity despite
+small final spread.
+
+13 / PERIOD OUTPUTS AND BUILDING STATISTICS
+
+All 29,468 original faces receive daily end-of-day index, period mean, peak, wetness persistence,
+longest wet run and wetting-event count. Warm-up contributes to state initialization only. Period
+mean is sum(M)/analysisDays; peak is the maximum analysis state; wetness is M>=threshold in Float64;
+persistence=wetDays/analysisDays×100. Longest runs reset at the analysis boundary. Events count
+dry→wet transitions after the first analysis day; an initially wet first day is not a new event.
+
+Building statistics use original face areas A_i: sum(A_i*x_i)/sum(A_i), total 46502.70309410289
+source square feet. Area-weighted mean of per-face peaks or longest runs is not the peak/longest of
+the building-average curve. Persistence is percent of analysis days; any nonzero-area display is
+percent of building area, a different denominator. Index maps use fixed 0–1 and persistence fixed
+0–100%; longest legend maximum is the exact analyzed-day count. Daily playback is disabled for fixed
+period-summary maps.
+
+  Full 2024 /2023fixed profile /Seasonal V2.1 /0.15,0.20,0.40:
+  Metric         Original-area mean      Minimum face       Maximum face
+  mean               0.227997775513     0.000000000000       0.376074899322
+  peak               0.768243648117     0.000000000000       0.926372546569
+  persistence       22.584196368624     0.000000000000      46.448087431694
+  longest           24.569444286870     0.000000000000      42.000000000000
+  events             9.973078725978     0.000000000000      17.000000000000
+  wetDays           82.658158709164     0.000000000000     170.000000000000
+
+Units: mean/peak index; persistence%of analysis days; longest/wetDays days; events counts per face.
+Fractional building-wide event/day statistics arise from original-area averaging, not fractional
+events at an individual face. Actual daily building curve and all site series are in
+scientific-results.json.
+
+14 / REAL RAINFALL AND SUBSEQUENT DRYING EXAMPLE
+
+A supported actual-date event window is 2024-03-20..2024-03-31. The POWER grid product has 72.86 mm
+on March 23, zero precipitation March 24/25, and GHI 0.8160/6.3074/6.1625 kWh/m²/day on those dates.
+These are actual-date meteorological estimates; modeled moisture below is not an observed surface
+response. Separately, NOAA LaGuardia reported 3.47 in in its local-standard March 23 summary and a
+regional spring report identifies that wet event:
+https://www.drought.gov/sites/default/files/2024-06/Northeast%20Spring%202024.pdf . Different
+locations/products/day boundaries prohibit treating the totals as identical observations or a model
+accuracy validation.
+
+  Date         P(mm)   U(m/s)  GHI(kWh/m²)   T(°C)    RH(%)
+  2024-03-20    1.07     4.06       3.1932     5.43     84.64
+  2024-03-21    0.00     6.09       6.1831     0.07     67.70
+  2024-03-22    0.00     2.54       5.0196    -0.21     69.43
+  2024-03-23   72.86     4.25       0.8160     5.04     92.65
+  2024-03-24    0.00     6.51       6.3074     0.62     73.77
+  2024-03-25    0.00     3.90       6.1625     2.41     79.18
+  2024-03-26    0.30     3.03       3.3046     3.50     88.40
+  2024-03-27    1.60     1.31       2.4288     6.99     87.65
+  2024-03-28   19.64     2.57       0.6826     7.63     94.05
+  2024-03-29    3.06     5.96       6.0127     5.64     76.37
+  2024-03-30    0.01     4.97       5.9026     5.10     75.02
+  2024-03-31    0.64     3.09       5.7948     7.68     81.44
+
+  Date        VPD(kPa)   R_norm   S_norm   V_norm    Area mean M     Face 27916 M  Face 10650 M
+  2024-03-20   0.13806   0.2823   0.8015   0.4355    0.216670306  0.160232019  0.197874064
+  2024-03-21   0.19830   0.0000   1.5520   0.6255    0.188431885  0.135835262  0.171924003
+  2024-03-22   0.18389   0.0000   1.2600   0.5800    0.166147021  0.117269559  0.151419976
+  2024-03-23   0.06429  20.1201   0.2048   0.2028    0.664485609  0.571947194  0.588165776
+  2024-03-24   0.16759   0.0000   1.5832   0.5286    0.580884742  0.488868031  0.515507120
+  2024-03-25   0.15128   0.0000   1.5469   0.4772    0.511287929  0.420726940  0.454665685
+  2024-03-26   0.09107   0.0591   0.8295   0.2873    0.470994007  0.382872976  0.419058389
+  2024-03-27   0.12364   0.1362   0.6097   0.3900    0.435012721  0.350353965  0.386716563
+  2024-03-28   0.06224   3.2796   0.1713   0.1963    0.503964085  0.406561690  0.437830083
+  2024-03-29   0.21552   1.1850   1.5093   0.6798    0.462517145  0.366829328  0.401507257
+  2024-03-30   0.21943   0.0032   1.4816   0.6921    0.399639100  0.309999277  0.347357325
+  2024-03-31   0.19481   0.1285   1.4546   0.6145    0.352532263  0.267325678  0.305985473
+
+The modeled building mean rises from 0.166147021 on March 22 to 0.664485609 on March 23, then
+decreases to 0.580884742/0.511287929 on March 24/25. Face 27916 is
+0.117269559→0.571947194→0.488868031→0.420726940; Face 10650 is
+0.151419976→0.588165776→0.515507120→0.454665685. March 28 has 19.64 mm and a renewed modeled
+increase. These changes illustrate the implemented response to forcing, not measured wetness or
+physical event validation.
+
+Browser event exports use an explicitly custom warm-up 2023-01-01..2024-03-19(444 days), initial 0,
+and the frozen 2023 profile; the 12 analysis days exclude that warm-up. Face 27916 event-period mean
+0.331568493185, peak 0.571947194282, persistence 33.333333333%, longest 3 days, events 2. Face 10650
+mean 0.364834309336, peak 0.588165776077, persistence 50%, longest 4 days, events 2. Wet-run/event
+counts are window-truncated and therefore differ from full-year summaries. See
+actual-2024-event-two-site-prediction-dpr1/2.json/.csv.
+
+15 / ORIGINAL MONITORING SITES AND V7.3 PLAN INTEGRATION
+
+Seven original supplied identities remain unchanged:27916 G2-H;10650 G2-L;15665 G1-H;2750 G1-L;15238
+G0-H;9693 G0-L;13450 G3-L-Reference. Their original coordinates/FaceIDs and display registration are
+preserved. None becomes field-verified or physically accessible merely because it was supplied
+originally. Actual full 2024 modeled period results:
+
+  FaceID Site                 Mean M       Peak M       Wet%    Longest  Events WetDays
+   27916 G2-H                0.156270023 0.734522970   7.6503        9       8      28
+   10650 G2-L                0.185340214 0.779013188  15.0273       16      11      55
+   15665 G1-H                0.326367565 0.918361300  37.4317       39      12     137
+    2750 G1-L                0.301423875 0.905825578  33.8798       37      13     124
+   15238 G0-H                0.357266544 0.923411763  43.7158       41      11     160
+    9693 G0-L                0.370424570 0.926276661  45.6284       42      14     167
+   13450 G3-L-Reference      0.198989093 0.773967378  17.4863       28       8      64
+
+Import supports avery-monitoring-plan/1.0. It verifies geometry identity, original
+FaceIDs/coordinates/units/system, unique SiteIDs, supplied-site identity, optional orientation/area
+and source configuration. fieldVerified/userApproved/existing/proposed/locked, if present, must be
+actual booleans; string “false” cannot become a truthy verified status. The original-site set
+determines original/proposed identity. Geometry mismatch, altered coordinates, duplicate IDs or
+inconsistent supplied identities reject the plan.
+
+Selection-climate provenance is retained separately from current weather and profile. It is not
+required to match the observed-weather year/source; importing the plan never replaces forcing or
+normalization. The default V7.3 plan includes faces 23277,20705,17506,20158,21340,23469. Its source
+climate is a selection provenance, not a claim that 2026CMIP6 values became 2024 weather.
+Original/proposed/approved/explicit user-verified states have distinct labels/marker styles. No
+imported plan is treated as a confirmed sensor installation.
+
+  Imported proposed-face full2024 metrics:
+  Face 23277: mean0.376074899, peak0.925525171, persistence46.448087432%, longest42d, events12.
+  Face 20705: mean0.273415432, peak0.885668924, persistence29.781420765%, longest37d, events10.
+  Face 17506: mean0.301338107, peak0.896978405, persistence32.786885246%, longest36d, events14.
+  Face 20158: mean0.215713867, peak0.802321549, persistence20.765027322%, longest29d, events8.
+  Face 21340: mean0.327694109, peak0.907639945, persistence37.978142077%, longest37d, events12.
+  Face 23469: mean0.154838077, peak0.704243479, persistence7.650273224%, longest12d, events5.
+
+16 / USER INTERFACE AND LIFECYCLE
+
+One collapsible Observed Weather Simulation V8.1 panel adds dataset CSV/JSON/metadata import,
+quality/provenance, explicit profile creation/freezing/import/export, independent
+analysis/warm-up/initial/solar/parameter inputs, Run/Cancel/output metric and V7.3 plan/site/export
+controls. Existing single viewer/sidebars remain; projection controls and CMIP6 weather metadata are
+hidden while actual-date mode is active. The active source category/name/qualified hybrid label/day
+boundary and fixed profile are explicit.
+
+Changing simulation inputs invalidates old observed output while retaining the frozen profile
+unchanged. Switching data modes preserves camera and rejects incomplete/stale operations. A pending
+map/history/export cannot restore an older source after inputs/mode change. Returning to Legacy
+hides/clears old observed SVG/history text before original results are available. Original plan and
+spatial reloads are validated. Reference controls can be edited without silently modifying the
+previously frozen profile; replacement requires an explicit freeze/import action.
+
+17 / WEATHER, MOISTURE AND INITIALIZATION VISUALIZATION
+
+Observed maps show daily end-of-day index, selected-period mean, persistence, longest run, peak and
+events. Building and selected-face/site SVG histories align actual calendar dates with the
+precipitation timeline, meteorological variables, computed daily VPD and normalized R/S/V. Gray
+warm-up is distinct from analyzed days. Both original and imported proposed sites can be picked. The
+face inspector identifies original ID/orientation/area/WDR, current weather/profile/checksums,
+solar/parameters, initialization and period summaries. No observed moisture points are plotted.
+
+The existing bottom timeline is reused for Play/Pause/Restart, date slider and 1/5/10 simulated
+days/second. Map/day caches and checkpoints are reused, not a full-year recomputation every frame.
+Period-summary maps disable playback. Missing/currently-unavailable data are explicit; before a
+valid observed run the timeline has no CMIP6 date. New chart/marker actual-pixel assertions and
+screenshots are finalized in section 21.
+
+For short event windows where applied warm-up is longer than the analysis and exceeds 30 days, the
+default plot shows the last 30 warm-up days plus the full analysis interval. A full-warm-up checkbox
+restores all history. The hidden earlier warm-up count is explicit. The full applied warm-up still
+initializes every modeled state and remains in provenance; only the chart view is cropped. Building,
+selected-site and precipitation axes/clicks share the same visible calendar window. No weather row
+or simulation day is omitted from calculation or export.
+
+18 / PREDICTION EXPORTS AND FUTURE BRIDGE
+
+Schema avery-observed-weather-prediction/1.0 exports only selected sites/day records, not a required
+full-building daily CSV. Metadata contains run/signature; weather dataset ID/checksum/full
+provenance; profile ID/checksum/full frozen profile; original geometry identity; optional plan ID
+and separate selection provenance; actual analyzed/warm-up dates; initial index; solar/parameters;
+formula version; Float64 precision; daily boundary/interval convention; data quality and
+limitations. Site period metrics identify their actual parameter configuration. baselineMetrics is
+populated only when the current parameters equal exploratory 0.15/0.20/0.40; otherwise it is
+explicitly not separately computed. Imported V7.3 baseline fields remain selection provenance, not a
+new weather result.
+
+Each row includes site_id, original_face_id, date, interval_start, interval_end,
+predicted_moisture_index, precipitation_mm, wind_speed_m_s, ghi_kwh_m2_day, air_temperature_c,
+relative_humidity_pct, vpd_kpa, normalized_rain_wind, normalized_solar, normalized_vpd,
+quality_flag, weather_dataset_id, normalization_profile_id and run_id. Original and selected
+proposed SiteIDs remain traceable. CSV quoting preserves commas/quotes/newlines and UTF-8 metadata.
+No sensor values, moisture matching, ingestion or calibration are created.
+
+The CSV preserves these 19 daily fields and appends 28 reproducibility fields, giving 47 columns.
+Each row includes schema/source/weather/profile/geometry identities and checksums; analysis dates
+and daily boundary; warm-up dates/duration, initial state and policy; solar method and parameters;
+formula version, precision and end-of-interval convention; the exact frozen R/S/V denominators;
+actual selected-site period metrics and baseline metrics; and compact QC policy/counts/limitations.
+JSON stores shared metadata once. CSV repeats it so each selected site/day row is interpretable
+independently. The full 13-site/4,758-row annual CSV is about 19.8 MB, generated only on explicit
+export and excluded from initial page loading; the two-site event CSV has 24 rows. Full variable
+provenance and raw source remain in linked JSON/source packages rather than repeated CSV cells. A
+blank CSV baseline_metrics means it was not separately computed, consistent with JSON null.
+
+example-predictions.json/.csv contain the full 2024 actual-date modeled output for all seven
+original sites plus six imported proposed sites(13×366=4758 rows).
+example-normalization-profile.json is the frozen 2023 reference. A separate 12-day/two-original-site
+event export contains 24 rows. Empty weather-import and metadata templates contain no invented
+observations; the pre-existing empty moisture-observation template remains empty for future work.
+Dataset/profile/initialization/geometry signatures and exact exported forcing are sufficient to
+reproduce this simulation; original source files are retained.
+
+19 / COMPUTATIONAL ARCHITECTURE AND BOUNDED STORAGE
+
+New observed-weather.js and observed-weather-worker.js are isolated from the legacy worker/cache.
+Simulation signatures include geometry identity, canonical weather checksum, frozen-profile
+checksum, actual analyzed dates, initialization policy/warm-up start/duration, initial index,
+parameters and solar method. Worker progress is emitted between eight-day blocks. Cancellation
+terminates/invalidates the generation; older asynchronous jobs cannot replace newer results.
+Imported source mutation/checksum mismatch rejects cached reuse.
+
+Run cache is bounded to 2; daily-map LRU to 4; selected-face history LRU to 32. Initial public
+histories are limited to 32 faces; arbitrary extra selected faces can be requested and exported via
+scalar recurrence. Checkpoint stride=max(14,ceil(analysisDays/24)), keeping at most 24 full-building
+state checkpoints, not an N×days history matrix. The full 2024 demo stores 23 checkpoints at 16-day
+stride. A requested map starts from the nearest prior checkpoint and advances only the necessary
+days. Separate diagnostic initial-state arrays are states/daily building summaries and selected-site
+histories, not three extra full-building history matrices.
+
+Worker public payloads are cloned before transfer so retained cached summary/checkpoint/history
+buffers do not detach. Tests use genuine structuredClone transfer semantics, repeated
+runs/maps/history/export, bounded eviction, real cancellation and overlapping generations. Original
+annual warm-up/cache limits remain unchanged. Run configuration/profile changes do not silently
+reinterpret completed results. Native browser timing, result-buffer sizes and target-specific
+sampled memory are documented below; no performance improvement is promised.
+
+20 / INDEPENDENT SCIENTIFIC VALIDATION AND NUMERICAL PARITY
+
+166 scientific tests passed:104 unchanged existing(temporal 8,scenario 11,ensemble 12,parameter
+13,dynamic 16,site-selection 44);42 new observed-engine cases;16 independent subdaily mathematical
+cases;4 actual-source/raw-record/provenance cases. Synthetic mathematical fixtures are explicitly
+separate from acquired historical data and unchanged CMIP6 parity fixtures. No synthetic fixture is
+published as an observation.
+
+New scientific coverage includes CSV/JSON/quoted fields/metadata; required units/source/provenance;
+true zero versus missing; invalid/nonfinite/negative fields and QC;
+duplicate/invalid/out-of-order/leap dates; missing intervals/complete selections; UTC/New York DST
+boundaries; VPD; fixed profile/checksums/positive denominators/unclamped extremes; exact W/S/K
+preparation/seasons; Float64 recurrence; warm-up exclusion/first-day events/boundary runs;
+initialization warnings including early sensitivity despite late convergence; original area
+weighting; all faces/sites; plan identity/coordinate/boolean validation; reproducible selected-site
+exports; bounded genuine-transfer caches and cancellation/stale generations.
+
+  Unchanged CMIP6 software parity cases (NOT real-weather or material validation):
+  Key / year / method / alpha,beta,threshold / analysis,warmup days / exact daily checks
+  ACCESS-CM2|ssp585 /2024 /1 /0.15,0.2,0.4 /366,365 /4026
+  MRI-ESM2-0|ssp245 /2026 /0 /0.1,0.25,0.3 /365,365 /4015
+  MIROC6|ssp585 /2046 /1 /0.2,0.15,0.5 /365,365 /4015
+  ACCESS-CM2|ssp585 /2046 /1 /0.15,0.2,0.4 /365,365 /4015
+
+Every case compares all 29,468 faces for mean/peak/persistence/longest/events: zero exact
+mismatches, maximum error 0 for every field. The four principal metrics therefore give 471,488
+all-face exact comparisons, with 117,872 additional exact event comparisons. Threshold
+classification is performed on Float64 state before any display rounding. A separate synthetic
+boundary case proves that a value below 0.30 can round to Float32 above 0.30; no such rounded
+classification is used.
+
+There are 16,071 exact daily comparisons at the seven original sites plus faces
+23308,3359,21876,28342. New histories are Float64; original legacy daily cache is Float32.
+Math.fround(newFloat64History) equals every tested original daily value exactly. The old cache
+precision is not forced onto the new recurrence/export. Independent scalar mathematical recurrences
+also agree within 1e-15. These software comparisons are not validation against meteorological truth
+or measured masonry moisture.
+
+Supplied Grasshopper reference: ACCESS-CM2/SSP5-8.5/2046-10-03/Seasonal V2.1/0.15/0.20/0.40.
+Grasshopper itself was not run. Legacy results remain unchanged; new arbitrary-date Float64 daily
+states differ from the old Float32 display cache only at justified rounding precision. Both match
+the supplied six-decimal targets:
+
+  Field       Legacy Float32 cache    New Float64 state       New−legacy       Supplied target
+  weighted      0.276187687556767      0.276187687511800        -4.497e-11        0.276188
+  faceMean      0.258359880896708      0.258359880912889         1.618e-11        0.258360
+  min           0.000000000000000      0.000000000000000         0.000e+00        0.000000
+  max           0.466405570507050      0.466405558284611        -1.222e-08        0.466406
+  23308         0.344047248363495      0.344047252256354         3.893e-09        0.344047
+  3359          0.344928592443466      0.344928590311125        -2.132e-09        0.344929
+  21876         0.000000000000000      0.000000000000000         0.000e+00        0.000000
+  28342         0.000000000000000      0.000000000000000         0.000e+00        0.000000
+
+  Field       Legacy−rounded target    New−rounded target
+  weighted       -0.000000312443233      -0.000000312488200
+  faceMean       -0.000000119103292      -0.000000119087111
+  min             0.000000000000000       0.000000000000000
+  max            -0.000000429492950      -0.000000441715389
+  23308           0.000000248363495       0.000000252256354
+  3359           -0.000000407556534      -0.000000409688875
+  21876           0.000000000000000       0.000000000000000
+  28342           0.000000000000000       0.000000000000000
+
+Imported fixed Monitoring Priority area-weighted mean remains 37.51179757032604 versus supplied
+37.511798(difference−0.00000042967396), with no recalculation by weather/date/profile choices. No
+formula was changed merely to force agreement. All underlying climate records, geometry and legacy
+calculation sources are preserved.
+
+21 / BROWSER, ACTUAL-PIXEL AND PERFORMANCE VALIDATION
+
+134 new full integration checks and 7 isolated native/focused checks passed, alongside 354 unchanged
+browser checks: 495 browser checks total. All 82 separate rendering/pixel checks passed. New and
+legacy runs had zero uncaught browser errors. Reports: observed-weather-browser-results.json,
+isolated-observed-weather-benchmark.json, browser-validation-summary.json,
+legacy-browser-regression-summary.json and rendering/measurements.json. Both new runtime reports
+record the same final product hashes; these were checked against the files in this checkout.
+
+Unchanged browser suites cover temporal 23; scenario 33; ensemble 33; parameter 47; dynamic 69; site
+selection 107; site-selection benchmark 4; original viewer 38. New integration runs use native DPR 1
+and 2, actual file uploads/downloads, synthetic 2016 leap-day software fixtures outside the old
+climate window, actual NASA 2024 forcing and all 29,468 original faces. Coverage includes mode
+isolation/camera retention, strict metadata/QC/gaps, immutable profiles and correctly checksummed
+invalid profiles, all daily/period maps, plan identity/status flags, selected histories,
+diagnostics, weather values, JSON/47-column CSV export parity, playback/scrubbing/cache reuse,
+responsive layout and stale run/map/history/export responses. An intentionally failed worker startup
+restores usable controls without fabricating a result.
+
+The short event applies all 444 preceding warm-up days. Its default chart shows the final 30 warm-up
+days plus 12 analysis days and explicitly discloses 414 earlier days outside the display. The annual
+case shows its complete 365 warm-up and 366 analysis days. Full-warm-up display changes no arrays,
+profile, signature or metrics and sends zero worker requests. Building/site histories,
+precipitation, labels and click-to-day conversion share the visible window. The event history spans
+81.56 CSS px in the final capture; clicking selects 2024-03-28 and restores 2024-03-23 correctly.
+
+Native responsive positions were measured at 1440, 1280, 1000, 900, 768 and 767 CSS px. At 1440/DPR
+2 the canvas is 1050×1000 CSS px with a 2100×2000 drawing buffer; the sidebar starts at x=1050 with
+width 390. At 1280 and 1000 its width is 340; at 900 and 768 it is 300; at 767 it stacks below the
+650 px viewer in this 1000 px-high fixture. Desktop sidebar scrolls independently without page
+overflow. The timeline stays inside the viewer. The 82 rendering regressions additionally cover DPR
+1/1.25/1.5/2, native Metal/software rendering, resize/DPR transitions, intentionally disturbed GL
+viewport/scissor state and actual Chrome zoom 80/100/125/150/175/200%. Screenshot-pixel masks and
+framebuffer probes check actual scene pixels and full diagnostic coverage/corners; minimum coverage
+was 99.8091312%, with residual fractional raster edges. These are actual-image assertions, not only
+projected coordinates or DOM rectangles.
+
+Isolated native benchmark: Chrome 159.0.8154.58, Apple M3 ANGLE/Metal, 1440×1000 CSS, DPR 2, 8
+logical cores; 731 processed days, 365 warm-up and 366 analysis days, 29,468 faces, baseline
+parameters and Seasonal V2.1. Cold click-to-ready-DOM wall time was 1089.9 ms; worker calculation
+time 997.1 ms. Identical cached run reached ready DOM in 45.0 ms. Six actual daily-map round trips
+ranged 0.1–3.9 ms without another annual run. Timing includes 30 ms CDP sampling; ready-DOM is not a
+compositor/FPS measurement or a hardware-independent performance guarantee.
+
+Public typed summary/history/diagnostic arrays total 1,253,832 bytes; the first daily Float64 map
+adds 235,744 bytes, giving 1,489,576 transferred typed bytes. The 23 checkpoints at 16-day stride
+use 5,422,112 bytes. Counts exclude serialized metadata, JS object/string overhead, geometry and GPU
+buffers. Public transfers clone their buffers so the retained cache remains usable.
+
+Actual persistent-worker inspection after multiple event windows, maps and 36 selected-face history
+requests found 2 retained runs; each had one daily map, and history counts were 7 and 32. Maximum
+typed-array length was 29,468; unique retained typed buffers totaled 5,793,576 bytes. No
+full-building N×days history was stored. Annual checkpoint bytes were measured before event-run
+eviction; the final private inspection describes retained 12-day and 14-day runs, not two entire
+annual runs.
+
+Unpaused 30 ms CDP sampling captured 84 observed-worker samples: peak worker JS-used heap 32,963,856
+bytes; backing storage 17,205,667 bytes. Main backing storage began at 22,941,511 and reached
+sampled peak 31,833,721 bytes; main JS-used heap peak was 29,135,756 bytes. These target-specific
+sampled V8 measurements exclude total browser/native/GPU memory and can miss instantaneous peaks.
+They are not a system-memory ceiling or long-duration soak test.
+
+Final PNGs: actual-2024-weather-controls-native-dpr2.png;
+actual-2024-weather-building-native-dpr2.png; actual-2024-weather-selected-site-native-dpr2.png;
+actual-2024-event-building-history-dpr2.png; actual-2024-event-selected-site-dpr2.png. The before
+state is deployed-v7.3-baseline-dpr2.png. Synthetic maps/marker probes are named synthetic-* and
+distinct from actual data. There are 91 archived PNGs including original-mode regressions and
+rendering probes. Native captures were visually inspected after assertions.
+example-weather-prediction.json/.csv contains 24 modeled site-days with all 47 CSV columns checked
+against JSON; its example-browser-frozen-profile.json has the same 2023 denominators and its own
+creation timestamp/checksum, consistently linked by that export.
+
+SafariDriver refused automation because remote automation is disabled; no setting was changed.
+Installed Playwright WebKit stopped with Bus error 10 before creating a page. Neither browser is
+claimed to pass. Native tests ran in Chrome on this Mac; Windows and other physical hardware were
+not tested.
+
+22 / STRICT SOURCE PRESERVATION AND STATIC HOSTING
+
+Final source-integrity audit compares against merged 51ea7863653b762cb442719aa5407593ce58df0b.
+Original spatial JSON,29,468 FaceIDs/areas/centers/GH coefficients, embedded reference geometry, six
+climate datasets, complete original simulation worker, complete original V7.3 viewer/UI prefix,
+original CSS, renderer/camera/resize, registration, fit(),paint(),seven original sites and imported
+priority remain byte-identical. All 17 pre-existing test files and four V7.3 assets remain
+unchanged. Source audit is in source-integrity.json.
+
+  entire legacy simulation worker: d60b2c8b99383a2450ef6c209f2a04fa318220ed5fd0c4744dd68c5e37801dfe (46374 bytes, identical)
+  embedded reference geometry: 7ab418a2ce228bc2fff3f5e326df7f322ab69130d02fdd4bbe43e5176da2d267 (3482188 bytes, identical)
+  six embedded climate datasets: 22c1ac1b5a6a57de0a107cf53e090b4b00cf127f57bd1a41e6b4754f0865f8d8 (3623171 bytes, identical)
+  original inline CSS: af3ee75333458e9cc5aa0b3205375adda74db18a3ab3d5bad1d5aa0a005d8c37 (5977 bytes, identical)
+  renderer/camera/resize: fafe2174666de90db9c065186b44bd104ebf36080d36f69e0dd8f5ec801658b5 (4739 bytes, identical)
+  display-only registration: 8499f3e362093b0c226a56a101d4982521f1c86bc3046b76daed6e44b5a596ca (687 bytes, identical)
+  camera fit(): 9a6b2a705706d787fd1e2fbfddfba6e5383cdf7d971e82bde3dec180a5ec11fb (1156 bytes, identical)
+  original paint(): f748be52ab89ae854d8d549b4219a3c3ff1bb605025bd7842eb3ff7e623cb434 (3577 bytes, identical)
+  Complete old viewer/UI prefix: 738e5a4efac535c9928ffa8c06518fa0b893ce8487ce612cfaaf029f0617db1a (120399 bytes, identical)
+
+New behavior is connected through a small appended adapter and static relative script/CSS
+references. No original website rebuild, second WebGL canvas, mandatory backend, API key or build
+system was introduced. Local canonical imports and archived demonstration/reference files work
+without external services. The unmerged feature is not deployed to main Pages; repository-subpath
+hosting is exercised using static HTTP under /avery-climate-memory/. The .gitattributes extension
+scopes CR-at-EOL whitespace allowances to new validation/data CSV files so actual browser/raw CSV
+bytes remain unchanged; it does not normalize source or export values.
+
+23 / DELIVERABLES, REPRODUCIBILITY AND LIMITATIONS
+
+Changed product files: index.html adds only new static references/adapter; observed-weather.js,
+observed-weather-worker.js, observed-weather-ui.js and observed-weather.css implement the
+independent mode; weather-preprocess.js and tools/preprocess-weather.cjs provide optional offline
+aggregation. New tests include observed-weather.test.cjs, observed-weather-browser.cjs,
+observed-weather-benchmark.cjs, weather-preprocess.test.cjs and weather-source-data.test.cjs.
+Original test files and V7.3 assets are preserved. No V8.2/V8.3/V8.4 or additional V7 selection
+algorithm is implemented.
+
+Source investigations/schema/aggregation documentation:
+data/observed-weather/SOURCE-INVESTIGATION.txt and WEATHER-SCHEMA.txt. Actual canonical weather
+CSV/JSON/metadata, raw NASA snapshots, NOAA daily-row archive, retrieval manifest, optional decade
+reference and saved profile are in data/observed-weather/. Empty daily/metadata/interval templates
+are in templates/. Synthetic fixtures are visibly separate. Scientific results, both profile
+demonstrations, exact site/day prediction CSV/JSON, reference comparison, integrity proofs, logs and
+screenshots are in validation/v8.1/.
+
+Reproduce with standard Node built-ins for scientific/preprocessing tests. Browser tests use
+externally installed Playwright/pngjs and Chrome; PLAYWRIGHT_MODULE,PNG_MODULE,CHROME_PATH,BASE_URL
+and output overrides are test-only. No test dependency is required to use the static site. Serve the
+repository parent over HTTP and open /avery-climate-memory/.
+
+  node --test tests/observed-weather.test.cjs
+  node --test tests/weather-preprocess.test.cjs
+  node --test tests/weather-source-data.test.cjs
+  node tests/observed-weather-browser.cjs
+  node tests/observed-weather-benchmark.cjs
+  node tools/preprocess-weather.cjs input-intervals.json canonical-daily-weather.json
+  node --test tests/temporal-comparison.test.cjs
+  node --test tests/scenario-comparison.test.cjs
+  node --test tests/ensemble-comparison.test.cjs
+  node --test tests/parameter-sensitivity.test.cjs
+  node --test tests/dynamic-monitoring.test.cjs
+  node --test tests/site-selection.test.cjs
+  node tests/temporal-browser.cjs
+  node tests/scenario-browser.cjs
+  node tests/ensemble-browser.cjs
+  node tests/parameter-sensitivity-browser.cjs
+  node tests/dynamic-monitoring-browser.cjs
+  node tests/site-selection-browser.cjs
+  node tests/site-selection-benchmark.cjs
+  TEST_DPR=2 NATIVE_GL=1 node tests/browser.cjs
+  node tests/high-dpi-rendering.cjs
+
+Physical/scientific limits: acquired data are actual-date coarse-grid estimates, not direct Avery
+Hall station/on-site weather; no physical material moisture was acquired. Weather/station day
+boundaries, heights, spatial representativeness, QC and product estimation differ. Daily
+rainfall×daily mean wind and fixed GH WDR/EPW transfer approximate wetting/solar exposure and do not
+resolve hourly directional rain or façade irradiation. VPD is calculated from daily mean T/RH, not
+silently averaged from hourly VPD. Reference choice materially changes index scaling. One-year and
+decade gridded profiles are explicit samples, not calibrated observed climatology. Initial
+convergence is model-internal, not equilibrium/accuracy evidence.
+
+Technical limits: incomplete/trace station data were not manufactured into a complete forcing
+series. Cross-midnight precipitation intervals cannot be honestly split without finer source timing,
+so preprocessing rejects them. Profile SHA-256 gives content integrity, not source authenticity.
+Memory samples are target/process-specific and can miss transient/GPU/native peaks. Synthetic tests
+verify algorithms only. Safari remote automation was unavailable; installed WebKit crashed before
+page creation; no system preferences changed, so Safari/WebKit page behavior is not validated. Other
+physical hardware is untested. User-approved/field-verified labels remain explicit user statements,
+not tool verification. No sensors, physical validation, calibration, predictive-accuracy improvement
+or deterioration model is claimed.
