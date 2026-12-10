@@ -10,6 +10,7 @@
 .timeline{position:absolute;bottom:16px;left:16px;right:16px;max-width:620px;margin:auto;padding:10px 12px;background:rgba(251,250,247,.96);border:1px solid var(--line);border-radius:3px;box-shadow:0 2px 12px #22252a0a}.timeline-head,.timeline-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.timeline-head{justify-content:space-between;font-size:11px}.timeline-head output{font-variant-numeric:tabular-nums;color:var(--accent)}.timeline-controls button{padding:4px 9px}.timeline-controls select{width:auto;margin:0;padding:4px}.timeline-controls label{margin-left:auto;font-size:10px;color:var(--muted)}.timeline .note{margin:5px 0 0;font-size:10px}#timelineDay{margin:7px 0}.version{font-size:10px;letter-spacing:.08em;color:var(--faint)}#moistureHistory{margin:14px 0;border-top:1px solid var(--line);padding-top:12px}#moistureHistory h3{font-size:12px;font-weight:500;margin:0 0 5px}#moistureChart{display:block;width:100%;height:auto;cursor:crosshair;touch-action:pan-y}#moistureChart:focus-visible{outline:2px solid var(--accent)}#moistureChart text{font:10px var(--font);fill:var(--muted)}#historyStats{margin:6px 0}#fixedNote{padding:7px 9px;background:var(--chip);border-left:2px solid #b18a56;margin:9px 0}@media(max-width:450px){.timeline{left:8px;right:8px;bottom:8px}.timeline-controls label{margin-left:0}}
 #comparisonStatus,#comparisonContext{margin-top:8px}#comparisonStats{margin-top:8px}#temporalPanel>summary{color:var(--accent)}
 </style><link rel="stylesheet" href="site-selection.css">
+<link rel="stylesheet" href="observed-weather.css">
 </head><body><div class="wrap"><main aria-label="Interactive 3D building viewer"><div id="view"></div><section class="timeline" aria-label="Daily simulation timeline"><div class="timeline-head"><span>Daily timeline <span class="version">V5.1 / V5.2</span></span><output id="timelineDate" for="timelineDay">—</output></div><input id="timelineDay" type="range" min="1" max="365" value="276" step="1" aria-label="Simulation date" disabled><div class="timeline-controls"><button id="play" disabled>Play</button><button id="pause" disabled>Pause</button><button id="restart" disabled>Restart</button><label for="speed">Days / second</label><select id="speed" disabled><option value="1">1</option><option value="5">5</option><option value="10">10</option></select></div><p id="timelineNote" class="note">Load spatial data to enable daily playback.</p></section><div id="viewError" hidden></div></main><aside>
 <p class="eyebrow">Tropicalizing Avery Hall · GSAPP</p><h1>Avery Hall<br>Climate Memory</h1><p class="lede">Explore how climate exposure and seasonal solar transfer influence modeled moisture persistence and candidate monitoring locations on the historic building envelope.</p>
 <div id="status" class="status" role="status">Reference geometry · Load the Grasshopper spatial export to activate analysis.</div><div id="error" role="alert" class="small"></div><div class="actions" style="margin-top:8px"><label class="filelabel" for="file" tabindex="0">Load spatial JSON</label><input id="file" class="sr-only" type="file" accept=".json,application/json"></div>
@@ -2271,6 +2272,8 @@ onmessage = (event) => {
 </script>
 <script src="site-selection.js"></script>
 <script src="site-selection-ui.js"></script>
+<script src="observed-weather.js"></script>
+<script src="observed-weather-ui.js"></script>
 <script>(()=>{'use strict';
 const $=id=>document.getElementById(id), set=(id,t)=>$(id).textContent=t, fmt=(v,d=3)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const G=JSON.parse($('geomData').textContent), packed=JSON.parse($('climateData').textContent), climates={};
@@ -4721,5 +4724,98 @@ if (globalThis.AverySiteSelectionUI) {
   for (const id of ['context', 'referenceLayer', 'analysisLayer', 'edges'])
     $(id).addEventListener('change', () => selectionUI.layers());
 }
+// V8.1: isolated actual-date weather adapter. All legacy and V7.3 code above is unchanged.
+if (globalThis.AveryObservedWeatherUI) {
+  const legacyPaint = paint, legacyClock = updateClock, legacySync = syncTimeline;
+  const legacyAdvance = advancePlayback, legacyHistory = requestHistory;
+  const legacyRun = run, legacyLoad = load, legacyWorkerMessage = onWorker;
+  const observedUI = AveryObservedWeatherUI.init({
+    data: () => data,
+    legacyKeys: () => Object.keys(climates),
+    legacyProfile: key => ObservedWeather.legacyProfile(climates[key], key),
+    orientation: id => groups[id] || 'Unknown orientation',
+    selected: () => selected,
+    inspect: (face, focus = false) => inspect(face, focus),
+    display: xyz => displayPoint(...xyz),
+    scene: () => scene, camera: () => camera, target: () => controls.target.toArray(),
+    canvas: () => renderer.domElement,
+    analysisVisible: () => !!mesh?.visible,
+    memory: () => ({ geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, objects: scene.children.length }),
+    enter: () => {
+      pausePlayback(); clearTimeout(debounce); leaveTemporal(true);
+      revision++; queuedRun = null; historyWant = null; historyData = null;
+      $('moistureHistory').hidden = true;
+    },
+    exit: () => {
+      rainKey = ''; historyData = null; historyWant = null;
+      legacyClock(); legacySync(); if (data) legacyRun();
+    },
+    paint: (v, c) => {
+      configs.observedWeather = [c.label, c.min, c.max, c.unit, blue];
+      legacyPaint(v, { ...current(), mode: 'observedWeather' });
+    },
+    neutral: () => {
+      if (mesh) {
+        const attr = mesh.geometry.attributes.color, color = new THREE.Color('#B5B3AE');
+        for (let i = 0; i < attr.array.length; i += 3) {
+          attr.array[i] = color.r; attr.array[i + 1] = color.g; attr.array[i + 2] = color.b;
+        }
+        attr.needsUpdate = true;
+      }
+      values = null; shownMode = null; shownConfig = null;
+      for (const id of ['mean','min','max','areaStat']) set(id, '—');
+      $('legend').hidden = true; $('fixedNote').hidden = true;
+      set('resultContext', 'Observed Weather Mode — no current simulation result. Neutral geometry only.');
+    },
+  });
+  updateClock = function (...args) {
+    return observedUI.isActive() ? observedUI.updateClock() : legacyClock(...args);
+  };
+  syncTimeline = function (...args) {
+    return observedUI.isActive() ? observedUI.syncTimeline() : legacySync(...args);
+  };
+  advancePlayback = function (time) {
+    return observedUI.isActive() ? observedUI.advance(time) : legacyAdvance(time);
+  };
+  requestHistory = function (...args) {
+    return observedUI.isActive() ? observedUI.selectedFace(selected) : legacyHistory(...args);
+  };
+  run = function (...args) {
+    if (observedUI.isActive()) { observedUI.stop(); return; }
+    return legacyRun(...args);
+  };
+  paint = function (v, q) {
+    if (observedUI.isActive()) return;
+    return legacyPaint(v, q);
+  };
+  onWorker = function (event) {
+    if (!observedUI.isActive()) return legacyWorkerMessage(event);
+    // A pre-existing legacy calculation may finish in its own unchanged cache.
+    // Ignore its UI result while actual-date weather is active.
+    if (event.data.progress) return;
+    busy = false; activeTask = null; queuedRun = null;
+    historyRequest = null; historyWant = null; temporal.request = null;
+  };
+  load = function (...args) {
+    if (observedUI.isActive()) observedUI.stop();
+    const result = legacyLoad(...args);
+    observedUI.spatialChanged();
+    return result;
+  };
+  for (const [id, action] of [['play','play'],['pause','pause'],['restart','restart']]) {
+    const handler = $(id).onclick;
+    $(id).onclick = event => observedUI.isActive() ? observedUI.playback(action) : handler?.(event);
+  }
+  const speedHandler = $('speed').onchange;
+  $('speed').onchange = event => observedUI.isActive() ? observedUI.speedChanged() : speedHandler?.(event);
+  const timelineHandler = $('timelineDay').oninput;
+  $('timelineDay').oninput = event => observedUI.isActive() ? observedUI.choose(+$('timelineDay').value - 1) : timelineHandler?.(event);
+  const chartClick = $('moistureChart').onclick, chartKey = $('moistureChart').onkeydown;
+  $('moistureChart').onclick = event => observedUI.isActive() ? observedUI.chartClick(event) : chartClick?.(event);
+  $('moistureChart').onkeydown = event => observedUI.isActive() ? observedUI.chartKey(event) : chartKey?.(event);
+  for (const id of ['context','referenceLayer','analysisLayer','edges'])
+    $(id).addEventListener('change', () => observedUI.layers());
+}
+
 })();
 </script></body></html>

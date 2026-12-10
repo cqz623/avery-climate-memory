@@ -1,0 +1,164 @@
+{
+  "scope": "V8.1 final browser validation; scientific suites are reported separately",
+  "counts": {
+    "legacy_browser": 354,
+    "new_integration": 134,
+    "new_focused_and_benchmark": 7,
+    "browser_total": 495,
+    "separate_actual_pixel_checks": 82
+  },
+  "passed": true,
+  "source_hashes_identical_between_new_suites": true,
+  "source_hashes_match_current_files": true,
+  "sourceHashes": {
+    "index.html": "c6d5f30847fcd7d9e3e40bf7fa2ea33664781339f6704a8b76322639827f43ca",
+    "observed-weather.js": "9327d04a0efccb737bc34c220fe313a6b43a2865afbe58ef7a2339fed33dddfa",
+    "observed-weather-ui.js": "a1d2cf6ab181e9fe3f204381915ced6f2bf728d575da47317dc6f70f0dc215a2",
+    "observed-weather-worker.js": "fbe45c75aa311a32c0979791be5915af7317ab70316aa2566134a79ef6d45440",
+    "observed-weather.css": "204ab2a4e7c7eb0b6dbbd0a949e9b446a4814fad99710191669e80c3ade372a1",
+    "data/observed-weather/nasa-power-avery-2023-2024.json": "a20af6ae02a40952a3602cc6e041e1394f0349cfcb408485a58ac4c332b8b523"
+  },
+  "environment": {
+    "browser": "159.0.8154.58",
+    "dpr": 2,
+    "viewport": [
+      1440,
+      1000
+    ],
+    "logicalCores": 8,
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)"
+  },
+  "annual_native_performance": {
+    "analysis_days": 366,
+    "warmup_days": 365,
+    "cold_ui_ready_ms": 1089.8999999761581,
+    "cold_worker_ms": 997.1000000238419,
+    "cached_ui_ready_ms": 45,
+    "cached_run_reused": true,
+    "daily_map_roundtrip_min_ms": 0.10000002384185791,
+    "daily_map_roundtrip_max_ms": 3.9000000953674316,
+    "public_result_typed_bytes": 1253832,
+    "first_map_bytes": 235744,
+    "checkpoint_bytes": 5422112,
+    "checkpoint_count": 23,
+    "checkpoint_stride": 16
+  },
+  "cache_stress": {
+    "runCacheEntries": 2,
+    "runs": [
+      {
+        "signature": "7eca900f1c9c1d0004b55daa01dc3729c4f0c0b0ce3d90fa0741fb9d37d01a3a",
+        "analysisDays": 12,
+        "checkpoints": 1,
+        "mapCache": 1,
+        "historyCache": 7,
+        "fullBuildingHistoryStored": false
+      },
+      {
+        "signature": "aca82fb6e1a242834a2fd448770d8c0599b775bd3951bee69d428a84f9d5a60c",
+        "analysisDays": 14,
+        "checkpoints": 1,
+        "mapCache": 1,
+        "historyCache": 32,
+        "fullBuildingHistoryStored": false
+      }
+    ],
+    "maximumTypedArrayLength": 29468,
+    "uniqueTypedBufferBytes": 5793576
+  },
+  "memory_sampling": {
+    "interval_ms": 30,
+    "worker_sample_count": [
+      84
+    ],
+    "main_start": {
+      "at": 1228.993834,
+      "usedSize": 23403940,
+      "totalSize": 49938432,
+      "embedderHeapUsedSize": 6785392,
+      "backingStorageSize": 22941511
+    },
+    "main_peak": {
+      "usedSize": 29135756,
+      "totalSize": 54181888,
+      "backingStorageSize": 31833721,
+      "embedderHeapUsedSize": 22063752
+    },
+    "worker_peaks": [
+      {
+        "usedSize": 32963856,
+        "totalSize": 62078976,
+        "backingStorageSize": 17205667,
+        "embedderHeapUsedSize": 773712
+      }
+    ],
+    "limitations": "30ms CDP main and observed-worker target samples, unpaused production execution. Sampling may miss transient peaks and excludes full browser, GPU and native-process memory."
+  },
+  "actual_pixel_tests": {
+    "minimum_nonnull_coverage_percent": 99.8091312066393,
+    "coverage_sample_count": 41,
+    "new_native_mean_map_measurements": [
+      {
+        "dpr": 1,
+        "raster": {
+          "colored": 59965,
+          "box": [
+            0.22380952380952382,
+            0.232,
+            0.7733333333333333,
+            0.688
+          ],
+          "png": [
+            1440,
+            1000
+          ]
+        },
+        "buffer": [
+          1050,
+          1000
+        ]
+      },
+      {
+        "dpr": 2,
+        "raster": {
+          "colored": 238142,
+          "box": [
+            0.22380952380952382,
+            0.2315,
+            0.7747619047619048,
+            0.6875
+          ],
+          "png": [
+            2880,
+            2000
+          ]
+        },
+        "buffer": [
+          2100,
+          2000
+        ]
+      }
+    ]
+  },
+  "pr_screenshots": [
+    "actual-2024-weather-controls-native-dpr2.png",
+    "actual-2024-weather-building-native-dpr2.png",
+    "actual-2024-weather-selected-site-native-dpr2.png"
+  ],
+  "limitations": [
+    "Safari remote automation is disabled; Safari was not tested.",
+    "Installed Playwright WebKit fails before opening a page with Bus error 10; WebKit was not tested.",
+    "Demo weather is actual-date NASA POWER gridded reanalysis plus satellite/model solar, not station or on-site Avery Hall observations.",
+    "No physical moisture measurements, calibration or predictive-accuracy validation are claimed."
+  ],
+  "evidence_files": [
+    "deployed-v7.3-baseline.json",
+    "deployed-v7.3-baseline-dpr2.png",
+    "legacy-browser-regression-summary.json",
+    "rendering/measurements.json",
+    "observed-weather-browser-results.json",
+    "isolated-observed-weather-benchmark.json",
+    "browser-platform-availability.json"
+  ]
+}

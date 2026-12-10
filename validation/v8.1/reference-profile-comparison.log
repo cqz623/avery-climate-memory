@@ -1,0 +1,110 @@
+{
+  "profiles": {
+    "reference2023": {
+      "denominators": {
+        "rain_wind": 15.390313972602742,
+        "solar": 3.983876986301372,
+        "vpd": 0.3170312225826907
+      },
+      "statistics": {
+        "mean": {
+          "originalAreaWeightedMean": 0.2279977755132501,
+          "minimum": 0,
+          "maximum": 0.37607489932155824
+        },
+        "peak": {
+          "originalAreaWeightedMean": 0.7682436481172227,
+          "minimum": 0,
+          "maximum": 0.9263725465693204
+        },
+        "persistence": {
+          "originalAreaWeightedMean": 22.58419636862389,
+          "minimum": 0,
+          "maximum": 46.44808743169399
+        },
+        "longest": {
+          "originalAreaWeightedMean": 24.5694442868704,
+          "minimum": 0,
+          "maximum": 42
+        },
+        "events": {
+          "originalAreaWeightedMean": 9.973078725978112,
+          "minimum": 0,
+          "maximum": 17
+        },
+        "wetDays": {
+          "originalAreaWeightedMean": 82.65815870916408,
+          "minimum": 0,
+          "maximum": 170
+        }
+      },
+      "initialization": {
+        "endWarmupSpread": 8.154971422319036e-18,
+        "endAnalysisSpread": 8.045049393797588e-18,
+        "warning": false
+      },
+      "normalizedExtremes": {
+        "normalized_rain_wind": 31.789903758361014,
+        "normalized_solar": 2.116506114268395,
+        "normalized_vpd": 3.8191980632775775
+      }
+    },
+    "reference2014_2023": {
+      "denominators": {
+        "rain_wind": 13.54341141840091,
+        "solar": 4.0227892113910215,
+        "vpd": 0.3502929385699895
+      },
+      "statistics": {
+        "mean": {
+          "originalAreaWeightedMean": 0.24914938916677276,
+          "minimum": 0,
+          "maximum": 0.40408306197214167
+        },
+        "peak": {
+          "originalAreaWeightedMean": 0.787269080486638,
+          "minimum": 0,
+          "maximum": 0.9317730675412624
+        },
+        "persistence": {
+          "originalAreaWeightedMean": 26.376695027071502,
+          "minimum": 0,
+          "maximum": 50.27322404371585
+        },
+        "longest": {
+          "originalAreaWeightedMean": 27.460640927666834,
+          "minimum": 0,
+          "maximum": 80
+        },
+        "events": {
+          "originalAreaWeightedMean": 10.712730653459513,
+          "minimum": 0,
+          "maximum": 17
+        },
+        "wetDays": {
+          "originalAreaWeightedMean": 96.53870379908346,
+          "minimum": 0,
+          "maximum": 184
+        }
+      },
+      "initialization": {
+        "endWarmupSpread": 8.751220273406666e-18,
+        "endAnalysisSpread": 8.069751028020029e-18,
+        "warning": false
+      },
+      "normalizedExtremes": {
+        "normalized_rain_wind": 36.125063684860514,
+        "normalized_solar": 2.0960332637176315,
+        "normalized_vpd": 3.4565499271245304
+      }
+    }
+  },
+  "difference": {
+    "mean": 0.021151613653522666,
+    "peak": 0.01902543236941534,
+    "persistence": 3.792498658447613,
+    "longest": 2.8911966407964336,
+    "events": 0.7396519274814004,
+    "wetDays": 13.88054508991938
+  }
+}

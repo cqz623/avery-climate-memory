@@ -1,0 +1,152 @@
+V8.1 engine scientific notes
+
+Original implementation audit
+The complete original worker is untouched. Legacy climate() averages the first4017 daily
+records (2021–2031 inclusive), independently for each experiment. W=wdr_base/maxWDR;
+annual solar uses sr_base/maxSR; every seasonal coefficient uses the single maximum
+of k_annual. The annual recurrence uses S, not normalized k_annual. Spring is March–May,
+summer June–August, autumn September–November, winter December–February.
+
+Arithmetic order preserved
+r = a * (P*U) / Rref; s = .5*b*GHI/Sref; d = .03+.5*b*VPD/Vref.
+M = (1-(1-M)*exp(-r*W))*exp(-(d+s*k)).
+The independent actual tests compare every original face for mean, peak, persistence,
+longest and wetting-event count. All summary outputs agree EXACTLY in all4 original
+CMIP6 software fixtures. These are implementation tests, not observed-weather or
+material-moisture validation.
+
+Daily precision
+New recurrence, summaries and exported histories are Float64. Original history cache
+is Float32. Exact Math.fround(newHistory) equals original history for every tested
+day at the7 original sites and4 reference faces. The daily differences below are
+therefore explained by display-cache precision, not altered recurrence formulas.
+{
+  "label": "Software parity against supplied rounded Grasshopper values, not a new Grasshopper execution",
+  "date": "2046-10-03",
+  "newFloat64": {
+    "weighted": 0.2761876875118001,
+    "faceMean": 0.2583598809128894,
+    "min": 0,
+    "max": 0.46640555828461094,
+    "faces": {
+      "3359": 0.34492859031112527,
+      "21876": 0,
+      "23308": 0.3440472522563536,
+      "28342": 0
+    }
+  },
+  "legacyFloat32Weighted": 0.27618768755676704
+}
+
+Frozen normalization
+Profile is a deep-frozen clone with a SHA256 over canonical JSON excluding its checksum.
+Dataset checksum covers explicit metadata and original daily records; the raw source
+text checksum is separately preserved. Checksums identify content, not provider
+authenticity. Profile creation requires a complete reference interval, finite positive
+denominators, exact units, explicit source category, QC and provenance. Import rejects
+changed checksums or unit reinterpretation. No analysis-window normalization occurs.
+Reference profile2023 (actual-date NASA POWER, not observed climatology):
+{
+  "rain_wind": 15.390313972602742,
+  "solar": 3.983876986301372,
+  "vpd": 0.3170312225826907
+}
+Profile checksum: 4f9254b1abdcfaf9768074b2b1d0e874a7d4af39744e1d15682fe69e2bd2a93c
+
+Periods and initialization
+preceding_year is the preceding complete calendar year and requires January1 analysis
+start; custom uses the entered date through the day before analysis; none uses the
+explicit initial index with zero warm-up. Available coverage is never extrapolated.
+All reported metrics exclude warm-up. Wet runs are truncated at window boundaries.
+A first wet analysis day does not count as a wetting event. Threshold uses>= on
+Float64 states, never on rounded display histories. Actual three-state diagnostics
+run0/.5/1 under identical weather; they are not material-equilibrium evidence.
+The descriptive warning triggers if end-warm-up or ANY analysis-day original-area
+mean initialization spread exceeds0.01 index. Each selected history also reports its
+own corresponding diagnostic. Later convergence does not hide early sensitivity.
+Actual2024 initialization values:
+{
+  "endWarmupSpread": 8.154971422319036e-18,
+  "endAnalysisSpread": 8.045049393797588e-18,
+  "warning": false,
+  "maxAnalysisSpread": 8.41231053157578e-18
+}
+See scientific-results.json for all731 daily area-weighted spreads.
+
+Bounded architecture
+Separate observed worker namespace; run-cache2, daily-map cache4, face-history cache32.
+At most32 initial face histories returned; additional faces can be requested and
+selected-site exports recompute scalar histories as necessary. Checkpoint stride is
+max(14,ceil(analysisDays/24)); actual2024 run stores23 checkpoints at16-day spacing.
+No N×days daily building matrix or multiple full-building initial-history matrices.
+Worker output is cloned before transfer so retained run/day/history caches do not detach.
+Cancellation and overlapping async generations are tested through real transfer semantics.
+
+Actual-date demonstration
+Observation-based hybrid weather forcing — NASA POWER2023–2024 combines reanalysis meteorology and satellite/model-derived
+GHI. It is not a direct Avery Hall or airport-station observation. UTC daily boundary.
+2023 warm-up;2024 analysis366days; original parameters.15/.20/.40; SeasonalV2.1.
+2023 reference is an explicit one-year scaling sample, not representative climatology.
+All four principal metrics and event/wet-day context use original face areas:
+mean: {"areaWeightedMean":0.2279977755132501,"min":0,"max":0.37607489932155824}
+peak: {"areaWeightedMean":0.7682436481172227,"min":0,"max":0.9263725465693204}
+persistence: {"areaWeightedMean":22.58419636862389,"min":0,"max":46.44808743169399}
+longest: {"areaWeightedMean":24.5694442868704,"min":0,"max":42}
+events: {"areaWeightedMean":9.973078725978112,"min":0,"max":17}
+wetDays: {"areaWeightedMean":82.65815870916408,"min":0,"max":170}
+
+Original and imported proposed-site period summaries:
+Face2750 / original-G1-L: {"mean":0.3014238749444316,"peak":0.9058255781157659,"persistence":33.87978142076503,"longest":37,"events":13,"wetDays":124}
+Face9693 / original-G0-L: {"mean":0.37042457012193775,"peak":0.9262766609750115,"persistence":45.62841530054645,"longest":42,"events":14,"wetDays":167}
+Face10650 / original-G2-L: {"mean":0.18534021358234426,"peak":0.7790131876375647,"persistence":15.027322404371585,"longest":16,"events":11,"wetDays":55}
+Face13450 / original-G3-L-Reference: {"mean":0.19898909341422302,"peak":0.7739673781483809,"persistence":17.48633879781421,"longest":28,"events":8,"wetDays":64}
+Face15238 / original-G0-H: {"mean":0.3572665444852855,"peak":0.9234117626602508,"persistence":43.71584699453552,"longest":41,"events":11,"wetDays":160}
+Face15665 / original-G1-H: {"mean":0.32636756478988077,"peak":0.9183613003605026,"persistence":37.43169398907104,"longest":39,"events":12,"wetDays":137}
+Face17506 / avery-v73-20261210T003220076Z-i3www-F17506: {"mean":0.3013381067036058,"peak":0.8969784052225815,"persistence":32.78688524590164,"longest":36,"events":14,"wetDays":120}
+Face20158 / avery-v73-20261210T003220076Z-i3www-F20158: {"mean":0.21571386745506435,"peak":0.8023215490301984,"persistence":20.76502732240437,"longest":29,"events":8,"wetDays":76}
+Face20705 / avery-v73-20261210T003220076Z-i3www-F20705: {"mean":0.27341543196771284,"peak":0.8856689244597974,"persistence":29.78142076502732,"longest":37,"events":10,"wetDays":109}
+Face21340 / avery-v73-20261210T003220076Z-i3www-F21340: {"mean":0.3276941090691877,"peak":0.9076399445212033,"persistence":37.97814207650273,"longest":37,"events":12,"wetDays":139}
+Face23277 / avery-v73-20261210T003220076Z-i3www-F23277: {"mean":0.37607489932155824,"peak":0.9255251711992662,"persistence":46.44808743169399,"longest":42,"events":12,"wetDays":170}
+Face23469 / avery-v73-20261210T003220076Z-i3www-F23469: {"mean":0.15483807749092016,"peak":0.7042434793683848,"persistence":7.650273224043716,"longest":12,"events":5,"wetDays":28}
+Face27916 / original-G2-H: {"mean":0.15627002330796294,"peak":0.734522969702258,"persistence":7.650273224043716,"longest":9,"events":8,"wetDays":28}
+
+Recorded Node runtime and memory (not a browser benchmark):
+{
+  "elapsedMs": 697.3659999999995,
+  "daysProcessed": 731,
+  "analysisDays": 366,
+  "warmupDays": 365,
+  "faceCount": 29468,
+  "fullBuildingDailyHistoryStored": false,
+  "checkpointCount": 23,
+  "checkpointStride": 16,
+  "initialSiteHistoryLimit": 32,
+  "wallMs": 722.3422500000001,
+  "memoryBefore": {
+    "rss": 418840576,
+    "heapTotal": 61849600,
+    "heapUsed": 34042024,
+    "external": 149522108,
+    "arrayBuffers": 147055859
+  },
+  "memoryAfter": {
+    "rss": 423673856,
+    "heapTotal": 60637184,
+    "heapUsed": 37513136,
+    "external": 106426250,
+    "arrayBuffers": 103771871
+  },
+  "note": "Node process snapshots include all test/source allocations, not browser/GPU or instantaneous peaks"
+}
+
+Validation
+42 new observed-engine scientific tests passed. Also4 source-data and16 subdaily
+preprocessing tests are owned by the weather-source module, plus104 original tests.
+No moisture observations, sensor ingestion, calibration, observation matching, material
+identification, deterioration prediction or measured predictive improvement implemented.
+
+CSV predictions preserve the original19 daily fields and append28 reproducibility fields
+(47-column total): exact source/profile/geometry/checksums, configuration, initialization,
+reference denominators, per-site period/baseline metrics and compact QC/limitations. JSON
+stores shared metadata once; CSV repeats it for standalone selected-site/day rows. The full
+annual13-site export is about19.8MB and generated only on explicit export.

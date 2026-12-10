@@ -1,0 +1,59 @@
+/* V8.1 styles are limited to the new weather panel and source selector. */
+#observedWeatherPanel,
+#owModeControl {
+  min-width: 0;
+}
+#observedWeatherPanel input:not([type='checkbox']),
+#observedWeatherPanel textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 6px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: inherit;
+  font: inherit;
+}
+#observedWeatherPanel textarea {
+  min-height: 95px;
+  resize: vertical;
+  font-size: 10px;
+}
+#observedWeatherPanel input[type='file'] {
+  font-size: 10px;
+}
+#observedWeatherPanel table {
+  width: 100%;
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+}
+#observedWeatherPanel svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#observedWeatherPanel .ow-warning {
+  color: #924c35;
+}
+#owActiveSource {
+  padding: 7px 0;
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#observedWeatherPanel .ow-triple {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+#observedWeatherPanel .ow-triple label {
+  font-size: 10px;
+}
+#observedWeatherPanel .ow-section {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 10px;
+}
+#observedWeatherPanel select[multiple] {
+  min-height: 105px;
+}

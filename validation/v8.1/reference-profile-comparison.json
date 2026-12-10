@@ -1,0 +1,684 @@
+{
+  "purpose": "Actual-date reanalysis demonstration of fixed-reference choice; no physical accuracy/calibration claim",
+  "createdUtc": "2026-12-10T02:28:35.907Z",
+  "sourceSha256": "56e5b7cad07d85616b4893628873e424c012e3ce733e109d7e42335e10aa1936",
+  "weatherDatasetId": "nasa-power-avery-utc-2023-2024",
+  "weatherChecksum": "61e67f7e03ae8898ab2c8c51ee68b7e15620a0555eff01cfcb15e4e7fcdc56a4",
+  "geometryIdentity": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+  "configuration": {
+    "analysisStart": "2024-01-01",
+    "analysisEnd": "2024-12-31",
+    "warmupPolicy": "preceding_year",
+    "initialState": 0,
+    "method": 1,
+    "a": 0.15,
+    "b": 0.2,
+    "th": 0.4
+  },
+  "profiles": {
+    "reference2023": {
+      "profileId": "comparison-reference-2023",
+      "profileChecksum": "1dd31678db919a700a9b81ab5920aad24e9c6b88d7b6067239daa44fbd624008",
+      "referenceDataset": "nasa-power-avery-utc-2023-2024",
+      "referenceDates": [
+        "2023-01-01",
+        "2023-12-31"
+      ],
+      "validReferenceDays": 365,
+      "denominators": {
+        "rain_wind": 15.390313972602742,
+        "solar": 3.983876986301372,
+        "vpd": 0.3170312225826907
+      },
+      "statistics": {
+        "mean": {
+          "originalAreaWeightedMean": 0.2279977755132501,
+          "minimum": 0,
+          "maximum": 0.37607489932155824
+        },
+        "peak": {
+          "originalAreaWeightedMean": 0.7682436481172227,
+          "minimum": 0,
+          "maximum": 0.9263725465693204
+        },
+        "persistence": {
+          "originalAreaWeightedMean": 22.58419636862389,
+          "minimum": 0,
+          "maximum": 46.44808743169399
+        },
+        "longest": {
+          "originalAreaWeightedMean": 24.5694442868704,
+          "minimum": 0,
+          "maximum": 42
+        },
+        "events": {
+          "originalAreaWeightedMean": 9.973078725978112,
+          "minimum": 0,
+          "maximum": 17
+        },
+        "wetDays": {
+          "originalAreaWeightedMean": 82.65815870916408,
+          "minimum": 0,
+          "maximum": 170
+        }
+      },
+      "initialization": {
+        "endWarmupSpread": 8.154971422319036e-18,
+        "endAnalysisSpread": 8.045049393797588e-18,
+        "warning": false
+      },
+      "normalizedExtremes": {
+        "normalized_rain_wind": 31.789903758361014,
+        "normalized_solar": 2.116506114268395,
+        "normalized_vpd": 3.8191980632775775
+      },
+      "sites": [
+        {
+          "originalFaceId": 27916,
+          "label": "G2-H",
+          "periodMetrics": {
+            "mean": 0.15627002330796294,
+            "peak": 0.734522969702258,
+            "persistence": 7.650273224043716,
+            "longest": 9,
+            "events": 8,
+            "wetDays": 28
+          },
+          "eventDates": [
+            {
+              "date": "2024-03-22",
+              "predictedMoistureIndex": 0.1172695589465108
+            },
+            {
+              "date": "2024-03-23",
+              "predictedMoistureIndex": 0.5719471942824617
+            },
+            {
+              "date": "2024-03-24",
+              "predictedMoistureIndex": 0.4888680305103944
+            },
+            {
+              "date": "2024-03-25",
+              "predictedMoistureIndex": 0.4207269399180896
+            },
+            {
+              "date": "2024-03-27",
+              "predictedMoistureIndex": 0.35035396476366026
+            },
+            {
+              "date": "2024-03-28",
+              "predictedMoistureIndex": 0.4065616898190675
+            }
+          ]
+        },
+        {
+          "originalFaceId": 10650,
+          "label": "G2-L",
+          "periodMetrics": {
+            "mean": 0.18534021358234426,
+            "peak": 0.7790131876375647,
+            "persistence": 15.027322404371585,
+            "longest": 16,
+            "events": 11,
+            "wetDays": 55
+          },
+          "eventDates": [
+            {
+              "date": "2024-03-22",
+              "predictedMoistureIndex": 0.15141997550587033
+            },
+            {
+              "date": "2024-03-23",
+              "predictedMoistureIndex": 0.5881657760770211
+            },
+            {
+              "date": "2024-03-24",
+              "predictedMoistureIndex": 0.515507119946986
+            },
+            {
+              "date": "2024-03-25",
+              "predictedMoistureIndex": 0.4546656851593389
+            },
+            {
+              "date": "2024-03-27",
+              "predictedMoistureIndex": 0.38671656305631535
+            },
+            {
+              "date": "2024-03-28",
+              "predictedMoistureIndex": 0.4378300825527262
+            }
+          ]
+        },
+        {
+          "originalFaceId": 15665,
+          "label": "G1-H",
+          "periodMetrics": {
+            "mean": 0.32636756478988077,
+            "peak": 0.9183613003605026,
+            "persistence": 37.43169398907104,
+            "longest": 39,
+            "events": 12,
+            "wetDays": 137
+          },
+          "eventDates": [
+            {
+              "date": "2024-03-22",
+              "predictedMoistureIndex": 0.2181118313502256
+            },
+            {
+              "date": "2024-03-23",
+              "predictedMoistureIndex": 0.8784570924372441
+            },
+            {
+              "date": "2024-03-24",
+              "predictedMoistureIndex": 0.7705724272469058
+            },
+            {
+              "date": "2024-03-25",
+              "predictedMoistureIndex": 0.6801751244019927
+            },
+            {
+              "date": "2024-03-27",
+              "predictedMoistureIndex": 0.580382606620452
+            },
+            {
+              "date": "2024-03-28",
+              "predictedMoistureIndex": 0.6782994133428548
+            }
+          ]
+        },
+        {
+          "originalFaceId": 2750,
+          "label": "G1-L",
+          "periodMetrics": {
+            "mean": 0.3014238749444316,
+            "peak": 0.9058255781157659,
+            "persistence": 33.87978142076503,
+            "longest": 37,
+            "events": 13,
+            "wetDays": 124
+          },
+          "eventDates": [
+            {
+              "date": "2024-03-22",
+              "predictedMoistureIndex": 0.17569773660625082
+            },
+            {
+              "date": "2024-03-23",
+              "predictedMoistureIndex": 0.8720337740161646
+            },
+            {
+              "date": "2024-03-24",
+              "predictedMoistureIndex": 0.7463366375085239
+            },
+            {
+              "date": "2024-03-25",
+              "predictedMoistureIndex": 0.6431261977465234
+            },
+            {
+              "date": "2024-03-27",
+              "predictedMoistureIndex": 0.5379113221131399
+            },
+            {
+              "date": "2024-03-28",
+              "predictedMoistureIndex": 0.6493880871546921
+            }
+          ]
+        },
+        {
+          "originalFaceId": 15238,
+          "label": "G0-H",
+          "periodMetrics": {
+            "mean": 0.3572665444852855,
+            "peak": 0.9234117626602508,
+            "persistence": 43.71584699453552,
+            "longest": 41,
+            "events": 11,
+            "wetDays": 160
+          },
+          "eventDates": [
+            {
+              "date": "2024-03-22",
+              "predictedMoistureIndex": 0.29343954215280216
+            },
+            {
+              "date": "2024-03-23",
+              "predictedMoistureIndex": 0.8983578825911557
+            },
+            {
+              "date": "2024-03-24",
+              "predictedMoistureIndex": 0.8135227913622953
+            },
+            {
+              "date": "2024-03-25",
+              "predictedMoistureIndex": 0.7407757838637831
+            },
+            {
+              "date": "2024-03-27",
+              "predictedMoistureIndex": 0.6489577635880719
+            },
+            {
+              "date": "2024-03-28",
+              "predictedMoistureIndex": 0.7310704923392698
+            }
+          ]
+        },
+        {
+          "originalFaceId": 9693,
+          "label": "G0-L",
+          "periodMetrics": {
+            "mean": 0.37042457012193775,
+            "peak": 0.9262766609750115,
+            "persistence": 45.62841530054645,
+            "longest": 42,
+            "events": 14,
+            "wetDays": 167
+          },
+          "eventDates": [
+            {
+              "date": "2024-03-22",
+              "predictedMoistureIndex": 0.33164138726049064
+            },
+            {
+              "date": "2024-03-23",
+              "predictedMoistureIndex": 0.9026807181074642
+            },
+            {
+              "date": "2024-03-24",
+              "predictedMoistureIndex": 0.8286327000513563
+            },
+            {
+              "date": "2024-03-25",
+              "predictedMoistureIndex": 0.7646293528268565
+            },
+            {
+              "date": "2024-03-27",
+              "predictedMoistureIndex": 0.677338890893991
+            },
+            {
+              "date": "2024-03-28",
+              "predictedMoistureIndex": 0.7498654672908338
+            }
+          ]
+        },
+        {
+          "originalFaceId": 13450,
+          "label": "G3-L-Reference",
+          "periodMetrics": {
+            "mean": 0.19898909341422302,
+            "peak": 0.7739673781483809,
+            "persistence": 17.48633879781421,
+            "longest": 28,
+            "events": 8,
+            "wetDays": 64
+          },
+          "eventDates": [
+            {
+              "date": "2024-03-22",
+              "predictedMoistureIndex": 0.20638094846332736
+            },
+            {
+              "date": "2024-03-23",
+              "predictedMoistureIndex": 0.5807796355169945
+            },
+            {
+              "date": "2024-03-24",
+              "predictedMoistureIndex": 0.5276647003473788
+            },
+            {
+              "date": "2024-03-25",
+              "predictedMoistureIndex": 0.48202398345879904
+            },
+            {
+              "date": "2024-03-27",
+              "predictedMoistureIndex": 0.42262372175102303
+            },
+            {
+              "date": "2024-03-28",
+              "predictedMoistureIndex": 0.4619484807018059
+            }
+          ]
+        }
+      ]
+    },
+    "reference2014_2023": {
+      "profileId": "nasa-power-avery-reanalysis-reference-2014-2023",
+      "profileChecksum": "cfc7ef83f841ec59f3878d06319b8547aaf32aa8b89d8be78cb679c7f8732944",
+      "referenceDataset": "nasa-power-avery-reference-utc-2014-2023",
+      "referenceDates": [
+        "2014-01-01",
+        "2023-12-31"
+      ],
+      "validReferenceDays": 3652,
+      "denominators": {
+        "rain_wind": 13.54341141840091,
+        "solar": 4.0227892113910215,
+        "vpd": 0.3502929385699895
+      },
+      "statistics": {
+        "mean": {
+          "originalAreaWeightedMean": 0.24914938916677276,
+          "minimum": 0,
+          "maximum": 0.40408306197214167
+        },
+        "peak": {
+          "originalAreaWeightedMean": 0.787269080486638,
+          "minimum": 0,
+          "maximum": 0.9317730675412624
+        },
+        "persistence": {
+          "originalAreaWeightedMean": 26.376695027071502,
+          "minimum": 0,
+          "maximum": 50.27322404371585
+        },
+        "longest": {
+          "originalAreaWeightedMean": 27.460640927666834,
+          "minimum": 0,
+          "maximum": 80
+        },
+        "events": {
+          "originalAreaWeightedMean": 10.712730653459513,
+          "minimum": 0,
+          "maximum": 17
+        },
+        "wetDays": {
+          "originalAreaWeightedMean": 96.53870379908346,
+          "minimum": 0,
+          "maximum": 184
+        }
+      },
+      "initialization": {
+        "endWarmupSpread": 8.751220273406666e-18,
+        "endAnalysisSpread": 8.069751028020029e-18,
+        "warning": false
+      },
+      "normalizedExtremes": {
+        "normalized_rain_wind": 36.125063684860514,
+        "normalized_solar": 2.0960332637176315,
+        "normalized_vpd": 3.4565499271245304
+      },
+      "sites": [
+        {
+          "originalFaceId": 27916,
+          "label": "G2-H",
+          "periodMetrics": {
+            "mean": 0.17489288584841062,
+            "peak": 0.7694807139645004,
+            "persistence": 11.748633879781421,
+            "longest": 11,
+            "events": 12,
+            "wetDays": 43
+          },
+          "eventDates": [
+            {
+              "date": "2024-03-22",
+              "predictedMoistureIndex": 0.13464854967025183
+            },
+            {
+              "date": "2024-03-23",
+              "predictedMoistureIndex": 0.6183946627798118
+            },
+            {
+              "date": "2024-03-24",
+              "predictedMoistureIndex": 0.5316093353972465
+            },
+            {
+              "date": "2024-03-25",
+              "predictedMoistureIndex": 0.4599103581243979
+            },
+            {
+              "date": "2024-03-27",
+              "predictedMoistureIndex": 0.385579222134728
+            },
+            {
+              "date": "2024-03-28",
+              "predictedMoistureIndex": 0.44563370792674184
+            }
+          ]
+        },
+        {
+          "originalFaceId": 10650,
+          "label": "G2-L",
+          "periodMetrics": {
+            "mean": 0.20646772790314377,
+            "peak": 0.8120522137897441,
+            "persistence": 19.398907103825135,
+            "longest": 27,
+            "events": 9,
+            "wetDays": 71
+          },
+          "eventDates": [
+            {
+              "date": "2024-03-22",
+              "predictedMoistureIndex": 0.17299789266482477
+            },
+            {
+              "date": "2024-03-23",
+              "predictedMoistureIndex": 0.6348531586395395
+            },
+            {
+              "date": "2024-03-24",
+              "predictedMoistureIndex": 0.5594920724365258
+            },
+            {
+              "date": "2024-03-25",
+              "predictedMoistureIndex": 0.49592996496361996
+            },
+            {
+              "date": "2024-03-27",
+              "predictedMoistureIndex": 0.4245715819390724
+            },
+            {
+              "date": "2024-03-28",
+              "predictedMoistureIndex": 0.4786619002230193
+            }
+          ]
+        },
+        {
+          "originalFaceId": 15665,
+          "label": "G1-H",
+          "periodMetrics": {
+            "mean": 0.35218840031161347,
+            "peak": 0.924526451288493,
+            "persistence": 42.62295081967213,
+            "longest": 40,
+            "events": 13,
+            "wetDays": 156
+          },
+          "eventDates": [
+            {
+              "date": "2024-03-22",
+              "predictedMoistureIndex": 0.2388435549773983
+            },
+            {
+              "date": "2024-03-23",
+              "predictedMoistureIndex": 0.9001464662634022
+            },
+            {
+              "date": "2024-03-24",
+              "predictedMoistureIndex": 0.7939412458438672
+            },
+            {
+              "date": "2024-03-25",
+              "predictedMoistureIndex": 0.7043056354933259
+            },
+            {
+              "date": "2024-03-27",
+              "predictedMoistureIndex": 0.6052601414607208
+            },
+            {
+              "date": "2024-03-28",
+              "predictedMoistureIndex": 0.708711685903896
+            }
+          ]
+        },
+        {
+          "originalFaceId": 2750,
+          "label": "G1-L",
+          "periodMetrics": {
+            "mean": 0.3258279816186915,
+            "peak": 0.9122976131427547,
+            "persistence": 36.6120218579235,
+            "longest": 37,
+            "events": 13,
+            "wetDays": 134
+          },
+          "eventDates": [
+            {
+              "date": "2024-03-22",
+              "predictedMoistureIndex": 0.19328283501158994
+            },
+            {
+              "date": "2024-03-23",
+              "predictedMoistureIndex": 0.8944969417583696
+            },
+            {
+              "date": "2024-03-24",
+              "predictedMoistureIndex": 0.7699561746174189
+            },
+            {
+              "date": "2024-03-25",
+              "predictedMoistureIndex": 0.6669511208344252
+            },
+            {
+              "date": "2024-03-27",
+              "predictedMoistureIndex": 0.5620275852113195
+            },
+            {
+              "date": "2024-03-28",
+              "predictedMoistureIndex": 0.6806371194656577
+            }
+          ]
+        },
+        {
+          "originalFaceId": 15238,
+          "label": "G0-H",
+          "periodMetrics": {
+            "mean": 0.3849731933713823,
+            "peak": 0.9288783920422028,
+            "persistence": 47.540983606557376,
+            "longest": 42,
+            "events": 13,
+            "wetDays": 174
+          },
+          "eventDates": [
+            {
+              "date": "2024-03-22",
+              "predictedMoistureIndex": 0.31898779751963646
+            },
+            {
+              "date": "2024-03-23",
+              "predictedMoistureIndex": 0.9164532023591939
+            },
+            {
+              "date": "2024-03-24",
+              "predictedMoistureIndex": 0.8342172287609977
+            },
+            {
+              "date": "2024-03-25",
+              "predictedMoistureIndex": 0.7631871458097633
+            },
+            {
+              "date": "2024-03-27",
+              "predictedMoistureIndex": 0.6730944037143666
+            },
+            {
+              "date": "2024-03-28",
+              "predictedMoistureIndex": 0.7589185219864051
+            }
+          ]
+        },
+        {
+          "originalFaceId": 9693,
+          "label": "G0-L",
+          "periodMetrics": {
+            "mean": 0.39918095386132857,
+            "peak": 0.9316793519047578,
+            "persistence": 50,
+            "longest": 80,
+            "events": 12,
+            "wetDays": 183
+          },
+          "eventDates": [
+            {
+              "date": "2024-03-22",
+              "predictedMoistureIndex": 0.35961465816000077
+            },
+            {
+              "date": "2024-03-23",
+              "predictedMoistureIndex": 0.9201046168739533
+            },
+            {
+              "date": "2024-03-24",
+              "predictedMoistureIndex": 0.8488999119722547
+            },
+            {
+              "date": "2024-03-25",
+              "predictedMoistureIndex": 0.7869087886533211
+            },
+            {
+              "date": "2024-03-27",
+              "predictedMoistureIndex": 0.701628291166247
+            },
+            {
+              "date": "2024-03-28",
+              "predictedMoistureIndex": 0.7768761113019659
+            }
+          ]
+        },
+        {
+          "originalFaceId": 13450,
+          "label": "G3-L-Reference",
+          "periodMetrics": {
+            "mean": 0.22212475779835764,
+            "peak": 0.8089216091452974,
+            "persistence": 21.584699453551913,
+            "longest": 35,
+            "events": 7,
+            "wetDays": 79
+          },
+          "eventDates": [
+            {
+              "date": "2024-03-22",
+              "predictedMoistureIndex": 0.23558148819695293
+            },
+            {
+              "date": "2024-03-23",
+              "predictedMoistureIndex": 0.6285413116587112
+            },
+            {
+              "date": "2024-03-24",
+              "predictedMoistureIndex": 0.5740043886524668
+            },
+            {
+              "date": "2024-03-25",
+              "predictedMoistureIndex": 0.5268017132020455
+            },
+            {
+              "date": "2024-03-27",
+              "predictedMoistureIndex": 0.4647414895054488
+            },
+            {
+              "date": "2024-03-28",
+              "predictedMoistureIndex": 0.5056535894392581
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Both profiles use gridded reanalysis/satellite estimates, not observed station climatology.",
+    "Changing reference denominators legitimately changes normalized modeled predictions; neither result is validated against physical material moisture.",
+    "The app default demonstration remains 2023 reference with2023warmup/2024analysis; the ten-year profile is an explicit optional alternative."
+  ],
+  "comparisonMinus2023": {
+    "mean": 0.021151613653522666,
+    "peak": 0.01902543236941534,
+    "persistence": 3.792498658447613,
+    "longest": 2.8911966407964336,
+    "events": 0.7396519274814004,
+    "wetDays": 13.88054508991938
+  },
+  "passed": true
+}
