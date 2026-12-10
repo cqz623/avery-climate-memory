@@ -1,0 +1,411 @@
+{
+  "schemaVersion": "avery-methodology-package/1.0",
+  "version": "V9.1",
+  "baselineCommit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+  "reviewedDate": "2026-12-09",
+  "reviewedTimezone": "America/New_York",
+  "reproduce": "Obtain pinned repository sources; run node tools/build-methodology.cjs then python3 tools/package-methodology.py. Static hosting uses committed artifacts directly.",
+  "scope": "Documentation, exact registries and existing evidence. Original scientific data are identified by hashes and pinned source links, not reprocessed. All expandable text is included in methodology.txt.",
+  "files": [
+    {
+      "path": "data/observed-weather/SOURCE-INVESTIGATION.txt",
+      "bytes": 16696,
+      "sha256": "eaf242a6e6b741e6966ec7734c4ed0363ca5ab884e77b7f2f4e3ddac1df3fb85"
+    },
+    {
+      "path": "data/observed-weather/WEATHER-SCHEMA.txt",
+      "bytes": 7982,
+      "sha256": "5b0760f3ff122fd609bc02992ea41504c08137c01f0e3671567524f799a589e3"
+    },
+    {
+      "path": "data/observed-weather/reference-profiles/nasa-power-2014-2023-profile.json",
+      "bytes": 8300,
+      "sha256": "86df9f78f94f3c0cdfbdb078d02ada0669cd221192385414ba6bc8c896045b7f"
+    },
+    {
+      "path": "methodology/content.html",
+      "bytes": 34860,
+      "sha256": "bd66722b1f568dfabf28b23689c8c3c216c0c3ee40382e8fb21817ef8412a998"
+    },
+    {
+      "path": "methodology/contributions.txt",
+      "bytes": 3044,
+      "sha256": "d82b50fc488de773e2d1c1b0988f2e317a640e81fb73d8271b18eb05a8e709de"
+    },
+    {
+      "path": "methodology/data-provenance.txt",
+      "bytes": 13952,
+      "sha256": "c10921ce26d7ff007360faab4d7ae8a1d649d4d29e486553097ed2afe5a82133"
+    },
+    {
+      "path": "methodology/data-sources.json",
+      "bytes": 40272,
+      "sha256": "96c6aedd8f4078f5099b6dea1be7a8d06735347ef441eb2d2b10db8746d031fd"
+    },
+    {
+      "path": "methodology/formulas.json",
+      "bytes": 59561,
+      "sha256": "904e4dc0c034ac5f893ca9ab7373e903d68fafe069ee8d833e2eb2955b1d915c"
+    },
+    {
+      "path": "methodology/implementation-map.json",
+      "bytes": 28973,
+      "sha256": "67e7103ecf751b5e0df75b9083c624e008d9ee8bf70c0f9da05dbe21a82fa7c5"
+    },
+    {
+      "path": "methodology/limitations.json",
+      "bytes": 3365,
+      "sha256": "61dbe4f15e3505c4f50f9eabe6df75852d2254c69a367350ff210a367cd8a46c"
+    },
+    {
+      "path": "methodology/methodology.txt",
+      "bytes": 129373,
+      "sha256": "46206c584d7026fffdc6a8603197f70cff8c55803c43639d41dde2d578904090"
+    },
+    {
+      "path": "methodology/parameters.json",
+      "bytes": 11339,
+      "sha256": "10144b6f759fdb4b2a2353e8ecf70c6c77b32e5d8ab28490f9da26385f4c7d55"
+    },
+    {
+      "path": "methodology/references.json",
+      "bytes": 15254,
+      "sha256": "437503fdc29094c163d7e0a9062945d356f82504ef6f54dd7593daaf2f8447c8"
+    },
+    {
+      "path": "methodology/source-audit.txt",
+      "bytes": 8874,
+      "sha256": "e648713cdb70fcec870688bcdf3c77896fbff4aca5f1d5a941d37596bdafd229"
+    },
+    {
+      "path": "methodology/unresolved-sources.json",
+      "bytes": 6233,
+      "sha256": "7a88c816781a7785918f90aab1c425ba1f42c4a4865330da6ed658c814802e52"
+    },
+    {
+      "path": "methodology/verification.json",
+      "bytes": 9575,
+      "sha256": "f9f8a11b5ffaee12336c014f91a18d9d8d2f1e41c4cc47e2d08879892fef0368"
+    },
+    {
+      "path": "methodology.css",
+      "bytes": 7802,
+      "sha256": "ece55a9b7b94f38c1aa7674a45df733549d2a68c752d79758631a8a956a24732"
+    },
+    {
+      "path": "methodology.html",
+      "bytes": 176836,
+      "sha256": "954855af8eb695140c6765256a06273087d338dc9d8a6c39f3edd174690529f3"
+    },
+    {
+      "path": "methodology.js",
+      "bytes": 1389,
+      "sha256": "48a0c6346b362d5ea4cb0d07fccd19d2c30306e1a7c1bfc67c19b44454d5763c"
+    },
+    {
+      "path": "tests/high-dpi-rendering.cjs",
+      "bytes": 21296,
+      "sha256": "fa58c4af1800f840cd2077b98156d5dc0e023f52c602f6411e65fdfb83a255e5"
+    },
+    {
+      "path": "tests/methodology-browser.cjs",
+      "bytes": 24652,
+      "sha256": "7a2136434a72a47048c53e446ee23e021b177391f5f0d9272ab46fb221403969"
+    },
+    {
+      "path": "tests/methodology-download.cjs",
+      "bytes": 3180,
+      "sha256": "256a0c37405e1b59dc960dd859d55cf666efb89be904709c1061931b6b67eb37"
+    },
+    {
+      "path": "tests/methodology-package.test.cjs",
+      "bytes": 4380,
+      "sha256": "69cb3dd34e97336bbcc0ddad6c0e1fd795ea6e014ff08bc65cd626373118a994"
+    },
+    {
+      "path": "tests/methodology.test.cjs",
+      "bytes": 11609,
+      "sha256": "3ba8c802ef9e9da944fd5a7659a18d125aa2f35b97d485f27b0713db63532cad"
+    },
+    {
+      "path": "tests/observed-weather.test.cjs",
+      "bytes": 45376,
+      "sha256": "59d4c6fd8717a90daecf4a92353c7ddd50689c69e637d6c24662847e5e7d0e91"
+    },
+    {
+      "path": "tests/responsive-layout.cjs",
+      "bytes": 12863,
+      "sha256": "23a48359793f43372ac55f7aafbdcdafdff588a46e7e7c6aa76e9d45c7833c55"
+    },
+    {
+      "path": "tests/temporal-comparison.test.cjs",
+      "bytes": 12960,
+      "sha256": "afc86a4c024e598dd497d4c27eafaea938df09de085a02d4e438644f0eccb1da"
+    },
+    {
+      "path": "tests/weather-preprocess.test.cjs",
+      "bytes": 8705,
+      "sha256": "709d7d79fc852f667af57685c19cbc796e6d93fa6626f2ce152ed0a44cdd3ff5"
+    },
+    {
+      "path": "tests/weather-source-data.test.cjs",
+      "bytes": 7323,
+      "sha256": "a7197e670952a3db0d8bccb660b044650f75679c3e3110a23e609af01527499f"
+    },
+    {
+      "path": "tools/build-methodology.cjs",
+      "bytes": 10127,
+      "sha256": "5e0a99245d9a419a5cc9fa0c5b196410019e7bc81bf8b5d55b575477ad56f9f5"
+    },
+    {
+      "path": "tools/package-methodology.py",
+      "bytes": 5852,
+      "sha256": "e8ef0ab612417321dd89ba8cb2dc5ac4662e2d1f6cb4e45ee945499289bac287"
+    },
+    {
+      "path": "validation/v6.3/VALIDATION.txt",
+      "bytes": 15379,
+      "sha256": "d97150fdb5e71ff4fa07c50e166e32876627eb7ca410001077b90d7562e92536"
+    },
+    {
+      "path": "validation/v7.1/VALIDATION.txt",
+      "bytes": 19940,
+      "sha256": "999b52323d865ea326972cad30890e412d7a296d418a13c9930bf0eb16c70333"
+    },
+    {
+      "path": "validation/v7.2/VALIDATION.txt",
+      "bytes": 37819,
+      "sha256": "c44e64bf6a43e2e4ced9a08944b2ecfb924530d9cded2ad3d993b1d7d90452b9"
+    },
+    {
+      "path": "validation/v7.3/VALIDATION.txt",
+      "bytes": 72692,
+      "sha256": "7fd40f478ead4691e26d6502019911547bf9f3abb3ffcecc9b3ecb6582eae7b7"
+    },
+    {
+      "path": "validation/v7.3/site-selection-roles-dpr2.png",
+      "bytes": 505654,
+      "sha256": "b35f0cf54015fa13e066e1da7cdbf83874dc37d5a32840bb82e04dd3a1b213eb"
+    },
+    {
+      "path": "validation/v8.1/ENGINE-SCIENTIFIC-NOTES.txt",
+      "bytes": 8926,
+      "sha256": "c6931c1e1207635e5c87a90fcc9a29c087a10505dcd9ebfb24352aab25893a28"
+    },
+    {
+      "path": "validation/v8.1/VALIDATION.txt",
+      "bytes": 58827,
+      "sha256": "64ac25fdea2eddc59de6cb87c41eadc16d5702e38e9f736fa73f8a7fba22fea2"
+    },
+    {
+      "path": "validation/v8.1/actual-2024-event-building-history-dpr2.png",
+      "bytes": 619516,
+      "sha256": "3262970a2d5f5739ca899603688879a2209eb2e2e71c1008363df2348a0da11c"
+    },
+    {
+      "path": "validation/v8.1/actual-weather-data-summary.json",
+      "bytes": 5470,
+      "sha256": "2030eff8546bcf92b416ec5d0d43dbaa5daa04dfebd56e2ed4571450cbd138a8"
+    },
+    {
+      "path": "validation/v8.1/browser-platform-availability.json",
+      "bytes": 2191,
+      "sha256": "cb86c0bb10070f6c66b516077c5fd16546b0797a7cb6aec956860583947bfac2"
+    },
+    {
+      "path": "validation/v8.1/browser-validation-summary.json",
+      "bytes": 5181,
+      "sha256": "18cb43e89a6ec19167cd09ca02efa342c52164581c1b5323ec5658ce005d736d"
+    },
+    {
+      "path": "validation/v8.1/dynamic-scientific-results.json",
+      "bytes": 192756,
+      "sha256": "a0326f69fe502db459b263fe7d4d3b19e749a5a32f34cd51a45a2a3645a3b16b"
+    },
+    {
+      "path": "validation/v8.1/ensemble-scientific-results.json",
+      "bytes": 244951,
+      "sha256": "a82ceefcf611a7c3c92d76e2679b908e77c9ed074f75e9c385e20f262a7b322c"
+    },
+    {
+      "path": "validation/v8.1/example-browser-frozen-profile.json",
+      "bytes": 8298,
+      "sha256": "f6a5f60905fbad00f01754a780400e22a91767d30239c033142202000333228f"
+    },
+    {
+      "path": "validation/v8.1/example-normalization-profile.json",
+      "bytes": 8260,
+      "sha256": "73e74e890a26ab0225a69d17a344d7af4737b34244ce83b8df65f3f93f3f5718"
+    },
+    {
+      "path": "validation/v8.1/example-predictions.json",
+      "bytes": 4409636,
+      "sha256": "a87037af5106387718a346eb3e6c8ccda85fd8816bdb1109b19899a6cbea0192"
+    },
+    {
+      "path": "validation/v8.1/example-weather-prediction.json",
+      "bytes": 46825,
+      "sha256": "fa3b71d7a252bcf71eb362109e985d076775822d09a7487e8cb0edd3b3ad6aa4"
+    },
+    {
+      "path": "validation/v8.1/independent-reference-means.json",
+      "bytes": 392,
+      "sha256": "ddb242114bf8729ea1f9a4159a2ba06d8949a93fe29dd7640a09dd3b2349ef4a"
+    },
+    {
+      "path": "validation/v8.1/isolated-observed-weather-benchmark.json",
+      "bytes": 166468,
+      "sha256": "4416f8b35a944d58fc3b19e02a1dcaec4d572a1d65942981e022c2888ed1cbff"
+    },
+    {
+      "path": "validation/v8.1/legacy-browser-regression-summary.json",
+      "bytes": 1423,
+      "sha256": "f877439e0ec5897b65a3af8572bb47e272e2e97aaecfdf14c2add650645dedd4"
+    },
+    {
+      "path": "validation/v8.1/legacy-functional-results.json",
+      "bytes": 3686,
+      "sha256": "4022de4b315197fc3dbf2ee73effceadac9de5da700dabd56a025b850ec1b5b5"
+    },
+    {
+      "path": "validation/v8.1/legacy-scientific-execution.json",
+      "bytes": 905,
+      "sha256": "b68fb48685df1f3f522b7b496bc9fdc4c5bdf810cae6f290a00efdd3760d1782"
+    },
+    {
+      "path": "validation/v8.1/new-asset-integrity.json",
+      "bytes": 804,
+      "sha256": "d565132398efc365663dbde8e5fed9dcea52b7ccf4fd4f351a3d06a718a0dce6"
+    },
+    {
+      "path": "validation/v8.1/observed-weather-browser-results.json",
+      "bytes": 1204657,
+      "sha256": "15123802d8f4133aebc6b899b9e7f43ca7a4649455fc7cda9a3536f9da1762de"
+    },
+    {
+      "path": "validation/v8.1/parameter-scientific-results.json",
+      "bytes": 68721,
+      "sha256": "f2ac9f999dbf7db1488c7f85a2b0cb07f3bbf9b54c071e3f7b51167146973ce5"
+    },
+    {
+      "path": "validation/v8.1/reference-profile-comparison.json",
+      "bytes": 20536,
+      "sha256": "8dda639675863119835b6ad2391c0ed867c2cb9cbba9c895cc1df6893529cc76"
+    },
+    {
+      "path": "validation/v8.1/rendering/measurements.json",
+      "bytes": 186764,
+      "sha256": "7939e0ede7e25d83ef3ba31d23ef6e2e0824a6d3703364ef0ca703ca7206926a"
+    },
+    {
+      "path": "validation/v8.1/safari-availability.json",
+      "bytes": 465,
+      "sha256": "e2d13c3592d57c5656f516e56d81354709ad7b9bbf9772a6604016435d326efc"
+    },
+    {
+      "path": "validation/v8.1/scenario-scientific-results.json",
+      "bytes": 13018,
+      "sha256": "efeb59cc956a315542cd46eaf3708a39a69560d364f170c92a18a27ba2c9b5d4"
+    },
+    {
+      "path": "validation/v8.1/scientific-results.json",
+      "bytes": 231053,
+      "sha256": "ce50f6837a7b620296f9f6bac39af0eb7efecfeee6d621785e3c48b06ad7e542"
+    },
+    {
+      "path": "validation/v8.1/scientific-tests.log",
+      "bytes": 5077,
+      "sha256": "c927095b0d2a2b0ed036ef6d36541a7bc274d316c4cf0e85d44bd5d714397f4e"
+    },
+    {
+      "path": "validation/v8.1/site-selection-scientific-results.json",
+      "bytes": 5257455,
+      "sha256": "084ab5aeba32186db42ae2f90eaaf181396ed3b2443c04156b6ebd12518eacfa"
+    },
+    {
+      "path": "validation/v8.1/source-integrity.json",
+      "bytes": 3332,
+      "sha256": "b61ef199163b119ccc6e19e50146fb5302cfa814b430e62c5dd084cb1b1c3aac"
+    },
+    {
+      "path": "validation/v8.1/temporal-scientific-results.json",
+      "bytes": 8444,
+      "sha256": "b281581fa242dc46970730c5aecf81b4700a512ed98e671afce6fc3842b821dd"
+    },
+    {
+      "path": "validation/v8.1/weather-preprocess-tests.log",
+      "bytes": 1671,
+      "sha256": "2684ce09951180e423553911576ecdeb0e201c14f81d1d79065265c6ff4b8f2c"
+    },
+    {
+      "path": "validation/v8.1/weather-source-audit.json",
+      "bytes": 23903,
+      "sha256": "2421ea481f3552a98cf3681ea6c5b0cd85eed865d14cbe948e11f0798d427cb5"
+    },
+    {
+      "path": "validation/v8.1/weather-source-data-tests.log",
+      "bytes": 637,
+      "sha256": "9a6d8215002f89211b258618057e63909d431e25a0e549a04006307b275cbc2a"
+    },
+    {
+      "path": "validation/v8.1/webkit-availability.json",
+      "bytes": 1658,
+      "sha256": "8041a052f1d36b0ab71f2807f2a8b887e64b6639409ee09fb8068484d1b54a9b"
+    },
+    {
+      "path": "validation/v9.1/VALIDATION.txt",
+      "bytes": 13915,
+      "sha256": "34954fa7c10e8dd1e88a6e65d93a3cd2635868bddebe2137a42d68f0cf486ec3"
+    },
+    {
+      "path": "validation/v9.1/before-after-scene-pixel-comparison.json",
+      "bytes": 423,
+      "sha256": "1a80b861df0b325443c401f794bda0bd6c01f0b40d5f21275acb1e61a8b5b512"
+    },
+    {
+      "path": "validation/v9.1/browser-validation-summary.json",
+      "bytes": 7328,
+      "sha256": "a4ebe33a71259ab94086dc85a0e6a923409e9cb6e4c13faf474d203bea470394"
+    },
+    {
+      "path": "validation/v9.1/deployed-prerequisite.json",
+      "bytes": 4857,
+      "sha256": "785ecda0c2aa7e82d9033ca6d1ed98bf5f42e7a2aefc3778d08cf0d174ad2c98"
+    },
+    {
+      "path": "validation/v9.1/documentation-review.json",
+      "bytes": 3450,
+      "sha256": "41ded307dd6f31d517a413cb6efc3a763d2b892da8e8dc7aead0789b5570fc1e"
+    },
+    {
+      "path": "validation/v9.1/foundation-scientific-execution.json",
+      "bytes": 393,
+      "sha256": "dfb279907a91653b13010899337efd973462832bd5082b1347683e40ccd114e3"
+    },
+    {
+      "path": "validation/v9.1/preservation.json",
+      "bytes": 177351,
+      "sha256": "d80106b9a046a119ece493035f00d503317829b72cb4e1e0e89e06bba4a05c95"
+    },
+    {
+      "path": "validation/v9.1/reference-discrepancies.json",
+      "bytes": 2232,
+      "sha256": "2e999947b1cfc7fb49cb3da47923b97963f32bee445f9dc871ef1564f4b04a81"
+    },
+    {
+      "path": "validation/v9.1/safari-availability.json",
+      "bytes": 465,
+      "sha256": "678a8e14f9d719b1944d0369c4f6ca19b6fbd5e9659ec73280b05927b22f70d0"
+    },
+    {
+      "path": "validation/v9.1/scientific-execution.json",
+      "bytes": 2177,
+      "sha256": "5473ac01fb6b4ca1279d0c7678ddc080b0483e4c870c7877b329043344ef396a"
+    },
+    {
+      "path": "validation/v9.1/webkit-availability.json",
+      "bytes": 1658,
+      "sha256": "7136163b88b635bf11a6ab4d0be231e1b1b8eed6097748edc330c77f7c60d3db"
+    }
+  ]
+}

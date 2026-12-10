@@ -1,0 +1,68 @@
+{
+  "scope": "Independent V9.1 claim and source-attribution review; not a new scientific experiment or physical validation.",
+  "reviewedDate": "2026-12-09",
+  "reviewedTimezone": "America/New_York",
+  "reviewedFiles": [
+    "methodology/content.html",
+    "methodology.html",
+    "methodology/formulas.json",
+    "methodology/parameters.json",
+    "methodology/references.json",
+    "methodology/data-sources.json",
+    "methodology/verification.json",
+    "methodology/data-provenance.txt",
+    "methodology/contributions.txt",
+    "methodology/unresolved-sources.json"
+  ],
+  "counts": {
+    "formulaRecords": 32,
+    "verifiedReferences": 15,
+    "dataSourceEntries": 12,
+    "verificationCategories": 11
+  },
+  "findings": [
+    {
+      "topic": "Original scientific sources",
+      "result": "No recovered original Grasshopper/Python definition is claimed; source audit and unresolved register distinguish current implementation evidence from missing upstream documents."
+    },
+    {
+      "topic": "Recurrence and constants",
+      "result": "Exponential recurrence, background .03, equal .5 weighting and alpha/beta are treated as project-specific assumptions. No external paper is misrepresented as a physical masonry-moisture derivation."
+    },
+    {
+      "topic": "VPD citation",
+      "result": "FAO56 supports saturation-pressure expression/units; daily mean T/RH substitution and use within this index are separately disclosed project adaptations."
+    },
+    {
+      "topic": "WDR standard",
+      "result": "ISO public abstract is contextual only; no implemented ISO formula, directional hourly recalculation or standard-compliance claim."
+    },
+    {
+      "topic": "Climate export provenance",
+      "result": "Existing source annotation names NASA GDDP-CMIP6 CSVs. Verified product0.25-degree/daily information is context; missing extraction/member/conversion/calendar/QC lineage remains unresolved."
+    },
+    {
+      "topic": "Historical forcing",
+      "result": "POWER MERRA-2 plus satellite/model surface solar remains gridded historical forcing. No direct Avery weather station, facade irradiance or masonry measurement claim."
+    },
+    {
+      "topic": "D-optimal design",
+      "result": "NIST determinant criterion is contextual; ridge/scaling/greedy constraints are project adaptations, without calibrated observation information or physical parameter-identification proof."
+    },
+    {
+      "topic": "Verification meaning",
+      "result": "Historical baseline166/495/82 and current-run report are separate. Software parity is not presented as physical predictive validity."
+    },
+    {
+      "topic": "Roadmap",
+      "result": "V8.2-V8.4 physical-integration/calibration modules cancelled; V7 recommendations preserved; no virtual sensing, synthetic observations or inversion added."
+    }
+  ],
+  "structuralCrossReferenceErrors": [],
+  "passed": true,
+  "limits": [
+    "Review covers semantic claim attribution and local reference integrity at the reviewed revision. Final build and browser checks verify generated navigation/download paths separately.",
+    "External sources were read through official publication/technical-document pages; each reference explicitly limits its verification extent. ISO normative text and inaccessible publisher full text were not treated as reviewed.",
+    "Existing archived numerical examples are identified as software evidence, not new V9.2 research findings."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "label": "Software consistency against supplied rounded Grasshopper reference; no original GH execution and no physical validation",
+  "config": {
+    "model": "ACCESS-CM2",
+    "scenario": "ssp585",
+    "date": "2046-10-03",
+    "solar": "Seasonal V2.1",
+    "alpha": 0.15,
+    "beta": 0.2,
+    "threshold": 0.4
+  },
+  "comparisonPrecision": "six decimal places",
+  "formulaChanged": false,
+  "records": [
+    {
+      "metric": "weighted",
+      "suppliedReference": 0.276188,
+      "preservedComputed": 0.27618768755676704,
+      "computedMinusSupplied": -3.1244323295265275e-07,
+      "matchesAtSixDecimals": true
+    },
+    {
+      "metric": "faceMean",
+      "suppliedReference": 0.25836,
+      "preservedComputed": 0.2583598808967082,
+      "computedMinusSupplied": -1.1910329178466128e-07,
+      "matchesAtSixDecimals": true
+    },
+    {
+      "metric": "minimum",
+      "suppliedReference": 0.0,
+      "preservedComputed": 0,
+      "computedMinusSupplied": 0.0,
+      "matchesAtSixDecimals": true
+    },
+    {
+      "metric": "maximum",
+      "suppliedReference": 0.466406,
+      "preservedComputed": 0.46640557050704956,
+      "computedMinusSupplied": -4.294929504267131e-07,
+      "matchesAtSixDecimals": true
+    },
+    {
+      "metric": "face23308",
+      "suppliedReference": 0.344047,
+      "preservedComputed": 0.3440472483634949,
+      "computedMinusSupplied": 2.483634948813318e-07,
+      "matchesAtSixDecimals": true
+    },
+    {
+      "metric": "face3359",
+      "suppliedReference": 0.344929,
+      "preservedComputed": 0.3449285924434662,
+      "computedMinusSupplied": -4.075565337990916e-07,
+      "matchesAtSixDecimals": true
+    },
+    {
+      "metric": "face21876",
+      "suppliedReference": 0.0,
+      "preservedComputed": 0,
+      "computedMinusSupplied": 0.0,
+      "matchesAtSixDecimals": true
+    },
+    {
+      "metric": "face28342",
+      "suppliedReference": 0.0,
+      "preservedComputed": 0,
+      "computedMinusSupplied": 0.0,
+      "matchesAtSixDecimals": true
+    },
+    {
+      "metric": "priority",
+      "suppliedReference": 37.511798,
+      "preservedComputed": 37.51179757032604,
+      "computedMinusSupplied": -4.2967396041149186e-07,
+      "matchesAtSixDecimals": true
+    }
+  ]
+}

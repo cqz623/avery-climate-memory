@@ -1,0 +1,232 @@
+AVERY HALL CLIMATE MEMORY — DATA PROVENANCE AND REFERENCE SCOPE
+V9.1 documentation review: 2026-12-09, America/New_York
+Scientific/runtime baseline: fe5a1a5c8668db312d4b1e10f6c203716954c61a
+
+This document explains existing data and processing. It does not introduce a new
+dataset, normalization, model equation, physical observation or research finding.
+Machine-readable companions: methodology/data-sources.json and references.json.
+Original implementation anchors and hashes: methodology/implementation-map.json.
+Unresolved original evidence: methodology/unresolved-sources.json.
+
+1. WHAT IS KNOWN, AND WHAT IS NOT
+
+The browser contains six labeled CMIP6 projection experiments: ACCESS-CM2,
+MRI-ESM2-0 and MIROC6, each under SSP2-4.5 and SSP5-8.5. All six packed arrays are
+preserved. Their five-variable order, record count, calendar interpretation,
+normalization and runtime use can be established from the code and tests.
+
+The existing simulator source credit names supplied NASA GDDP-CMIP6 CSVs. NASA
+documents that product as daily, bias-corrected and downscaled at 0.25 degrees.
+This source annotation and product context do not independently establish the
+original download files, product version, ensemble variant, selected grid cell,
+source-variable conversion, original calendar conversion, bias correction,
+interpolation or missing-data processing of the packed arrays. They are unresolved source issues, not opportunities to infer
+plausible provenance. In particular, the existence of a NASA downscaled CMIP6
+product does not establish that it supplied this project.
+
+Published native atmospheric model resolutions provide context only:
+  ACCESS-CM2: 1.25 degrees latitude by 1.875 degrees longitude (Bi et al., 2020).
+  MRI-ESM2.0: nominal 100 km (Yukimoto et al., 2019).
+  MIROC6: T85, approximately 1.4 degrees (Tatebe et al., 2019).
+These are NOT asserted as the resolution of the actual packed project export.
+The missing export provenance is U-CMIP6-EXPORT in the unresolved register.
+
+2. ORIGINAL SPATIAL EXPORT
+
+avery_spatial_data.json declares Rhino Z-up coordinates, Feet, 29,468 original
+analysis faces, 106,318 vertices and 47,382 render triangles. Original face IDs are
+array indices. triangle_face_ids preserves their relation to render triangles.
+Original face areas are retained in ft^2 and used for area-weighted statistics;
+the displayed coordinate registration does not change scientific quantities.
+Original supplied face_centers are authoritative export coordinates; the website
+does not silently replace them with newly calculated centroids.
+
+The original arrays include wdr_base, sr_base, k_annual and four seasonal k arrays,
+orientation_ids and fixed imported monitoring_priority scores. Seven original
+monitoring sites are preserved. The absolute physical units and original
+calculation settings of the WDR/solar spatial arrays are not documented by their
+JSON field names. Runtime uses dimensionless relative normalizations of them;
+that operation cannot recover missing offline physical provenance.
+
+No original Rhino/Grasshopper/Python definition found in the available source
+audit establishes the upstream environmental calculations. The current export is
+evidence of the inputs used by the browser, not independent evidence of the
+accuracy of their original computation. See U-ORIGINAL-GH-PYTHON, U-GH-WDR,
+U-GH-SOLAR and U-IMPORTED-PRIORITY. The six-experiment imported priority remains a
+fixed 0–100 study result, separate from dynamic V7 priority and monitoring plans.
+
+3. SIX CMIP6 DAILY EXPERIMENTS
+
+Storage: index.html, application/json block climateData. Each experiment decodes
+base64 into Float64 values, five values per daily record. There are 11,322 days,
+interpreted by the unchanged website as 2021-01-01 through 2051-12-31 inclusive.
+Leap dates follow the website's Gregorian calendar. Original source-calendar
+conversion remains unresolved.
+
+Packed offset  Runtime interpretation                 Runtime units
+0              Daily precipitation accumulation      mm per daily step
+1              Daily scalar wind speed               m/s
+2              Daily horizontal solar irradiation    kWh/m^2/day
+3              Daily air temperature                 degrees Celsius
+4              Daily relative humidity               percent
+
+These are code-level units and interpretations, not a reconstructed original
+provider variable table. The dynamic daily rain-wind forcing is P_day times U_day,
+not a sum of coincident hourly products. VPD uses the unchanged expression at
+daily T/RH, not an average of hourly VPD. No imported wind-direction record alters
+the fixed original Grasshopper WDR spatial coefficients.
+
+Each experiment freezes its OWN first 4,017 daily records (2021–2031 inclusive)
+as equal-daily arithmetic means of P times U, GHI and implemented VPD. A comparison
+between scenarios/models therefore compares separately normalized response
+indices. It is not silently converted to an absolute physical moisture
+difference. Normalized forcing may exceed one; it is not clipped to one.
+
+For each simulated target year, the original engine begins at M=0 on January 1
+of the preceding year, simulates that complete prior year as warm-up and excludes
+warm-up from target-year statistics. Each annual run is initialized separately;
+the multi-year analysis does not quietly concatenate a continuous 30-year state.
+The immutable records and scientific implementation retain their existing hashes.
+
+4. HISTORICAL NASA POWER FORCING
+
+Existing V8.1 sample: data/observed-weather/nasa-power-avery-2023-2024.json.
+Coverage: 731 UTC days, 2023-01-01 through 2024-12-31, including 2024-02-29.
+Requested coordinates: 40.8083479, -73.9611729, from Columbia's Avery Hall map.
+This is a grid query at a building reference point, NOT a station at Avery Hall.
+The returned rounded coordinates and 75.84 m grid-average elevation are not a
+surveyed sensor location or measured ground/building elevation.
+
+Source component / variable    Source unit       Canonical representation
+MERRA-2 PRECTOTCORR            mm/day            mm over each UTC 24-hour day
+MERRA-2 WS10M                 m/s               daily mean scalar wind at 10 m
+CERES ALLSKY_SFC_SW_DWN        kW-hr/m^2/day     daily horizontal energy, unchanged
+MERRA-2 T2M                   C                 daily mean temperature, unchanged
+MERRA-2 RH2M                  %                 daily mean humidity, unchanged
+
+POWER Daily API v2.10.5 raw response tags are MERRA2, SYN1DEG and POWER. The
+canonical metadata preserves the request URL, retrieval time and raw-byte SHA256.
+MERRA-2 meteorology is a 0.5-degree latitude by 0.625-degree longitude reanalysis.
+CERES SYN1deg solar is satellite-informed radiative-transfer surface radiation
+on a 1-degree grid. Current provider documentation identifies historical
+SYN1deg Edition 4.2; the archived raw header does not identify the edition.
+
+The correct qualified label is:
+  Observation-based hybrid weather forcing — gridded reanalysis meteorology +
+  satellite-derived/modeled solar; no station or on-site observations.
+Its primary source_type remains reanalysis, and variable-level source types are
+explicit. Observation assimilation and satellite information do not make the
+forcing direct Avery Hall field measurements, measured facade rainfall or solar
+flux, or an observation of masonry moisture content.
+
+POWER offers UTC and Local Solar Time; its default is LST. The archived request
+explicitly selected time-standard=UTC. UTC daily labels are retained with no
+conversion to America/New_York dates. Aggregated UTC daily totals cannot honestly
+be reallocated to civil dates without the original subdaily data.
+
+All five values must be finite, non-fill and within required physical ranges.
+No -999 fills occurred in the archived sample. The API supplies no per-day
+scientific QC flag. source_value_available records an availability/range screen,
+not independent ground validation. No missing-to-zero conversion, interpolation,
+CMIP6 filling or invented meteorological values are used.
+
+5. FROZEN REFERENCES AND INITIALIZATION
+
+The existing demonstration explicitly freezes full 2023 as an exploratory
+reference and uses available 2023 forcing to warm up a 2024 analysis. One year
+is not a representative multidecadal observed climatology. The V8.1 archived
+optional 2014–2023 reference contains 3,652 UTC days of the same gridded product
+family and can be imported separately as a reference dataset or frozen profile.
+
+The preserved profile at
+data/observed-weather/reference-profiles/nasa-power-2014-2023-profile.json
+stores the reference identity/period/count, denominators, units, source/QC
+provenance, creation timestamp and checksum. Using that file retains its exact
+identity. A newly frozen profile with a different creation timestamp has a
+different checksum even if the three numerical means agree.
+
+Selecting a fixed profile is explicit. Changing analysis dates, event windows,
+playback or warm-up never silently recalculates its denominators. Changing the
+reference profile can change the normalized indicator; no claim of improved
+physical accuracy follows. Profiles derived from one of the six CMIP6 experiments
+are explicitly climate-model-derived references, not observed climatologies.
+
+Historical runs require complete actual forcing for their selected warm-up and
+analysis dates. Available preceding-year/custom warm-up or explicitly disclosed
+zero-day initialization are existing options. Parallel initial-state 0, 0.5 and
+1 runs expose initialization sensitivity. Numerical convergence of these states
+does not establish physical equilibrium or a measured material initial state.
+
+6. OPTIONAL SUBDAILY PREPROCESSING
+
+tools/preprocess-weather.cjs is an existing offline standard-Node utility, not a
+backend or required build step. It accepts explicitly timestamped non-overlapping
+interval means/accumulations, original timezone, output IANA daily boundary, units
+and QC policy. It never silently treats instantaneous samples as interval means.
+
+For a complete day of actual duration D:
+  Precipitation = sum of valid interval accumulations (mm).
+  U, T, RH = sum(interval mean times duration) / D.
+  GHI energy = sum(mean W/m^2 times duration_ms) / 3,600,000,000 (kWh/m^2).
+  Optional wind direction uses a duration-weighted circular mean.
+An exact-zero circular resultant has no defined direction. Missing optional wind
+direction does not invalidate the five mandatory variables.
+
+New York daylight-saving days may be 23 or 25 hours; explicit UTC interval bounds
+are exported. Required variables must cover the whole local day. Unknown values,
+rejected flags and gaps make that date unavailable. Overlapping precipitation
+intervals and intervals crossing output midnight are rejected; unknown within-
+interval rainfall timing is not invented. The moisture engine still advances
+daily and evaluates daily P times daily U and VPD at daily mean T/RH.
+
+7. STATION INVESTIGATION AND SOFTWARE FIXTURES
+
+V8.1 archived a LaGuardia station-data investigation. The acquired daily summary
+snapshots have missing dates/humidity, some suspect temperature and unquantified
+trace precipitation, and no measured GHI. They were not used as complete forcing
+or silently joined to differently bounded UTC satellite radiation. This is not
+physical validation of the Avery moisture index.
+
+Existing synthetic mathematical fixtures test units, recurrence, leap years,
+calendar boundaries and numerical behavior. They are clearly labeled software
+fixtures, not synthetic observations or a virtual-sensing experiment. V9.1 adds
+no physical observation, calibration, sensor database or parameter inversion.
+
+8. HOW REFERENCES ARE USED
+
+FAO56-1998 supports the saturation-vapour-pressure expression and its units. Its
+daily Tmin/Tmax guidance also explains why applying the equation to daily mean
+T/RH is a project simplification. It does not provide the empirical climate-memory
+recurrence, its 0.03/0.5 constants or validated masonry wetting/drying rates.
+
+ISO15927-3-2009 provides contextual distinction: recognized driving-rain methods
+use directional wind/rain and shelter considerations. Only its public abstract
+was reviewed. No ISO compliance or source attribution for this project's P×U
+forcing or missing Grasshopper calculation is established.
+
+NIST-D-OPTIMAL explains determinant-based model-dependent experimental design.
+Project scaled sensitivities, ridge, greedy constraints and functional roles
+are documented adaptations. They are not calibrated measurement information,
+global-optimality proof or successful physical parameter identification.
+
+CMIP6 and model papers establish model-family context, not missing download
+provenance. POWER/CERES official documentation establishes product processing and
+resolution, not local accuracy. MERRA2-2017 publication identity was verified via
+NASA's official documentation; inaccessible publisher full text was not treated
+as reviewed. Each references.json entry declares exactly what was checked and
+what its citation does not establish.
+
+9. REPRODUCIBILITY AND LIMITS
+
+Registries point to exact preserved source bytes, original face mapping and
+verification reports. Matching checksums, recurrence parity and Grasshopper
+reference values establish computational consistency at stated precision.
+Software/browser/pixel checks establish implementation and rendering behavior.
+None proves calibrated absolute material moisture, deterioration probability or
+real-world predictive validity. There are no direct masonry measurements, field
+calibration or independent physical validation in this platform.
+
+V9.1 supersedes prospective V8.2–V8.4 physical observation/calibration plans in
+older records: those software phases are cancelled. Existing V7 plans remain
+computational recommendations for possible future fieldwork. Future monitoring
+is a possible research extension only; no corresponding module is added here.

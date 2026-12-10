@@ -1,0 +1,1468 @@
+{
+  "schemaVersion": "avery-methodology-formulas/1.0",
+  "version": "V9.1",
+  "baselineCommit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+  "scope": "Documentation of existing implementation only; no scientific computation or original source data changed.",
+  "formulas": [
+    {
+      "id": "F-AREA",
+      "sectionId": "geometry",
+      "title": "Original-area weighted summary",
+      "expression": "⟨x⟩A = Σ_i A_i x_i / Σ_i A_i",
+      "variables": [
+        {
+          "symbol": "A_i",
+          "definition": "Original exported analysis-face area",
+          "unit": "ft²"
+        },
+        {
+          "symbol": "x_i",
+          "definition": "Face value",
+          "unit": "index; persistence absolute values %, differences/SD percentage points; longest days"
+        },
+        {
+          "symbol": "⟨x⟩A",
+          "definition": "Building original-area weighted mean",
+          "unit": "index; persistence absolute values %, differences/SD percentage points; longest days"
+        }
+      ],
+      "inputs": [
+        "geometry.face_areas; aligned original face values"
+      ],
+      "outputs": [
+        "Area-weighted summary over all 29,468 original faces"
+      ],
+      "assumptions": [
+        "All original face areas positive; face indexing unchanged; no reweighting by display triangles."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [],
+      "implementationIds": [
+        "comparison",
+        "monitoring-compose",
+        "weather-simulate"
+      ]
+    },
+    {
+      "id": "F-REGISTRATION",
+      "sectionId": "geometry",
+      "title": "Display-only rigid registration",
+      "expression": "p_display = Rz(0.831664°) p_source + [−6.97125225, 0.00972549, 0.083333333333] − [97.8, −7.4, 0]",
+      "variables": [
+        {
+          "symbol": "p_source",
+          "definition": "Original Rhino Z-up source coordinates",
+          "unit": "ft"
+        },
+        {
+          "symbol": "p_display",
+          "definition": "Registered viewer coordinates",
+          "unit": "ft"
+        },
+        {
+          "symbol": "Rz",
+          "definition": "Rigid rotation about vertical Z axis",
+          "unit": "rotation"
+        }
+      ],
+      "inputs": [
+        "Original face geometry/centers; imported context origin"
+      ],
+      "outputs": [
+        "Aligned analysis layer and monitoring markers in existing viewer"
+      ],
+      "assumptions": [
+        "Display transform applies when source units are Feet; original geometry/areas/IDs/scientific inputs stay unchanged; fitted wall-plane registration is not a geodetic survey and local details may differ."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [],
+      "implementationIds": [
+        "display-registration"
+      ]
+    },
+    {
+      "id": "F-WDR",
+      "sectionId": "wind-driven-rain",
+      "title": "Imported spatial WDR proxy and daily rain–wind forcing",
+      "expression": "W_i = wdr_base_i / max_j(wdr_base_j); R_t = P_t U_t",
+      "variables": [
+        {
+          "symbol": "W_i",
+          "definition": "Normalized imported WDR spatial coefficient",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "wdr_base_i",
+          "definition": "Original precomputed spatial WDR value",
+          "unit": "exported source proxy; physical unit unverified"
+        },
+        {
+          "symbol": "P_t",
+          "definition": "Daily precipitation accumulation",
+          "unit": "mm"
+        },
+        {
+          "symbol": "U_t",
+          "definition": "Daily mean scalar wind speed",
+          "unit": "m/s"
+        },
+        {
+          "symbol": "R_t",
+          "definition": "Daily precipitation × mean wind proxy",
+          "unit": "mm·m/s"
+        }
+      ],
+      "inputs": [
+        "Original face_data.wdr_base; daily precipitation and scalar wind"
+      ],
+      "outputs": [
+        "Spatial wetting multiplier and temporal rain–wind driver"
+      ],
+      "assumptions": [
+        "Browser does not recompute directional rain exposure; daily P×U is not the sum of hourly P×U; imported wind direction is context only."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [
+        "U-GH-WDR",
+        "U-ORIGINAL-GH-PYTHON"
+      ],
+      "implementationIds": [
+        "legacy-init",
+        "legacy-climate",
+        "weather-spatial",
+        "weather-forcing"
+      ]
+    },
+    {
+      "id": "F-SOLAR",
+      "sectionId": "solar-radiation",
+      "title": "Annual and seasonal solar transfer normalization",
+      "expression": "S_i = sr_base_i / max_j(sr_base_j); K_i,q = k_q,i / max_j(k_annual,j); k_i,t = S_i (Annual) or K_i,season(t) (Seasonal)",
+      "variables": [
+        {
+          "symbol": "S_i",
+          "definition": "Annual transfer actually used in recurrence",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "K_i,q",
+          "definition": "Seasonal transfer, all sharing annual maximum denominator",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "k_q,i",
+          "definition": "Original k_annual/k_spring/k_summer/k_autumn/k_winter export",
+          "unit": "source coefficient; physical unit unverified"
+        },
+        {
+          "symbol": "sr_base_i",
+          "definition": "Original annual radiation spatial proxy",
+          "unit": "source quantity; physical unit unverified"
+        },
+        {
+          "symbol": "q",
+          "definition": "Spring March–May; summer June–August; autumn September–November; winter December–February",
+          "unit": "calendar category"
+        }
+      ],
+      "inputs": [
+        "Original sr_base and five k_* face arrays"
+      ],
+      "outputs": [
+        "Fixed face transfer for daily global horizontal irradiation"
+      ],
+      "assumptions": [
+        "Annual simulation uses normalized sr_base, not K_annual; no per-season denominator; browser does not rerun solar/ray-tracing geometry calculations; EPW transfer is a proxy, not actual-day facade irradiation."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [
+        "U-GH-SOLAR",
+        "U-ORIGINAL-GH-PYTHON"
+      ],
+      "implementationIds": [
+        "legacy-init",
+        "legacy-season",
+        "weather-spatial"
+      ]
+    },
+    {
+      "id": "F-VPD",
+      "sectionId": "climate-memory",
+      "title": "Temperature and humidity drying proxy",
+      "expression": "V_t = 0.6108 exp[17.27 T_t / (T_t + 237.3)] (1 − RH_t/100)",
+      "variables": [
+        {
+          "symbol": "V_t",
+          "definition": "Vapour-pressure-deficit proxy calculated from daily mean T/RH",
+          "unit": "kPa"
+        },
+        {
+          "symbol": "T_t",
+          "definition": "Daily mean air temperature",
+          "unit": "°C"
+        },
+        {
+          "symbol": "RH_t",
+          "definition": "Daily mean relative humidity",
+          "unit": "%"
+        }
+      ],
+      "inputs": [
+        "Daily T and RH"
+      ],
+      "outputs": [
+        "Daily atmospheric drying proxy"
+      ],
+      "assumptions": [
+        "Daily mean T/RH substitution is project adaptation; not full FAO-56 evapotranspiration or its preferred Tmin/Tmax humidity calculation; no material moisture content derived."
+      ],
+      "provenance": {
+        "literature": "FAO-56 Eq.11 supports saturation vapour-pressure coefficients. The combination using daily mean T and RH is explicitly a project simplification.",
+        "projectAdaptation": "Uses FAO-56 Eq.11 saturation-pressure constants with daily mean temperature and daily mean RH; the full daily procedure in FAO-56 is not asserted.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [
+        "FAO56-1998"
+      ],
+      "unresolvedIds": [],
+      "implementationIds": [
+        "legacy-climate",
+        "weather-vpd"
+      ]
+    },
+    {
+      "id": "F-NORMALIZATION",
+      "sectionId": "normalization",
+      "title": "Frozen reference forcing scales",
+      "expression": "Rref = (1/n) Σ_ref(P_t U_t); Sref = (1/n) Σ_ref GHI_t; Vref = (1/n) Σ_ref V_t; R̂_t = R_t/Rref; Ŝ_t = GHI_t/Sref; V̂_t = V_t/Vref",
+      "variables": [
+        {
+          "symbol": "Rref",
+          "definition": "Equal-day reference mean rain–wind proxy",
+          "unit": "mm·m/s"
+        },
+        {
+          "symbol": "Sref",
+          "definition": "Equal-day reference mean horizontal irradiation",
+          "unit": "kWh/m²/day"
+        },
+        {
+          "symbol": "Vref",
+          "definition": "Equal-day reference mean VPD proxy",
+          "unit": "kPa"
+        },
+        {
+          "symbol": "n",
+          "definition": "Complete reference days",
+          "unit": "days"
+        },
+        {
+          "symbol": "R̂_t, Ŝ_t, V̂_t",
+          "definition": "Normalized forcing, not clipped at one",
+          "unit": "dimensionless"
+        }
+      ],
+      "inputs": [
+        "Complete fixed reference interval; five canonical weather variables"
+      ],
+      "outputs": [
+        "Three finite positive frozen denominators and normalized forcing"
+      ],
+      "assumptions": [
+        "Each embedded CMIP6 experiment uses its own first 4,017 days (2021–2031 inclusive); actual-date weather uses explicitly selected reference dataset/profile; changing analysis windows does not renormalize; scenario/model differences remain normalized indicators rather than absolute physical moisture differences."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [
+        "U-CMIP6-EXPORT"
+      ],
+      "implementationIds": [
+        "legacy-climate",
+        "weather-profile",
+        "weather-legacy-profile",
+        "weather-forcing"
+      ]
+    },
+    {
+      "id": "F-COEFFICIENTS",
+      "sectionId": "climate-memory",
+      "title": "Daily wetting and drying coefficients",
+      "expression": "r_t = α R_t/Rref; s_t = 0.5 β GHI_t/Sref; d_t = 0.03 + 0.5 β V_t/Vref",
+      "variables": [
+        {
+          "symbol": "r_t",
+          "definition": "Daily wetting exponent multiplier",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "s_t",
+          "definition": "Daily solar drying exponent multiplier",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "d_t",
+          "definition": "Daily background plus VPD drying exponent",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "α",
+          "definition": "Wetting-rate model coefficient",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "β",
+          "definition": "Drying-rate model coefficient",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "0.03, 0.5",
+          "definition": "Fixed existing empirical coefficients",
+          "unit": "dimensionless"
+        }
+      ],
+      "inputs": [
+        "Normalized daily drivers; α and β"
+      ],
+      "outputs": [
+        "Daily recurrence coefficients"
+      ],
+      "assumptions": [
+        "Daily-step empirical coefficients are not calibrated physical transport/material properties; background 0.03 and equal 0.5 factors preserved without invented external attribution."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [
+        "U-PYTHON-MEMORY",
+        "U-MATERIAL-PARAMETERS"
+      ],
+      "implementationIds": [
+        "legacy-simulate",
+        "weather-coefficients"
+      ]
+    },
+    {
+      "id": "F-MEMORY",
+      "sectionId": "climate-memory",
+      "title": "Daily climate-memory recurrence",
+      "expression": "M_i,t = [1 − (1 − M_i,t−1) exp(−r_t W_i)] exp[−(d_t + s_t k_i,t)]",
+      "variables": [
+        {
+          "symbol": "M_i,t",
+          "definition": "End-of-declared-day modeled moisture index",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "M_i,t−1",
+          "definition": "Previous daily state",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "W_i",
+          "definition": "Fixed normalized WDR proxy",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "k_i,t",
+          "definition": "Annual S_i or seasonal K_i,q transfer",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "r_t, d_t, s_t",
+          "definition": "Daily empirical forcing coefficients",
+          "unit": "dimensionless"
+        }
+      ],
+      "inputs": [
+        "Previous state; original spatial proxies; fixed profile; daily weather"
+      ],
+      "outputs": [
+        "Simplified modeled index retaining previous state"
+      ],
+      "assumptions": [
+        "Wetting update precedes exponential drying; exact arithmetic order retained; no heat/moisture diffusion, sorption, material calibration or measured content interpretation; no observation feedback or parameter inference."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [
+        "U-PYTHON-MEMORY",
+        "U-MATERIAL-PARAMETERS"
+      ],
+      "implementationIds": [
+        "legacy-simulate",
+        "weather-step",
+        "weather-simulate",
+        "weather-history"
+      ]
+    },
+    {
+      "id": "F-WARMUP",
+      "sectionId": "temporal-simulation",
+      "title": "Initialization and analysis window",
+      "expression": "M_i,t0−1 = 0 (legacy); simulate Jan 1 of y−1 through Dec 31 of y; report only y",
+      "variables": [
+        {
+          "symbol": "t0",
+          "definition": "First warm-up forcing day",
+          "unit": "calendar date"
+        },
+        {
+          "symbol": "y",
+          "definition": "Selected target year",
+          "unit": "calendar year"
+        },
+        {
+          "symbol": "D_y",
+          "definition": "Actual 365/366 analyzed calendar days",
+          "unit": "days"
+        }
+      ],
+      "inputs": [
+        "Full preceding calendar year plus selected year"
+      ],
+      "outputs": [
+        "Continuous recurrence with warm-up excluded from summaries"
+      ],
+      "assumptions": [
+        "Legacy annual runs restart from zero before their own independent preceding-year warm-up; wet-period/event counters reset at analysis boundary. Actual-date mode explicitly supports preceding_year, custom or none and user-entered initial index in [0,1]; no gap filling or unavailable coverage extrapolation."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [
+        "U-PYTHON-MEMORY"
+      ],
+      "implementationIds": [
+        "legacy-simulate",
+        "weather-config",
+        "weather-simulate"
+      ]
+    },
+    {
+      "id": "F-ANNUAL",
+      "sectionId": "temporal-simulation",
+      "title": "Temporal aggregates from actual simulated daily states",
+      "expression": "mean_i = Σ_t M_i,t/D; peak_i = max_t M_i,t; w_i,t = 1[M_i,t ≥ θ]; wetDays_i = Σ_t w_i,t; persistence_i = 100 wetDays_i/D; longest_i = longest consecutive run of w_i,t = 1; events_i = Σ_t=2..D 1[w_i,t=1 and w_i,t−1=0]",
+      "variables": [
+        {
+          "symbol": "D",
+          "definition": "Analyzed days excluding warm-up",
+          "unit": "days"
+        },
+        {
+          "symbol": "θ",
+          "definition": "Wetness classification threshold",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "mean_i, peak_i",
+          "definition": "Mean and maximum modeled index",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "persistence_i",
+          "definition": "Wet-day proportion",
+          "unit": "%"
+        },
+        {
+          "symbol": "wetDays_i, longest_i",
+          "definition": "Wet-day count and longest continuous wet run",
+          "unit": "days"
+        },
+        {
+          "symbol": "events_i",
+          "definition": "Dry-to-wet transitions after first analysis day",
+          "unit": "events"
+        }
+      ],
+      "inputs": [
+        "Unrounded simulated daily states over complete analysis window"
+      ],
+      "outputs": [
+        "Four annual comparison metrics plus wet-day and event context"
+      ],
+      "assumptions": [
+        "Wet includes equality to threshold; longest runs truncated at boundaries; a wet first analyzed day is not a new event; threshold affects classifications, not recurrence; legacy daily display histories are Float32 while states/summaries are Float64."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [],
+      "implementationIds": [
+        "legacy-simulate",
+        "weather-simulate"
+      ]
+    },
+    {
+      "id": "F-INITIAL-SPREAD",
+      "sectionId": "temporal-simulation",
+      "title": "Existing initialization sensitivity diagnostic",
+      "expression": "Δinit_t = Σ_i A_i [M_i,t(initial=1) − M_i,t(initial=0)] / Σ_i A_i; warn if max(Δinit_endWarmup, max_analysis Δinit_t) > 0.01",
+      "variables": [
+        {
+          "symbol": "Δinit_t",
+          "definition": "Area-mean separation under identical forcing",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "M(initial=0,0.5,1)",
+          "definition": "Three parallel model initialization states",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "0.01",
+          "definition": "Existing descriptive warning level",
+          "unit": "dimensionless"
+        }
+      ],
+      "inputs": [
+        "Same weather/profile/parameters, three explicit initial indices"
+      ],
+      "outputs": [
+        "Initialization diagnostics for building and selected faces"
+      ],
+      "assumptions": [
+        "Exploratory convergence diagnostic; no evidence of physical material equilibrium or sensor error; does not hide an early analysis-day spread through later convergence."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [
+        "U-MATERIAL-PARAMETERS"
+      ],
+      "implementationIds": [
+        "weather-simulate",
+        "weather-history"
+      ]
+    },
+    {
+      "id": "F-COMPARISON",
+      "sectionId": "normalization",
+      "title": "Temporal and scenario difference with original-area statistics",
+      "expression": "Δ_i = x_comparison,i − x_reference,i; ⟨Δ⟩A = Σ A_i Δ_i/Σ A_i; ⟨|Δ|⟩A = Σ A_i |Δ_i|/Σ A_i; area_direction = 100 Σ A_i 1[sign(Δ_i)=direction]/Σ A_i",
+      "variables": [
+        {
+          "symbol": "x_i",
+          "definition": "One of mean, persistence, longest or peak",
+          "unit": "index; persistence absolute values %, differences/SD percentage points; longest days"
+        },
+        {
+          "symbol": "Δ_i",
+          "definition": "Signed comparison-minus-reference",
+          "unit": "index; persistence absolute values %, differences/SD percentage points; longest days"
+        },
+        {
+          "symbol": "area_direction",
+          "definition": "Increase/decrease/exact-zero area",
+          "unit": "%"
+        }
+      ],
+      "inputs": [
+        "Aligned annual outputs; original face areas"
+      ],
+      "outputs": [
+        "Signed/absolute weighted difference, area shares, facewise minimum and maximum"
+      ],
+      "assumptions": [
+        "Temporal mode holds model/scenario/method/parameters identical; scenario mode holds model/year/method/parameters identical; persistence differences are percentage points; exact sign, no arbitrary epsilon; individual-year realizations include weather variability and are not long-term trends."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [],
+      "implementationIds": [
+        "comparison"
+      ]
+    },
+    {
+      "id": "F-MODE10",
+      "sectionId": "normalization",
+      "title": "Existing Mode 10 solar-method response comparison",
+      "expression": "response_i(y) = [persistence_Seasonal,i(y) − persistence_Seasonal,i(2026)] − [persistence_Annual,i(y) − persistence_Annual,i(2026)]",
+      "variables": [
+        {
+          "symbol": "response_i",
+          "definition": "Difference of climate-year responses between transfer methods",
+          "unit": "percentage points"
+        },
+        {
+          "symbol": "y",
+          "definition": "Selected analysis year",
+          "unit": "year"
+        }
+      ],
+      "inputs": [
+        "Four existing annual persistence outputs under same experiment/parameters"
+      ],
+      "outputs": [
+        "Method-response difference, distinct from V6 temporal/scenario difference"
+      ],
+      "assumptions": [
+        "2026 fixed baseline; preserves each annual run warm-up; no claim of material deterioration."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [],
+      "implementationIds": [
+        "legacy-response"
+      ]
+    },
+    {
+      "id": "F-FIXED-SIX",
+      "sectionId": "normalization",
+      "title": "Existing fixed six-experiment response maps",
+      "expression": "signed_i = Σ_e response_e,i/6; abs_i = Σ_e |response_e,i|/6; spread_i = sqrt[Σ_e(response_e,i − signed_i)²/6]; robust_i = count_e(|response_e,i| ≥ 1 − 10⁻⁶)",
+      "variables": [
+        {
+          "symbol": "e",
+          "definition": "Three models × two scenarios",
+          "unit": "experiment"
+        },
+        {
+          "symbol": "signed_i, abs_i, spread_i",
+          "definition": "Fixed response summaries",
+          "unit": "percentage points"
+        },
+        {
+          "symbol": "robust_i",
+          "definition": "Experiments meeting the original ≥1 pp tolerance",
+          "unit": "count 0–6"
+        }
+      ],
+      "inputs": [
+        "Mode10 response at 2046 for six embedded experiments; α=.15 β=.20 θ=.40"
+      ],
+      "outputs": [
+        "Fixed six-experiment computational summaries"
+      ],
+      "assumptions": [
+        "Population SD; original 1−1e−6 comparison retained; no statistical probability interpretation; separate imported fixed monitoring-priority score is not dynamically recalculated by this function."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [
+        "U-IMPORTED-PRIORITY"
+      ],
+      "implementationIds": [
+        "legacy-multi"
+      ]
+    },
+    {
+      "id": "F-ENSEMBLE-PERIOD",
+      "sectionId": "sensitivity",
+      "title": "Ten-year period means and within-model variability",
+      "expression": "μ_m,p,i = (1/10) Σ_y∈p x_m,y,i; σ_m,p,i = sqrt[(1/10) Σ_y∈p(x_m,y,i − μ_m,p,i)²]",
+      "variables": [
+        {
+          "symbol": "m",
+          "definition": "One of three existing models",
+          "unit": "model"
+        },
+        {
+          "symbol": "p",
+          "definition": "One selected ten-year period",
+          "unit": "10 years"
+        },
+        {
+          "symbol": "μ, σ",
+          "definition": "Equal-year mean and population SD",
+          "unit": "index; persistence absolute values %, differences/SD percentage points; longest days"
+        }
+      ],
+      "inputs": [
+        "Ten original annual summaries per model/period"
+      ],
+      "outputs": [
+        "Model-specific period mean and interannual variability"
+      ],
+      "assumptions": [
+        "Each annual call retains original independent preceding-year warm-up; population divisor10; no pooled daily recomputation or model-year variance."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [],
+      "implementationIds": [
+        "ensemble-period"
+      ]
+    },
+    {
+      "id": "F-ENSEMBLE",
+      "sectionId": "sensitivity",
+      "title": "Equal-model change, spread and directional agreement",
+      "expression": "δ_m,i = μ_m,future,i − μ_m,reference,i; Δ_i = (1/3) Σ_m δ_m,i; spread_i = sqrt[(1/3) Σ_m(δ_m,i − Δ_i)²]; variability_p,i = (1/3) Σ_m σ_m,p,i; agreement_i = max(count(δ>0), count(δ<0), count(δ=0))",
+      "variables": [
+        {
+          "symbol": "δ_m,i",
+          "definition": "Within-model period change",
+          "unit": "index; persistence absolute values %, differences/SD percentage points; longest days"
+        },
+        {
+          "symbol": "Δ_i",
+          "definition": "Equal-model mean change",
+          "unit": "index; persistence absolute values %, differences/SD percentage points; longest days"
+        },
+        {
+          "symbol": "spread_i",
+          "definition": "Population SD of three model changes",
+          "unit": "index; persistence absolute values %, differences/SD percentage points; longest days"
+        },
+        {
+          "symbol": "agreement_i",
+          "definition": "Largest sign-category count",
+          "unit": "count 1–3"
+        }
+      ],
+      "inputs": [
+        "Three model period means/SDs under one scenario"
+      ],
+      "outputs": [
+        "Equal-model mean, minimum/maximum change, intermodel spread and sign agreement"
+      ],
+      "assumptions": [
+        "Three models are a small selected ensemble; agreement is not probability or confidence; interannual map averages three within-model SDs, not pooled variance; original experiment-specific normalization remains."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [],
+      "implementationIds": [
+        "ensemble-finish"
+      ]
+    },
+    {
+      "id": "F-SENSITIVITY",
+      "sectionId": "sensitivity",
+      "title": "Existing factorial parameter sensitivity",
+      "expression": "B_i = Y_i(0.15,0.20,0.40); Δα_low = Y(0.10,0.20,0.40)−B; Δα_high = Y(0.20,0.20,0.40)−B; Δβ_low = Y(0.15,0.15,0.40)−B; Δβ_high = Y(0.15,0.25,0.40)−B; range = max_9cells Y − min_9cells Y; interaction = [Y(0.20,0.25)−Y(0.20,0.15)] − [Y(0.10,0.25)−Y(0.10,0.15)]",
+      "variables": [
+        {
+          "symbol": "Y(α,β,θ)",
+          "definition": "One existing annual metric",
+          "unit": "index; persistence absolute values %, differences/SD percentage points; longest days"
+        },
+        {
+          "symbol": "B",
+          "definition": "Fixed factorial central baseline",
+          "unit": "index; persistence absolute values %, differences/SD percentage points; longest days"
+        },
+        {
+          "symbol": "range, interaction",
+          "definition": "Nine-cell range and unnormalized corner contrast",
+          "unit": "index; persistence absolute values %, differences/SD percentage points; longest days"
+        }
+      ],
+      "inputs": [
+        "3×3 α/β factorial at θ=.40 plus θ=.30/.50 at baseline α/β"
+      ],
+      "outputs": [
+        "11 existing annual runs, signed responses, range, interaction and threshold context"
+      ],
+      "assumptions": [
+        "Threshold-only runs excluded from nine-cell range; corner contrast is not a normalized elasticity; no parameter inversion or optimal calibration."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [],
+      "implementationIds": [
+        "sensitivity"
+      ]
+    },
+    {
+      "id": "F-MONITORING-COMPONENTS",
+      "sectionId": "monitoring",
+      "title": "Dynamic monitoring decision components",
+      "expression": "E_i = ensemble reference-period mean; C_i = population SD of three model period changes; P_i = nine-cell α/β metric range; S_i = |Y_Seasonal,i − Y_Annual,i|",
+      "variables": [
+        {
+          "symbol": "E",
+          "definition": "Modeled reference exposure",
+          "unit": "index; persistence absolute values %, differences/SD percentage points; longest days"
+        },
+        {
+          "symbol": "C",
+          "definition": "Climate-model change disagreement",
+          "unit": "index; persistence absolute values %, differences/SD percentage points; longest days"
+        },
+        {
+          "symbol": "P",
+          "definition": "Parameter response range",
+          "unit": "index; persistence absolute values %, differences/SD percentage points; longest days"
+        },
+        {
+          "symbol": "S",
+          "definition": "Solar transfer method discrepancy",
+          "unit": "index; persistence absolute values %, differences/SD percentage points; longest days"
+        }
+      ],
+      "inputs": [
+        "Existing ensemble/sensitivity results and opposite-method representative-year run"
+      ],
+      "outputs": [
+        "Four nonnegative decision-support maps"
+      ],
+      "assumptions": [
+        "Uses fixed α=.15 β=.20 θ=.40 baseline; E/C use chosen ensemble periods and P/S use selected representative model/year; high component values are not measured damage or proven information value."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [],
+      "implementationIds": [
+        "monitoring-sources"
+      ]
+    },
+    {
+      "id": "F-MONITORING-RANK",
+      "sectionId": "monitoring",
+      "title": "Positive original-area midrank normalization",
+      "expression": "n_i(x)=0 if x_i=0; n_i(x)=[Σ_{j:0<x_j<x_i} A_j + 0.5 Σ_{j:x_j=x_i} A_j] / Σ_{j:x_j>0} A_j otherwise",
+      "variables": [
+        {
+          "symbol": "x_i",
+          "definition": "Nonnegative component raw value",
+          "unit": "index; persistence absolute values %, differences/SD percentage points; longest days"
+        },
+        {
+          "symbol": "n_i",
+          "definition": "Positive-area empirical midrank",
+          "unit": "dimensionless"
+        }
+      ],
+      "inputs": [
+        "Each component map and original face areas"
+      ],
+      "outputs": [
+        "Relative score in [0,1] preserving exact ties"
+      ],
+      "assumptions": [
+        "Reject negative/nonfinite values; all-zero map remains zero; constant positive map maps to .5; not a physical probability or calibrated risk score."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [],
+      "implementationIds": [
+        "monitoring-normalize"
+      ]
+    },
+    {
+      "id": "F-MONITORING-PRIORITY",
+      "sectionId": "monitoring",
+      "title": "Weighted dynamic monitoring priority",
+      "expression": "w_d = (raw_w_d/max raw_w) / Σ_k(raw_w_k/max raw_w); priority_i = Σ_{d∈E,C,P,S} w_d n_i(d)",
+      "variables": [
+        {
+          "symbol": "w_d",
+          "definition": "Normalized nonnegative decision weight",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "priority_i",
+          "definition": "Relative computed monitoring priority in [0,1]",
+          "unit": "dimensionless"
+        }
+      ],
+      "inputs": [
+        "Four normalized components; explicit nonnegative positive-sum weights"
+      ],
+      "outputs": [
+        "Relative priority and component contributions"
+      ],
+      "assumptions": [
+        "Weights are research priorities, not inferred physical coefficients; equal balanced preset25%each and four70/10/10/10presets; floating-point output clamp [0,1] retained; imported six-experiment fixed score remains unchanged."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [
+        "U-IMPORTED-PRIORITY"
+      ],
+      "implementationIds": [
+        "monitoring-weights",
+        "monitoring-compose"
+      ]
+    },
+    {
+      "id": "F-MONITORING-CLASS",
+      "sectionId": "monitoring",
+      "title": "Tie-safe priority classes",
+      "expression": "rank_group = 100 (higher_positive_area + 0.5 tied_group_area)/all_original_area; class=3 if rank≤top; class=2 if rank≤top+next; class=1 otherwise; exact zero→class0",
+      "variables": [
+        {
+          "symbol": "top,next",
+          "definition": "User class target area percentages",
+          "unit": "%"
+        },
+        {
+          "symbol": "rank_group",
+          "definition": "Descending original-total-area midrank",
+          "unit": "%"
+        },
+        {
+          "symbol": "class",
+          "definition": "Highest/elevated/lower/zero priority",
+          "unit": "category 3/2/1/0"
+        }
+      ],
+      "inputs": [
+        "Dynamic priority, original areas; default top10 next20"
+      ],
+      "outputs": [
+        "Whole tied groups classified together and actual shares reported"
+      ],
+      "assumptions": [
+        "Denominator includes zero-score area; exact equality belongs to upper class; actual class shares can differ from targets; relative classes are not risk thresholds."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [],
+      "implementationIds": [
+        "monitoring-classify"
+      ]
+    },
+    {
+      "id": "F-SITE-DISTANCE",
+      "sectionId": "monitoring",
+      "title": "Source-coordinate separation and default spacing",
+      "expression": "distance(i,j)=sqrt[(x_i−x_j)²+(y_i−y_j)²+(z_i−z_j)²]; default_minSeparation=0.03 × original_bbox_diagonal",
+      "variables": [
+        {
+          "symbol": "x_i,y_i,z_i",
+          "definition": "Original supplied face center",
+          "unit": "ft"
+        },
+        {
+          "symbol": "distance",
+          "definition": "Three-dimensional Euclidean source distance",
+          "unit": "ft"
+        },
+        {
+          "symbol": "diagonal",
+          "definition": "Original full-analysis-vertex bounding-box diagonal",
+          "unit": "ft"
+        }
+      ],
+      "inputs": [
+        "Original supplied face_centers and vertices; source units Feet"
+      ],
+      "outputs": [
+        "Hard geometric separation criterion"
+      ],
+      "assumptions": [
+        "Not facade geodesic, walking distance or verified sensor clearance; registration is display only; supplied centers used unchanged, fallback derived triangle centroid only when centers absent."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [],
+      "implementationIds": [
+        "site-distance",
+        "site-spatial",
+        "site-defaults"
+      ]
+    },
+    {
+      "id": "F-SITE-A",
+      "sectionId": "monitoring",
+      "title": "Method A — priority-only baseline",
+      "expression": "choose feasible i maximizing priority_i; exact criterion ties → lower original Face ID",
+      "variables": [
+        {
+          "symbol": "priority_i",
+          "definition": "Dynamic V7 relative priority",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "feasible",
+          "definition": "Current hard eligibility/spatial constraints",
+          "unit": "boolean"
+        }
+      ],
+      "inputs": [
+        "Full eligible pool, current plan and constraints"
+      ],
+      "outputs": [
+        "Deterministic greedy priority proposal"
+      ],
+      "assumptions": [
+        "Existing locks, required orientations and optional controls are handled first according to code; A/B/C may establish main anchor before matched control; not global optimization or field verification."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [],
+      "implementationIds": [
+        "site-select",
+        "site-constraints"
+      ]
+    },
+    {
+      "id": "F-SITE-B",
+      "sectionId": "monitoring",
+      "title": "Method B — spatially distributed priority",
+      "expression": "score_i = wP priority_i + wD min(1, nearestSelectedDistance_i/diagonal) + wO/(1 + selectedCount_orientation_i)",
+      "variables": [
+        {
+          "symbol": "wP,wD,wO",
+          "definition": "Normalized spatial trade-off weights, default .50/.35/.15",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "nearestSelectedDistance_i",
+          "definition": "Distance to closest selected center; normalized term=1 for empty plan",
+          "unit": "ft"
+        },
+        {
+          "symbol": "selectedCount_orientation_i",
+          "definition": "Count in same supplied orientation group",
+          "unit": "sites"
+        }
+      ],
+      "inputs": [
+        "Full eligible pool; original source centers; current selected plan"
+      ],
+      "outputs": [
+        "Greedy spatially distributed priority proposal"
+      ],
+      "assumptions": [
+        "Weights user-declared, not validated spatial information gain; same hard constraints and lower-Face-ID ties; no dense N×N matrix or global optimum claim."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [],
+      "implementationIds": [
+        "site-select",
+        "site-defaults"
+      ]
+    },
+    {
+      "id": "F-SITE-RESPONSE",
+      "sectionId": "monitoring",
+      "title": "Signed central response vectors and fixed scaling",
+      "expression": "gα_i = (Δα_high,i − Δα_low,i)/0.10; gβ_i = (Δβ_high,i − Δβ_low,i)/0.10; RMS_k = sqrt[Σ_i A_i gk_i²/Σ_i A_i]; ĝk_i = gk_i/RMS_k if RMS_k>0 else0",
+      "variables": [
+        {
+          "symbol": "gα,gβ",
+          "definition": "Signed central metric response per unit coefficient",
+          "unit": "metric units / unit coefficient"
+        },
+        {
+          "symbol": "RMS",
+          "definition": "Full-original-area root mean square response",
+          "unit": "same response units"
+        },
+        {
+          "symbol": "ĝ_i",
+          "definition": "Two-axis scaled signed response vector",
+          "unit": "dimensionless"
+        }
+      ],
+      "inputs": [
+        "Existing V7.1 signed maps; all original areas"
+      ],
+      "outputs": [
+        "Fixed full-face response axes for complementary selection"
+      ],
+      "assumptions": [
+        "Both coefficient intervals equal .10; preserves signs; RMS fixed across candidate filtering and proposed plans; threshold=.40; zero RMS maps axis to zero."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [],
+      "implementationIds": [
+        "site-response"
+      ]
+    },
+    {
+      "id": "F-SITE-C",
+      "sectionId": "monitoring",
+      "title": "Method C — sensitivity-based complementary selection",
+      "expression": "H(S)=Σ_{i∈S} ĝ_i ĝ_iᵀ; J(S)=log det[H(S)+λI]; choose feasible i maximizing J(S∪{i})−J(S)",
+      "variables": [
+        {
+          "symbol": "H",
+          "definition": "Equal-site sum of sensitivity-vector outer products",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "J",
+          "definition": "Regularized log determinant",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "λ",
+          "definition": "Positive ridge, default10⁻⁶",
+          "unit": "dimensionless"
+        }
+      ],
+      "inputs": [
+        "Scaled signed response vectors; current selected set; λ"
+      ],
+      "outputs": [
+        "Greedy complementary model-response proposal"
+      ],
+      "assumptions": [
+        "D-optimality provides mathematical context only; this project proxy has no calibrated observation/noise model or validated information/identifiability interpretation; same hard constraints and tie-break; λ reruns10⁻⁸/10⁻⁶/10⁻⁴ are descriptive."
+      ],
+      "provenance": {
+        "literature": "NIST describes determinant maximization for D-optimal experimental design. The project uses a regularized response-space criterion as an exploratory adaptation, not a calibrated Fisher-information model.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [
+        "NIST-D-OPTIMAL"
+      ],
+      "unresolvedIds": [],
+      "implementationIds": [
+        "site-select",
+        "site-response-matrix",
+        "site-matrix"
+      ]
+    },
+    {
+      "id": "F-SITE-DIAGNOSTICS",
+      "sectionId": "monitoring",
+      "title": "Unregularized matrix and signed-angle diagnostics",
+      "expression": "det(H)=ac−b²; eigen_hi=(a+c+sqrt[(a−c)²+4b²])/2; eigen_lo=max(0,det/eigen_hi) if eigen_hi>0 else0; tol=max(10⁻¹²,eigen_hi×10⁻¹⁰); rank=count(eigen>tol); condition=eigen_hi/eigen_lo only if rank=2; angle_ij=acos[clamp(ĝ_i·ĝ_j/(‖ĝ_i‖‖ĝ_j‖),−1,1)]×180/π",
+      "variables": [
+        {
+          "symbol": "a,b,c",
+          "definition": "H=[[a,b],[b,c]] elements",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "rank",
+          "definition": "Unregularized numerical rank",
+          "unit": "0,1,2"
+        },
+        {
+          "symbol": "condition",
+          "definition": "Unregularized spectral condition number or unavailable",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "angle_ij",
+          "definition": "Signed response-vector angle, nonzero vectors only",
+          "unit": "degrees"
+        }
+      ],
+      "inputs": [
+        "Selected response vectors and matrix"
+      ],
+      "outputs": [
+        "Rank/conditioning/determinant/mean pairwise angle diagnostics"
+      ],
+      "assumptions": [
+        "Tiny negative determinant within1e−12×max(1,|ac|,b²) is rounded to0; regularized J uses log(eigen_hi+λ)+log(eigen_lo+λ); ridge is never used to conceal unregularized rank deficiency; angles not sensor accuracy."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [],
+      "implementationIds": [
+        "site-matrix",
+        "site-diagnostics"
+      ]
+    },
+    {
+      "id": "F-SITE-D",
+      "sectionId": "monitoring",
+      "title": "Method D — research-balanced design",
+      "expression": "role sequence: exposure → climate → parameter → solar → control; defaults1E +1C +2parameter +1S +1control =6 unique sites",
+      "variables": [
+        {
+          "symbol": "exposure,climate,solar",
+          "definition": "Maximize corresponding normalized E/C/S score",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "parameter",
+          "definition": "Maximize marginal regularized log determinant",
+          "unit": "dimensionless"
+        },
+        {
+          "symbol": "control",
+          "definition": "Lowest positive E eligible candidate or explicit zero-WDR diagnostic",
+          "unit": "role"
+        }
+      ],
+      "inputs": [
+        "Same priority/components/signed responses; user role counts, locks and controls"
+      ],
+      "outputs": [
+        "Deterministic research-role allocation under common hard constraints"
+      ],
+      "assumptions": [
+        "Role counts may be unmet under budget/feasibility; unique original IDs count once with secondary roles; control reservation and current orientation/elevation matching apply; not a new monitoring algorithm or proven experimental information gain."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [],
+      "implementationIds": [
+        "site-select"
+      ]
+    },
+    {
+      "id": "F-SITE-CONTROL",
+      "sectionId": "monitoring",
+      "title": "Low-exposure controls and overlap",
+      "expression": "control cutoff: largest exact-tie positive E group with ascending positive-area midrank≤0.20; Jaccard_ab = area(highest_a ∩ highest_b)/area(highest_a ∪ highest_b)",
+      "variables": [
+        {
+          "symbol": "control",
+          "definition": "Lowest20%positive modeled E by area with whole ties",
+          "unit": "category"
+        },
+        {
+          "symbol": "Jaccard_ab",
+          "definition": "Area overlap of unchanged highest-priority strategy classes",
+          "unit": "dimensionless"
+        }
+      ],
+      "inputs": [
+        "Positive E and original areas; five V7 weight strategies"
+      ],
+      "outputs": [
+        "Eligible modeled controls; overlap matrix and membership count0–5"
+      ],
+      "assumptions": [
+        "If no first tied group meets20%, positive cutoff unavailable; empty union→null; explicit zero-WDR option is a model-assumption diagnostic, not confirmed physically dry surface; overlap count is not confidence."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [],
+      "implementationIds": [
+        "site-control",
+        "site-overlap"
+      ]
+    },
+    {
+      "id": "F-SITE-SUMMARY",
+      "sectionId": "monitoring",
+      "title": "Selected-site summaries and manual revision",
+      "expression": "site_mean(x)=Σ_{i∈selected}x_i/number_of_sites",
+      "variables": [
+        {
+          "symbol": "x",
+          "definition": "Selected-location value",
+          "unit": "metric or priority units"
+        },
+        {
+          "symbol": "site_mean",
+          "definition": "Equal-location arithmetic summary",
+          "unit": "same units"
+        }
+      ],
+      "inputs": [
+        "Unique proposed locations; edits/export constraints"
+      ],
+      "outputs": [
+        "Site summaries, reproducible plan metadata and source/display coordinates"
+      ],
+      "assumptions": [
+        "Site summaries are not face-area weighted; manual revisions recheck hard constraints and clear stale strategy comparisons; export retains original IDs/coordinates/provenance, installation status remains unverified unless explicitly user-annotated."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [],
+      "implementationIds": [
+        "site-edit",
+        "site-export"
+      ]
+    },
+    {
+      "id": "F-PREPROCESS",
+      "sectionId": "climate-data",
+      "title": "Optional interval-to-daily aggregation",
+      "expression": "P_day=Σ_j P_interval,j; U_day,T_day,RH_day=Σ_j(x_j Δt_j)/D_day; GHI_day=Σ_j(I_j Δt_j_ms)/3,600,000,000",
+      "variables": [
+        {
+          "symbol": "P_interval",
+          "definition": "Nonoverlapping interval accumulation",
+          "unit": "mm"
+        },
+        {
+          "symbol": "I_j",
+          "definition": "Explicit interval-mean horizontal irradiance",
+          "unit": "W/m²"
+        },
+        {
+          "symbol": "Δt_j_ms",
+          "definition": "Actual interval duration",
+          "unit": "milliseconds"
+        },
+        {
+          "symbol": "D_day",
+          "definition": "Actual local-day duration (23/24/25 h where applicable)",
+          "unit": "milliseconds"
+        },
+        {
+          "symbol": "GHI_day",
+          "definition": "Daily irradiation",
+          "unit": "kWh/m²/day"
+        }
+      ],
+      "inputs": [
+        "Explicit-offset interval records; source and IANA output time zones; per-variable QC"
+      ],
+      "outputs": [
+        "Canonical daily forcing for the unchanged daily recurrence"
+      ],
+      "assumptions": [
+        "Every required variable must cover full day; no overlap or crossing-midnight precipitation split; missing days withheld, no interpolation/zero fill; instantaneous irradiance not silently treated as interval mean; already aggregated UTC days cannot be relabeled local."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [],
+      "implementationIds": [
+        "preprocess",
+        "preprocess-bounds"
+      ]
+    },
+    {
+      "id": "F-PREPROCESS-DIRECTION",
+      "sectionId": "climate-data",
+      "title": "Optional time-weighted circular wind direction",
+      "expression": "θ_day = atan2[Σ Δt_j sin θ_j, Σ Δt_j cos θ_j] mod360°",
+      "variables": [
+        {
+          "symbol": "θ_j",
+          "definition": "Interval wind direction",
+          "unit": "degrees"
+        },
+        {
+          "symbol": "Δt_j",
+          "definition": "Actual valid interval duration",
+          "unit": "milliseconds"
+        }
+      ],
+      "inputs": [
+        "Complete optional direction coverage and valid QC"
+      ],
+      "outputs": [
+        "Contextual circular mean direction"
+      ],
+      "assumptions": [
+        "Omitted unless complete direction coverage and resultant/duration>10⁻¹²; does not change original fixed WDR coefficients or recurrence."
+      ],
+      "provenance": {
+        "literature": "No original literature attribution established for this project-specific expression.",
+        "projectAdaptation": "Project-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.",
+        "computationalImplementation": "Exact existing implementation at the pinned baseline; V9.1 adds documentation only."
+      },
+      "referenceIds": [],
+      "unresolvedIds": [],
+      "implementationIds": [
+        "preprocess"
+      ]
+    }
+  ]
+}

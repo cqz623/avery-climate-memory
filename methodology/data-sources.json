@@ -1,0 +1,872 @@
+{
+  "schemaVersion": "avery-methodology-data-sources/1.0",
+  "reviewedDate": "2026-12-09",
+  "reviewedTimezone": "America/New_York",
+  "baseCommit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+  "sourcePolicy": "Projection records, historical gridded estimates, station-data investigations and synthetic software fixtures remain distinct. Native model descriptions are contextual and do not resolve unknown provenance of the original six exports. All paths are relative to repository root.",
+  "sources": [
+    {
+      "id": "CMIP6-ACCESS-CM2-ssp245",
+      "title": "ACCESS-CM2|ssp245",
+      "sourceType": "climate_model_projection",
+      "provenanceStatus": "Source annotation reports supplied NASA GDDP-CMIP6 CSVs; embedded values/interpretation verified but original acquisition/export lineage unresolved",
+      "localPaths": [
+        "index.html#climateData"
+      ],
+      "experimentKey": "ACCESS-CM2|ssp245",
+      "model": "ACCESS-CM2",
+      "scenario": "ssp245",
+      "sourceAnnotation": "Existing index.html credit: Climate: supplied NASA GDDP-CMIP6 CSVs.",
+      "scenarioLabel": "SSP2-4.5",
+      "coverage": {
+        "start": "2021-01-01",
+        "end": "2051-12-31",
+        "records": 11322,
+        "temporalResolution": "daily",
+        "calendar": "Website interprets a continuous Gregorian date axis; original source calendar conversion unresolved"
+      },
+      "variables": [
+        {
+          "name": "precipitation",
+          "packedOffset": 0,
+          "unit": "mm per daily step",
+          "meaning": "Daily precipitation accumulation as interpreted by existing code; original conversion unresolved"
+        },
+        {
+          "name": "wind_speed",
+          "packedOffset": 1,
+          "unit": "m/s",
+          "meaning": "Daily scalar wind forcing; original measurement height and aggregation unresolved"
+        },
+        {
+          "name": "global_horizontal_irradiation",
+          "packedOffset": 2,
+          "unit": "kWh/m²/day",
+          "meaning": "Daily horizontal solar energy as interpreted by existing code; original conversion unresolved"
+        },
+        {
+          "name": "air_temperature",
+          "packedOffset": 3,
+          "unit": "°C",
+          "meaning": "Daily temperature as interpreted by code; original raw variable/aggregation unresolved"
+        },
+        {
+          "name": "relative_humidity",
+          "packedOffset": 4,
+          "unit": "%",
+          "meaning": "Daily relative humidity as interpreted by code; original derivation unresolved"
+        }
+      ],
+      "spatialResolution": {
+        "actualExport": null,
+        "status": "Unknown; neither native grid nor downscaled-product resolution can be assigned to these packed records without the original export record.",
+        "nativeModelContext": "Native atmospheric model context: 1.25° latitude × 1.875° longitude."
+      },
+      "processing": [
+        "Existing base64-packed IEEE754 Float64 values, five variables per day; decoded without transformations in the browser.",
+        "Daily rain-wind forcing P×U and VPD from daily T/RH are calculated by the existing worker.",
+        "Raw provider filenames, variant/member, grid cell, spatial interpolation, bias correction/downscaling, source units, missing-data policy and original calendar/daily aggregation are not recoverable from the packed export."
+      ],
+      "normalization": {
+        "referenceStart": "2021-01-01",
+        "referenceEnd": "2031-12-31",
+        "referenceDays": 4017,
+        "method": "Each experiment independently freezes equal-daily arithmetic means of P×U, GHI and implemented VPD from its own first 4017 days; ratios are not clipped to one."
+      },
+      "warmup": "For each target year, M starts at zero at the beginning of the preceding calendar year; warm-up is excluded from annual statistics.",
+      "referenceIds": [
+        "CMIP6-EYRING-2016",
+        "SCENARIOMIP-2016",
+        "NEX-GDDP-CMIP6",
+        "ACCESS-CM2-2020"
+      ],
+      "unresolvedIds": [
+        "U-CMIP6-EXPORT"
+      ],
+      "checksums": {
+        "decodedFloat64BytesSha256": "2e25a623e4fc577555dd6e53b97c7285497c96948d121d54b300900463f0acbd",
+        "entireClimateDataBlockSha256": "22c1ac1b5a6a57de0a107cf53e090b4b00cf127f57bd1a41e6b4754f0865f8d8"
+      }
+    },
+    {
+      "id": "CMIP6-MRI-ESM2-0-ssp245",
+      "title": "MRI-ESM2-0|ssp245",
+      "sourceType": "climate_model_projection",
+      "provenanceStatus": "Source annotation reports supplied NASA GDDP-CMIP6 CSVs; embedded values/interpretation verified but original acquisition/export lineage unresolved",
+      "localPaths": [
+        "index.html#climateData"
+      ],
+      "experimentKey": "MRI-ESM2-0|ssp245",
+      "model": "MRI-ESM2-0",
+      "scenario": "ssp245",
+      "sourceAnnotation": "Existing index.html credit: Climate: supplied NASA GDDP-CMIP6 CSVs.",
+      "scenarioLabel": "SSP2-4.5",
+      "coverage": {
+        "start": "2021-01-01",
+        "end": "2051-12-31",
+        "records": 11322,
+        "temporalResolution": "daily",
+        "calendar": "Website interprets a continuous Gregorian date axis; original source calendar conversion unresolved"
+      },
+      "variables": [
+        {
+          "name": "precipitation",
+          "packedOffset": 0,
+          "unit": "mm per daily step",
+          "meaning": "Daily precipitation accumulation as interpreted by existing code; original conversion unresolved"
+        },
+        {
+          "name": "wind_speed",
+          "packedOffset": 1,
+          "unit": "m/s",
+          "meaning": "Daily scalar wind forcing; original measurement height and aggregation unresolved"
+        },
+        {
+          "name": "global_horizontal_irradiation",
+          "packedOffset": 2,
+          "unit": "kWh/m²/day",
+          "meaning": "Daily horizontal solar energy as interpreted by existing code; original conversion unresolved"
+        },
+        {
+          "name": "air_temperature",
+          "packedOffset": 3,
+          "unit": "°C",
+          "meaning": "Daily temperature as interpreted by code; original raw variable/aggregation unresolved"
+        },
+        {
+          "name": "relative_humidity",
+          "packedOffset": 4,
+          "unit": "%",
+          "meaning": "Daily relative humidity as interpreted by code; original derivation unresolved"
+        }
+      ],
+      "spatialResolution": {
+        "actualExport": null,
+        "status": "Unknown; neither native grid nor downscaled-product resolution can be assigned to these packed records without the original export record.",
+        "nativeModelContext": "Native model context: nominal 100 km atmospheric horizontal resolution."
+      },
+      "processing": [
+        "Existing base64-packed IEEE754 Float64 values, five variables per day; decoded without transformations in the browser.",
+        "Daily rain-wind forcing P×U and VPD from daily T/RH are calculated by the existing worker.",
+        "Raw provider filenames, variant/member, grid cell, spatial interpolation, bias correction/downscaling, source units, missing-data policy and original calendar/daily aggregation are not recoverable from the packed export."
+      ],
+      "normalization": {
+        "referenceStart": "2021-01-01",
+        "referenceEnd": "2031-12-31",
+        "referenceDays": 4017,
+        "method": "Each experiment independently freezes equal-daily arithmetic means of P×U, GHI and implemented VPD from its own first 4017 days; ratios are not clipped to one."
+      },
+      "warmup": "For each target year, M starts at zero at the beginning of the preceding calendar year; warm-up is excluded from annual statistics.",
+      "referenceIds": [
+        "CMIP6-EYRING-2016",
+        "SCENARIOMIP-2016",
+        "NEX-GDDP-CMIP6",
+        "MRI-ESM2-0-2019"
+      ],
+      "unresolvedIds": [
+        "U-CMIP6-EXPORT"
+      ],
+      "checksums": {
+        "decodedFloat64BytesSha256": "08b073c1ea9fcee82ddc7d359dc1eb9c8b61ea51e1b3ee83b8aa26cd05497821",
+        "entireClimateDataBlockSha256": "22c1ac1b5a6a57de0a107cf53e090b4b00cf127f57bd1a41e6b4754f0865f8d8"
+      }
+    },
+    {
+      "id": "CMIP6-MRI-ESM2-0-ssp585",
+      "title": "MRI-ESM2-0|ssp585",
+      "sourceType": "climate_model_projection",
+      "provenanceStatus": "Source annotation reports supplied NASA GDDP-CMIP6 CSVs; embedded values/interpretation verified but original acquisition/export lineage unresolved",
+      "localPaths": [
+        "index.html#climateData"
+      ],
+      "experimentKey": "MRI-ESM2-0|ssp585",
+      "model": "MRI-ESM2-0",
+      "scenario": "ssp585",
+      "sourceAnnotation": "Existing index.html credit: Climate: supplied NASA GDDP-CMIP6 CSVs.",
+      "scenarioLabel": "SSP5-8.5",
+      "coverage": {
+        "start": "2021-01-01",
+        "end": "2051-12-31",
+        "records": 11322,
+        "temporalResolution": "daily",
+        "calendar": "Website interprets a continuous Gregorian date axis; original source calendar conversion unresolved"
+      },
+      "variables": [
+        {
+          "name": "precipitation",
+          "packedOffset": 0,
+          "unit": "mm per daily step",
+          "meaning": "Daily precipitation accumulation as interpreted by existing code; original conversion unresolved"
+        },
+        {
+          "name": "wind_speed",
+          "packedOffset": 1,
+          "unit": "m/s",
+          "meaning": "Daily scalar wind forcing; original measurement height and aggregation unresolved"
+        },
+        {
+          "name": "global_horizontal_irradiation",
+          "packedOffset": 2,
+          "unit": "kWh/m²/day",
+          "meaning": "Daily horizontal solar energy as interpreted by existing code; original conversion unresolved"
+        },
+        {
+          "name": "air_temperature",
+          "packedOffset": 3,
+          "unit": "°C",
+          "meaning": "Daily temperature as interpreted by code; original raw variable/aggregation unresolved"
+        },
+        {
+          "name": "relative_humidity",
+          "packedOffset": 4,
+          "unit": "%",
+          "meaning": "Daily relative humidity as interpreted by code; original derivation unresolved"
+        }
+      ],
+      "spatialResolution": {
+        "actualExport": null,
+        "status": "Unknown; neither native grid nor downscaled-product resolution can be assigned to these packed records without the original export record.",
+        "nativeModelContext": "Native model context: nominal 100 km atmospheric horizontal resolution."
+      },
+      "processing": [
+        "Existing base64-packed IEEE754 Float64 values, five variables per day; decoded without transformations in the browser.",
+        "Daily rain-wind forcing P×U and VPD from daily T/RH are calculated by the existing worker.",
+        "Raw provider filenames, variant/member, grid cell, spatial interpolation, bias correction/downscaling, source units, missing-data policy and original calendar/daily aggregation are not recoverable from the packed export."
+      ],
+      "normalization": {
+        "referenceStart": "2021-01-01",
+        "referenceEnd": "2031-12-31",
+        "referenceDays": 4017,
+        "method": "Each experiment independently freezes equal-daily arithmetic means of P×U, GHI and implemented VPD from its own first 4017 days; ratios are not clipped to one."
+      },
+      "warmup": "For each target year, M starts at zero at the beginning of the preceding calendar year; warm-up is excluded from annual statistics.",
+      "referenceIds": [
+        "CMIP6-EYRING-2016",
+        "SCENARIOMIP-2016",
+        "NEX-GDDP-CMIP6",
+        "MRI-ESM2-0-2019"
+      ],
+      "unresolvedIds": [
+        "U-CMIP6-EXPORT"
+      ],
+      "checksums": {
+        "decodedFloat64BytesSha256": "63c4b59f2c382509c28165ef10ceb59a9211bb95afea026dc7a3a61bb19e85f8",
+        "entireClimateDataBlockSha256": "22c1ac1b5a6a57de0a107cf53e090b4b00cf127f57bd1a41e6b4754f0865f8d8"
+      }
+    },
+    {
+      "id": "CMIP6-MIROC6-ssp245",
+      "title": "MIROC6|ssp245",
+      "sourceType": "climate_model_projection",
+      "provenanceStatus": "Source annotation reports supplied NASA GDDP-CMIP6 CSVs; embedded values/interpretation verified but original acquisition/export lineage unresolved",
+      "localPaths": [
+        "index.html#climateData"
+      ],
+      "experimentKey": "MIROC6|ssp245",
+      "model": "MIROC6",
+      "scenario": "ssp245",
+      "sourceAnnotation": "Existing index.html credit: Climate: supplied NASA GDDP-CMIP6 CSVs.",
+      "scenarioLabel": "SSP2-4.5",
+      "coverage": {
+        "start": "2021-01-01",
+        "end": "2051-12-31",
+        "records": 11322,
+        "temporalResolution": "daily",
+        "calendar": "Website interprets a continuous Gregorian date axis; original source calendar conversion unresolved"
+      },
+      "variables": [
+        {
+          "name": "precipitation",
+          "packedOffset": 0,
+          "unit": "mm per daily step",
+          "meaning": "Daily precipitation accumulation as interpreted by existing code; original conversion unresolved"
+        },
+        {
+          "name": "wind_speed",
+          "packedOffset": 1,
+          "unit": "m/s",
+          "meaning": "Daily scalar wind forcing; original measurement height and aggregation unresolved"
+        },
+        {
+          "name": "global_horizontal_irradiation",
+          "packedOffset": 2,
+          "unit": "kWh/m²/day",
+          "meaning": "Daily horizontal solar energy as interpreted by existing code; original conversion unresolved"
+        },
+        {
+          "name": "air_temperature",
+          "packedOffset": 3,
+          "unit": "°C",
+          "meaning": "Daily temperature as interpreted by code; original raw variable/aggregation unresolved"
+        },
+        {
+          "name": "relative_humidity",
+          "packedOffset": 4,
+          "unit": "%",
+          "meaning": "Daily relative humidity as interpreted by code; original derivation unresolved"
+        }
+      ],
+      "spatialResolution": {
+        "actualExport": null,
+        "status": "Unknown; neither native grid nor downscaled-product resolution can be assigned to these packed records without the original export record.",
+        "nativeModelContext": "Native atmospheric model context: T85, approximately 1.4°."
+      },
+      "processing": [
+        "Existing base64-packed IEEE754 Float64 values, five variables per day; decoded without transformations in the browser.",
+        "Daily rain-wind forcing P×U and VPD from daily T/RH are calculated by the existing worker.",
+        "Raw provider filenames, variant/member, grid cell, spatial interpolation, bias correction/downscaling, source units, missing-data policy and original calendar/daily aggregation are not recoverable from the packed export."
+      ],
+      "normalization": {
+        "referenceStart": "2021-01-01",
+        "referenceEnd": "2031-12-31",
+        "referenceDays": 4017,
+        "method": "Each experiment independently freezes equal-daily arithmetic means of P×U, GHI and implemented VPD from its own first 4017 days; ratios are not clipped to one."
+      },
+      "warmup": "For each target year, M starts at zero at the beginning of the preceding calendar year; warm-up is excluded from annual statistics.",
+      "referenceIds": [
+        "CMIP6-EYRING-2016",
+        "SCENARIOMIP-2016",
+        "NEX-GDDP-CMIP6",
+        "MIROC6-2019"
+      ],
+      "unresolvedIds": [
+        "U-CMIP6-EXPORT"
+      ],
+      "checksums": {
+        "decodedFloat64BytesSha256": "50abe0beb3ff156794911d0d71e625fe3cb3d8d3ba3afb94b6170276a7ac51b8",
+        "entireClimateDataBlockSha256": "22c1ac1b5a6a57de0a107cf53e090b4b00cf127f57bd1a41e6b4754f0865f8d8"
+      }
+    },
+    {
+      "id": "CMIP6-ACCESS-CM2-ssp585",
+      "title": "ACCESS-CM2|ssp585",
+      "sourceType": "climate_model_projection",
+      "provenanceStatus": "Source annotation reports supplied NASA GDDP-CMIP6 CSVs; embedded values/interpretation verified but original acquisition/export lineage unresolved",
+      "localPaths": [
+        "index.html#climateData"
+      ],
+      "experimentKey": "ACCESS-CM2|ssp585",
+      "model": "ACCESS-CM2",
+      "scenario": "ssp585",
+      "sourceAnnotation": "Existing index.html credit: Climate: supplied NASA GDDP-CMIP6 CSVs.",
+      "scenarioLabel": "SSP5-8.5",
+      "coverage": {
+        "start": "2021-01-01",
+        "end": "2051-12-31",
+        "records": 11322,
+        "temporalResolution": "daily",
+        "calendar": "Website interprets a continuous Gregorian date axis; original source calendar conversion unresolved"
+      },
+      "variables": [
+        {
+          "name": "precipitation",
+          "packedOffset": 0,
+          "unit": "mm per daily step",
+          "meaning": "Daily precipitation accumulation as interpreted by existing code; original conversion unresolved"
+        },
+        {
+          "name": "wind_speed",
+          "packedOffset": 1,
+          "unit": "m/s",
+          "meaning": "Daily scalar wind forcing; original measurement height and aggregation unresolved"
+        },
+        {
+          "name": "global_horizontal_irradiation",
+          "packedOffset": 2,
+          "unit": "kWh/m²/day",
+          "meaning": "Daily horizontal solar energy as interpreted by existing code; original conversion unresolved"
+        },
+        {
+          "name": "air_temperature",
+          "packedOffset": 3,
+          "unit": "°C",
+          "meaning": "Daily temperature as interpreted by code; original raw variable/aggregation unresolved"
+        },
+        {
+          "name": "relative_humidity",
+          "packedOffset": 4,
+          "unit": "%",
+          "meaning": "Daily relative humidity as interpreted by code; original derivation unresolved"
+        }
+      ],
+      "spatialResolution": {
+        "actualExport": null,
+        "status": "Unknown; neither native grid nor downscaled-product resolution can be assigned to these packed records without the original export record.",
+        "nativeModelContext": "Native atmospheric model context: 1.25° latitude × 1.875° longitude."
+      },
+      "processing": [
+        "Existing base64-packed IEEE754 Float64 values, five variables per day; decoded without transformations in the browser.",
+        "Daily rain-wind forcing P×U and VPD from daily T/RH are calculated by the existing worker.",
+        "Raw provider filenames, variant/member, grid cell, spatial interpolation, bias correction/downscaling, source units, missing-data policy and original calendar/daily aggregation are not recoverable from the packed export."
+      ],
+      "normalization": {
+        "referenceStart": "2021-01-01",
+        "referenceEnd": "2031-12-31",
+        "referenceDays": 4017,
+        "method": "Each experiment independently freezes equal-daily arithmetic means of P×U, GHI and implemented VPD from its own first 4017 days; ratios are not clipped to one."
+      },
+      "warmup": "For each target year, M starts at zero at the beginning of the preceding calendar year; warm-up is excluded from annual statistics.",
+      "referenceIds": [
+        "CMIP6-EYRING-2016",
+        "SCENARIOMIP-2016",
+        "NEX-GDDP-CMIP6",
+        "ACCESS-CM2-2020"
+      ],
+      "unresolvedIds": [
+        "U-CMIP6-EXPORT"
+      ],
+      "checksums": {
+        "decodedFloat64BytesSha256": "a21722e36cb4ead364a7a199dd4de7ae3a7aa9627a0464b247d247380f219fe6",
+        "entireClimateDataBlockSha256": "22c1ac1b5a6a57de0a107cf53e090b4b00cf127f57bd1a41e6b4754f0865f8d8"
+      }
+    },
+    {
+      "id": "CMIP6-MIROC6-ssp585",
+      "title": "MIROC6|ssp585",
+      "sourceType": "climate_model_projection",
+      "provenanceStatus": "Source annotation reports supplied NASA GDDP-CMIP6 CSVs; embedded values/interpretation verified but original acquisition/export lineage unresolved",
+      "localPaths": [
+        "index.html#climateData"
+      ],
+      "experimentKey": "MIROC6|ssp585",
+      "model": "MIROC6",
+      "scenario": "ssp585",
+      "sourceAnnotation": "Existing index.html credit: Climate: supplied NASA GDDP-CMIP6 CSVs.",
+      "scenarioLabel": "SSP5-8.5",
+      "coverage": {
+        "start": "2021-01-01",
+        "end": "2051-12-31",
+        "records": 11322,
+        "temporalResolution": "daily",
+        "calendar": "Website interprets a continuous Gregorian date axis; original source calendar conversion unresolved"
+      },
+      "variables": [
+        {
+          "name": "precipitation",
+          "packedOffset": 0,
+          "unit": "mm per daily step",
+          "meaning": "Daily precipitation accumulation as interpreted by existing code; original conversion unresolved"
+        },
+        {
+          "name": "wind_speed",
+          "packedOffset": 1,
+          "unit": "m/s",
+          "meaning": "Daily scalar wind forcing; original measurement height and aggregation unresolved"
+        },
+        {
+          "name": "global_horizontal_irradiation",
+          "packedOffset": 2,
+          "unit": "kWh/m²/day",
+          "meaning": "Daily horizontal solar energy as interpreted by existing code; original conversion unresolved"
+        },
+        {
+          "name": "air_temperature",
+          "packedOffset": 3,
+          "unit": "°C",
+          "meaning": "Daily temperature as interpreted by code; original raw variable/aggregation unresolved"
+        },
+        {
+          "name": "relative_humidity",
+          "packedOffset": 4,
+          "unit": "%",
+          "meaning": "Daily relative humidity as interpreted by code; original derivation unresolved"
+        }
+      ],
+      "spatialResolution": {
+        "actualExport": null,
+        "status": "Unknown; neither native grid nor downscaled-product resolution can be assigned to these packed records without the original export record.",
+        "nativeModelContext": "Native atmospheric model context: T85, approximately 1.4°."
+      },
+      "processing": [
+        "Existing base64-packed IEEE754 Float64 values, five variables per day; decoded without transformations in the browser.",
+        "Daily rain-wind forcing P×U and VPD from daily T/RH are calculated by the existing worker.",
+        "Raw provider filenames, variant/member, grid cell, spatial interpolation, bias correction/downscaling, source units, missing-data policy and original calendar/daily aggregation are not recoverable from the packed export."
+      ],
+      "normalization": {
+        "referenceStart": "2021-01-01",
+        "referenceEnd": "2031-12-31",
+        "referenceDays": 4017,
+        "method": "Each experiment independently freezes equal-daily arithmetic means of P×U, GHI and implemented VPD from its own first 4017 days; ratios are not clipped to one."
+      },
+      "warmup": "For each target year, M starts at zero at the beginning of the preceding calendar year; warm-up is excluded from annual statistics.",
+      "referenceIds": [
+        "CMIP6-EYRING-2016",
+        "SCENARIOMIP-2016",
+        "NEX-GDDP-CMIP6",
+        "MIROC6-2019"
+      ],
+      "unresolvedIds": [
+        "U-CMIP6-EXPORT"
+      ],
+      "checksums": {
+        "decodedFloat64BytesSha256": "f934bbf0f6c3133d0bb6b74f344964dece5c5e1f93f80f1272f9aceae89e3218",
+        "entireClimateDataBlockSha256": "22c1ac1b5a6a57de0a107cf53e090b4b00cf127f57bd1a41e6b4754f0865f8d8"
+      }
+    },
+    {
+      "id": "ORIGINAL-SPATIAL",
+      "title": "Original Avery analysis geometry and spatial coefficients",
+      "sourceType": "original_project_export",
+      "provenanceStatus": "Current export verified; original Rhino/Grasshopper source calculation documents unavailable",
+      "localPaths": [
+        "avery_spatial_data.json",
+        "index.html#geomData"
+      ],
+      "coverage": {
+        "originalFaces": 29468,
+        "originalVertices": 106318,
+        "renderTriangles": 47382,
+        "monitoringSites": 7
+      },
+      "variables": [
+        {
+          "name": "wdr_base",
+          "unit": "Original export units not documented; used as a relative spatial proxy"
+        },
+        {
+          "name": "sr_base",
+          "unit": "Original export units not documented; used as a relative spatial proxy"
+        },
+        {
+          "name": "k_annual",
+          "unit": "Original export units not documented; used as a relative spatial proxy"
+        },
+        {
+          "name": "k_spring",
+          "unit": "Original export units not documented; used as a relative spatial proxy"
+        },
+        {
+          "name": "k_summer",
+          "unit": "Original export units not documented; used as a relative spatial proxy"
+        },
+        {
+          "name": "k_autumn",
+          "unit": "Original export units not documented; used as a relative spatial proxy"
+        },
+        {
+          "name": "k_winter",
+          "unit": "Original export units not documented; used as a relative spatial proxy"
+        },
+        {
+          "name": "face_areas",
+          "unit": "ft²",
+          "meaning": "Original areas used unchanged for every area-weighted calculation"
+        },
+        {
+          "name": "face_centers",
+          "unit": "ft",
+          "meaning": "Original authoritative centers in Rhino Z-up coordinates"
+        },
+        {
+          "name": "monitoring_priority",
+          "unit": "0–100 fixed imported score",
+          "meaning": "Original six-experiment result; never recalculated by selecting a dynamic model or date"
+        }
+      ],
+      "spatialResolution": "Original building-mesh discretization, not a climate grid. Face ID is original array index; triangles map through triangle_face_ids.",
+      "processing": [
+        "Original geometry, face-center, face-area and coefficient arrays are unchanged.",
+        "Registration transforms affect display only, not original face IDs or scientific values.",
+        "Original coefficient generation, directional exposure, weather file and radiation-engine settings require source verification."
+      ],
+      "referenceIds": [],
+      "unresolvedIds": [
+        "U-ORIGINAL-GH-PYTHON",
+        "U-GH-WDR",
+        "U-GH-SOLAR",
+        "U-IMPORTED-PRIORITY"
+      ],
+      "checksums": {
+        "fileSha256": "c6579a0e9a38ee9a709a7eec04e297066eca7f8faaf43822afe1d3fd00a9f7ad"
+      }
+    },
+    {
+      "id": "POWER-2023-2024",
+      "title": "Archived NASA POWER historical demonstration",
+      "sourceType": "gridded_reanalysis_plus_satellite_modeled_solar",
+      "provenanceStatus": "Archived raw response, canonical records and variable-level metadata verified",
+      "localPaths": [
+        "data/observed-weather/nasa-power-avery-2023-2024.json",
+        "data/observed-weather/source-records/nasa-power-2023-2024-utc-raw.json"
+      ],
+      "datasetId": "nasa-power-avery-utc-2023-2024",
+      "coverage": {
+        "start": "2023-01-01",
+        "end": "2024-12-31",
+        "records": 731,
+        "temporalResolution": "daily",
+        "dayBoundary": "UTC midnight to midnight, explicitly requested; never relabeled as New York civil days"
+      },
+      "variables": [
+        {
+          "name": "precipitation_mm",
+          "sourceVariable": "PRECTOTCORR",
+          "sourceType": "reanalysis",
+          "sourceUnits": "mm/day",
+          "outputUnits": "mm",
+          "transformation": "Daily rate mm/day over a UTC 24-hour day is numerically mm accumulated in that day; no missing/trace replacement."
+        },
+        {
+          "name": "wind_speed_m_s",
+          "sourceVariable": "WS10M",
+          "sourceType": "reanalysis",
+          "sourceUnits": "m/s",
+          "outputUnits": "m/s",
+          "transformation": "Provider daily mean, unchanged. Not a facade wind measurement; original fixed GH WDR spatial proxy is retained."
+        },
+        {
+          "name": "ghi_kwh_m2_day",
+          "sourceVariable": "ALLSKY_SFC_SW_DWN",
+          "sourceType": "satellite_or_modeled_solar",
+          "sourceUnits": "kW-hr/m^2/day",
+          "outputUnits": "kWh/m²/day",
+          "transformation": "Provider daily horizontal irradiation already in kWh/m²/day; unchanged, never multiplied as if instantaneous irradiance."
+        },
+        {
+          "name": "air_temperature_c",
+          "sourceVariable": "T2M",
+          "sourceType": "reanalysis",
+          "sourceUnits": "C",
+          "outputUnits": "°C",
+          "transformation": "Provider daily mean Celsius, unchanged."
+        },
+        {
+          "name": "relative_humidity_pct",
+          "sourceVariable": "RH2M",
+          "sourceType": "reanalysis",
+          "sourceUnits": "%",
+          "outputUnits": "%",
+          "transformation": "Provider daily mean relative humidity %, unchanged. Not inferred from daily-mean dew point."
+        }
+      ],
+      "spatialResolution": {
+        "meteorology": "MERRA-2: 0.5° latitude × 0.625° longitude",
+        "solar": "CERES SYN1deg: 1° latitude × 1° longitude",
+        "requestedPoint": {
+          "latitude": 40.8083479,
+          "longitude": -73.9611729
+        },
+        "meaning": "Requested point represents native coarse grids, not a station at the query point; exact grid indices/centers not returned."
+      },
+      "processing": [
+        "POWER Daily API v2.10.5; raw header source tags MERRA2,SYN1DEG,POWER.",
+        "Provider daily means/energy retained; mm/day precipitation is numerically mm over each 24-hour UTC day.",
+        "No interpolation, missing-to-zero replacement, CMIP6 gap filling or hourly redistribution. Reject nonfinite/fill=-999/out-of-range values; no per-day scientific upstream QC is provided.",
+        "Satellite surface solar is a radiative-transfer estimate, not a direct Avery measurement."
+      ],
+      "normalization": "Demonstration explicitly freezes full 2023 as exploratory reference; optional 2014–2023 profile is separately imported. Changing the analysis window never silently recomputes denominators.",
+      "warmup": "2024 analysis can use available 2023 preceding-year forcing. Historical mode also supports available user-selected warm-up or explicitly disclosed zero-day initialization; actual data coverage is required.",
+      "referenceIds": [
+        "NASA-POWER-DAILY",
+        "NASA-POWER-METEOROLOGY",
+        "MERRA2-2017",
+        "NASA-POWER-FLUXES",
+        "CERES-SYN1DEG",
+        "COLUMBIA-AVERY"
+      ],
+      "unresolvedIds": [],
+      "checksums": {
+        "fileSha256": "a20af6ae02a40952a3602cc6e041e1394f0349cfcb408485a58ac4c332b8b523",
+        "rawResponseFileSha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+        "rawResponseSha256Declared": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f"
+      },
+      "sourceUrl": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+      "retrievedUtc": "2026-12-10T01:49:48.367979+00:00",
+      "limitations": [
+        "Not direct on-site/station observations, site-scale accuracy or a validated material-moisture forcing.",
+        "UTC daily means lose subdaily timing and rain/wind coincidence.",
+        "The raw response identifies SYN1DEG without its edition; Edition 4.2 attribution comes only from current provider documentation."
+      ]
+    },
+    {
+      "id": "POWER-REFERENCE-2014-2023",
+      "title": "Optional longer fixed historical reference",
+      "sourceType": "gridded_reanalysis_plus_satellite_modeled_solar",
+      "provenanceStatus": "Archived raw response, canonical records and variable-level metadata verified",
+      "localPaths": [
+        "data/observed-weather/nasa-power-avery-reference-2014-2023.json",
+        "data/observed-weather/source-records/nasa-power-reference-2014-2023-utc-raw.json"
+      ],
+      "datasetId": "nasa-power-avery-reference-utc-2014-2023",
+      "coverage": {
+        "start": "2014-01-01",
+        "end": "2023-12-31",
+        "records": 3652,
+        "temporalResolution": "daily",
+        "dayBoundary": "UTC midnight to midnight, explicitly requested; never relabeled as New York civil days"
+      },
+      "variables": [
+        {
+          "name": "precipitation_mm",
+          "sourceVariable": "PRECTOTCORR",
+          "sourceType": "reanalysis",
+          "sourceUnits": "mm/day",
+          "outputUnits": "mm",
+          "transformation": "Daily rate mm/day over a UTC 24-hour day is numerically mm accumulated in that day; no missing/trace replacement."
+        },
+        {
+          "name": "wind_speed_m_s",
+          "sourceVariable": "WS10M",
+          "sourceType": "reanalysis",
+          "sourceUnits": "m/s",
+          "outputUnits": "m/s",
+          "transformation": "Provider daily mean, unchanged. Not a facade wind measurement; original fixed GH WDR spatial proxy is retained."
+        },
+        {
+          "name": "ghi_kwh_m2_day",
+          "sourceVariable": "ALLSKY_SFC_SW_DWN",
+          "sourceType": "satellite_or_modeled_solar",
+          "sourceUnits": "kW-hr/m^2/day",
+          "outputUnits": "kWh/m²/day",
+          "transformation": "Provider daily horizontal irradiation already in kWh/m²/day; unchanged, never multiplied as if instantaneous irradiance."
+        },
+        {
+          "name": "air_temperature_c",
+          "sourceVariable": "T2M",
+          "sourceType": "reanalysis",
+          "sourceUnits": "C",
+          "outputUnits": "°C",
+          "transformation": "Provider daily mean Celsius, unchanged."
+        },
+        {
+          "name": "relative_humidity_pct",
+          "sourceVariable": "RH2M",
+          "sourceType": "reanalysis",
+          "sourceUnits": "%",
+          "outputUnits": "%",
+          "transformation": "Provider daily mean relative humidity %, unchanged. Not inferred from daily-mean dew point."
+        }
+      ],
+      "spatialResolution": {
+        "meteorology": "MERRA-2: 0.5° latitude × 0.625° longitude",
+        "solar": "CERES SYN1deg: 1° latitude × 1° longitude",
+        "requestedPoint": {
+          "latitude": 40.8083479,
+          "longitude": -73.9611729
+        },
+        "meaning": "Requested point represents native coarse grids, not a station at the query point; exact grid indices/centers not returned."
+      },
+      "processing": [
+        "POWER Daily API v2.10.5; raw header source tags MERRA2,SYN1DEG,POWER.",
+        "Provider daily means/energy retained; mm/day precipitation is numerically mm over each 24-hour UTC day.",
+        "No interpolation, missing-to-zero replacement, CMIP6 gap filling or hourly redistribution. Reject nonfinite/fill=-999/out-of-range values; no per-day scientific upstream QC is provided.",
+        "Satellite surface solar is a radiative-transfer estimate, not a direct Avery measurement."
+      ],
+      "normalization": "Optional fixed 2014–2023 profile, 3652 daily records; separate from active forcing and explicitly frozen.",
+      "warmup": "Reference dataset supplies means only unless explicitly selected as active forcing; no automatic extension or hidden extra warm-up.",
+      "referenceIds": [
+        "NASA-POWER-DAILY",
+        "NASA-POWER-METEOROLOGY",
+        "MERRA2-2017",
+        "NASA-POWER-FLUXES",
+        "CERES-SYN1DEG",
+        "COLUMBIA-AVERY"
+      ],
+      "unresolvedIds": [],
+      "checksums": {
+        "fileSha256": "53d0b9f489c1919bd973002908e26e3f09fabc89ac188c133b7db71ac94a6250",
+        "rawResponseFileSha256": "0a24c9c0673b559f5dcdad0d8453035135d7ef185c07c2de324db6676d1b57d5",
+        "rawResponseSha256Declared": "0a24c9c0673b559f5dcdad0d8453035135d7ef185c07c2de324db6676d1b57d5"
+      },
+      "sourceUrl": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20140101&end=20231231&format=JSON&time-standard=UTC",
+      "retrievedUtc": "2026-12-10T02:23:25.039639+00:00",
+      "limitations": [
+        "Not direct on-site/station observations, site-scale accuracy or a validated material-moisture forcing.",
+        "UTC daily means lose subdaily timing and rain/wind coincidence.",
+        "The raw response identifies SYN1DEG without its edition; Edition 4.2 attribution comes only from current provider documentation."
+      ]
+    },
+    {
+      "id": "POWER-FROZEN-PROFILE",
+      "title": "Frozen 2014–2023 normalization profile",
+      "sourceType": "derived_fixed_normalization",
+      "provenanceStatus": "Existing frozen profile preserved",
+      "localPaths": [
+        "data/observed-weather/reference-profiles/nasa-power-2014-2023-profile.json"
+      ],
+      "coverage": {
+        "start": "2014-01-01",
+        "end": "2023-12-31",
+        "records": 3652
+      },
+      "variables": [
+        {
+          "name": "rain_wind",
+          "value": 13.54341141840091,
+          "unit": "mm·m/s"
+        },
+        {
+          "name": "solar",
+          "value": 4.0227892113910215,
+          "unit": "kWh/m²/day"
+        },
+        {
+          "name": "vpd",
+          "value": 0.3502929385699895,
+          "unit": "kPa"
+        }
+      ],
+      "processing": [
+        "Equal daily arithmetic mean of P×daily mean wind, daily horizontal irradiation and original-formula daily VPD; no clipping.",
+        "Profile identity includes metadata, creation timestamp and checksum; use the existing file to retain exact identity."
+      ],
+      "referenceIds": [
+        "NASA-POWER-DAILY"
+      ],
+      "unresolvedIds": [],
+      "checksums": {
+        "fileSha256": "86df9f78f94f3c0cdfbdb078d02ada0669cd221192385414ba6bc8c896045b7f",
+        "canonicalProfileChecksum": "cfc7ef83f841ec59f3878d06319b8547aaf32aa8b89d8be78cb679c7f8732944",
+        "sourceDatasetChecksum": "389f7628cf3e29d13e50c7c452b3fcfbe517f9c941f4bc891fc297c34aa97a5c"
+      }
+    },
+    {
+      "id": "NOAA-INVESTIGATED-NOT-FORCING",
+      "title": "Archived LaGuardia daily summaries: investigated but not used as complete forcing",
+      "sourceType": "station_data_investigation_only",
+      "provenanceStatus": "Archived investigation; not substituted for active weather",
+      "localPaths": [
+        "data/observed-weather/source-records/noaa-lga-daily-summary-2023-2024.csv",
+        "data/observed-weather/source-records/retrieval-manifest.json",
+        "data/observed-weather/SOURCE-INVESTIGATION.txt"
+      ],
+      "coverage": {
+        "start": "2023-01-01",
+        "end": "2024-12-31",
+        "note": "Incomplete daily summary snapshots; missing Dec 31 in each acquired year and missing humidity/trace precipitation"
+      },
+      "spatialResolution": "LaGuardia airport station, approximately 7.53 km from Avery; not an on-site station.",
+      "processing": [
+        "The archived station summaries contain gaps, suspect values, unknown trace rainfall amounts and no measured GHI.",
+        "They were not silently combined with differently bounded UTC radiation or used as a complete canonical forcing dataset."
+      ],
+      "referenceIds": [],
+      "unresolvedIds": [],
+      "sourceUrls": [
+        "https://www.ncei.noaa.gov/data/local-climatological-data/access/2023/72503014732.csv",
+        "https://www.ncei.noaa.gov/data/local-climatological-data/access/2024/72503014732.csv"
+      ],
+      "verification": "The V8.1 archived source audit and bytes were reviewed; no new NOAA data acquisition or local physical validation is claimed in V9.1."
+    },
+    {
+      "id": "SOFTWARE-TEST-FIXTURES",
+      "title": "Existing synthetic mathematical fixtures",
+      "sourceType": "synthetic_software_test_fixture",
+      "provenanceStatus": "Clearly labelled existing software tests; not observations",
+      "localPaths": [
+        "data/observed-weather/synthetic-weather-test-fixture.json",
+        "tests/weather-preprocess.test.cjs",
+        "tests/observed-weather.test.cjs"
+      ],
+      "processing": [
+        "Existing deterministic fixtures exercise numerical recurrence, aggregation, leap dates and daylight-saving boundaries.",
+        "V9.1 adds no synthetic observation experiments, virtual sensing, field-data database or parameter inversion."
+      ],
+      "referenceIds": [],
+      "unresolvedIds": [],
+      "limitations": [
+        "Never used as evidence of real weather, measured material moisture, field calibration or predictive accuracy."
+      ]
+    }
+  ]
+}

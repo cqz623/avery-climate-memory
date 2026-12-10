@@ -1,0 +1,123 @@
+V9.1 ORIGINAL-SOURCE AND IMPLEMENTATION AUDIT
+Reviewed 2026-12-09 (America/New_York)
+Repository: cqz623/avery-climate-memory
+Merged V8.1 baseline: fe5a1a5c8668db312d4b1e10f6c203716954c61a
+
+PURPOSE AND EVIDENCE LEVEL
+V9.1 documents the existing code and preserved exports. It does not reconstruct unavailable
+Grasshopper/Python research, change equations or claim physical validation. Verified published
+background is separately recorded in methodology/references.json. Similar-looking mathematics
+or a relevant standard is not evidence that the original project implemented that source.
+
+ORIGINAL-MATERIAL SEARCH
+Reviewed the current repository file inventory and all available local git history filenames
+(git log --all --name-only), the current task's project workspace excluding .git/node_modules,
+and the available attachment filename inventory. Read the full V9.1 specification attachment.
+No original .gh, .ghx, .3dm, original Python moisture model, original research PDF/Word methods
+document or original GH/Python methods narrative was located in that reviewed scope. Python
+scripts in this task workspace are website-development, audit and report utilities; they are
+not the original climate-memory model. Pasted user requests are implementation specifications,
+not original calculation documents or literature evidence. This search is not a claim that no
+original research records exist elsewhere on the user's computer or outside available material.
+
+Original materials needed to close this gap:
+- Versioned Rhino/Grasshopper definition and associated weather/radiation inputs.
+- Original Python model/export scripts and original methodology text or citations.
+- WDR directional formula, units, wind-direction treatment and shielding assumptions.
+- Solar solver/plugin/version, EPW identity, radiation settings and k-coefficient derivation.
+- Derivation/provenance of the empirical recurrence, background0.03 and equal0.5 factors.
+- Source catalog/member/grid/version and extraction/calendar/QC/downscaling pipeline for the
+  exact six packed climate records.
+- Derivation and interpretation of the imported fixed monitoring_priority scores.
+These omissions are explicit entries in methodology/unresolved-sources.json. They do not justify
+changing the current algorithms or inventing retrospective provenance.
+
+AVAILABLE PRIMARY PROJECT IMPLEMENTATION EVIDENCE
+- index.html: embedded geometry (geomData), six packed climate datasets (climateData), original
+  scientific worker (workerCode), existing simulation display and registration pipeline.
+- avery_spatial_data.json: authoritative original geometry, face areas, supplied face centers,
+  original face-index correspondence, imported WDR/solar/seasonal/priority maps and seven sites.
+- site-selection.js and site-selection-worker.js: existing V7.3 deterministic site selection,
+  original-area response scaling, matrix diagnostics, constraints, overlap, edits and exports.
+- observed-weather.js and observed-weather-worker.js: existing V8.1 actual-date forcing engine,
+  canonical daily schema/QC, frozen profile, unchanged daily recurrence, initialization checks,
+  bounded state reconstruction and simulation-prediction exports.
+- weather-preprocess.js and tools/preprocess-weather.cjs: optional documented interval-to-daily
+  preprocessing; no required server, new hourly recurrence or observation matching.
+- data/observed-weather/: actual NASA POWER source snapshots, canonical records/metadata,
+  retrieval manifest, NOAA source investigation, explicit schema, fixed reference profile and
+  empty import templates. Existing synthetic mathematical software fixture remains clearly labeled.
+
+REVIEWED METHOD AND VERIFICATION RECORDS
+Reviewed the implemented code paths alongside existing version reports and scientific tests:
+VALIDATION.txt (V5.1/V5.2), validation/responsive-sidebar/VALIDATION.txt,
+validation/high-dpi-webgl/VALIDATION.txt, validation/v6.1/VALIDATION.txt,
+validation/v6.2/VALIDATION.txt, validation/v6.3/VALIDATION.txt,
+validation/v7.1/VALIDATION.txt, validation/v7.2/VALIDATION.txt,
+validation/v7.3/VALIDATION.txt, validation/v8.1/VALIDATION.txt,
+validation/v8.1/ENGINE-SCIENTIFIC-NOTES.txt,
+data/observed-weather/WEATHER-SCHEMA.txt,
+data/observed-weather/SOURCE-INVESTIGATION.txt and existing validation JSON/logs.
+Historical reports retain their original roadmap wording. They describe their earlier development
+scope; V9.1 supersedes prospective V8.2–V8.4 physical-observation/calibration modules. Those modules
+are cancelled. Existing weather forcing and synthetic software test fixtures remain unchanged.
+
+EXACT IMPLEMENTATION DISTINCTIONS
+The browser does not rerun Grasshopper directional WDR or solar geometric analysis. It consumes
+original per-face exports, normalizes WDR by maxWDR, annual solar by maxSR, and all seasonal
+k coefficients by the one max(k_annual). Annual recurrence uses normalized sr_base, not k_annual.
+Spring=March–May; summer=June–August; autumn=September–November; winter=December–February.
+
+Temporal wetting driver is daily precipitation multiplied by daily scalar mean wind; imported
+wind direction does not alter the WDR proxy. VPD uses the preserved0.6108/17.27/237.3 expression
+at daily mean T/RH. FAO-56 supports saturation-pressure constants; the daily-mean substitution is
+a project simplification and not a complete FAO evapotranspiration/material-moisture model.
+
+Each original CMIP6 model/scenario independently computes its three equal-day reference means
+from first4017records (2021–2031inclusive). The actual-weather engine freezes an explicitly chosen
+reference profile. Normalized forcing can exceed one and is not clipped. Scenario/model results
+are comparisons of experiment-normalized indices, not absolute physical moisture differences.
+
+The exponential recurrence and empirical0.03/.5 constants are exactly documented. Their original
+Python derivation/literature remains unresolved. Wetting occurs before drying in each daily step.
+Original annual runs start zero and warm up the complete preceding calendar year. Only target-year
+states contribute summaries. Wetness uses >=; boundary wet runs are truncated; the first wet
+analysis day does not count as a new wetting event. Float64 states and summaries are authoritative;
+legacy Float32 daily histories are display/storage precision, never a substitute for thresholding.
+
+V6/V7 aggregation reuses these annual results. Original areas, exact sign classification, equal
+model/year weights, population SD, factorial corner contrasts, tie-safe monitoring midranks,
+explicit decision weights, signed-response RMS scaling and greedy logdet site criteria are all
+traceable in the registry. D-optimality literature provides mathematical context only; project
+sensitivity vectors are not a calibrated observation/noise model or proven information gain.
+
+The imported fixed six-experiment monitoring priority has no recovered original formula. Its
+array and values are retained unchanged; dynamic V7 priorities are separately computed. Model,
+date or parameter edits must not imply imported-score recalculation.
+
+PINNED CROSS-REFERENCES AND PRESERVATION
+methodology/implementation-map.json pins each cited function/line excerpt to the merged V8.1
+commit. SHA256 records cover every unchanged scientific/data external file plus the complete
+embedded worker, geometry and climate text blocks. Excerpt hashes use LF-joined source lines
+with a terminal LF; complete file/block hashes use exact bytes. The methodology integrity suite
+checks these records against the current checkout. Source hashes identify content, not scientific
+validity or authenticity of an unavailable original derivation.
+
+Original spatial JSON SHA256:
+c6579a0e9a38ee9a709a7eec04e297066eca7f8faaf43822afe1d3fd00a9f7ad
+Embedded geometry SHA256:
+7ab418a2ce228bc2fff3f5e326df7f322ab69130d02fdd4bbe43e5176da2d267
+Embedded climate text SHA256:
+22c1ac1b5a6a57de0a107cf53e090b4b00cf127f57bd1a41e6b4754f0865f8d8
+Whole V8.1 scientific worker SHA256:
+d60b2c8b99383a2450ef6c209f2a04fa318220ed5fd0c4744dd68c5e37801dfe
+
+INTERPRETATION OF VERIFICATION
+Agreement with supplied six-decimal Grasshopper numbers is numerical implementation agreement;
+Grasshopper itself was not run in this environment. All-face parity, schemas/checksums/calendar/QC,
+cache/state tests, browser interactions and actual raster coverage establish their respective
+software/numerical properties. They do not establish accurate real masonry moisture content,
+physical material parameters, deterioration probability, field feasibility, real sensor information
+gain or predictive improvement. No direct masonry-moisture observations, physical calibration or
+independent physical validation are available. V9.2 experiments/findings and V9.3 publication work
+remain later phases; no new findings or physical observation modules are implemented by V9.1.

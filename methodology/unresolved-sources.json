@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "avery-methodology-unresolved-sources/1.0",
+  "version": "V9.1",
+  "baselineCommit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+  "scope": "Documentation of existing implementation only; no scientific computation or original source data changed.",
+  "issues": [
+    {
+      "id": "U-ORIGINAL-GH-PYTHON",
+      "title": "Original Grasshopper/Rhino and Python research records absent from reviewed materials",
+      "status": "unresolved — source verification required",
+      "availableEvidence": [
+        "Original spatial JSON and browser implementation are available; no GH/Rhino/Python model or original methodology document located in reviewed repository history, project workspace or attachment filename inventory."
+      ],
+      "missingEvidence": [
+        "Original .gh/.ghx/.3dm definition and versioned Python model; author/date/software/plugin versions; original methods narrative/citations."
+      ],
+      "interpretationUntilResolved": "GH→Python→JSON→browser workflow is a project-reported lineage; software agreement with supplied numbers does not independently verify the unavailable original workflow."
+    },
+    {
+      "id": "U-GH-WDR",
+      "title": "Original directional WDR formulation and assumptions",
+      "status": "unresolved — source verification required",
+      "availableEvidence": [
+        "face_data.wdr_base, orientation_ids and face centers are exported and unchanged; browser normalizes wdr_base and multiplies daily P×U."
+      ],
+      "missingEvidence": [
+        "Original directional rain/wind equation; direction bins and normals; shielding/obstruction/aerodynamic coefficients; units; input weather; applicable standard or publication and implementation settings."
+      ],
+      "interpretationUntilResolved": "Treat WDR spatial data as an imported relative exposure proxy. Do not claim ISO15927-3 implementation, hourly directional reconstruction or measured incident rain."
+    },
+    {
+      "id": "U-GH-SOLAR",
+      "title": "Original solar-analysis solver and coefficient construction",
+      "status": "unresolved — source verification required",
+      "availableEvidence": [
+        "sr_base and k_annual/k_spring/k_summer/k_autumn/k_winter are imported; normalized exactly in existing worker."
+      ],
+      "missingEvidence": [
+        "Original EPW filename/version/checksum and reference period; radiation solver/plugin/version; units; sky/shadow/reflection settings; exact k derivation; original verification."
+      ],
+      "interpretationUntilResolved": "Describe annual/seasonal coefficients as fixed imported solar-transfer proxies; do not infer Ladybug/Radiance or claim dynamically recomputed facade radiation."
+    },
+    {
+      "id": "U-PYTHON-MEMORY",
+      "title": "Original recurrence source and empirical constants",
+      "status": "unresolved — source verification required",
+      "availableEvidence": [
+        "Exact recurrence and constants .03/.5/.6108/17.27/237.3 are visible in preserved JavaScript; supplied rounded GH numerical fixture agrees."
+      ],
+      "missingEvidence": [
+        "Original Python implementation and derivation; literature provenance for wetting/drying recurrence, fixed .03 and .5 coefficients; documented assumptions and version history."
+      ],
+      "interpretationUntilResolved": "Attribute recurrence and .03/.5 assumptions to project-specific simplified model until demonstrated otherwise; no attribution to a physical masonry law or external publication."
+    },
+    {
+      "id": "U-MATERIAL-PARAMETERS",
+      "title": "Material property and physical calibration evidence",
+      "status": "unresolved — source verification required",
+      "availableEvidence": [
+        "α/β/threshold defaults and implemented sensitivity experiments documented; no physical measurement/calibration software added."
+      ],
+      "missingEvidence": [
+        "Material-specific measurements, parameter determination, independent physical moisture validation, sensor model and uncertainty, if undertaken in a future separate research extension."
+      ],
+      "interpretationUntilResolved": "Index is dimensionless, uncalibrated; no material moisture content, deterioration probability, verified physical identifiability or predictive-accuracy claim."
+    },
+    {
+      "id": "U-CMIP6-EXPORT",
+      "title": "Original six-experiment climate extraction and processing provenance",
+      "status": "unresolved — source verification required",
+      "availableEvidence": [
+        "Six named model/scenario arrays; 2021–2051 daily axis and five packed variables visible; own2021–2031normalization exactly reproducible."
+      ],
+      "missingEvidence": [
+        "Original provider/catalog/file/DOI/member/grid/version identifiers; site extraction coordinates/method; native versus processed resolution; calendar harmonization, bias correction/downscaling/regridding; unit conversion and QC scripts."
+      ],
+      "interpretationUntilResolved": "Model names identify experiments, but general model documentation does not establish which realization or extraction/downscaling pipeline created these exact arrays. Native spatial resolution of the embedded point series is not established."
+    },
+    {
+      "id": "U-IMPORTED-PRIORITY",
+      "title": "Original imported fixed six-experiment monitoring-priority derivation",
+      "status": "unresolved — source verification required",
+      "availableEvidence": [
+        "Original spatial face_data contains monitoring_priority and retained imported score mean; distinct dynamic V7 decision-support maps have traceable code."
+      ],
+      "missingEvidence": [
+        "Original GH/Python formula, six-experiment weighting/normalization and score units/interpretation for imported monitoring_priority."
+      ],
+      "interpretationUntilResolved": "Preserve imported priority unchanged and label fixed; do not imply control changes recalculate it or invent an equivalence to new dynamic priorities."
+    }
+  ],
+  "auditPath": "methodology/source-audit.txt",
+  "policy": "Unresolved sources remain explicit; verified related literature is context and does not retroactively establish original project provenance."
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "avery-methodology-limitations/1.0",
+  "version": "V9.1",
+  "baselineCommit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+  "limitations": [
+    {
+      "id": "L-DIMENSIONLESS-INDEX",
+      "statement": "The moisture-memory index is dimensionless and uncalibrated; it is not absolute material moisture or a validated deterioration probability."
+    },
+    {
+      "id": "L-SIMPLIFIED-PROCESSES",
+      "statement": "The lumped daily response does not resolve moisture transport, material layers, capillarity, sorption, hysteresis or condensation."
+    },
+    {
+      "id": "L-MATERIAL-ASSUMPTIONS",
+      "statement": "Uniform empirical coefficients are not measured material properties; their original physical rationale remains unresolved."
+    },
+    {
+      "id": "L-SPATIAL-SCALE",
+      "statement": "Gridded climate projections and reanalysis/satellite estimates cannot resolve local fa\u00e7ade microclimates."
+    },
+    {
+      "id": "L-ORIGINAL-PROVENANCE",
+      "statement": "Original Grasshopper/Python documents, environmental solver settings and CMIP6 extraction/conversion files are absent from reviewed materials."
+    },
+    {
+      "id": "L-HISTORICAL-FORCING",
+      "statement": "NASA POWER forcing is a hybrid gridded estimate, not direct Avery Hall or masonry measurements."
+    },
+    {
+      "id": "L-DAILY-APPROXIMATION",
+      "statement": "Daily rain multiplied by wind omits hourly coincidence and direction; daily-mean temperature/humidity VPD is an approximation."
+    },
+    {
+      "id": "L-SOLAR-TRANSFER",
+      "statement": "Fixed annual/seasonal coefficients simplify environmental radiation response and retain unresolved offline provenance."
+    },
+    {
+      "id": "L-INITIALIZATION",
+      "statement": "Warm-up and initial conditions affect states; implementation diagnostics do not establish physical equilibrium."
+    },
+    {
+      "id": "L-PARAMETER-UNCERTAINTY",
+      "statement": "The tested coefficient/threshold ranges are selected experiments, not exhaustive calibrated uncertainty."
+    },
+    {
+      "id": "L-CLIMATE-UNCERTAINTY",
+      "statement": "Three equally weighted models, two scenarios and finite periods do not exhaust projection uncertainty; descriptive spread is not confidence."
+    },
+    {
+      "id": "L-COMPARISON-MEANING",
+      "statement": "Two individual scenario-year realizations include weather variability and cannot isolate long-term forcing. Experiment-specific normalization prevents interpreting index differences as absolute moisture differences."
+    },
+    {
+      "id": "L-NO-PHYSICAL-VALIDATION",
+      "statement": "No direct masonry moisture measurements, field calibration or independent physical validation are available."
+    },
+    {
+      "id": "L-MONITORING-FEASIBILITY",
+      "statement": "Computational site recommendations require independent access, heritage, safety, installation and scientific review; priority is not field verification."
+    }
+  ],
+  "roadmap": {
+    "cancelled": [
+      "V8.2",
+      "V8.3",
+      "V8.4"
+    ],
+    "remaining": [
+      "V9.1 methodology and scientific traceability",
+      "V9.2 computational experiments and research findings",
+      "V9.3 final platform and publication"
+    ],
+    "physicalMonitoring": "Possible research extension only; no corresponding software modules are implemented."
+  }
+}
