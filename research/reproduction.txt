@@ -1,0 +1,77 @@
+V9.2 REPRODUCTION INSTRUCTIONS
+
+1. Obtain the research PR checkout and the original source/data at its pinned merged
+   scientific baseline d3ce1fe1c59f2f9c15dbc34b71a83d662d76f42f. All scientific files and
+   V9.1 methodology must retain their protected hashes. Do not edit the sealed configs.
+2. Use Node22+ (executed environment Node24.16.0) and run:
+   node tools/research/run-all.cjs
+   This executes the unchanged authoritative engines via an adapter. It writes
+   research/results/legacy, research/results/events and research/results/monitoring.
+   Correctness jobs may take several minutes. They are not performance benchmarks.
+3. Optional isolated plot environment (executed Python3.14.5):
+   python3 -m venv ../research-tools
+   ../research-tools/bin/python -m pip install -r tools/research/requirements.txt
+   Figures use exported states/statistics only, not a second moisture-response model.
+4. Publication-map capture uses installed Chrome and external Playwright/pngjs,
+   a plain local static server and tools/research/render-maps.cjs. It injects a
+   temporary capture-only hook into the HTTP response, calling the original paint
+   function in the same original renderer. It never edits the scientific source file.
+5. Open findings.html under a static server. The GitHub Pages repository subpath is
+   supported. No server application, API key, Node installation or build is needed
+   for the committed website, figures or downloads.
+
+OUTPUT CONVENTIONS
+JSON summaries retain unrounded numerical values. Face vectors use lossless gzipJSON
+with declared float64-le/base64 payloads; tools/research/io.cjs exports readBundle().
+Array index equals originalFaceID0..29467. Canonical face CSV and building/model/event/
+strategy CSV tables complement the vectors without duplicating every large result.
+Means use originalfaceareas unless a record explicitly says site mean or face count.
+Persistence differences are percentage points, not relative percentages. A mean of
+face-level annual peaks differs from the maximum of the building daily mean.
+
+REPRODUCIBILITY LIMITS
+Execution times and export-creation timestamps can differ. Deterministic tests compare
+scientific arrays, configurations, dates, selected IDs and statistics separately from
+these provenance clocks. Node/Chrome Math.exp rounding can produce sub1e-12Float64
+variation; measured differences and exact integer/Float32 comparisons are reported.
+This is numerical consistency, not physical predictive validation. Original GH/Python,
+WDR/solar derivation, material calibration, climate extraction and imported-priority
+provenance remain unresolved as documented in V9.1. No original assets are duplicated
+into the research package; obtain them from the pinned repository.
+
+EXACT POSTPROCESSING / PUBLICATION COMMANDS
+After the scientific runs finish, from the repository root:
+node tools/research/export-tables.cjs
+node tools/research/derive-persistent-ranking.cjs
+node tools/research/summarize-monitoring.cjs
+node tools/research/report.cjs
+../research-tools/bin/python tools/research/figures.py
+node tools/research/map-manifest.cjs
+
+For map capture, serve the parent directory so this checkout is reachable at the
+repository subpath /avery-climate-memory/:
+python3 -m http.server 8765 --bind 127.0.0.1 --directory ..
+Install Playwright and pngjs in an optional external/scratch environment and set
+PLAYWRIGHT_MODULE and PNG_MODULE to their absolute module paths; set CHROME_PATH to
+the installed Chrome executable when not using the tested macOS default. Then run:
+node tools/research/render-maps.cjs research/map-manifest.json
+../research-tools/bin/python tools/research/wrap-maps.py
+node tools/research/build-findings.cjs
+../research-tools/bin/python tools/research/package.py
+
+The exploratory persistent-ranking step remains explicitly post hoc; rerunning it
+does not make it part of the sealed confirmatory design. Original V9.1 source gaps
+remain open. Use the executed Node24.16.0 / Python3.14.5 / pinned Matplotlib3.11.2 and
+NumPy2.5.5 environment for byte-comparison work. Other runtime versions may produce
+small floating-point differences, so byte identity is not promised across versions
+or GPU/browser implementations. Numeric tolerance and actual tested differences are
+reported separately. All publication generators record input/output checksums.
+
+Executed browser-helper dependency versions (optional, outside the checkout):
+npm install --prefix ../research-browser-tools playwright@1.65.2 pngjs@7.0.0
+export PLAYWRIGHT_MODULE="$PWD/../research-browser-tools/node_modules/playwright"
+export PNG_MODULE="$PWD/../research-browser-tools/node_modules/pngjs"
+export BASE_URL="http://127.0.0.1:8765/avery-climate-memory/"
+The executed native browser is Chrome159.0.8154.58 with Apple M3 Metal. Browser helper
+commands use installed Chrome; they do not require downloading a new browser or
+changing Safari automation preferences.

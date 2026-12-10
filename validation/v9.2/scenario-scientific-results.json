@@ -1,0 +1,449 @@
+{
+  "base": "ac3db24ddf78577c60bdd9f91bf5315e08920e82",
+  "faces": 29468,
+  "totalArea": 46502.70309410289,
+  "experiments": [
+    "ACCESS-CM2|ssp245",
+    "MRI-ESM2-0|ssp245",
+    "MRI-ESM2-0|ssp585",
+    "MIROC6|ssp245",
+    "ACCESS-CM2|ssp585",
+    "MIROC6|ssp585"
+  ],
+  "normalization": {
+    "ACCESS-CM2|ssp245": {
+      "rainWind": 19.412772537659922,
+      "solar": 4.600206965474253,
+      "vpd": 0.38509597203159124
+    },
+    "MRI-ESM2-0|ssp245": {
+      "rainWind": 21.1030894904255,
+      "solar": 4.605822323583333,
+      "vpd": 0.36050465017683525
+    },
+    "MRI-ESM2-0|ssp585": {
+      "rainWind": 22.542998304635287,
+      "solar": 4.601680338135212,
+      "vpd": 0.3691176533971913
+    },
+    "MIROC6|ssp245": {
+      "rainWind": 22.970268280804273,
+      "solar": 4.4970412379087525,
+      "vpd": 0.3701072746521167
+    },
+    "ACCESS-CM2|ssp585": {
+      "rainWind": 21.060709784664127,
+      "solar": 4.586674652578249,
+      "vpd": 0.3925190124865323
+    },
+    "MIROC6|ssp585": {
+      "rainWind": 22.471121072512044,
+      "solar": 4.474401047060618,
+      "vpd": 0.34580882780549715
+    }
+  },
+  "comparisons": {
+    "mean": {
+      "settings": {
+        "id": 100,
+        "type": "compare",
+        "comparisonMode": "scenario",
+        "key": "ACCESS-CM2|ssp245",
+        "comparisonKey": "ACCESS-CM2|ssp585",
+        "referenceYear": 2046,
+        "comparisonYear": 2046,
+        "method": 1,
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4,
+        "metric": "mean"
+      },
+      "stats": {
+        "referenceMean": 0.27342207521562323,
+        "comparisonMean": 0.24692502809488137,
+        "signedMean": -0.026497047120744178,
+        "absoluteMean": 0.026497047120744178,
+        "increasingPercent": 0,
+        "decreasingPercent": 92.13010809956242,
+        "unchangedPercent": 7.8698919004374694,
+        "minDifference": -0.03841155448529049,
+        "maxDifference": 0
+      },
+      "sampledFaces": {
+        "0": {
+          "reference": 0.19268277540898057,
+          "comparison": 0.17200125423460272,
+          "difference": -0.020681521174377854
+        },
+        "3359": {
+          "reference": 0.34285006999898743,
+          "comparison": 0.3071497888154701,
+          "difference": -0.03570028118351731
+        },
+        "21876": {
+          "reference": 0,
+          "comparison": 0,
+          "difference": 0
+        },
+        "23308": {
+          "reference": 0.33728284194050734,
+          "comparison": 0.3029144834296965,
+          "difference": -0.034368358510810826
+        },
+        "28342": {
+          "reference": 0,
+          "comparison": 0,
+          "difference": 0
+        },
+        "29467": {
+          "reference": 0,
+          "comparison": 0,
+          "difference": 0
+        }
+      }
+    },
+    "persistence": {
+      "settings": {
+        "id": 100,
+        "type": "compare",
+        "comparisonMode": "scenario",
+        "key": "ACCESS-CM2|ssp245",
+        "comparisonKey": "ACCESS-CM2|ssp585",
+        "referenceYear": 2046,
+        "comparisonYear": 2046,
+        "method": 1,
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4,
+        "metric": "persistence"
+      },
+      "stats": {
+        "referenceMean": 25.985037611593267,
+        "comparisonMean": 22.575614443280845,
+        "signedMean": -3.4094231683125975,
+        "absoluteMean": 3.4118097969268546,
+        "increasingPercent": 0.27214997921341344,
+        "decreasingPercent": 88.8760071163631,
+        "unchangedPercent": 10.851842904423556,
+        "minDifference": -9.86301369863014,
+        "maxDifference": 1.095890410958905
+      },
+      "sampledFaces": {
+        "0": {
+          "reference": 11.232876712328768,
+          "comparison": 10.41095890410959,
+          "difference": -0.8219178082191778
+        },
+        "3359": {
+          "reference": 35.89041095890411,
+          "comparison": 28.767123287671232,
+          "difference": -7.12328767123288
+        },
+        "21876": {
+          "reference": 0,
+          "comparison": 0,
+          "difference": 0
+        },
+        "23308": {
+          "reference": 35.61643835616438,
+          "comparison": 27.397260273972602,
+          "difference": -8.219178082191778
+        },
+        "28342": {
+          "reference": 0,
+          "comparison": 0,
+          "difference": 0
+        },
+        "29467": {
+          "reference": 0,
+          "comparison": 0,
+          "difference": 0
+        }
+      }
+    },
+    "longest": {
+      "settings": {
+        "id": 100,
+        "type": "compare",
+        "comparisonMode": "scenario",
+        "key": "ACCESS-CM2|ssp245",
+        "comparisonKey": "ACCESS-CM2|ssp585",
+        "referenceYear": 2046,
+        "comparisonYear": 2046,
+        "method": 1,
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4,
+        "metric": "longest"
+      },
+      "stats": {
+        "referenceMean": 16.943359864480215,
+        "comparisonMean": 18.843592057057528,
+        "signedMean": 1.9002321925771806,
+        "absoluteMean": 4.536768438303947,
+        "increasingPercent": 55.29217979666348,
+        "decreasingPercent": 30.756404584314655,
+        "unchangedPercent": 13.951415619021628,
+        "minDifference": -13,
+        "maxDifference": 10
+      },
+      "sampledFaces": {
+        "0": {
+          "reference": 9,
+          "comparison": 8,
+          "difference": -1
+        },
+        "3359": {
+          "reference": 15,
+          "comparison": 20,
+          "difference": 5
+        },
+        "21876": {
+          "reference": 0,
+          "comparison": 0,
+          "difference": 0
+        },
+        "23308": {
+          "reference": 17,
+          "comparison": 20,
+          "difference": 3
+        },
+        "28342": {
+          "reference": 0,
+          "comparison": 0,
+          "difference": 0
+        },
+        "29467": {
+          "reference": 0,
+          "comparison": 0,
+          "difference": 0
+        }
+      }
+    },
+    "peak": {
+      "settings": {
+        "id": 100,
+        "type": "compare",
+        "comparisonMode": "scenario",
+        "key": "ACCESS-CM2|ssp245",
+        "comparisonKey": "ACCESS-CM2|ssp585",
+        "referenceYear": 2046,
+        "comparisonYear": 2046,
+        "method": 1,
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4,
+        "metric": "peak"
+      },
+      "stats": {
+        "referenceMean": 0.7377265205302301,
+        "comparisonMean": 0.7541407503676404,
+        "signedMean": 0.016414229837402622,
+        "absoluteMean": 0.02399586083997186,
+        "increasingPercent": 48.35829471235805,
+        "decreasingPercent": 43.771813387203636,
+        "unchangedPercent": 7.8698919004374694,
+        "minDifference": -0.01739953688535867,
+        "maxDifference": 0.07803424484515353
+      },
+      "sampledFaces": {
+        "0": {
+          "reference": 0.6755182566979988,
+          "comparison": 0.7393013376826078,
+          "difference": 0.06378308098460894
+        },
+        "3359": {
+          "reference": 0.8976760867415353,
+          "comparison": 0.8864225432455776,
+          "difference": -0.011253543495957752
+        },
+        "21876": {
+          "reference": 0,
+          "comparison": 0,
+          "difference": 0
+        },
+        "23308": {
+          "reference": 0.8728282863669456,
+          "comparison": 0.8766505922915988,
+          "difference": 0.0038223059246531577
+        },
+        "28342": {
+          "reference": 0,
+          "comparison": 0,
+          "difference": 0
+        },
+        "29467": {
+          "reference": 0,
+          "comparison": 0,
+          "difference": 0
+        }
+      }
+    }
+  },
+  "editedCases": [
+    {
+      "settings": {
+        "id": 100,
+        "type": "compare",
+        "comparisonMode": "scenario",
+        "key": "ACCESS-CM2|ssp245",
+        "comparisonKey": "ACCESS-CM2|ssp585",
+        "referenceYear": 2046,
+        "comparisonYear": 2046,
+        "method": 1,
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4,
+        "metric": "mean"
+      },
+      "stats": {
+        "referenceMean": 0.27342207521562323,
+        "comparisonMean": 0.24692502809488137,
+        "signedMean": -0.026497047120744178,
+        "absoluteMean": 0.026497047120744178,
+        "increasingPercent": 0,
+        "decreasingPercent": 92.13010809956242,
+        "unchangedPercent": 7.8698919004374694,
+        "minDifference": -0.03841155448529049,
+        "maxDifference": 0
+      }
+    },
+    {
+      "settings": {
+        "id": 100,
+        "type": "compare",
+        "comparisonMode": "scenario",
+        "key": "MRI-ESM2-0|ssp245",
+        "comparisonKey": "MRI-ESM2-0|ssp585",
+        "referenceYear": 2032,
+        "comparisonYear": 2032,
+        "method": 0,
+        "a": 0.21,
+        "b": 0.27,
+        "th": 0.35,
+        "metric": "persistence"
+      },
+      "stats": {
+        "referenceMean": 27.998895181681565,
+        "comparisonMean": 31.1044341581103,
+        "signedMean": 3.1055389764290497,
+        "absoluteMean": 3.1055389764290497,
+        "increasingPercent": 92.13010809956242,
+        "decreasingPercent": 0,
+        "unchangedPercent": 7.8698919004374694,
+        "minDifference": 0,
+        "maxDifference": 6.830601092896174
+      }
+    },
+    {
+      "settings": {
+        "id": 100,
+        "type": "compare",
+        "comparisonMode": "scenario",
+        "key": "MIROC6|ssp245",
+        "comparisonKey": "MIROC6|ssp585",
+        "referenceYear": 2030,
+        "comparisonYear": 2030,
+        "method": 1,
+        "a": 0.17,
+        "b": 0.22,
+        "th": 0.45,
+        "metric": "peak"
+      },
+      "stats": {
+        "referenceMean": 0.7336267981914257,
+        "comparisonMean": 0.7067665285531359,
+        "signedMean": -0.0268602696382887,
+        "absoluteMean": 0.026862818189426024,
+        "increasingPercent": 0.11055334502395352,
+        "decreasingPercent": 92.01955475453843,
+        "unchangedPercent": 7.8698919004374694,
+        "minDifference": -0.08284817376747411,
+        "maxDifference": 0.0029198714116229763
+      }
+    }
+  ],
+  "validations": [
+    "unchanged spatial/geometry/climate bytes, 29,468 original IDs, normalization and recurrence source",
+    "each of the six experiments uses its own unchanged reference climate statistics; no shared or physical-unit reinterpretation",
+    "four metrics match original annual modes on all 29,468 face indices; independent original-area statistics and shares sum to 100%",
+    "identical scenarios: exact zero arrays for both scenarios/all metrics; 100% unchanged original area",
+    "all-face exact scenario reversal, signed/absolute aggregates, extrema and increasing/decreasing/unchanged area",
+    "ACCESS-CM2, MRI-ESM2-0 and MIROC6; shared edited annual/seasonal methods and parameters, persistence difference in percentage points",
+    "actual 366/365-day scenario histories for reference face and both sites; complete daily-series and sampled daily-map equivalence",
+    "legacy V6.1 contract and explicit Temporal Comparison retain exact face arrays and original 2026→2046 means",
+    "all supplied Grasshopper reference targets and imported priority retain six-decimal agreement",
+    "independent transferable summaries/histories and retained six-summary/two-history cache bounds",
+    "invalid mixed-year/model/unsupported scenario requests rejected; future Model Comparison is not implemented"
+  ],
+  "history2028": {
+    "face": 23308,
+    "year": 2028,
+    "days": 366,
+    "referenceFebruaryBoundary": [
+      0.5418583750724792,
+      0.4841645359992981,
+      0.4461384415626526
+    ],
+    "comparisonFebruaryBoundary": [
+      0.21966055035591125,
+      0.1963098645210266,
+      0.1790977269411087
+    ]
+  },
+  "history2029": {
+    "face": 23308,
+    "year": 2029,
+    "days": 365,
+    "referenceFebruaryBoundary": [
+      0.7958263754844666,
+      0.7225932478904724,
+      0.6415308117866516
+    ],
+    "comparisonFebruaryBoundary": [
+      0.4146029055118561,
+      0.4509313106536865,
+      0.42176535725593567
+    ]
+  },
+  "temporalRegression": {
+    "settings": {
+      "id": 300,
+      "type": "compare",
+      "key": "ACCESS-CM2|ssp585",
+      "referenceYear": 2026,
+      "comparisonYear": 2046,
+      "method": 1,
+      "a": 0.15,
+      "b": 0.2,
+      "th": 0.4,
+      "metric": "mean"
+    },
+    "stats": {
+      "referenceMean": 0.2524214917915507,
+      "comparisonMean": 0.24692502809488137,
+      "signedMean": -0.005496463696675899,
+      "absoluteMean": 0.01273197970659777,
+      "increasingPercent": 45.90455163877304,
+      "decreasingPercent": 46.225556460789306,
+      "unchangedPercent": 7.8698919004374694,
+      "minDifference": -0.030150404440424605,
+      "maxDifference": 0.009839846190023038
+    }
+  },
+  "grasshopper": {
+    "weighted": 0.27618768755676704,
+    "faceMean": 0.2583598808967082,
+    "minimum": 0,
+    "maximum": 0.46640557050704956,
+    "face23308": 0.3440472483634949,
+    "face3359": 0.3449285924434662,
+    "face21876": 0,
+    "face28342": 0,
+    "priority": 37.51179757032604
+  },
+  "cacheBounds": {
+    "summaries": 6,
+    "histories": 2
+  }
+}

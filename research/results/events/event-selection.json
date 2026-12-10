@@ -1,0 +1,82 @@
+{
+  "provenance": {
+    "matrixSha256": "19717eddf3137d5381a6f2767afcdd873cf467ea63528d25fc579313dc681e86",
+    "configurationSha256": "e9fc01401f4b152b8ad2cd5c62dd59a6c6f6ed8049bf1537da273c8970acd73a",
+    "sourceCodeRevision": "d3ce1fe1c59f2f9c15dbc34b71a83d662d76f42f",
+    "runnerSha256": "6f28af46a084dbdfa23d0c4b870ca5ed66626fa71467fabdeb32b4a6bc38e5ae",
+    "engineAdapterSha256": "9be11ea4046b5352e076cd0fda63668f717a37392abf050658331c0454179a9e",
+    "sourcePolicy": "Execute unchanged original engines; new code selects experiments and aggregates exported states only."
+  },
+  "sourceDatasetChecksum": "61e67f7e03ae8898ab2c8c51ee68b7e15620a0555eff01cfcb15e4e7fcdc56a4",
+  "events": [
+    {
+      "eventId": "max-daily-rain",
+      "objective": "Largest single daily precipitation accumulation",
+      "selectionCriterion": "maximum precipitation_mm",
+      "tieRule": "earliest start",
+      "startIndex": 82,
+      "endIndex": 82,
+      "start": "2024-03-23",
+      "end": "2024-03-23",
+      "days": 1,
+      "totalPrecipitationMm": 72.86,
+      "maxDailyPrecipitationMm": 72.86,
+      "contextStart": "2024-03-16",
+      "contextEnd": "2024-03-30",
+      "contextBeforeDays": 7,
+      "contextAfterDays": 7
+    },
+    {
+      "eventId": "max-three-day-rain",
+      "objective": "Largest consecutive three-day precipitation total",
+      "selectionCriterion": "maximum sum precipitation_mm over exactly3 consecutive calendar days",
+      "tieRule": "earliest start",
+      "startIndex": 80,
+      "endIndex": 82,
+      "start": "2024-03-21",
+      "end": "2024-03-23",
+      "days": 3,
+      "totalPrecipitationMm": 72.86,
+      "maxDailyPrecipitationMm": 72.86,
+      "contextStart": "2024-03-14",
+      "contextEnd": "2024-03-30",
+      "contextBeforeDays": 7,
+      "contextAfterDays": 7
+    },
+    {
+      "eventId": "longest-rainy-run",
+      "objective": "Longest consecutive rainy sequence",
+      "selectionCriterion": "longest run of precipitation_mm >=1; ties earliest start",
+      "tieRule": "earliest start",
+      "startIndex": 192,
+      "endIndex": 199,
+      "start": "2024-07-11",
+      "end": "2024-07-18",
+      "days": 8,
+      "totalPrecipitationMm": 47.2,
+      "maxDailyPrecipitationMm": 19.92,
+      "contextStart": "2024-07-04",
+      "contextEnd": "2024-07-25",
+      "contextBeforeDays": 7,
+      "contextAfterDays": 7
+    },
+    {
+      "eventId": "longest-dry-run",
+      "objective": "Longest consecutive low-precipitation sequence",
+      "selectionCriterion": "longest run of precipitation_mm <1; ties earliest start",
+      "tieRule": "earliest start",
+      "startIndex": 288,
+      "endIndex": 314,
+      "start": "2024-10-15",
+      "end": "2024-11-10",
+      "days": 27,
+      "totalPrecipitationMm": 0.7100000000000001,
+      "maxDailyPrecipitationMm": 0.45,
+      "contextStart": "2024-10-08",
+      "contextEnd": "2024-11-17",
+      "contextBeforeDays": 7,
+      "contextAfterDays": 7
+    }
+  ],
+  "selectionUsedMoistureResults": false
+}

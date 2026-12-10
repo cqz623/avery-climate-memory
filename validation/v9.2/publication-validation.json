@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "avery-research-publication-validation/1.0",
+  "testCommand": "node --test tests/research-publication.test.cjs",
+  "tests": 29,
+  "passed": 29,
+  "failed": 0,
+  "skipped": 0,
+  "coverage": {
+    "exactPlotSourceArrays": 17,
+    "originalViewerSpatialMaps": 27,
+    "figureLinksAndCaptions": 44,
+    "htmlResultTables": "all published numerical result tables",
+    "mapPixelCounters": "All27rawPNGs independently decoded; inkcounter matches capture; fullbuffer/camera metadata checked",
+    "downloadIntegrity": "Manifest hashes andZIPexactmembers;46full-facebundlesseparateandnotduplicated"
+  },
+  "artifactHashes": {
+    "tests/research-publication.test.cjs": "68d13d7e21b29e417b9ded46dba9338c7b4a725b2cfa68c7e8fccf3d4a19cf67",
+    "research/figures/chart-manifest.json": "8fccb1a028babf4efb7cecfe85048537cefa967e7514c2426d77935d21417732",
+    "research/map-manifest.json": "0509647302a0b44c5ffa7cee7eeb27acaf12031e1ab20c164c3070645a382bf7",
+    "research/figures/maps/rendering-measurements.json": "4da0930fe6f44ebfdc583a3d9c6e0073df6b0fc4b3a96b77556f94aa2c356b7d",
+    "research/figures/maps/publication-manifest.json": "801a7100d6895a28fd757ac375cec7ac1b6aff6dc858b623ebf9aa80e806158d",
+    "research/findings-data.json": "88381297df401398f45e970d034f529c31ace0ac71ffbeb64028c38f67463286",
+    "research/report.txt": "a87035e558a51f8e83b1796c9cf434bf26cdca500367d2b0753d48f3ed2249fa",
+    "findings.html": "cfa535c6683d14600ed5346a7d05aba09553199822e4bc803de5e9081fe482ab",
+    "research/artifact-manifest.json": "5b6016d2451094110fb30bfc18af7c09346eccb128c2b44330dfeb75aefbf72e",
+    "research/avery-v9.2-research.zip": "c5f6892d079b2cf164f094c0e3a9387e808adf6cf7cd20191f209d2bac1aa7a8"
+  },
+  "notes": [
+    "Reference/profile wording accepted as existingfrozen normalization terminology; explicit historicalprofileperiod legends required.",
+    "These are computational publication consistency checks, not physical predictive validity.",
+    "CoreZIPmayberepackedaftervalidationreportupdates; rerunthissuiteandrecheckmanifestbeforefinaldelivery."
+  ]
+}

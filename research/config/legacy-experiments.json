@@ -1,0 +1,1705 @@
+{
+  "schemaVersion": "avery-research-protocol-legacy/1.0",
+  "version": "V9.2",
+  "declaredBeforeExecution": true,
+  "createdUtc": "2026-12-10T06:25:20.299Z",
+  "source": {
+    "sourceRevision": "d3ce1fe1c59f2f9c15dbc34b71a83d662d76f42f",
+    "workerSha256": "d60b2c8b99383a2450ef6c209f2a04fa318220ed5fd0c4744dd68c5e37801dfe",
+    "spatialSha256": "c6579a0e9a38ee9a709a7eec04e297066eca7f8faaf43822afe1d3fd00a9f7ad",
+    "climateBlockSha256": "22c1ac1b5a6a57de0a107cf53e090b4b00cf127f57bd1a41e6b4754f0865f8d8",
+    "geometryBlockSha256": "7ab418a2ce228bc2fff3f5e326df7f322ab69130d02fdd4bbe43e5176da2d267",
+    "datasetChecksums": {
+      "ACCESS-CM2|ssp245": "2e25a623e4fc577555dd6e53b97c7285497c96948d121d54b300900463f0acbd",
+      "MRI-ESM2-0|ssp245": "08b073c1ea9fcee82ddc7d359dc1eb9c8b61ea51e1b3ee83b8aa26cd05497821",
+      "MRI-ESM2-0|ssp585": "63c4b59f2c382509c28165ef10ceb59a9211bb95afea026dc7a3a61bb19e85f8",
+      "MIROC6|ssp245": "50abe0beb3ff156794911d0d71e625fe3cb3d8d3ba3afb94b6170276a7ac51b8",
+      "ACCESS-CM2|ssp585": "a21722e36cb4ead364a7a199dd4de7ae3a7aa9627a0464b247d247380f219fe6",
+      "MIROC6|ssp585": "f934bbf0f6c3133d0bb6b74f344964dece5c5e1f93f80f1272f9aceae89e3218"
+    },
+    "implementation": "Exact unchanged inline workerCode from index.html executed in native lexical scope; adapter only",
+    "units": {
+      "area": "ft²",
+      "mean": "dimensionless index",
+      "peak": "dimensionless index",
+      "persistence": "percent of days (differences percentage points)",
+      "longest": "days",
+      "events": "dry-to-wet events per analysis year"
+    }
+  },
+  "normalizationByExperiment": {
+    "ACCESS-CM2|ssp245": {
+      "referenceStart": "2021-01-01",
+      "referenceEnd": "2031-12-31",
+      "referenceDays": 4017,
+      "rainWind": 19.412772537659922,
+      "solar": 4.600206965474253,
+      "vpd": 0.38509597203159124,
+      "scope": "fixed independently for each original model/scenario; never recomputed from analysis years"
+    },
+    "ACCESS-CM2|ssp585": {
+      "referenceStart": "2021-01-01",
+      "referenceEnd": "2031-12-31",
+      "referenceDays": 4017,
+      "rainWind": 21.060709784664127,
+      "solar": 4.586674652578249,
+      "vpd": 0.3925190124865323,
+      "scope": "fixed independently for each original model/scenario; never recomputed from analysis years"
+    },
+    "MRI-ESM2-0|ssp245": {
+      "referenceStart": "2021-01-01",
+      "referenceEnd": "2031-12-31",
+      "referenceDays": 4017,
+      "rainWind": 21.1030894904255,
+      "solar": 4.605822323583333,
+      "vpd": 0.36050465017683525,
+      "scope": "fixed independently for each original model/scenario; never recomputed from analysis years"
+    },
+    "MRI-ESM2-0|ssp585": {
+      "referenceStart": "2021-01-01",
+      "referenceEnd": "2031-12-31",
+      "referenceDays": 4017,
+      "rainWind": 22.542998304635287,
+      "solar": 4.601680338135212,
+      "vpd": 0.3691176533971913,
+      "scope": "fixed independently for each original model/scenario; never recomputed from analysis years"
+    },
+    "MIROC6|ssp245": {
+      "referenceStart": "2021-01-01",
+      "referenceEnd": "2031-12-31",
+      "referenceDays": 4017,
+      "rainWind": 22.970268280804273,
+      "solar": 4.4970412379087525,
+      "vpd": 0.3701072746521167,
+      "scope": "fixed independently for each original model/scenario; never recomputed from analysis years"
+    },
+    "MIROC6|ssp585": {
+      "referenceStart": "2021-01-01",
+      "referenceEnd": "2031-12-31",
+      "referenceDays": 4017,
+      "rainWind": 22.471121072512044,
+      "solar": 4.474401047060618,
+      "vpd": 0.34580882780549715,
+      "scope": "fixed independently for each original model/scenario; never recomputed from analysis years"
+    }
+  },
+  "groups": [
+    {
+      "id": "E1",
+      "title": "Climate change and spatial moisture response",
+      "question": "How do modeled annual response and spatial changes differ between matched baseline and future conditions?",
+      "objective": "Quantify signed changes without presuming increasing wetness; separate single-year realizations from equal-length multi-year period summaries.",
+      "sourceRevision": "d3ce1fe1c59f2f9c15dbc34b71a83d662d76f42f",
+      "inputSource": "six original packed Float64 CMIP6 experiments in index.html#climateData",
+      "spatialSource": "avery_spatial_data.json; 29468 original face IDs and original positive face areas",
+      "parameters": {
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4
+      },
+      "initialState": 0,
+      "warmup": "each annual target independently uses complete preceding calendar year, starting zero; warm-up excluded from reported target year",
+      "normalization": "each experiment fixed own 2021–2031/4017-day rain×wind, GHI and VPD means; fixed across years/transfers/parameter variants; cross-model/scenario results compare independently normalized indices",
+      "controlledVariables": [
+        "original geometry/face IDs/areas/registration",
+        "unchanged recurrence operation order and source",
+        "fixed per-experiment reference climate",
+        "initial state and complete preceding-year warm-up",
+        "same Gregorian analysis period for compared arms"
+      ],
+      "evaluationMetrics": [
+        "mean",
+        "peak",
+        "persistence",
+        "longest",
+        "events"
+      ],
+      "metricUnits": {
+        "area": "ft²",
+        "mean": "dimensionless index",
+        "peak": "dimensionless index",
+        "persistence": "percent of days (differences percentage points)",
+        "longest": "days",
+        "events": "dry-to-wet events per analysis year"
+      },
+      "reproduction": "node tools/research/run-legacy.cjs --out research/results/legacy; run complete preregistered configurations; no new climate or geometry assets",
+      "missingData": "original supplied climate records unchanged; no interpolation, extrapolation or missing-value fabrication; original upstream calendar/QC/export provenance unresolved",
+      "comparisonVariables": [
+        "target year and matched period"
+      ],
+      "analysisPeriods": {
+        "years": [
+          2026,
+          2027,
+          2028,
+          2029,
+          2030,
+          2031,
+          2032,
+          2033,
+          2034,
+          2035,
+          2036,
+          2037,
+          2038,
+          2039,
+          2040,
+          2041,
+          2042,
+          2043,
+          2044,
+          2045,
+          2046
+        ],
+        "matchedYears": [
+          2026,
+          2046
+        ],
+        "periods": {
+          "reference": [
+            2026,
+            2035
+          ],
+          "future": [
+            2037,
+            2046
+          ]
+        }
+      },
+      "configurations": [
+        {
+          "id": "E1-ACCESS-CM2-ssp245-0",
+          "model": "ACCESS-CM2",
+          "scenario": "ssp245",
+          "key": "ACCESS-CM2|ssp245",
+          "method": 0,
+          "years": [
+            2026,
+            2027,
+            2028,
+            2029,
+            2030,
+            2031,
+            2032,
+            2033,
+            2034,
+            2035,
+            2036,
+            2037,
+            2038,
+            2039,
+            2040,
+            2041,
+            2042,
+            2043,
+            2044,
+            2045,
+            2046
+          ],
+          "periods": {
+            "reference": [
+              2026,
+              2035
+            ],
+            "future": [
+              2037,
+              2046
+            ]
+          },
+          "parameters": {
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4
+          }
+        },
+        {
+          "id": "E1-ACCESS-CM2-ssp245-1",
+          "model": "ACCESS-CM2",
+          "scenario": "ssp245",
+          "key": "ACCESS-CM2|ssp245",
+          "method": 1,
+          "years": [
+            2026,
+            2027,
+            2028,
+            2029,
+            2030,
+            2031,
+            2032,
+            2033,
+            2034,
+            2035,
+            2036,
+            2037,
+            2038,
+            2039,
+            2040,
+            2041,
+            2042,
+            2043,
+            2044,
+            2045,
+            2046
+          ],
+          "periods": {
+            "reference": [
+              2026,
+              2035
+            ],
+            "future": [
+              2037,
+              2046
+            ]
+          },
+          "parameters": {
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4
+          }
+        },
+        {
+          "id": "E1-ACCESS-CM2-ssp585-0",
+          "model": "ACCESS-CM2",
+          "scenario": "ssp585",
+          "key": "ACCESS-CM2|ssp585",
+          "method": 0,
+          "years": [
+            2026,
+            2027,
+            2028,
+            2029,
+            2030,
+            2031,
+            2032,
+            2033,
+            2034,
+            2035,
+            2036,
+            2037,
+            2038,
+            2039,
+            2040,
+            2041,
+            2042,
+            2043,
+            2044,
+            2045,
+            2046
+          ],
+          "periods": {
+            "reference": [
+              2026,
+              2035
+            ],
+            "future": [
+              2037,
+              2046
+            ]
+          },
+          "parameters": {
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4
+          }
+        },
+        {
+          "id": "E1-ACCESS-CM2-ssp585-1",
+          "model": "ACCESS-CM2",
+          "scenario": "ssp585",
+          "key": "ACCESS-CM2|ssp585",
+          "method": 1,
+          "years": [
+            2026,
+            2027,
+            2028,
+            2029,
+            2030,
+            2031,
+            2032,
+            2033,
+            2034,
+            2035,
+            2036,
+            2037,
+            2038,
+            2039,
+            2040,
+            2041,
+            2042,
+            2043,
+            2044,
+            2045,
+            2046
+          ],
+          "periods": {
+            "reference": [
+              2026,
+              2035
+            ],
+            "future": [
+              2037,
+              2046
+            ]
+          },
+          "parameters": {
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4
+          }
+        },
+        {
+          "id": "E1-MRI-ESM2-0-ssp245-0",
+          "model": "MRI-ESM2-0",
+          "scenario": "ssp245",
+          "key": "MRI-ESM2-0|ssp245",
+          "method": 0,
+          "years": [
+            2026,
+            2027,
+            2028,
+            2029,
+            2030,
+            2031,
+            2032,
+            2033,
+            2034,
+            2035,
+            2036,
+            2037,
+            2038,
+            2039,
+            2040,
+            2041,
+            2042,
+            2043,
+            2044,
+            2045,
+            2046
+          ],
+          "periods": {
+            "reference": [
+              2026,
+              2035
+            ],
+            "future": [
+              2037,
+              2046
+            ]
+          },
+          "parameters": {
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4
+          }
+        },
+        {
+          "id": "E1-MRI-ESM2-0-ssp245-1",
+          "model": "MRI-ESM2-0",
+          "scenario": "ssp245",
+          "key": "MRI-ESM2-0|ssp245",
+          "method": 1,
+          "years": [
+            2026,
+            2027,
+            2028,
+            2029,
+            2030,
+            2031,
+            2032,
+            2033,
+            2034,
+            2035,
+            2036,
+            2037,
+            2038,
+            2039,
+            2040,
+            2041,
+            2042,
+            2043,
+            2044,
+            2045,
+            2046
+          ],
+          "periods": {
+            "reference": [
+              2026,
+              2035
+            ],
+            "future": [
+              2037,
+              2046
+            ]
+          },
+          "parameters": {
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4
+          }
+        },
+        {
+          "id": "E1-MRI-ESM2-0-ssp585-0",
+          "model": "MRI-ESM2-0",
+          "scenario": "ssp585",
+          "key": "MRI-ESM2-0|ssp585",
+          "method": 0,
+          "years": [
+            2026,
+            2027,
+            2028,
+            2029,
+            2030,
+            2031,
+            2032,
+            2033,
+            2034,
+            2035,
+            2036,
+            2037,
+            2038,
+            2039,
+            2040,
+            2041,
+            2042,
+            2043,
+            2044,
+            2045,
+            2046
+          ],
+          "periods": {
+            "reference": [
+              2026,
+              2035
+            ],
+            "future": [
+              2037,
+              2046
+            ]
+          },
+          "parameters": {
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4
+          }
+        },
+        {
+          "id": "E1-MRI-ESM2-0-ssp585-1",
+          "model": "MRI-ESM2-0",
+          "scenario": "ssp585",
+          "key": "MRI-ESM2-0|ssp585",
+          "method": 1,
+          "years": [
+            2026,
+            2027,
+            2028,
+            2029,
+            2030,
+            2031,
+            2032,
+            2033,
+            2034,
+            2035,
+            2036,
+            2037,
+            2038,
+            2039,
+            2040,
+            2041,
+            2042,
+            2043,
+            2044,
+            2045,
+            2046
+          ],
+          "periods": {
+            "reference": [
+              2026,
+              2035
+            ],
+            "future": [
+              2037,
+              2046
+            ]
+          },
+          "parameters": {
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4
+          }
+        },
+        {
+          "id": "E1-MIROC6-ssp245-0",
+          "model": "MIROC6",
+          "scenario": "ssp245",
+          "key": "MIROC6|ssp245",
+          "method": 0,
+          "years": [
+            2026,
+            2027,
+            2028,
+            2029,
+            2030,
+            2031,
+            2032,
+            2033,
+            2034,
+            2035,
+            2036,
+            2037,
+            2038,
+            2039,
+            2040,
+            2041,
+            2042,
+            2043,
+            2044,
+            2045,
+            2046
+          ],
+          "periods": {
+            "reference": [
+              2026,
+              2035
+            ],
+            "future": [
+              2037,
+              2046
+            ]
+          },
+          "parameters": {
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4
+          }
+        },
+        {
+          "id": "E1-MIROC6-ssp245-1",
+          "model": "MIROC6",
+          "scenario": "ssp245",
+          "key": "MIROC6|ssp245",
+          "method": 1,
+          "years": [
+            2026,
+            2027,
+            2028,
+            2029,
+            2030,
+            2031,
+            2032,
+            2033,
+            2034,
+            2035,
+            2036,
+            2037,
+            2038,
+            2039,
+            2040,
+            2041,
+            2042,
+            2043,
+            2044,
+            2045,
+            2046
+          ],
+          "periods": {
+            "reference": [
+              2026,
+              2035
+            ],
+            "future": [
+              2037,
+              2046
+            ]
+          },
+          "parameters": {
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4
+          }
+        },
+        {
+          "id": "E1-MIROC6-ssp585-0",
+          "model": "MIROC6",
+          "scenario": "ssp585",
+          "key": "MIROC6|ssp585",
+          "method": 0,
+          "years": [
+            2026,
+            2027,
+            2028,
+            2029,
+            2030,
+            2031,
+            2032,
+            2033,
+            2034,
+            2035,
+            2036,
+            2037,
+            2038,
+            2039,
+            2040,
+            2041,
+            2042,
+            2043,
+            2044,
+            2045,
+            2046
+          ],
+          "periods": {
+            "reference": [
+              2026,
+              2035
+            ],
+            "future": [
+              2037,
+              2046
+            ]
+          },
+          "parameters": {
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4
+          }
+        },
+        {
+          "id": "E1-MIROC6-ssp585-1",
+          "model": "MIROC6",
+          "scenario": "ssp585",
+          "key": "MIROC6|ssp585",
+          "method": 1,
+          "years": [
+            2026,
+            2027,
+            2028,
+            2029,
+            2030,
+            2031,
+            2032,
+            2033,
+            2034,
+            2035,
+            2036,
+            2037,
+            2038,
+            2039,
+            2040,
+            2041,
+            2042,
+            2043,
+            2044,
+            2045,
+            2046
+          ],
+          "periods": {
+            "reference": [
+              2026,
+              2035
+            ],
+            "future": [
+              2037,
+              2046
+            ]
+          },
+          "parameters": {
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4
+          }
+        }
+      ],
+      "aggregations": [
+        "primary original-area weighted annual metrics; annual peaks mean of face-level maxima",
+        "period value for each face is arithmetic mean of ten independently simulated annual metrics",
+        "increasing/decreasing/unchanged original-area shares; original face counts separately",
+        "orientation-specific original-area means and area shares; explicit top face IDs/extrema",
+        "decile histogram in fixed metric scales; area share of absolute change in highest 10% original-area by |change|"
+      ],
+      "categoryTransition": {
+        "annualStatus": "not_applicable",
+        "annualReason": "Existing platform has daily threshold classification and continuous annual metrics but no established annual wetness categories; no annual category cutoff is invented.",
+        "dailyMatchedDate": "10-03",
+        "dailyYears": [
+          2026,
+          2046
+        ],
+        "dailyRule": "Existing wet criterion M>=0.40 applied to exact original Float32 daily map cache on the matched GH-reference month/day. A face is precision-ambiguous if either cached value is within 1e-7 of threshold; it is reported separately and excluded from the 2×2 wet/dry matrix. Show all original-area and count totals including ambiguity. This is a single-date transition, not annual-class transition or climate trend."
+      }
+    },
+    {
+      "id": "E2",
+      "title": "Model agreement and uncertainty",
+      "question": "Which changes agree across the three existing models within each scenario, and where do magnitudes diverge?",
+      "objective": "Describe a three-model ensemble conditional on each scenario; the six experiments are a 3×2 structured design, not six independent model samples.",
+      "sourceRevision": "d3ce1fe1c59f2f9c15dbc34b71a83d662d76f42f",
+      "inputSource": "six original packed Float64 CMIP6 experiments in index.html#climateData",
+      "spatialSource": "avery_spatial_data.json; 29468 original face IDs and original positive face areas",
+      "parameters": {
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4
+      },
+      "initialState": 0,
+      "warmup": "each annual target independently uses complete preceding calendar year, starting zero; warm-up excluded from reported target year",
+      "normalization": "each experiment fixed own 2021–2031/4017-day rain×wind, GHI and VPD means; fixed across years/transfers/parameter variants; cross-model/scenario results compare independently normalized indices",
+      "controlledVariables": [
+        "original geometry/face IDs/areas/registration",
+        "unchanged recurrence operation order and source",
+        "fixed per-experiment reference climate",
+        "initial state and complete preceding-year warm-up",
+        "same Gregorian analysis period for compared arms"
+      ],
+      "evaluationMetrics": [
+        "mean",
+        "peak",
+        "persistence",
+        "longest",
+        "events"
+      ],
+      "metricUnits": {
+        "area": "ft²",
+        "mean": "dimensionless index",
+        "peak": "dimensionless index",
+        "persistence": "percent of days (differences percentage points)",
+        "longest": "days",
+        "events": "dry-to-wet events per analysis year"
+      },
+      "reproduction": "node tools/research/run-legacy.cjs --out research/results/legacy; run complete preregistered configurations; no new climate or geometry assets",
+      "missingData": "original supplied climate records unchanged; no interpolation, extrapolation or missing-value fabrication; original upstream calendar/QC/export provenance unresolved",
+      "comparisonVariables": [
+        "climate model within fixed scenario",
+        "scenario reported separately"
+      ],
+      "analysisPeriods": {
+        "periods": {
+          "reference": [
+            2026,
+            2035
+          ],
+          "future": [
+            2037,
+            2046
+          ]
+        }
+      },
+      "configurations": [
+        {
+          "id": "E2-ssp245-0",
+          "scenario": "ssp245",
+          "models": [
+            "ACCESS-CM2",
+            "MRI-ESM2-0",
+            "MIROC6"
+          ],
+          "method": 0,
+          "periods": {
+            "reference": [
+              2026,
+              2035
+            ],
+            "future": [
+              2037,
+              2046
+            ]
+          },
+          "parameters": {
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4
+          }
+        },
+        {
+          "id": "E2-ssp245-1",
+          "scenario": "ssp245",
+          "models": [
+            "ACCESS-CM2",
+            "MRI-ESM2-0",
+            "MIROC6"
+          ],
+          "method": 1,
+          "periods": {
+            "reference": [
+              2026,
+              2035
+            ],
+            "future": [
+              2037,
+              2046
+            ]
+          },
+          "parameters": {
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4
+          }
+        },
+        {
+          "id": "E2-ssp585-0",
+          "scenario": "ssp585",
+          "models": [
+            "ACCESS-CM2",
+            "MRI-ESM2-0",
+            "MIROC6"
+          ],
+          "method": 0,
+          "periods": {
+            "reference": [
+              2026,
+              2035
+            ],
+            "future": [
+              2037,
+              2046
+            ]
+          },
+          "parameters": {
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4
+          }
+        },
+        {
+          "id": "E2-ssp585-1",
+          "scenario": "ssp585",
+          "models": [
+            "ACCESS-CM2",
+            "MRI-ESM2-0",
+            "MIROC6"
+          ],
+          "method": 1,
+          "periods": {
+            "reference": [
+              2026,
+              2035
+            ],
+            "future": [
+              2037,
+              2046
+            ]
+          },
+          "parameters": {
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4
+          }
+        }
+      ],
+      "aggregations": [
+        "per-face/model period changes; equal-three-model mean and median, minimum, maximum, range and population SD",
+        "exact positive/negative/zero sign counts; all-three increase/decrease/zero versus mixed directions original-area shares",
+        "original-area means of face-level ensemble quantities distinct from ensemble summaries of building means"
+      ],
+      "limitations": [
+        "three selected models not random/independent/probabilistic sample",
+        "shared sources/model dependencies not quantified",
+        "own-experiment normalization prevents absolute physical moisture interpretation"
+      ]
+    },
+    {
+      "id": "E3",
+      "title": "Annual versus seasonal solar transfer",
+      "question": "How does seasonal transfer alter the existing modeled response under identical forcing?",
+      "objective": "Compare fixed annual and four seasonal solar transfers without claiming physical superiority.",
+      "sourceRevision": "d3ce1fe1c59f2f9c15dbc34b71a83d662d76f42f",
+      "inputSource": "six original packed Float64 CMIP6 experiments in index.html#climateData",
+      "spatialSource": "avery_spatial_data.json; 29468 original face IDs and original positive face areas",
+      "parameters": {
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4
+      },
+      "initialState": 0,
+      "warmup": "each annual target independently uses complete preceding calendar year, starting zero; warm-up excluded from reported target year",
+      "normalization": "each experiment fixed own 2021–2031/4017-day rain×wind, GHI and VPD means; fixed across years/transfers/parameter variants; cross-model/scenario results compare independently normalized indices",
+      "controlledVariables": [
+        "original geometry/face IDs/areas/registration",
+        "unchanged recurrence operation order and source",
+        "fixed per-experiment reference climate",
+        "initial state and complete preceding-year warm-up",
+        "same Gregorian analysis period for compared arms"
+      ],
+      "evaluationMetrics": [
+        "mean",
+        "peak",
+        "persistence",
+        "longest",
+        "events"
+      ],
+      "metricUnits": {
+        "area": "ft²",
+        "mean": "dimensionless index",
+        "peak": "dimensionless index",
+        "persistence": "percent of days (differences percentage points)",
+        "longest": "days",
+        "events": "dry-to-wet events per analysis year"
+      },
+      "reproduction": "node tools/research/run-legacy.cjs --out research/results/legacy; run complete preregistered configurations; no new climate or geometry assets",
+      "missingData": "original supplied climate records unchanged; no interpolation, extrapolation or missing-value fabrication; original upstream calendar/QC/export provenance unresolved",
+      "comparisonVariables": [
+        "solar transfer method only"
+      ],
+      "analysisPeriods": {
+        "years": [
+          2026,
+          2027,
+          2028,
+          2029,
+          2030,
+          2031,
+          2032,
+          2033,
+          2034,
+          2035,
+          2036,
+          2037,
+          2038,
+          2039,
+          2040,
+          2041,
+          2042,
+          2043,
+          2044,
+          2045,
+          2046
+        ],
+        "periods": {
+          "reference": [
+            2026,
+            2035
+          ],
+          "future": [
+            2037,
+            2046
+          ]
+        },
+        "trajectoryYears": [
+          2026,
+          2046
+        ]
+      },
+      "configurations": [
+        {
+          "id": "E3-ACCESS-CM2-ssp245",
+          "model": "ACCESS-CM2",
+          "scenario": "ssp245",
+          "key": "ACCESS-CM2|ssp245",
+          "methods": [
+            0,
+            1
+          ],
+          "years": [
+            2026,
+            2027,
+            2028,
+            2029,
+            2030,
+            2031,
+            2032,
+            2033,
+            2034,
+            2035,
+            2036,
+            2037,
+            2038,
+            2039,
+            2040,
+            2041,
+            2042,
+            2043,
+            2044,
+            2045,
+            2046
+          ],
+          "trajectoryYears": [
+            2026,
+            2046
+          ],
+          "parameters": {
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4
+          }
+        },
+        {
+          "id": "E3-ACCESS-CM2-ssp585",
+          "model": "ACCESS-CM2",
+          "scenario": "ssp585",
+          "key": "ACCESS-CM2|ssp585",
+          "methods": [
+            0,
+            1
+          ],
+          "years": [
+            2026,
+            2027,
+            2028,
+            2029,
+            2030,
+            2031,
+            2032,
+            2033,
+            2034,
+            2035,
+            2036,
+            2037,
+            2038,
+            2039,
+            2040,
+            2041,
+            2042,
+            2043,
+            2044,
+            2045,
+            2046
+          ],
+          "trajectoryYears": [
+            2026,
+            2046
+          ],
+          "parameters": {
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4
+          }
+        },
+        {
+          "id": "E3-MRI-ESM2-0-ssp245",
+          "model": "MRI-ESM2-0",
+          "scenario": "ssp245",
+          "key": "MRI-ESM2-0|ssp245",
+          "methods": [
+            0,
+            1
+          ],
+          "years": [
+            2026,
+            2027,
+            2028,
+            2029,
+            2030,
+            2031,
+            2032,
+            2033,
+            2034,
+            2035,
+            2036,
+            2037,
+            2038,
+            2039,
+            2040,
+            2041,
+            2042,
+            2043,
+            2044,
+            2045,
+            2046
+          ],
+          "trajectoryYears": [
+            2026,
+            2046
+          ],
+          "parameters": {
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4
+          }
+        },
+        {
+          "id": "E3-MRI-ESM2-0-ssp585",
+          "model": "MRI-ESM2-0",
+          "scenario": "ssp585",
+          "key": "MRI-ESM2-0|ssp585",
+          "methods": [
+            0,
+            1
+          ],
+          "years": [
+            2026,
+            2027,
+            2028,
+            2029,
+            2030,
+            2031,
+            2032,
+            2033,
+            2034,
+            2035,
+            2036,
+            2037,
+            2038,
+            2039,
+            2040,
+            2041,
+            2042,
+            2043,
+            2044,
+            2045,
+            2046
+          ],
+          "trajectoryYears": [
+            2026,
+            2046
+          ],
+          "parameters": {
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4
+          }
+        },
+        {
+          "id": "E3-MIROC6-ssp245",
+          "model": "MIROC6",
+          "scenario": "ssp245",
+          "key": "MIROC6|ssp245",
+          "methods": [
+            0,
+            1
+          ],
+          "years": [
+            2026,
+            2027,
+            2028,
+            2029,
+            2030,
+            2031,
+            2032,
+            2033,
+            2034,
+            2035,
+            2036,
+            2037,
+            2038,
+            2039,
+            2040,
+            2041,
+            2042,
+            2043,
+            2044,
+            2045,
+            2046
+          ],
+          "trajectoryYears": [
+            2026,
+            2046
+          ],
+          "parameters": {
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4
+          }
+        },
+        {
+          "id": "E3-MIROC6-ssp585",
+          "model": "MIROC6",
+          "scenario": "ssp585",
+          "key": "MIROC6|ssp585",
+          "methods": [
+            0,
+            1
+          ],
+          "years": [
+            2026,
+            2027,
+            2028,
+            2029,
+            2030,
+            2031,
+            2032,
+            2033,
+            2034,
+            2035,
+            2036,
+            2037,
+            2038,
+            2039,
+            2040,
+            2041,
+            2042,
+            2043,
+            2044,
+            2045,
+            2046
+          ],
+          "trajectoryYears": [
+            2026,
+            2046
+          ],
+          "parameters": {
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4
+          }
+        }
+      ],
+      "representativeFaces": [
+        {
+          "orientation": 0,
+          "faceId": 4827,
+          "selection": "closest supplied WDR to positive-area weighted median within original orientation; lowest-ID tie break",
+          "positiveWdr": true,
+          "medianWdr": 3030.027541481524
+        },
+        {
+          "orientation": 1,
+          "faceId": 14947,
+          "selection": "closest supplied WDR to positive-area weighted median within original orientation; lowest-ID tie break",
+          "positiveWdr": true,
+          "medianWdr": 2821.803436215722
+        },
+        {
+          "orientation": 2,
+          "faceId": 19251,
+          "selection": "closest supplied WDR to positive-area weighted median within original orientation; lowest-ID tie break",
+          "positiveWdr": true,
+          "medianWdr": 949.5433289077747
+        },
+        {
+          "orientation": 3,
+          "faceId": 6125,
+          "selection": "closest supplied WDR to positive-area weighted median within original orientation; lowest-ID tie break",
+          "positiveWdr": true,
+          "medianWdr": 838.3569158851942
+        },
+        {
+          "orientation": 4,
+          "faceId": 23307,
+          "selection": "closest supplied WDR to positive-area weighted median within original orientation; lowest-ID tie break",
+          "positiveWdr": true,
+          "medianWdr": 2045.001395355372
+        },
+        {
+          "orientation": 5,
+          "faceId": 18257,
+          "selection": "lowest original ID in orientation with no positive WDR; explicit model-zero control",
+          "positiveWdr": false
+        },
+        {
+          "orientation": 6,
+          "faceId": 17758,
+          "selection": "lowest original ID in orientation with no positive WDR; explicit model-zero control",
+          "positiveWdr": false
+        },
+        {
+          "orientation": 8,
+          "faceId": 29107,
+          "selection": "closest supplied WDR to positive-area weighted median within original orientation; lowest-ID tie break",
+          "positiveWdr": true,
+          "medianWdr": 1751.242070745577
+        }
+      ],
+      "originalMonitoringFaces": [
+        27916,
+        10650,
+        15665,
+        2750,
+        15238,
+        9693,
+        13450
+      ],
+      "historyPolicy": "Original worker Float32 daily display-cache values for matched 2026/2046 histories. Monthly/seasonal arithmetic mean and cached peak summaries originate those exact values; annual metrics remain authoritative Float64/Uint16 outputs. Seasonal wetness classification is not reconstructed from rounded cached values.",
+      "seasons": {
+        "winter": [
+          12,
+          1,
+          2
+        ],
+        "spring": [
+          3,
+          4,
+          5
+        ],
+        "summer": [
+          6,
+          7,
+          8
+        ],
+        "autumn": [
+          9,
+          10,
+          11
+        ]
+      }
+    },
+    {
+      "id": "E4",
+      "title": "Parameter sensitivity and ranking robustness",
+      "question": "Which faces and orientations respond most strongly to existing wetting/drying assumptions?",
+      "objective": "Use unchanged V7 eleven-run sensitivity design and compare spatial rankings; computational ranges are assumptions, not material-property bounds.",
+      "sourceRevision": "d3ce1fe1c59f2f9c15dbc34b71a83d662d76f42f",
+      "inputSource": "six original packed Float64 CMIP6 experiments in index.html#climateData",
+      "spatialSource": "avery_spatial_data.json; 29468 original face IDs and original positive face areas",
+      "parameters": {
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4
+      },
+      "initialState": 0,
+      "warmup": "each annual target independently uses complete preceding calendar year, starting zero; warm-up excluded from reported target year",
+      "normalization": "each experiment fixed own 2021–2031/4017-day rain×wind, GHI and VPD means; fixed across years/transfers/parameter variants; cross-model/scenario results compare independently normalized indices",
+      "controlledVariables": [
+        "original geometry/face IDs/areas/registration",
+        "unchanged recurrence operation order and source",
+        "fixed per-experiment reference climate",
+        "initial state and complete preceding-year warm-up",
+        "same Gregorian analysis period for compared arms"
+      ],
+      "evaluationMetrics": [
+        "mean",
+        "peak",
+        "persistence",
+        "longest",
+        "events"
+      ],
+      "metricUnits": {
+        "area": "ft²",
+        "mean": "dimensionless index",
+        "peak": "dimensionless index",
+        "persistence": "percent of days (differences percentage points)",
+        "longest": "days",
+        "events": "dry-to-wet events per analysis year"
+      },
+      "reproduction": "node tools/research/run-legacy.cjs --out research/results/legacy; run complete preregistered configurations; no new climate or geometry assets",
+      "missingData": "original supplied climate records unchanged; no interpolation, extrapolation or missing-value fabrication; original upstream calendar/QC/export provenance unresolved",
+      "comparisonVariables": [
+        "alpha",
+        "beta",
+        "classification threshold"
+      ],
+      "analysisPeriods": {
+        "years": [
+          2026,
+          2046
+        ]
+      },
+      "parameterDesign": {
+        "alpha": [
+          0.1,
+          0.15,
+          0.2
+        ],
+        "beta": [
+          0.15,
+          0.2,
+          0.25
+        ],
+        "factorialThreshold": 0.4,
+        "additionalThresholds": [
+          0.3,
+          0.5
+        ],
+        "baseline": {
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4
+        },
+        "source": "unchanged sensitivityExperiments()/aggregateSensitivity() in original worker; exact nine-cell range/corner interaction and baseline signed changes"
+      },
+      "configurations": [
+        {
+          "id": "E4-ACCESS-CM2-ssp245-0-2026",
+          "model": "ACCESS-CM2",
+          "scenario": "ssp245",
+          "key": "ACCESS-CM2|ssp245",
+          "method": 0,
+          "year": 2026
+        },
+        {
+          "id": "E4-ACCESS-CM2-ssp245-0-2046",
+          "model": "ACCESS-CM2",
+          "scenario": "ssp245",
+          "key": "ACCESS-CM2|ssp245",
+          "method": 0,
+          "year": 2046
+        },
+        {
+          "id": "E4-ACCESS-CM2-ssp245-1-2026",
+          "model": "ACCESS-CM2",
+          "scenario": "ssp245",
+          "key": "ACCESS-CM2|ssp245",
+          "method": 1,
+          "year": 2026
+        },
+        {
+          "id": "E4-ACCESS-CM2-ssp245-1-2046",
+          "model": "ACCESS-CM2",
+          "scenario": "ssp245",
+          "key": "ACCESS-CM2|ssp245",
+          "method": 1,
+          "year": 2046
+        },
+        {
+          "id": "E4-ACCESS-CM2-ssp585-0-2026",
+          "model": "ACCESS-CM2",
+          "scenario": "ssp585",
+          "key": "ACCESS-CM2|ssp585",
+          "method": 0,
+          "year": 2026
+        },
+        {
+          "id": "E4-ACCESS-CM2-ssp585-0-2046",
+          "model": "ACCESS-CM2",
+          "scenario": "ssp585",
+          "key": "ACCESS-CM2|ssp585",
+          "method": 0,
+          "year": 2046
+        },
+        {
+          "id": "E4-ACCESS-CM2-ssp585-1-2026",
+          "model": "ACCESS-CM2",
+          "scenario": "ssp585",
+          "key": "ACCESS-CM2|ssp585",
+          "method": 1,
+          "year": 2026
+        },
+        {
+          "id": "E4-ACCESS-CM2-ssp585-1-2046",
+          "model": "ACCESS-CM2",
+          "scenario": "ssp585",
+          "key": "ACCESS-CM2|ssp585",
+          "method": 1,
+          "year": 2046
+        },
+        {
+          "id": "E4-MRI-ESM2-0-ssp245-0-2026",
+          "model": "MRI-ESM2-0",
+          "scenario": "ssp245",
+          "key": "MRI-ESM2-0|ssp245",
+          "method": 0,
+          "year": 2026
+        },
+        {
+          "id": "E4-MRI-ESM2-0-ssp245-0-2046",
+          "model": "MRI-ESM2-0",
+          "scenario": "ssp245",
+          "key": "MRI-ESM2-0|ssp245",
+          "method": 0,
+          "year": 2046
+        },
+        {
+          "id": "E4-MRI-ESM2-0-ssp245-1-2026",
+          "model": "MRI-ESM2-0",
+          "scenario": "ssp245",
+          "key": "MRI-ESM2-0|ssp245",
+          "method": 1,
+          "year": 2026
+        },
+        {
+          "id": "E4-MRI-ESM2-0-ssp245-1-2046",
+          "model": "MRI-ESM2-0",
+          "scenario": "ssp245",
+          "key": "MRI-ESM2-0|ssp245",
+          "method": 1,
+          "year": 2046
+        },
+        {
+          "id": "E4-MRI-ESM2-0-ssp585-0-2026",
+          "model": "MRI-ESM2-0",
+          "scenario": "ssp585",
+          "key": "MRI-ESM2-0|ssp585",
+          "method": 0,
+          "year": 2026
+        },
+        {
+          "id": "E4-MRI-ESM2-0-ssp585-0-2046",
+          "model": "MRI-ESM2-0",
+          "scenario": "ssp585",
+          "key": "MRI-ESM2-0|ssp585",
+          "method": 0,
+          "year": 2046
+        },
+        {
+          "id": "E4-MRI-ESM2-0-ssp585-1-2026",
+          "model": "MRI-ESM2-0",
+          "scenario": "ssp585",
+          "key": "MRI-ESM2-0|ssp585",
+          "method": 1,
+          "year": 2026
+        },
+        {
+          "id": "E4-MRI-ESM2-0-ssp585-1-2046",
+          "model": "MRI-ESM2-0",
+          "scenario": "ssp585",
+          "key": "MRI-ESM2-0|ssp585",
+          "method": 1,
+          "year": 2046
+        },
+        {
+          "id": "E4-MIROC6-ssp245-0-2026",
+          "model": "MIROC6",
+          "scenario": "ssp245",
+          "key": "MIROC6|ssp245",
+          "method": 0,
+          "year": 2026
+        },
+        {
+          "id": "E4-MIROC6-ssp245-0-2046",
+          "model": "MIROC6",
+          "scenario": "ssp245",
+          "key": "MIROC6|ssp245",
+          "method": 0,
+          "year": 2046
+        },
+        {
+          "id": "E4-MIROC6-ssp245-1-2026",
+          "model": "MIROC6",
+          "scenario": "ssp245",
+          "key": "MIROC6|ssp245",
+          "method": 1,
+          "year": 2026
+        },
+        {
+          "id": "E4-MIROC6-ssp245-1-2046",
+          "model": "MIROC6",
+          "scenario": "ssp245",
+          "key": "MIROC6|ssp245",
+          "method": 1,
+          "year": 2046
+        },
+        {
+          "id": "E4-MIROC6-ssp585-0-2026",
+          "model": "MIROC6",
+          "scenario": "ssp585",
+          "key": "MIROC6|ssp585",
+          "method": 0,
+          "year": 2026
+        },
+        {
+          "id": "E4-MIROC6-ssp585-0-2046",
+          "model": "MIROC6",
+          "scenario": "ssp585",
+          "key": "MIROC6|ssp585",
+          "method": 0,
+          "year": 2046
+        },
+        {
+          "id": "E4-MIROC6-ssp585-1-2026",
+          "model": "MIROC6",
+          "scenario": "ssp585",
+          "key": "MIROC6|ssp585",
+          "method": 1,
+          "year": 2026
+        },
+        {
+          "id": "E4-MIROC6-ssp585-1-2046",
+          "model": "MIROC6",
+          "scenario": "ssp585",
+          "key": "MIROC6|ssp585",
+          "method": 1,
+          "year": 2046
+        }
+      ],
+      "rankingPolicy": "For mean and persistence, reuse exact original monitoringClassify tie-aware area-midrank highest-10% rule on metric/max(metric) (positive monotone scaling; raw zero separate). Compare each of nine factorial sets to the baseline via original-area Jaccard and retained baseline-highest area. No new monitoring selection algorithm or calibrated parameter uncertainty.",
+      "representativeFaces": [
+        {
+          "orientation": 0,
+          "faceId": 4827,
+          "selection": "closest supplied WDR to positive-area weighted median within original orientation; lowest-ID tie break",
+          "positiveWdr": true,
+          "medianWdr": 3030.027541481524
+        },
+        {
+          "orientation": 1,
+          "faceId": 14947,
+          "selection": "closest supplied WDR to positive-area weighted median within original orientation; lowest-ID tie break",
+          "positiveWdr": true,
+          "medianWdr": 2821.803436215722
+        },
+        {
+          "orientation": 2,
+          "faceId": 19251,
+          "selection": "closest supplied WDR to positive-area weighted median within original orientation; lowest-ID tie break",
+          "positiveWdr": true,
+          "medianWdr": 949.5433289077747
+        },
+        {
+          "orientation": 3,
+          "faceId": 6125,
+          "selection": "closest supplied WDR to positive-area weighted median within original orientation; lowest-ID tie break",
+          "positiveWdr": true,
+          "medianWdr": 838.3569158851942
+        },
+        {
+          "orientation": 4,
+          "faceId": 23307,
+          "selection": "closest supplied WDR to positive-area weighted median within original orientation; lowest-ID tie break",
+          "positiveWdr": true,
+          "medianWdr": 2045.001395355372
+        },
+        {
+          "orientation": 5,
+          "faceId": 18257,
+          "selection": "lowest original ID in orientation with no positive WDR; explicit model-zero control",
+          "positiveWdr": false
+        },
+        {
+          "orientation": 6,
+          "faceId": 17758,
+          "selection": "lowest original ID in orientation with no positive WDR; explicit model-zero control",
+          "positiveWdr": false
+        },
+        {
+          "orientation": 8,
+          "faceId": 29107,
+          "selection": "closest supplied WDR to positive-area weighted median within original orientation; lowest-ID tie break",
+          "positiveWdr": true,
+          "medianWdr": 1751.242070745577
+        }
+      ]
+    }
+  ],
+  "runPlan": {
+    "annualBaseRuns": 252,
+    "sensitivityConfigurations": 24,
+    "sensitivityCallsPerConfiguration": 11,
+    "trajectoryCaptureYears": [
+      2026,
+      2046
+    ],
+    "dailyHistoryPrecision": "Float32 original browser cache; annual summaries Float64/Uint16"
+  },
+  "figureScalePolicy": {
+    "absolute": {
+      "mean": [
+        0,
+        1
+      ],
+      "peak": [
+        0,
+        1
+      ],
+      "persistence": [
+        0,
+        100
+      ],
+      "longest": [
+        0,
+        366
+      ],
+      "events": [
+        0,
+        100
+      ]
+    },
+    "difference": {
+      "mean": [
+        -0.1,
+        0.1
+      ],
+      "peak": [
+        -0.1,
+        0.1
+      ],
+      "persistence": [
+        -25,
+        25
+      ],
+      "longest": [
+        -60,
+        60
+      ]
+    },
+    "nonnegativeSpread": "ceil global maximum across comparable group using fixed decimal precision rule, one scale for every comparable panel; no per-map autoscale",
+    "clipping": "report number/area of clipped values and raw extrema; preserve raw vectors"
+  },
+  "unresolvedProvenance": "all seven V9.1 unresolved issues remain applicable; no physical observations/calibration introduced"
+}

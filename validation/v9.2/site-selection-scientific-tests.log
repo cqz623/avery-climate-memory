@@ -1,0 +1,274 @@
+TAP version 13
+# Subtest: Synthetic: overlap uses original areas, exact memberships, symmetric intersections/Jaccard and union
+ok 1 - Synthetic: overlap uses original areas, exact memberships, symmetric intersections/Jaccard and union
+  ---
+  duration_ms: 1.992083
+  type: 'test'
+  ...
+# Subtest: Synthetic: empty-union Jaccard is unavailable and no confidence claim is generated
+ok 2 - Synthetic: empty-union Jaccard is unavailable and no confidence claim is generated
+  ---
+  duration_ms: 0.173833
+  type: 'test'
+  ...
+# Subtest: Synthetic: original centroids/areas/orientations and declared Feet are preserved
+ok 3 - Synthetic: original centroids/areas/orientations and declared Feet are preserved
+  ---
+  duration_ms: 15.789458
+  type: 'test'
+  ...
+# Subtest: Synthetic: unknown coordinate units and unavailable orientation remain explicitly unknown
+ok 4 - Synthetic: unknown coordinate units and unavailable orientation remain explicitly unknown
+  ---
+  duration_ms: 0.430958
+  type: 'test'
+  ...
+# Subtest: Synthetic: missing centroids derive from original triangle area weighted geometry
+ok 5 - Synthetic: missing centroids derive from original triangle area weighted geometry
+  ---
+  duration_ms: 0.267833
+  type: 'test'
+  ...
+# Subtest: Synthetic: degenerate geometry or misaligned original arrays reject instead of inventing values
+ok 6 - Synthetic: degenerate geometry or misaligned original arrays reject instead of inventing values
+  ---
+  duration_ms: 0.523792
+  type: 'test'
+  ...
+# Subtest: Synthetic: filters report before/after each step and all hard eligibility filters
+ok 7 - Synthetic: filters report before/after each step and all hard eligibility filters
+  ---
+  duration_ms: 0.782667
+  type: 'test'
+  ...
+# Subtest: Synthetic: existing monitoring status and approved-only pools are explicit
+ok 8 - Synthetic: existing monitoring status and approved-only pools are explicit
+  ---
+  duration_ms: 0.500291
+  type: 'test'
+  ...
+# Subtest: Synthetic: invalid constraints/weights/IDs fail explicitly
+ok 9 - Synthetic: invalid constraints/weights/IDs fail explicitly
+  ---
+  duration_ms: 0.685916
+  type: 'test'
+  ...
+# Subtest: Synthetic: deterministic priority Face-ID tie-break and uniqueness
+ok 10 - Synthetic: deterministic priority Face-ID tie-break and uniqueness
+  ---
+  duration_ms: 2.726958
+  type: 'test'
+  ...
+# Subtest: Synthetic: minimum 3D centroid distance and orientation maxima never silently relax
+ok 11 - Synthetic: minimum 3D centroid distance and orientation maxima never silently relax
+  ---
+  duration_ms: 0.463792
+  type: 'test'
+  ...
+# Subtest: Synthetic: required orientations supplied when possible and impossible quotas reported
+ok 12 - Synthetic: required orientations supplied when possible and impossible quotas reported
+  ---
+  duration_ms: 2.471875
+  type: 'test'
+  ...
+# Subtest: Synthetic: locks count budget and excluded/conflicting locks do not bypass constraints
+ok 13 - Synthetic: locks count budget and excluded/conflicting locks do not bypass constraints
+  ---
+  duration_ms: 0.547584
+  type: 'test'
+  ...
+# Subtest: Synthetic: signed finite differences use individual central responses, not unsigned factorial ranges
+ok 14 - Synthetic: signed finite differences use individual central responses, not unsigned factorial ranges
+  ---
+  duration_ms: 0.285834
+  type: 'test'
+  ...
+# Subtest: Synthetic: original-area RMS scaling is fixed over full analysis when candidate filters change
+ok 15 - Synthetic: original-area RMS scaling is fixed over full analysis when candidate filters change
+  ---
+  duration_ms: 0.538708
+  type: 'test'
+  ...
+# Subtest: Synthetic: zero-scale response vectors remain exactly zero with explicit flags
+ok 16 - Synthetic: zero-scale response vectors remain exactly zero with explicit flags
+  ---
+  duration_ms: 0.209125
+  type: 'test'
+  ...
+# Subtest: Synthetic: H, determinant, eigenvalues, rank, regularized log determinant independently match known matrix
+ok 17 - Synthetic: H, determinant, eigenvalues, rank, regularized log determinant independently match known matrix
+  ---
+  duration_ms: 0.20725
+  type: 'test'
+  ...
+# Subtest: Synthetic: rank deficiency/singular matrix does not receive finite unregularized condition number
+ok 18 - Synthetic: rank deficiency/singular matrix does not receive finite unregularized condition number
+  ---
+  duration_ms: 0.151417
+  type: 'test'
+  ...
+# Subtest: Synthetic: selected H is site-weighted outer products and marginal gains telescope
+ok 19 - Synthetic: selected H is site-weighted outer products and marginal gains telescope
+  ---
+  duration_ms: 0.839875
+  type: 'test'
+  ...
+# Subtest: Synthetic: C first greedy gain independently maximizes regularized rank-one log determinant
+ok 20 - Synthetic: C first greedy gain independently maximizes regularized rank-one log determinant
+  ---
+  duration_ms: 0.795334
+  type: 'test'
+  ...
+# Subtest: Synthetic: zero-component C selection remains deterministic and rank deficiency visible
+ok 21 - Synthetic: zero-component C selection remains deterministic and rank deficiency visible
+  ---
+  duration_ms: 0.56
+  type: 'test'
+  ...
+# Subtest: Synthetic: low-positive control uses area distribution and is not a zero-WDR dry-surface substitute
+ok 22 - Synthetic: low-positive control uses area distribution and is not a zero-WDR dry-surface substitute
+  ---
+  duration_ms: 0.523959
+  type: 'test'
+  ...
+# Subtest: Synthetic: A/B/C control matching uses an actual selected main anchor and never changes original coordinates
+ok 23 - Synthetic: A/B/C control matching uses an actual selected main anchor and never changes original coordinates
+  ---
+  duration_ms: 0.654083
+  type: 'test'
+  ...
+# Subtest: Synthetic: control tie groups may make lowest20% empty and must report unavailable
+ok 24 - Synthetic: control tie groups may make lowest20% empty and must report unavailable
+  ---
+  duration_ms: 0.288625
+  type: 'test'
+  ...
+# Subtest: Synthetic: D primary role allocations are explicit, unique and unmet roles reported
+ok 25 - Synthetic: D primary role allocations are explicit, unique and unmet roles reported
+  ---
+  duration_ms: 1.078542
+  type: 'test'
+  ...
+# Subtest: Synthetic: D conflicting control allocations reject and alternate lambda selections are rerun
+ok 26 - Synthetic: D conflicting control allocations reject and alternate lambda selections are rerun
+  ---
+  duration_ms: 0.8605
+  type: 'test'
+  ...
+# Subtest: Synthetic: B spatial trade-offs are documented and changing them changes deterministic criterion
+ok 27 - Synthetic: B spatial trade-offs are documented and changing them changes deterministic criterion
+  ---
+  duration_ms: 0.467667
+  type: 'test'
+  ...
+# Subtest: Synthetic: site summaries use equal location weights and area-weighted population is not substituted
+ok 28 - Synthetic: site summaries use equal location weights and area-weighted population is not substituted
+  ---
+  duration_ms: 0.249666
+  type: 'test'
+  ...
+# Subtest: Synthetic: manual lock/unlock/remove/add/exclude recalculate all statistics without climate access
+ok 29 - Synthetic: manual lock/unlock/remove/add/exclude recalculate all statistics without climate access
+  ---
+  duration_ms: 0.826375
+  type: 'test'
+  ...
+# Subtest: Synthetic: manual annotations are user inputs; physical field verification is false until explicit confirmation
+ok 30 - Synthetic: manual annotations are user inputs; physical field verification is false until explicit confirmation
+  ---
+  duration_ms: 0.240916
+  type: 'test'
+  ...
+# Subtest: Synthetic: manual replacing control with ordinary location leaves unmet allocation explicit
+ok 31 - Synthetic: manual replacing control with ordinary location leaves unmet allocation explicit
+  ---
+  duration_ms: 0.3475
+  type: 'test'
+  ...
+# Subtest: Synthetic: manual hard-constraint violations and stale source plans reject
+ok 32 - Synthetic: manual hard-constraint violations and stale source plans reject
+  ---
+  duration_ms: 0.469292
+  type: 'test'
+  ...
+# Subtest: Synthetic: JSON export reproduces configuration, ID/order, provenance, all4 baseline values and stable plan-specific SiteIDs
+ok 33 - Synthetic: JSON export reproduces configuration, ID/order, provenance, all4 baseline values and stable plan-specific SiteIDs
+  ---
+  duration_ms: 1.776041
+  type: 'test'
+  ...
+# Subtest: Synthetic: CSV quotes notes and nested fields correctly; empty observation template invents no measurement
+ok 34 - Synthetic: CSV quotes notes and nested fields correctly; empty observation template invents no measurement
+  ---
+  duration_ms: 1.08125
+  type: 'test'
+  ...
+# Subtest: Actual Avery: completed V7.2 source arrays, original IDs/Feet/centroids/seven supplied sites remain aligned
+ok 35 - Actual Avery: completed V7.2 source arrays, original IDs/Feet/centroids/seven supplied sites remain aligned
+  ---
+  duration_ms: 28069.327666
+  type: 'test'
+  ...
+# Subtest: Actual Avery: all overlap matrix entries/counts independently match direct original-area intersections
+ok 36 - Actual Avery: all overlap matrix entries/counts independently match direct original-area intersections
+  ---
+  duration_ms: 17.403375
+  type: 'test'
+  ...
+# Subtest: Actual Avery: signed responses and fixed original-area RMS independently verified for all faces
+ok 37 - Actual Avery: signed responses and fixed original-area RMS independently verified for all faces
+  ---
+  duration_ms: 5.349708
+  type: 'test'
+  ...
+# Subtest: Actual Avery: all four default six-site methods compute genuine feasible proposals and independent H/stats
+ok 38 - Actual Avery: all four default six-site methods compute genuine feasible proposals and independent H/stats
+  ---
+  duration_ms: 548.124917
+  type: 'test'
+  ...
+# Subtest: Actual Avery: methods deterministic with reversed candidate allowlist and repeated full-pool run
+ok 39 - Actual Avery: methods deterministic with reversed candidate allowlist and repeated full-pool run
+  ---
+  duration_ms: 3191.0805
+  type: 'test'
+  ...
+# Subtest: Actual Avery: alternative budgets4/8/12, required coverage and lock/exclusion obey same constraints
+ok 40 - Actual Avery: alternative budgets4/8/12, required coverage and lock/exclusion obey same constraints
+  ---
+  duration_ms: 917.393417
+  type: 'test'
+  ...
+# Subtest: Actual Avery: restrictive eligibility and impossible distance/orientation produce explicit partial proposals
+ok 41 - Actual Avery: restrictive eligibility and impossible distance/orientation produce explicit partial proposals
+  ---
+  duration_ms: 34.731958
+  type: 'test'
+  ...
+# Subtest: Actual Avery: all four metric selection contexts reuse existing V7.2 arrays with no source recomputation
+ok 42 - Actual Avery: all four metric selection contexts reuse existing V7.2 arrays with no source recomputation
+  ---
+  duration_ms: 1407.14425
+  type: 'test'
+  ...
+# Subtest: Actual Avery: exported JSON/CSV matches all real fields, all4 baselines and reproducible selection
+ok 43 - Actual Avery: exported JSON/CSV matches all real fields, all4 baselines and reproducible selection
+  ---
+  duration_ms: 654.192625
+  type: 'test'
+  ...
+# Subtest: Actual Avery: existing seven sites receive distinct unchanged original identity and correct selection-response context
+ok 44 - Actual Avery: existing seven sites receive distinct unchanged original identity and correct selection-response context
+  ---
+  duration_ms: 146.453334
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 35163.105709

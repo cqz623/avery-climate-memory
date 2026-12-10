@@ -1,0 +1,4 @@
+# Existing monitoring-plan exports use RFC4180 CRLF. Preserve actual output bytes.
+*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Preserve Matplotlib's generated SVG path formatting and verified artifact hashes.
+*.svg -whitespace

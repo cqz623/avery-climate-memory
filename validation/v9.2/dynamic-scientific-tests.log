@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: V7.2 preserves all original data, faces, areas and the complete V7.1 scientific worker
+ok 1 - V7.2 preserves all original data, faces, areas and the complete V7.1 scientific worker
+  ---
+  duration_ms: 42.573167
+  type: 'test'
+  ...
+# Subtest: positive-area weighted normalization groups exact ties, zero and constant distributions correctly
+ok 2 - positive-area weighted normalization groups exact ties, zero and constant distributions correctly
+  ---
+  duration_ms: 0.974542
+  type: 'test'
+  ...
+# Subtest: weights normalize safely, reject invalid configurations and preserve exact one-hot behavior
+ok 3 - weights normalize safely, reject invalid configurations and preserve exact one-hot behavior
+  ---
+  duration_ms: 0.955208
+  type: 'test'
+  ...
+# Subtest: classification uses original-total-area midranks and whole tied groups, with zeros separate
+ok 4 - classification uses original-total-area midranks and whole tied groups, with zeros separate
+  ---
+  duration_ms: 0.803792
+  type: 'test'
+  ...
+# Subtest: cold monitoring computation reports bounded source arrays and true completed simulation counts
+ok 5 - cold monitoring computation reports bounded source arrays and true completed simulation counts
+  ---
+  duration_ms: 30400.723708
+  type: 'test'
+  ...
+# Subtest: E C P S exactly match original V6.3/V7.1 and independent representative solar simulations
+ok 6 - E C P S exactly match original V6.3/V7.1 and independent representative solar simulations
+  ---
+  duration_ms: 28053.443042
+  type: 'test'
+  ...
+# Subtest: all component percentile scores and original-area summaries agree with independent calculations
+ok 7 - all component percentile scores and original-area summaries agree with independent calculations
+  ---
+  duration_ms: 291.858583
+  type: 'test'
+  ...
+# Subtest: all five presets satisfy contribution identity, bounds, independent classes and original-area distributions
+ok 8 - all five presets satisfy contribution identity, bounds, independent classes and original-area distributions
+  ---
+  duration_ms: 878.929792
+  type: 'test'
+  ...
+# Subtest: all zero-WDR faces and seven original monitoring sites retain exact alignment and inspectable context
+ok 9 - all zero-WDR faces and seven original monitoring sites retain exact alignment and inspectable context
+  ---
+  duration_ms: 57.336208
+  type: 'test'
+  ...
+# Subtest: compatible repeated source reuse survives real transfers; metric/weight changes require no simulations
+ok 10 - compatible repeated source reuse survives real transfers; metric/weight changes require no simulations
+  ---
+  duration_ms: 331.792625
+  type: 'test'
+  ...
+# Subtest: additional representative model/year reuses compatible climate source and matches original parameter/solar values
+ok 11 - additional representative model/year reuses compatible climate source and matches original parameter/solar values
+  ---
+  duration_ms: 10071.42175
+  type: 'test'
+  ...
+# Subtest: unsupported and unavailable source configurations fail explicitly without fabricated zero results
+ok 12 - unsupported and unavailable source configurations fail explicitly without fabricated zero results
+  ---
+  duration_ms: 8.083917
+  type: 'test'
+  ...
+# Subtest: cancellation rejects incomplete results and a subsequent valid job cannot reuse partial source analyses
+ok 13 - cancellation rejects incomplete results and a subsequent valid job cannot reuse partial source analyses
+  ---
+  duration_ms: 36610.20225
+  type: 'test'
+  ...
+# Subtest: additional scenario, annual transfer and leap-year provenance match all original component sources
+ok 14 - additional scenario, annual transfer and leap-year provenance match all original component sources
+  ---
+  duration_ms: 66727.899125
+  type: 'test'
+  ...
+# Subtest: prior standalone completed analyses are harvested before real transfers and init clears every compact source
+ok 15 - prior standalone completed analyses are harvested before real transfers and init clears every compact source
+  ---
+  duration_ms: 23137.588208
+  type: 'test'
+  ...
+# Subtest: overlapping requests reject stale work without corrupting the replacement job stage accounting
+ok 16 - overlapping requests reject stale work without corrupting the replacement job stage accounting
+  ---
+  duration_ms: 24550.897875
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 221427.818958

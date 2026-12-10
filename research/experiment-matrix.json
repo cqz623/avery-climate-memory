@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "avery-research-experiment-matrix/1.0",
+  "version": "V9.2",
+  "sourceRevision": "d3ce1fe1c59f2f9c15dbc34b71a83d662d76f42f",
+  "sealedUtc": "2026-12-10T06:27:37.371543+00:00",
+  "policy": "Sealed before first scientific experiment execution. Configuration files must retain these exact bytes; outputs record this matrix SHA256. No selected outcome is known at seal time.",
+  "protocolFiles": [
+    {
+      "path": "research/config/legacy-experiments.json",
+      "sha256": "0b2b3bc8ccb35929e8c6da55300238ff6a3c04d4fca7d3b01d584a55e6194484",
+      "bytes": 46813
+    },
+    {
+      "path": "research/config/events-monitoring-experiments.json",
+      "sha256": "e9fc01401f4b152b8ad2cd5c62dd59a6c6f6ed8049bf1537da273c8970acd73a",
+      "bytes": 659198
+    }
+  ],
+  "groups": [
+    {
+      "id": "E1",
+      "configurationFile": "research/config/legacy-experiments.json"
+    },
+    {
+      "id": "E2",
+      "configurationFile": "research/config/legacy-experiments.json"
+    },
+    {
+      "id": "E3",
+      "configurationFile": "research/config/legacy-experiments.json"
+    },
+    {
+      "id": "E4",
+      "configurationFile": "research/config/legacy-experiments.json"
+    },
+    {
+      "id": "E5",
+      "configurationFile": "research/config/events-monitoring-experiments.json"
+    },
+    {
+      "id": "E6",
+      "configurationFile": "research/config/events-monitoring-experiments.json"
+    }
+  ],
+  "scope": "Existing authoritative engines only; original data, formulas, monitoring selection and methodology remain unchanged.",
+  "reproduction": "node tools/research/run-all.cjs (see protocol reproduction fields for group commands)"
+}

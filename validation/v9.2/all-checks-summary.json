@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "avery-research-all-checks/1.0",
+  "version": "V9.2",
+  "baselineCommit": "d3ce1fe1c59f2f9c15dbc34b71a83d662d76f42f",
+  "matrixSha256": "19717eddf3137d5381a6f2767afcdd873cf467ea63528d25fc579313dc681e86",
+  "scope": "Actual completed included suites; post-package research downloads are an external record to avoid self-referential hashes. Numerical consistency is not physical predictive validation.",
+  "preserved": {
+    "scientific": 166,
+    "foundation": 7,
+    "documentation": 22,
+    "originalBrowser": 495,
+    "methodologyInterface": 64,
+    "methodologyDownloads": 3,
+    "separateActualPixelRecords": 82
+  },
+  "newNodeChecks": {
+    "legacyExperiments": 19,
+    "eventsMonitoring": 22,
+    "findings": 9,
+    "publication": 29,
+    "total": 79
+  },
+  "newResearchBrowser": {
+    "legacyParity": 25,
+    "ensembleParity": 53,
+    "historicalParity": 35,
+    "configurationLinks": 11,
+    "monitoringParity": 5,
+    "findingsInterface": 50,
+    "total": 179
+  },
+  "includedTotals": {
+    "nodeChecks": 274,
+    "browserRecords": 741,
+    "separateOriginalPixelRecords": 82,
+    "publicationMapCaptures": 27,
+    "paintedFaceSamples": 864,
+    "publicationCharts": 17,
+    "figureObjects": 44
+  },
+  "determinism": {
+    "legacyScientificFilesCompared": 53,
+    "legacyScientificFilesByteIdentical": true,
+    "legacyNumericalSummaryIdentical": true,
+    "historicalArmsRepeated": 4,
+    "monitoringSourcesRepeated": 8,
+    "monitoringPlansRepeated": 128
+  },
+  "preservation": {
+    "baselineFiles": 815,
+    "unchanged": 814,
+    "originalIndexRecoveredExactly": true,
+    "scientificDataOrRuntimeChanges": 0
+  },
+  "findingsAssertions": 439,
+  "postPackageResearchDownloads": {
+    "path": "validation/v9.2/research-final-download-verification.json",
+    "included": false,
+    "note": "Executed after final report/package generation; consult external record. This summary does not claim an unexecuted pass."
+  },
+  "evidence": [
+    "validation/v9.2/VALIDATION.txt",
+    "validation/v9.2/scientific-execution.json",
+    "validation/v9.2/foundation-scientific-execution.json",
+    "validation/v9.2/browser-validation-summary.json",
+    "validation/v9.2/research-determinism.json",
+    "validation/v9.2/research-events-monitoring-reproduction.json",
+    "validation/v9.2/publication-validation.json",
+    "validation/v9.2/research-semantic-review.json",
+    "validation/v9.2/preservation.json"
+  ],
+  "environmentLimits": [
+    "Safari remote automation disabled; no page executed",
+    "Installed WebKit crashes before page opens; no page pass",
+    "Recorded native Chrome/M3 results are not universal device guarantees"
+  ],
+  "includedChecksPassed": true
+}

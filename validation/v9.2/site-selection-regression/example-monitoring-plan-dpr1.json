@@ -1,0 +1,1211 @@
+{
+  "schemaVersion": "avery-monitoring-plan/1.0",
+  "planId": "avery-v73-20261210T063315123Z-4yogb",
+  "createdAt": "2026-12-10T06:33:15.123Z",
+  "applicationVersion": "V7.3",
+  "sourceAnalysisSignature": "{\"source\":\"{\\\"analysis\\\":\\\"dynamicPriority\\\",\\\"scenario\\\":\\\"ssp585\\\",\\\"referenceStart\\\":2022,\\\"futureStart\\\":2042,\\\"model\\\":\\\"ACCESS-CM2\\\",\\\"year\\\":2026,\\\"method\\\":1}\",\"metric\":\"persistence\",\"weights\":[0.25,0.25,0.25,0.25],\"targets\":{\"highest\":10,\"elevated\":20,\"remaining\":70},\"geometry\":\"f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c\"}",
+  "sourceGeometryIdentity": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+  "climateConfiguration": {
+    "analysis": "dynamicPriority",
+    "scenario": "ssp585",
+    "referenceStart": 2022,
+    "futureStart": 2042,
+    "model": "ACCESS-CM2",
+    "year": 2026,
+    "method": 1,
+    "metric": "persistence",
+    "alpha": 0.15,
+    "beta": 0.2,
+    "threshold": 0.4,
+    "description": "SSP5-8.5 · reference 2022–2031 / future 2042–2051 · three equally weighted models · representative ACCESS-CM2, 2026 · Seasonal V2.1 · baseline α 0.15 / β 0.20 / threshold 0.40",
+    "sourceSignatures": {
+      "ensemble": {
+        "signature": "[\"ssp585\",2022,2042,1,0.15,0.2,0.4]",
+        "config": {
+          "scenario": "ssp585",
+          "referenceStart": 2022,
+          "futureStart": 2042,
+          "method": 1,
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4
+        },
+        "reused": false
+      },
+      "parameter": {
+        "signature": "[\"ACCESS-CM2|ssp585\",2026,1,[0.1,0.15,0.2],[0.15,0.2,0.25],[0.3,0.4,0.5]]",
+        "config": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2026,
+          "method": 1,
+          "alphas": [
+            0.1,
+            0.15,
+            0.2
+          ],
+          "betas": [
+            0.15,
+            0.2,
+            0.25
+          ],
+          "thresholds": [
+            0.3,
+            0.4,
+            0.5
+          ]
+        },
+        "reused": false
+      },
+      "solar": {
+        "signature": "[\"ACCESS-CM2|ssp585\",2026,0.15,0.2,0.4,[0,1]]",
+        "config": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2026,
+          "methods": [
+            0,
+            1
+          ],
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4
+        },
+        "reused": false
+      }
+    }
+  },
+  "referenceAndFuturePeriods": {
+    "referenceStart": 2022,
+    "referenceEnd": 2031,
+    "futureStart": 2042,
+    "futureEnd": 2051
+  },
+  "simulationParameters": {
+    "alpha": 0.15,
+    "beta": 0.2,
+    "threshold": 0.4
+  },
+  "annualMetric": "persistence",
+  "normalizedWeights": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+  ],
+  "weightDimensions": [
+    "E",
+    "C",
+    "P",
+    "S"
+  ],
+  "method": "D",
+  "selectionMethod": "Research-balanced design",
+  "selectionConstraints": {
+    "budget": 6,
+    "minSeparation": 6.372226966498899,
+    "maxPerOrientation": 6,
+    "requiredOrientations": [],
+    "allowedOrientations": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8"
+    ],
+    "elevationMin": -0.0833333358168602,
+    "elevationMax": 69.5,
+    "minFaceArea": 0,
+    "priorityClasses": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "minPriority": 0,
+    "includeIDs": [],
+    "approvedIDs": [],
+    "approvedOnly": false,
+    "lockedIDs": [],
+    "excludedIDs": [],
+    "existing": "all",
+    "controlCount": 1,
+    "controlType": "positive",
+    "controlMatch": true,
+    "controlElevationTolerance": 6.958333333581686,
+    "roleCounts": {
+      "exposure": 1,
+      "climate": 1,
+      "parameter": 2,
+      "solar": 1,
+      "control": 1
+    },
+    "spatialWeights": {
+      "priority": 0.5,
+      "distance": 0.35,
+      "orientation": 0.15
+    },
+    "lambda": 0.000001,
+    "annotations": {}
+  },
+  "roleAllocations": {
+    "exposure": 1,
+    "climate": 1,
+    "parameter": 2,
+    "solar": 1,
+    "control": 1
+  },
+  "coordinateUnits": "Feet",
+  "coordinateUnitsProvenance": "Original spatial JSON metadata.model_units; supplied model declaration, not a physical installation survey",
+  "coordinateSystem": "Rhino Z-up",
+  "centroidMethod": "Original geometry.face_centers, unchanged",
+  "spacingDefinition": "Original 3D centroid Euclidean distance; default0.03 times original analysis bounding-box diagonal; exploratory, not installation clearance",
+  "responseScaling": {
+    "alpha": 181.11139023669816,
+    "beta": 134.21666287459533,
+    "definition": "Signed central finite difference /0.10. Fixed original-area RMS over all original faces; zero RMS maps that component to zero. Threshold remains 0.40."
+  },
+  "regularization": {
+    "lambda": 0.000001,
+    "definition": "Positive diagonal regularization of scaled-response H; unregularized rank and singularity reported separately",
+    "alternatives": [
+      {
+        "lambda": 1e-8,
+        "ids": [
+          23277,
+          20705,
+          17506,
+          20158,
+          21340,
+          23469
+        ],
+        "numericalRank": 2,
+        "determinant": 1.7934708674906616,
+        "regularizedLogDet": 0.5841528613974676
+      },
+      {
+        "lambda": 0.000001,
+        "ids": [
+          23277,
+          20705,
+          17506,
+          20158,
+          21340,
+          23469
+        ],
+        "numericalRank": 2,
+        "determinant": 1.7934708674906616,
+        "regularizedLogDet": 0.5841614667640855
+      },
+      {
+        "lambda": 0.0001,
+        "ids": [
+          23277,
+          20705,
+          17506,
+          20158,
+          21340,
+          23469
+        ],
+        "numericalRank": 2,
+        "determinant": 1.7934708674906616,
+        "regularizedLogDet": 0.5850216351917541
+      }
+    ]
+  },
+  "selectionOrder": [
+    23277,
+    20705,
+    17506,
+    20158,
+    21340,
+    23469
+  ],
+  "selectionSequence": [
+    {
+      "faceId": 23277,
+      "order": 1,
+      "primaryRole": "exposure",
+      "reason": "Research-balanced design · exposure primary research allocation",
+      "criterion": 0.9999660775560641,
+      "marginalGain": 15.174551784966393
+    },
+    {
+      "faceId": 20705,
+      "order": 2,
+      "primaryRole": "climate",
+      "reason": "Research-balanced design · climate primary research allocation",
+      "criterion": 0.999978175605112,
+      "marginalGain": 7.302398887599856
+    },
+    {
+      "faceId": 17506,
+      "order": 3,
+      "primaryRole": "parameter",
+      "reason": "Research-balanced design · parameter primary research allocation",
+      "criterion": 4.292103869827864,
+      "marginalGain": 4.292103869827864
+    },
+    {
+      "faceId": 20158,
+      "order": 4,
+      "primaryRole": "parameter",
+      "reason": "Research-balanced design · parameter primary research allocation",
+      "criterion": 1.0202334572018241,
+      "marginalGain": 1.0202334572018241
+    },
+    {
+      "faceId": 21340,
+      "order": 5,
+      "primaryRole": "solar",
+      "reason": "Research-balanced design · solar primary research allocation",
+      "criterion": 0.9999521430806949,
+      "marginalGain": 0.31017716156299624
+    },
+    {
+      "faceId": 23469,
+      "order": 6,
+      "primaryRole": "control",
+      "reason": "Low-positive-exposure control matched by original orientation/elevation to Face 23277",
+      "criterion": -4.454549991266811,
+      "marginalGain": 0.11571742153369913
+    }
+  ],
+  "statistics": {
+    "count": 6,
+    "ids": [
+      23277,
+      20705,
+      17506,
+      20158,
+      21340,
+      23469
+    ],
+    "weighting": "Site-weighted arithmetic summaries; each proposed location counts once, not weighted by mesh face area",
+    "meanPriority": 0.5517272799473478,
+    "minPriority": 0.02673029107641553,
+    "orientations": {
+      "1": 2,
+      "2": 1,
+      "4": 2,
+      "8": 1
+    },
+    "orientationCoverage": [
+      "1",
+      "2",
+      "4",
+      "8"
+    ],
+    "minPairwiseDistance": 13.07246835140305,
+    "meanPairwiseDistance": 95.14550403907987,
+    "elevationBands": [
+      3,
+      2,
+      1
+    ],
+    "meanRaw": {
+      "E": 28.159235139024048,
+      "C": 0.7478471637697982,
+      "P": 32.69406392694064,
+      "S": 1.0045662100456623
+    },
+    "meanNormalized": {
+      "E": 0.5739986609818448,
+      "C": 0.5974499929255753,
+      "P": 0.5515275700140181,
+      "S": 0.4839328958679528
+    },
+    "primaryRoles": {
+      "exposure": 1,
+      "climate": 1,
+      "parameter": 2,
+      "solar": 1,
+      "control": 1
+    },
+    "responses": {
+      "H": [
+        [
+          7.878794357419845,
+          -7.6783516816901844
+        ],
+        [
+          -7.6783516816901844,
+          7.710641077716845
+        ]
+      ],
+      "determinant": 1.7934708674906616,
+      "eigenvalues": [
+        15.473529697886864,
+        0.11590573724982647
+      ],
+      "minimumEigenvalue": 0.11590573724982647,
+      "numericalRank": 2,
+      "rankTolerance": 1.5473529697886864e-9,
+      "rankDeficient": false,
+      "conditionNumber": 133.50098161693916,
+      "conditionStatus": "Finite unregularized condition number",
+      "lambda": 0.000001,
+      "regularizedDeterminant": 1.7934864569271056,
+      "regularizedLogDet": 0.5841614667640855,
+      "meanPairwiseSignedResponseAngleDegrees": 8.932751363923813,
+      "responseAnglePairs": 15,
+      "scaling": {
+        "alpha": 181.11139023669816,
+        "beta": 134.21666287459533,
+        "zeroAlpha": false,
+        "zeroBeta": false,
+        "definition": "Signed central finite difference /0.10. Fixed original-area RMS over all original faces; zero RMS maps that component to zero. Threshold remains 0.40."
+      },
+      "regularizationDiagnostics": [
+        {
+          "H": [
+            [
+              7.878794357419845,
+              -7.6783516816901844
+            ],
+            [
+              -7.6783516816901844,
+              7.710641077716845
+            ]
+          ],
+          "determinant": 1.7934708674906616,
+          "eigenvalues": [
+            15.473529697886864,
+            0.11590573724982647
+          ],
+          "minimumEigenvalue": 0.11590573724982647,
+          "numericalRank": 2,
+          "rankTolerance": 1.5473529697886864e-9,
+          "rankDeficient": false,
+          "conditionNumber": 133.50098161693916,
+          "conditionStatus": "Finite unregularized condition number",
+          "lambda": 1e-8,
+          "regularizedDeterminant": 1.7934710233850168,
+          "regularizedLogDet": 0.5841528613974676
+        },
+        {
+          "H": [
+            [
+              7.878794357419845,
+              -7.6783516816901844
+            ],
+            [
+              -7.6783516816901844,
+              7.710641077716845
+            ]
+          ],
+          "determinant": 1.7934708674906616,
+          "eigenvalues": [
+            15.473529697886864,
+            0.11590573724982647
+          ],
+          "minimumEigenvalue": 0.11590573724982647,
+          "numericalRank": 2,
+          "rankTolerance": 1.5473529697886864e-9,
+          "rankDeficient": false,
+          "conditionNumber": 133.50098161693916,
+          "conditionStatus": "Finite unregularized condition number",
+          "lambda": 0.000001,
+          "regularizedDeterminant": 1.7934864569271056,
+          "regularizedLogDet": 0.5841614667640855
+        },
+        {
+          "H": [
+            [
+              7.878794357419845,
+              -7.6783516816901844
+            ],
+            [
+              -7.6783516816901844,
+              7.710641077716845
+            ]
+          ],
+          "determinant": 1.7934708674906616,
+          "eigenvalues": [
+            15.473529697886864,
+            0.11590573724982647
+          ],
+          "minimumEigenvalue": 0.11590573724982647,
+          "numericalRank": 2,
+          "rankTolerance": 1.5473529697886864e-9,
+          "rankDeficient": false,
+          "conditionNumber": 133.50098161693916,
+          "conditionStatus": "Finite unregularized condition number",
+          "lambda": 0.0001,
+          "regularizedDeterminant": 1.795029821034177,
+          "regularizedLogDet": 0.5850216351917541
+        }
+      ]
+    },
+    "elevationBandDefinition": "Three equal original bounding-box elevation intervals: low, middle, high (upper endpoint included)"
+  },
+  "constraintIssues": [],
+  "hardConstraintViolations": [],
+  "limitations": [
+    "Preliminary exploratory experimental design; all proposed locations require physical field verification unless explicitly confirmed by the user.",
+    "Computational eligibility and original supplied monitoring-site status do not establish accessibility, sensor contact suitability, material properties or installation permission.",
+    "Distances are original three-dimensional Euclidean centroid distances, not facade geodesics or walking routes; geometric spacing is not a validated sensor clearance.",
+    "The modeled moisture index is not calibrated material moisture content, measured moisture, deterioration probability or actual parameter identifiability.",
+    "Sensitivity response vectors and a regularized log determinant are design proxies without a calibrated observation model or sensor covariance.",
+    "Climate-model realizations are not observed weather. Each climate experiment retains its own reference normalization. Exploratory strategy agreement is not statistical confidence.",
+    "No physical sensing, field validation, material calibration, measurement ingestion or deterioration prediction has been completed by this tool."
+  ],
+  "sites": [
+    {
+      "faceId": 23277,
+      "originalFaceId": 23277,
+      "selectionOrder": 1,
+      "orientation": "4",
+      "originalCoordinates": [
+        79.7933349609375,
+        -78.94686889648438,
+        36.08333206176758
+      ],
+      "elevation": 36.08333206176758,
+      "coordinateUnits": "Feet",
+      "originalFaceArea": 2.906677894759626,
+      "existing": false,
+      "existingSite": null,
+      "proposed": true,
+      "locked": false,
+      "userApproved": false,
+      "fieldVerified": false,
+      "fieldFeasibilityStatus": "Field feasibility unknown",
+      "primaryRole": "exposure",
+      "secondaryRoles": [
+        "high-exposure",
+        "parameter-sensitivity"
+      ],
+      "raw": {
+        "E": 51.233650223320105,
+        "C": 0.688778089812306,
+        "P": 41.64383561643836,
+        "S": 0.5479452054794507
+      },
+      "normalized": {
+        "E": 0.9999660775560641,
+        "C": 0.6425013089957687,
+        "P": 0.8109565476062396,
+        "S": 0.5044912491070472
+      },
+      "weightedContributions": {
+        "E": 0.24999151938901604,
+        "C": 0.16062532724894218,
+        "P": 0.2027391369015599,
+        "S": 0.1261228122767618
+      },
+      "priority": 0.73947879581628,
+      "priorityClass": 3,
+      "signedResponses": {
+        "alpha": 257.53424657534254,
+        "beta": -183.56164383561648,
+        "scaledAlpha": 1.4219660411129627,
+        "scaledBeta": -1.3676516753149077
+      },
+      "sourceContext": {
+        "futureExposure": 46.4591661052474,
+        "referenceVariability": 6.419843083418033,
+        "futureVariability": 5.487430396066185,
+        "parameterBaseline": 54.52054794520548,
+        "alphaLower": -16.438356164383563,
+        "alphaUpper": 9.31506849315069,
+        "betaLower": 9.86301369863014,
+        "betaUpper": -8.493150684931507,
+        "interaction": -1.3698630136986267,
+        "thresholdLowValue": 71.78082191780823,
+        "thresholdHighValue": 35.61643835616438,
+        "solarAnnual": 53.97260273972603,
+        "solarSeasonal": 54.52054794520548
+      },
+      "baselineSimulatedAnnualMetrics": {
+        "mean": 0.4370955354767349,
+        "persistence": 54.52054794520548,
+        "longest": 34,
+        "peak": 0.9121557200244452
+      },
+      "thresholdEvents": {
+        "lower": 22,
+        "baseline": 29,
+        "upper": 27
+      },
+      "responseUnits": "percentage points per unit alpha or beta; scaled components dimensionless",
+      "selectionReason": "Research-balanced design · exposure primary research allocation",
+      "marginalLogDetGain": 15.174551784966393,
+      "annotations": {
+        "accessibility": "unknown",
+        "material": "unknown",
+        "contactSuitability": "unknown",
+        "obstructions": "unknown",
+        "installationRestrictions": "unknown",
+        "notes": ""
+      },
+      "strategyMembership": [
+        {
+          "strategy": "balanced",
+          "highestPriority": true
+        },
+        {
+          "strategy": "exposure",
+          "highestPriority": true
+        },
+        {
+          "strategy": "climate",
+          "highestPriority": false
+        },
+        {
+          "strategy": "calibration",
+          "highestPriority": false
+        },
+        {
+          "strategy": "solar",
+          "highestPriority": false
+        }
+      ],
+      "siteId": "avery-v73-20261210T063315123Z-4yogb-F23277",
+      "displayCoordinates": [
+        -23.840427820171172,
+        -70.37064523330835,
+        36.16666539510058
+      ],
+      "displayCoordinateDefinition": "Display-only existing registration; original coordinates above are used for calculations",
+      "rawUnits": {
+        "E": "percent",
+        "C": "percentage points",
+        "P": "percentage points",
+        "S": "percentage points"
+      }
+    },
+    {
+      "faceId": 20705,
+      "originalFaceId": 20705,
+      "selectionOrder": 2,
+      "orientation": "8",
+      "originalCoordinates": [
+        98.46508026123047,
+        -75.28467559814453,
+        22.010961532592773
+      ],
+      "elevation": 22.010961532592773,
+      "coordinateUnits": "Feet",
+      "originalFaceArea": 1.8700446915928,
+      "existing": false,
+      "existingSite": null,
+      "proposed": true,
+      "locked": false,
+      "userApproved": false,
+      "fieldVerified": false,
+      "fieldFeasibilityStatus": "Field feasibility unknown",
+      "primaryRole": "climate",
+      "secondaryRoles": [
+        "climate-disagreement"
+      ],
+      "raw": {
+        "E": 26.361005065249397,
+        "C": 1.401343784133788,
+        "P": 34.24657534246575,
+        "S": 0
+      },
+      "normalized": {
+        "E": 0.4999641367398323,
+        "C": 0.999978175605112,
+        "P": 0.4998802384872012,
+        "S": 0
+      },
+      "weightedContributions": {
+        "E": 0.12499103418495808,
+        "C": 0.249994543901278,
+        "P": 0.1249700596218003,
+        "S": 0
+      },
+      "priority": 0.4999556377080364,
+      "priorityClass": 1,
+      "signedResponses": {
+        "alpha": 175.34246575342468,
+        "beta": -117.80821917808221,
+        "scaledAlpha": 0.9681470918215914,
+        "scaledBeta": -0.8777465975901646
+      },
+      "sourceContext": {
+        "futureExposure": 25.695086957606605,
+        "referenceVariability": 6.41582628042811,
+        "futureVariability": 5.636569919477445,
+        "parameterBaseline": 26.575342465753426,
+        "alphaLower": -10.136986301369866,
+        "alphaUpper": 7.397260273972602,
+        "betaLower": 7.123287671232877,
+        "betaUpper": -4.657534246575345,
+        "interaction": -5.205479452054798,
+        "thresholdLowValue": 42.465753424657535,
+        "thresholdHighValue": 15.068493150684931,
+        "solarAnnual": 26.575342465753426,
+        "solarSeasonal": 26.575342465753426
+      },
+      "baselineSimulatedAnnualMetrics": {
+        "mean": 0.302867528715391,
+        "persistence": 26.575342465753426,
+        "longest": 23,
+        "peak": 0.8020941946322397
+      },
+      "thresholdEvents": {
+        "lower": 22,
+        "baseline": 14,
+        "upper": 16
+      },
+      "responseUnits": "percentage points per unit alpha or beta; scaled components dimensionless",
+      "selectionReason": "Research-balanced design · climate primary research allocation",
+      "marginalLogDetGain": 7.302398887599856,
+      "annotations": {
+        "accessibility": "unknown",
+        "material": "unknown",
+        "contactSuitability": "unknown",
+        "obstructions": "unknown",
+        "installationRestrictions": "unknown",
+        "notes": ""
+      },
+      "strategyMembership": [
+        {
+          "strategy": "balanced",
+          "highestPriority": false
+        },
+        {
+          "strategy": "exposure",
+          "highestPriority": false
+        },
+        {
+          "strategy": "climate",
+          "highestPriority": false
+        },
+        {
+          "strategy": "calibration",
+          "highestPriority": false
+        },
+        {
+          "strategy": "solar",
+          "highestPriority": false
+        }
+      ],
+      "siteId": "avery-v73-20261210T063315123Z-4yogb-F20705",
+      "displayCoordinates": [
+        -5.223805366765575,
+        -66.4378217258557,
+        22.094294865925775
+      ],
+      "displayCoordinateDefinition": "Display-only existing registration; original coordinates above are used for calculations",
+      "rawUnits": {
+        "E": "percent",
+        "C": "percentage points",
+        "P": "percentage points",
+        "S": "percentage points"
+      }
+    },
+    {
+      "faceId": 17506,
+      "originalFaceId": 17506,
+      "selectionOrder": 3,
+      "orientation": "1",
+      "originalCoordinates": [
+        115.74559020996094,
+        65.6170654296875,
+        60.38789749145508
+      ],
+      "elevation": 60.38789749145508,
+      "coordinateUnits": "Feet",
+      "originalFaceArea": 2.8854982761606824,
+      "existing": false,
+      "existingSite": null,
+      "proposed": true,
+      "locked": false,
+      "userApproved": false,
+      "fieldVerified": false,
+      "fieldFeasibilityStatus": "Field feasibility unknown",
+      "primaryRole": "parameter",
+      "secondaryRoles": [
+        "climate-disagreement",
+        "solar-sensitivity"
+      ],
+      "raw": {
+        "E": 33.9556603538189,
+        "C": 0.938084539908266,
+        "P": 39.726027397260275,
+        "S": 1.9178082191780845
+      },
+      "normalized": {
+        "E": 0.6644801266765971,
+        "C": 0.9070442315686499,
+        "P": 0.6976503246927067,
+        "S": 0.9920188802677655
+      },
+      "weightedContributions": {
+        "E": 0.16612003166914927,
+        "C": 0.22676105789216247,
+        "P": 0.17441258117317668,
+        "S": 0.24800472006694138
+      },
+      "priority": 0.8152983908014299,
+      "priorityClass": 3,
+      "signedResponses": {
+        "alpha": 221.91780821917808,
+        "beta": -205.47945205479456,
+        "scaledAlpha": 1.2253111630867015,
+        "scaledBeta": -1.530953367889822
+      },
+      "sourceContext": {
+        "futureExposure": 31.8009332035831,
+        "referenceVariability": 5.787683951196834,
+        "futureVariability": 5.596462544527271,
+        "parameterBaseline": 33.97260273972603,
+        "alphaLower": -11.506849315068493,
+        "alphaUpper": 10.684931506849317,
+        "betaLower": 12.876712328767127,
+        "betaUpper": -7.671232876712331,
+        "interaction": -7.671232876712331,
+        "thresholdLowValue": 53.97260273972603,
+        "thresholdHighValue": 20,
+        "solarAnnual": 35.89041095890411,
+        "solarSeasonal": 33.97260273972603
+      },
+      "baselineSimulatedAnnualMetrics": {
+        "mean": 0.34510109554337975,
+        "persistence": 33.97260273972603,
+        "longest": 17,
+        "peak": 0.868505285608653
+      },
+      "thresholdEvents": {
+        "lower": 31,
+        "baseline": 31,
+        "upper": 19
+      },
+      "responseUnits": "percentage points per unit alpha or beta; scaled components dimensionless",
+      "selectionReason": "Research-balanced design · parameter primary research allocation",
+      "marginalLogDetGain": 4.292103869827864,
+      "annotations": {
+        "accessibility": "unknown",
+        "material": "unknown",
+        "contactSuitability": "unknown",
+        "obstructions": "unknown",
+        "installationRestrictions": "unknown",
+        "notes": ""
+      },
+      "strategyMembership": [
+        {
+          "strategy": "balanced",
+          "highestPriority": true
+        },
+        {
+          "strategy": "exposure",
+          "highestPriority": false
+        },
+        {
+          "strategy": "climate",
+          "highestPriority": true
+        },
+        {
+          "strategy": "calibration",
+          "highestPriority": false
+        },
+        {
+          "strategy": "solar",
+          "highestPriority": true
+        }
+      ],
+      "siteId": "avery-v73-20261210T063315123Z-4yogb-F17506",
+      "displayCoordinates": [
+        10.009728460467045,
+        74.6998985897884,
+        60.47123082478808
+      ],
+      "displayCoordinateDefinition": "Display-only existing registration; original coordinates above are used for calculations",
+      "rawUnits": {
+        "E": "percent",
+        "C": "percentage points",
+        "P": "percentage points",
+        "S": "percentage points"
+      }
+    },
+    {
+      "faceId": 20158,
+      "originalFaceId": 20158,
+      "selectionOrder": 4,
+      "orientation": "2",
+      "originalCoordinates": [
+        79.40751139322916,
+        -79.10022989908853,
+        23.017458597819008
+      ],
+      "elevation": 23.017458597819008,
+      "coordinateUnits": "Feet",
+      "originalFaceArea": 0.8386279077329553,
+      "existing": false,
+      "existingSite": null,
+      "proposed": true,
+      "locked": false,
+      "userApproved": false,
+      "fieldVerified": false,
+      "fieldFeasibilityStatus": "Field feasibility unknown",
+      "primaryRole": "parameter",
+      "secondaryRoles": [],
+      "raw": {
+        "E": 13.199116700351823,
+        "C": 0.49103641614251353,
+        "P": 26.575342465753426,
+        "S": 0.2739726027397271
+      },
+      "normalized": {
+        "E": 0.49639919783771236,
+        "C": 0.3666414441660343,
+        "P": 0.4982017070327186,
+        "S": 0.40713510275220915
+      },
+      "weightedContributions": {
+        "E": 0.12409979945942809,
+        "C": 0.09166036104150857,
+        "P": 0.12455042675817965,
+        "S": 0.10178377568805229
+      },
+      "priority": 0.44209436294716864,
+      "priorityClass": 1,
+      "signedResponses": {
+        "alpha": 202.73972602739724,
+        "beta": -106.84931506849317,
+        "scaledAlpha": 1.1194200749187149,
+        "scaledBeta": -0.7960957513027075
+      },
+      "sourceContext": {
+        "futureExposure": 14.02110936447339,
+        "referenceVariability": 4.912007471534939,
+        "futureVariability": 5.200402436748859,
+        "parameterBaseline": 13.150684931506849,
+        "alphaLower": -9.58904109589041,
+        "alphaUpper": 10.684931506849313,
+        "betaLower": 6.301369863013701,
+        "betaUpper": -4.383561643835616,
+        "interaction": -7.671232876712331,
+        "thresholdLowValue": 27.671232876712327,
+        "thresholdHighValue": 3.8356164383561646,
+        "solarAnnual": 13.424657534246576,
+        "solarSeasonal": 13.150684931506849
+      },
+      "baselineSimulatedAnnualMetrics": {
+        "mean": 0.2278262718639746,
+        "persistence": 13.150684931506849,
+        "longest": 8,
+        "peak": 0.6509289061353076
+      },
+      "thresholdEvents": {
+        "lower": 12,
+        "baseline": 12,
+        "upper": 5
+      },
+      "responseUnits": "percentage points per unit alpha or beta; scaled components dimensionless",
+      "selectionReason": "Research-balanced design · parameter primary research allocation",
+      "marginalLogDetGain": 1.0202334572018241,
+      "annotations": {
+        "accessibility": "unknown",
+        "material": "unknown",
+        "contactSuitability": "unknown",
+        "obstructions": "unknown",
+        "installationRestrictions": "unknown",
+        "notes": ""
+      },
+      "strategyMembership": [
+        {
+          "strategy": "balanced",
+          "highestPriority": false
+        },
+        {
+          "strategy": "exposure",
+          "highestPriority": false
+        },
+        {
+          "strategy": "climate",
+          "highestPriority": false
+        },
+        {
+          "strategy": "calibration",
+          "highestPriority": false
+        },
+        {
+          "strategy": "solar",
+          "highestPriority": false
+        }
+      ],
+      "siteId": "avery-v73-20261210T063315123Z-4yogb-F20158",
+      "displayCoordinates": [
+        -24.2239847444213,
+        -70.52959021869238,
+        23.10079193115201
+      ],
+      "displayCoordinateDefinition": "Display-only existing registration; original coordinates above are used for calculations",
+      "rawUnits": {
+        "E": "percent",
+        "C": "percentage points",
+        "P": "percentage points",
+        "S": "percentage points"
+      }
+    },
+    {
+      "faceId": 21340,
+      "originalFaceId": 21340,
+      "selectionOrder": 5,
+      "orientation": "1",
+      "originalCoordinates": [
+        146.5563761393229,
+        10.426053365071613,
+        20.79777399698893
+      ],
+      "elevation": 20.79777399698893,
+      "coordinateUnits": "Feet",
+      "originalFaceArea": 0.8569018329761827,
+      "existing": false,
+      "existingSite": null,
+      "proposed": true,
+      "locked": false,
+      "userApproved": false,
+      "fieldVerified": false,
+      "fieldFeasibilityStatus": "Field feasibility unknown",
+      "primaryRole": "solar",
+      "secondaryRoles": [
+        "parameter-sensitivity",
+        "solar-sensitivity"
+      ],
+      "raw": {
+        "E": 39.751428500137244,
+        "C": 0.6170686137701942,
+        "P": 41.369863013698634,
+        "S": 3.2876712328767113
+      },
+      "normalized": {
+        "E": 0.7831654659924249,
+        "C": 0.5625916852574262,
+        "P": 0.80151551100848,
+        "S": 0.9999521430806949
+      },
+      "weightedContributions": {
+        "E": 0.19579136649810622,
+        "C": 0.14064792131435655,
+        "P": 0.20037887775212,
+        "S": 0.24998803577017373
+      },
+      "priority": 0.7868062013347564,
+      "priorityClass": 3,
+      "signedResponses": {
+        "alpha": 257.5342465753424,
+        "beta": -191.78082191780823,
+        "scaledAlpha": 1.421966041112962,
+        "scaledBeta": -1.4288898100305003
+      },
+      "sourceContext": {
+        "futureExposure": 36.21855428300522,
+        "referenceVariability": 6.113769296153066,
+        "futureVariability": 5.853323869706599,
+        "parameterBaseline": 40,
+        "alphaLower": -13.424657534246574,
+        "alphaUpper": 12.328767123287669,
+        "betaLower": 11.780821917808218,
+        "betaUpper": -7.397260273972606,
+        "interaction": -8.493150684931514,
+        "thresholdLowValue": 61.64383561643836,
+        "thresholdHighValue": 24.10958904109589,
+        "solarAnnual": 43.28767123287671,
+        "solarSeasonal": 40
+      },
+      "baselineSimulatedAnnualMetrics": {
+        "mean": 0.3763917702494951,
+        "persistence": 40,
+        "longest": 23,
+        "peak": 0.8804986100822723
+      },
+      "thresholdEvents": {
+        "lower": 24,
+        "baseline": 28,
+        "upper": 19
+      },
+      "responseUnits": "percentage points per unit alpha or beta; scaled components dimensionless",
+      "selectionReason": "Research-balanced design · solar primary research allocation",
+      "marginalLogDetGain": 0.31017716156299624,
+      "annotations": {
+        "accessibility": "unknown",
+        "material": "unknown",
+        "contactSuitability": "unknown",
+        "obstructions": "unknown",
+        "installationRestrictions": "unknown",
+        "notes": ""
+      },
+      "strategyMembership": [
+        {
+          "strategy": "balanced",
+          "highestPriority": true
+        },
+        {
+          "strategy": "exposure",
+          "highestPriority": true
+        },
+        {
+          "strategy": "climate",
+          "highestPriority": false
+        },
+        {
+          "strategy": "calibration",
+          "highestPriority": true
+        },
+        {
+          "strategy": "solar",
+          "highestPriority": true
+        }
+      ],
+      "siteId": "avery-v73-20261210T063315123Z-4yogb-F21340",
+      "displayCoordinates": [
+        41.61835322543813,
+        19.961911937292644,
+        20.88110733032193
+      ],
+      "displayCoordinateDefinition": "Display-only existing registration; original coordinates above are used for calculations",
+      "rawUnits": {
+        "E": "percent",
+        "C": "percentage points",
+        "P": "percentage points",
+        "S": "percentage points"
+      }
+    },
+    {
+      "faceId": 23469,
+      "originalFaceId": 23469,
+      "selectionOrder": 6,
+      "orientation": "4",
+      "originalCoordinates": [
+        155.75332641601562,
+        46.84898376464844,
+        30.83333396911621
+      ],
+      "elevation": 30.83333396911621,
+      "coordinateUnits": "Feet",
+      "originalFaceArea": 1.45332750605411,
+      "existing": false,
+      "existingSite": null,
+      "proposed": true,
+      "locked": false,
+      "userApproved": false,
+      "fieldVerified": false,
+      "fieldFeasibilityStatus": "Field feasibility unknown",
+      "primaryRole": "control",
+      "secondaryRoles": [
+        "low-positive-exposure control"
+      ],
+      "raw": {
+        "E": 4.454549991266811,
+        "C": 0.35077153885172113,
+        "P": 12.602739726027398,
+        "S": 0
+      },
+      "normalized": {
+        "E": 0.00001696108843814817,
+        "C": 0.10594311196046119,
+        "P": 0.0009610912567627944,
+        "S": 0
+      },
+      "weightedContributions": {
+        "E": 0.000004240272109537043,
+        "C": 0.026485777990115297,
+        "P": 0.0002402728141906986,
+        "S": 0
+      },
+      "priority": 0.02673029107641553,
+      "priorityClass": 1,
+      "signedResponses": {
+        "alpha": 68.4931506849315,
+        "beta": -30.136986301369863,
+        "scaledAlpha": 0.37818245774280906,
+        "scaledBeta": -0.22453982729050717
+      },
+      "sourceContext": {
+        "futureExposure": 5.440526985552811,
+        "referenceVariability": 2.168939801688239,
+        "futureVariability": 2.9262799366295105,
+        "parameterBaseline": 3.0136986301369864,
+        "alphaLower": -2.7397260273972606,
+        "alphaUpper": 4.109589041095891,
+        "betaLower": 1.643835616438356,
+        "betaUpper": -1.3698630136986303,
+        "interaction": -6.849315068493151,
+        "thresholdLowValue": 11.506849315068493,
+        "thresholdHighValue": 0.547945205479452,
+        "solarAnnual": 3.0136986301369864,
+        "solarSeasonal": 3.0136986301369864
+      },
+      "baselineSimulatedAnnualMetrics": {
+        "mean": 0.1568734273194256,
+        "persistence": 3.0136986301369864,
+        "longest": 3,
+        "peak": 0.5368042333266644
+      },
+      "thresholdEvents": {
+        "lower": 12,
+        "baseline": 5,
+        "upper": 2
+      },
+      "responseUnits": "percentage points per unit alpha or beta; scaled components dimensionless",
+      "selectionReason": "Low-positive-exposure control matched by original orientation/elevation to Face 23277",
+      "marginalLogDetGain": 0.11571742153369913,
+      "annotations": {
+        "accessibility": "unknown",
+        "material": "unknown",
+        "contactSuitability": "unknown",
+        "obstructions": "unknown",
+        "installationRestrictions": "unknown",
+        "notes": ""
+      },
+      "strategyMembership": [
+        {
+          "strategy": "balanced",
+          "highestPriority": false
+        },
+        {
+          "strategy": "exposure",
+          "highestPriority": false
+        },
+        {
+          "strategy": "climate",
+          "highestPriority": false
+        },
+        {
+          "strategy": "calibration",
+          "highestPriority": false
+        },
+        {
+          "strategy": "solar",
+          "highestPriority": false
+        }
+      ],
+      "siteId": "avery-v73-20261210T063315123Z-4yogb-F23469",
+      "displayCoordinates": [
+        50.2856643630321,
+        56.51449694750109,
+        30.916667302449213
+      ],
+      "displayCoordinateDefinition": "Display-only existing registration; original coordinates above are used for calculations",
+      "rawUnits": {
+        "E": "percent",
+        "C": "percentage points",
+        "P": "percentage points",
+        "S": "percentage points"
+      }
+    }
+  ],
+  "futureObservationTemplate": {
+    "status": "Empty template; no field measurements supplied",
+    "fields": [
+      "site_id",
+      "original_face_id",
+      "timestamp_iso8601",
+      "timezone",
+      "measurement_type",
+      "measurement_value",
+      "measurement_unit",
+      "instrument_id",
+      "quality_flag",
+      "notes"
+    ],
+    "rows": []
+  }
+}

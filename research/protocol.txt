@@ -1,0 +1,137 @@
+AVERY HALL CLIMATE MEMORY — V9.2 EXPERIMENT PROTOCOL
+Source baseline: merged PR #12, d3ce1fe1c59f2f9c15dbc34b71a83d662d76f42f
+Joint matrix SHA256:19717eddf3137d5381a6f2767afcdd873cf467ea63528d25fc579313dc681e86
+
+The two detailed configuration files were sealed in experiment-matrix.json before
+scientific execution. This readable document explains that immutable design; the
+sealed JSON files are authoritative for all case IDs, controls and evaluation rules.
+Each runner verifies the matrix and configuration hashes before using unchanged
+source engines. Results record original data, engine, adapter and runner hashes.
+
+SHARED DESIGN
+Original spatial JSON,29,468 original face IDs/areas, all six existing daily CMIP6
+experiments and V8.1 NASA POWER data/profiles are preserved. No new climate records,
+material model, physical observation, synthetic observation, inversion or calibration.
+The legacy adapter executes the original inline worker source directly; historical
+simulation calls observed-weather.js; selection calls existing monitoring/site code.
+No alternative wetting/drying recurrence is implemented in the batch runner.
+
+All baseline legacy comparisons use alpha0.15,beta0.20,threshold0.40 and M0=0 with
+one complete preceding calendar year of warm-up for each target year separately.
+The daily recurrence and seasonal/annual spatial transfers remain exactly as V9.1.
+Original face areas are the primary building weights; site/face counts and physical
+modeled areas are always separate. Areas use source units ft², not an independent survey.
+CMIP6 normalization stays fixed at each original experiment's own2021–2031 means.
+Cross-model/scenario comparisons are independently normalized index comparisons,
+not absolute physical moisture differences. No dataset is normalized to its selected
+analysis window. Gregorian calendars retain leap days.
+
+E1 — CLIMATE CHANGE AND SPATIAL RESPONSE
+All3models ×2scenarios ×2solar transfers ×21years2026–2046=252baseline annual runs.
+All five annual metrics are harvested from each authoritative run: mean index,
+face-level peak index, wetness persistence, longest wet run and wetting events.
+Matched individual years2026/2046 are reported separately from equal-length periods
+2026–2035 and2037–2046.2036 is included in the annual trajectory but neither10-year
+window. Period summaries equally average annual face metrics; a period peak summary
+is the mean of annual peaks, not one pooled20-year maximum.
+Report original-area means, signed/absolute change, direction-area shares, extrema,
+orientation groups, fixed-bin distributions and spatial concentration. Exact ties
+are kept for the nominal top10% absolute-change area; actual selected area is reported.
+No established annual wetness classes exist, so no invented annual transition classes.
+An additional single-date2×2 wet/dry matrix compares2026-10-03 with2046-10-03 using
+existing theta0.40. October3 is chosen from the existing Grasshopper reference, not
+from favorable results. This is not an annual-category transition. Values within
+±1e-7 of threshold in the existing Float32 display cache are excluded as ambiguous
+and their area/count is disclosed.
+
+E2 — MODEL AGREEMENT AND SPREAD
+Group the three models within each scenario and solar method; do not pool six model-
+scenario combinations as six independent samples. Compute facewise period changes,
+mean, median, minimum, maximum, range, populationSD and signed agreement counts.
+Area-weighted summaries of facewise statistics are distinct from statistics of the
+three building means. Report unanimous increase, decrease, unchanged and mixed areas.
+Agreement within this small chosen ensemble is descriptive, not probability/confidence.
+
+E3 — ANNUAL VERSUS SEASONAL TRANSFER
+Compare the same forcing/years/parameters under AnnualV1 and SeasonalV2.1, for all
+six experiments. Difference=Seasonal−Annual. Export daily area-weighted histories,
+seasonal daily statistics and selected-face histories for2026 and2046, while annual
+and period summaries retain all21years. Daily legacy histories use originalFloat32
+cache precision; annual metrics use original authoritativeFloat64/Uint16 calculations.
+Representatives are fixed before outcomes: within each supplied orientation group,
+choose the face nearest the original-area weighted median among positive-WDR faces,
+ties by originalFaceID; an all-zero orientation uses its lowest original ID. All seven
+original candidate sites are additionally exported.
+Zero-WDR representatives are retained to expose the model's structural dry response;
+they are not independently verified dry materials. Neither transfer is claimed more
+physically accurate without observations.
+
+E4 — PARAMETER RESPONSE AND RANKING ROBUSTNESS
+Use unchangedV7 sensitivity for all6experiments ×2targetyears ×2transfers=24sets.
+Each uses the existing9alpha/beta cells(.10/.15/.20 ×.15/.20/.25) at theta.40 and the
+two existing threshold variants.30/.50 at baselinealpha/beta. These are computational
+range assumptions, not sourced material-property bounds or measurement uncertainty.
+Report all supported annual metrics and signed baseline-relative alpha/beta responses.
+Top10% original-area ranking uses the existing exact-tie monitoring classifier applied
+to the selected positive metric, with actual area shares and area-Jaccard vs baseline.
+This is a ranking diagnostic, not a new monitoring priority or selection algorithm.
+
+E5 — HISTORICAL FORCING EVENTS
+Use full continuous2023warm-up→2024analysis under each solar transfer and each of two
+existing frozen profiles(2023 and2014–2023),4matched runs. Profile comparisons are
+explicit normalization sensitivity; profile choice stays fixed within each transfer pair.
+Select events from2024forcing before interpreting model response:
+1 largest daily precipitation;2 largest rolling3-day precipitation;
+3 longest consecutive P>=1mm/day;4 longest consecutive P<1mm/day.
+Ties use earliest start. Each event has7available analysis days before/after; actual
+preceding warm-up state is used at Jan1, never an artificial state reset. Events may
+overlap and are not independent weather samples. Event summaries slice continuous
+states, truncate longest wet runs at boundaries and exclude a new event on the first
+wet analysis day. Daily sampled peak dates and following7-day change are modeled
+trajectory descriptors, not measured drying rates or controlled dry-down experiments.
+NASA POWER forcing is gridded reanalysis meteorology plus satellite/model solar,
+not direct Avery Hall or masonry observations.
+
+E6 — MONITORING STRATEGY COMPARISON
+Use8existing monitoring sources:2scenarios ×2solar transfers ×representative2026/2046;
+ACCESS-CM2 representative model; reference2026–2035→future2037–2046; original parameters,
+wetness persistence and Balanced component weights. Compare original methodsA/B/C/D
+at budgets4,6,8,12 with identical per-budget hard constraints:3%diagonal minimum spacing,
+max6perorientation, no field approvals/exclusions and equal control counts.
+Droles at4:1E1C1P0S1control;6:1E1C2P1S1control;8:1E1C4P1S1control;
+12:2E2C4P2S2control. Other methods use1control except budget12 uses2.
+Report achieved counts/roles and unfulfilled constraints instead of relaxing algorithms.
+Compare spatial/nearest-site distances, orientation, existing exposure/priority classes,
+parameter response, clustering and selected-face overlap. Selected-site face-set
+Jaccard is distinct from whole-building area-weighted strategy-map overlap.
+Preregistered illustrative recommendation: D/budget6/SSP5-8.5/Seasonal/representative2046,
+subject to original hard-constraint feasibility. This is not selected retrospectively
+as a best-performing strategy. Field feasibility and actual information gain are unknown.
+Original monitoring source uses fixed baseline parameters; unsupported nonbaseline
+physical-parameter reselection is not invented. Selected-site responses across the
+existing factorial are an explicit, limited robustness diagnostic.
+
+FIGURE POLICY
+Use identical absolute scales for comparable maps: mean/peak[0,1],persistence[0,100]%,
+longest[0,366]days,events[0,100]/year. Signed scales mean/peak±.10index,persistence±25pp,
+longest±60days. Saturated area/extrema are disclosed. Positive spread/range scales use
+a deterministic common rounded maximum over the comparable group, never per-map
+favorable scaling. Blue means decrease, white zero, red increase in signed maps.
+Publication maps reuse the existing renderer/geometry through a temporary capture
+hook; this is not another persistent viewer. Scientific plots are generated directly
+from exported numerical results. Figure manifests record input paths/hashes, units,
+periods, parameters, reference scaling and output hashes. No screenshot values are
+manually copied into quantitative result tables.
+
+INTERPRETATION AND VERIFICATION
+Separate A direct computation, B interpretation within assumptions, C conditional
+conservation/monitoring implications. A short matched period or individual scenario-
+year realization does not establish a long-term physical trend or isolate emissions
+forcing. No claim of absolute masonry moisture, physical deterioration probability,
+field-verified vulnerability or physical prediction accuracy. All seven unresolved
+V9.1 provenance issues remain relevant and unchanged.
+Check full-building browser/batch parity with measured floating-point differences,
+face alignment, areas, fixed references, dates, parameters, event rules, all statistical
+aggregations and deterministic reruns. Preserve/rerun the complete V9.1 validation
+baseline. User-facing findings publish only executed outputs; failures/incomplete
+comparisons remain explicit. No automatic merge or deployment.

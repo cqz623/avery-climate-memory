@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "avery-research-semantic-review/1.0",
+  "checkedUtc": "2026-12-10T07:25:16.852Z",
+  "scope": "Independent numerical-meaning, units, method/provenance and source-traceability review of the existing executed outputs and publication plotting code. Not peer-reviewed physical validation.",
+  "sourceMatrixSha256": "19717eddf3137d5381a6f2767afcdd873cf467ea63528d25fc579313dc681e86",
+  "reviewedHashes": {
+    "tools/research/figures.py": "26a98f1e9e73f31f742b9a043522f0633c4aee1b2e1a089c4f61bd7412c54e06",
+    "research/figures/chart-manifest.json": "8fccb1a028babf4efb7cecfe85048537cefa967e7514c2426d77935d21417732",
+    "tools/research/report.cjs": "20235591be86a2c9f6fb6363b7162d38d1b3f8bf4b7ff0b004f03e653b6fe451",
+    "research/report.txt": "a87035e558a51f8e83b1796c9cf434bf26cdca500367d2b0753d48f3ed2249fa",
+    "research/findings-data.json": "88381297df401398f45e970d034f529c31ace0ac71ffbeb64028c38f67463286"
+  },
+  "figureCount": 17,
+  "checks": [
+    {
+      "topic": "Authoritative values and complete precision",
+      "result": "Plot arrays are drawn from executed original-engine exports. Report A evidence retains exact values/JSON pointers; presentation rounding is separate."
+    },
+    {
+      "topic": "Area and peak interpretation",
+      "result": "Building summaries weight original areas; face counts remain separate. Mean face-level annual peaks are distinguished from maxima of daily building means."
+    },
+    {
+      "topic": "Period alignment and normalization",
+      "result": "Temporal comparisons match the sealed periods and retain independent preceding-year warm-up. Own-experiment fixed reference climates are explicitly retained; no absolute material-moisture interpretation."
+    },
+    {
+      "topic": "Structured model/scenario design",
+      "result": "Three-model comparisons remain separate by scenario. Facewise median/extrema/range are identified before area averaging; agreement is descriptive and not probability."
+    },
+    {
+      "topic": "Solar representation and representative faces",
+      "result": "Positive-WDR area-median representative criteria and lowest-ID zero-WDR fallback are explicit. Daily cached histories are identified as Float32. Supplied group IDs are not assigned unsupported cardinal directions."
+    },
+    {
+      "topic": "Parameter sensitivity",
+      "result": "Existing eleven-run V7 design, baseline-relative responses and tie-safe area ranking are preserved. Parameter bounds are computational assumptions, not measured properties or physical calibration."
+    },
+    {
+      "topic": "Historical events",
+      "result": "UTC daily gridded forcing, event overlap, full annual antecedent state and actual subsequent-weather response are disclosed. Event peak building means are not treated as observed masonry wetting or controlled drying rates."
+    },
+    {
+      "topic": "Monitoring comparison",
+      "result": "Selected-face Jaccard is distinguished from original-area priority-class overlap. Controlled stability changes exactly one source factor at a time; factor levels are explicit in the standalone figure context. Proximity is not measurement footprint."
+    },
+    {
+      "topic": "Claim levels and limitations",
+      "result": "A/direct outputs, B/model-conditional interpretation and C/conditional conservation implications are separate. Post hoc persistent-ranking status and all seven unresolved sources remain explicit; no physical predictive accuracy claim."
+    }
+  ],
+  "resolvedCaptionIssues": [
+    "E3 positive-WDR median plus zero-exposure fallback",
+    "E4 threshold and warm-up metadata",
+    "E6 representative model/periods/parameters/fixed reference/warm-up",
+    "E6 controlled comparison explicit factor levels"
+  ],
+  "remainingSourceLimits": "Seven unchanged V9.1 unresolved upstream provenance questions; no new original GH/Python documents or physical moisture observations recovered.",
+  "passed": true
+}

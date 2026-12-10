@@ -1,0 +1,250 @@
+AVERY HALL CLIMATE MEMORY
+V9.2 — COMPUTATIONAL EXPERIMENTS AND RESEARCH FINDINGS
+Research report · 2026-12-10 · America/New_York
+
+EXECUTIVE READING GUIDE
+A = direct computational output; B = interpretation within model assumptions; C = conditional conservation / future-monitoring implication. These levels are kept separate.
+All displayed rounding is presentation only. Full-precision values, source JSON pointers and source SHA-256 are recorded for every numeric table cell and claim in research/findings-data.json.
+The dimensionless index is physically uncalibrated. No material moisture measurement, deterioration probability or field-validated vulnerability is inferred.
+
+EXPERIMENTAL DESIGN AND REPRODUCTION
+Source revision: d3ce1fe1c59f2f9c15dbc34b71a83d662d76f42f
+Sealed matrix SHA-256: 19717eddf3137d5381a6f2767afcdd873cf467ea63528d25fc579313dc681e86
+Matrix: research/experiment-matrix.json; group protocols: research/config/legacy-experiments.json and events-monitoring-experiments.json.
+CMIP6: ACCESS-CM2, MRI-ESM2-0 and MIROC6; SSP2-4.5 and SSP5-8.5; Annual V1 and Seasonal V2.1. Registered horizon 2026–2046; matched individual 2026/2046; matched periods2026–2035 and 2037–2046.
+Fixed CMIP parameters α0.15/β0.20/threshold0.40; each original model/scenario retains its own 2021–2031 reference (4017 days). No analysis-window normalization. Initial state 0; complete preceding-year warm-up for every independent annual simulation.
+Historical forcing: existing NASA POWER 2023–2024; 2023 warm-up / 2024 analysis; existing frozen 2023 and 2014–2023 profiles. Projection records and historical estimates remain distinct.
+Original areas are the primary building weights. Original face counts and physical model areas are not interchangeable. Site-set arithmetic/Jaccard uses sites, not area weighting, where explicitly labeled.
+Reproduce: node tools/research/run-all.cjs; node tools/research/export-tables.cjs; node tools/research/derive-persistent-ranking.cjs; node tools/research/report.cjs. Plotting and map instructions are separately supplied in the package.
+No original climate, geometry, profile, response equation, scientific engine, monitoring selection algorithm or V9.1 methodology document is modified.
+
+E1 — CLIMATE CHANGE AND SPATIAL MOISTURE RESPONSE
+Question: How do matched years and matched periods change modeled spatial moisture response?
+Method: All original model/scenario experiments and both solar transfers; target years 2026–2046; matched 2026–2035 versus 2037–2046 periods; α0.15 / β0.20 / θ0.40; fixed own-experiment 2021–2031 normalization and complete preceding-year warm-up. Period means equally average annual face metrics using original face areas.
+A / Direct computational results:
+  [E1-mean] For ACCESS-CM2 / SSP5-8.5 / Seasonal V2.1, the area-weighted mean index changes from 0.252015 to 0.240084 (-0.011932 index) between the matched ten-year periods.
+  [E1-persistence] Period-mean persistence changes from 22.080450% to 20.992917% (-1.087533 pp), while the individual-year comparison changes by +1.981786 pp. The two comparison designs therefore give different descriptive answers.
+  [E1-mean-area] In this period-mean index map, 0% of original area increases, 92.130108% decreases and 7.869892% is unchanged. Structural zero-WDR response contributes to the unchanged area.
+  [E1-persistent-exploratory] Exploratory post hoc ranking: 9.735699% of original area (3474 faces) belongs to the nominal highest-persistence area class in both periods. This is a relative rank intersection, not an absolute wetness category.
+B / Model-conditional interpretation: The result is conditional on these finite climate realizations, the fixed experiment-specific reference scales and the simplified response model. An individual-year increase cannot establish a long-term climate trend; neither can this finite matched-period decline establish calibrated physical drying.
+C / Conditional implication: Relatively persistent modeled locations may be useful candidates for future conservation review, but access, materials and actual moisture conditions require independent verification. Lower modeled future averages do not establish absence of conservation need.
+Limitation: Single years and finite multi-year realizations are descriptive comparisons, not isolated emissions effects or calibrated trends.
+Limitation: Annual physical wetness categories are unavailable; only the existing daily threshold is used for the separate matched-date matrix.
+Limitation: Persistent-ranking intersection is explicitly exploratory and was declared after initial result inspection.
+
+Primary canonical period metrics: ACCESS-CM2 / SSP5-8.5 / Seasonal V2.1
+  Metric | Unit | Reference 2026–2035 | Future 2037–2046 | Comparison − reference
+  mean | dimensionless index | 0.252015 | 0.240084 | -0.011932
+  peak | dimensionless index | 0.705366 | 0.691319 | -0.014047
+  persistence | absolute %; difference pp | 22.080450 | 20.992917 | -1.087533
+  longest | days | 16.030381 | 15.997877 | -0.032504
+  events | dry-to-wet events per analysis year | 14.630612 | 13.001889 | -1.628724
+  Evidence: legacy/summary.json E1 canonical metrics; peak=area-weighted mean of face-level annual maxima; exact values/pointers: findings-data.json#/tables/0
+
+All original experiments: equal-period changes (future minus reference)
+  Model/scenario | Transfer | Δmean index | Δmean facepeak | Δpersistence pp | Δlongestdays | Δevents/year
+  ACCESS-CM2|ssp245 | Annual | -0.024180 | 0.003064 | -4.311448 | -4.353827 | -0.973453
+  ACCESS-CM2|ssp245 | Seasonal | -0.024162 | 0.004964 | -4.265684 | -4.119307 | -1.072444
+  ACCESS-CM2|ssp585 | Annual | -0.011960 | -0.014567 | -1.086027 | -0.031071 | -1.627421
+  ACCESS-CM2|ssp585 | Seasonal | -0.011932 | -0.014047 | -1.087533 | -0.032504 | -1.628724
+  MRI-ESM2-0|ssp245 | Annual | -0.008059 | -0.021644 | -0.982490 | -0.573112 | 0.615979
+  MRI-ESM2-0|ssp245 | Seasonal | -0.008036 | -0.022365 | -0.946031 | -0.656442 | 0.565731
+  MRI-ESM2-0|ssp585 | Annual | -0.005503 | 0.026203 | 0.384059 | 0.830055 | -1.332068
+  MRI-ESM2-0|ssp585 | Seasonal | -0.005742 | 0.025350 | 0.347100 | 0.895599 | -1.321840
+  MIROC6|ssp245 | Annual | 0.000381 | 0.024381 | -0.297691 | -1.380244 | 0.096296
+  MIROC6|ssp245 | Seasonal | 0.000411 | 0.024263 | -0.286913 | -1.353563 | 0.109095
+  MIROC6|ssp585 | Annual | -0.009549 | 0.023139 | -1.134275 | -1.310460 | -0.188896
+  MIROC6|ssp585 | Seasonal | -0.009619 | 0.022899 | -1.161606 | -1.000529 | -0.272132
+  Evidence: legacy/summary.json#/E1/cases; same periods/settings across rows; exact values/pointers: findings-data.json#/tables/1
+
+Spatial concentration and orientation: exported orientation-period-changes.csv preserves original group labels, original areas and separate face counts. Signed difference maps share fixed scales; raw extrema and clipping are disclosed.
+Daily transition is a separate matched October3 comparison, chosen by the original reference date rather than response extrema. It uses the original threshold; values near the Float32 boundary are accounted for explicitly. It is not an annual class-transition matrix.
+Exploratory persistent-ranking criteria were declared after the first completed batch and applied identically to every model/scenario/transfer. See research/config/exploratory-persistent-ranking.json and research/results/derived/persistent-ranking.json. Nominal highest-area classes retain complete ties.
+
+E2 — MODEL AGREEMENT AND UNCERTAINTY
+Question: Where do the existing models agree, and where do their modeled changes diverge?
+Method: Within each scenario and transfer, compare three model-specific changes from 2026–2035 to 2037–2046, with α0.15 / β0.20 / θ0.40 and unchanged own-experiment 2021–2031 references/warm-up. Compute facewise mean/median/minimum/maximum/range/population SD and exact sign counts before original-area building summaries.
+A / Direct computational results:
+  [E2-ensemble] The three-model area-weighted ensemble persistence change is -1.832876 pp under SSP2-4.5 and -0.634013 pp under SSP5-8.5, with scenarios kept separate.
+  [E2-agreement] All-model persistence decreases occupy 7.892442% of original area under SSP2-4.5 and 36.671233% under SSP5-8.5; mixed directions occupy 84.237666% and 55.458875%, respectively. Agreement is not a calibrated probability.
+  [E2-median] The original-area means of facewise three-model median persistence changes are -1.546964 pp and -0.968122 pp. These are not medians of the three building-wide change means.
+B / Model-conditional interpretation: The selected models agree on some directions while differing in local magnitude or sign. The model/scenario structure is not an independent six-member ensemble; three-model spread is a descriptive sample property, and each original experiment retains its own fixed climate normalization.
+C / Conditional implication: Areas of modeled disagreement can motivate comparative future inspection, alongside persistently ranked locations. This does not establish measured uncertainty, an optimal measurement location or confidence in deterioration predictions.
+Limitation: The selected models are not a random, independent or comprehensive sample of climate uncertainty.
+Limitation: Agreement counts and population SD are not calibrated probabilities or confidence intervals.
+Limitation: Facewise aggregation and aggregation of building-level means are different operations.
+
+Ensemble summary: area means of facewise change quantities
+  Scenario | Transfer | Metric | Mean | Median | Min | Max | Range | All3decrease area%
+  ssp245 | Annual | mean | -0.010620 | -0.008059 | -0.024180 | 0.000381 | 0.024561 | 46.052906
+  ssp245 | Annual | persistence | -1.863876 | -1.604163 | -4.311448 | 0.323982 | 4.635431 | 6.562097
+  ssp245 | Seasonal | mean | -0.010596 | -0.008036 | -0.024162 | 0.000411 | 0.024573 | 46.050274
+  ssp245 | Seasonal | persistence | -1.832876 | -1.546964 | -4.266051 | 0.314387 | 4.580438 | 7.892442
+  ssp585 | Annual | mean | -0.009004 | -0.009593 | -0.011960 | -0.005459 | 0.006501 | 51.728751
+  ssp585 | Annual | persistence | -0.612081 | -0.972006 | -1.270890 | 0.406653 | 1.677543 | 36.214010
+  ssp585 | Seasonal | mean | -0.009098 | -0.009662 | -0.011932 | -0.005700 | 0.006232 | 63.274581
+  ssp585 | Seasonal | persistence | -0.634013 | -0.968122 | -1.305800 | 0.371883 | 1.677684 | 36.671233
+  Evidence: legacy/summary.json#/E2/cases; median/min/max/range are computed at each face before original-area averaging, not on building means; exact values/pointers: findings-data.json#/tables/2
+
+E3 — ANNUAL VERSUS SEASONAL SOLAR TRANSFER
+Question: How does solar-transfer representation alter response under identical climate forcing?
+Method: Pair Annual V1 and Seasonal V2.1 for every registered climate experiment over 2026–2046 at α0.15 / β0.20 / θ0.40 and fixed own-experiment 2021–2031 normalization/prior-year warm-up. Geometry-selected representative histories use the original Float32 cache; authoritative annual metrics retain original Float64/Uint16 precision.
+A / Direct computational results:
+  [E3-primary-transfer] For ACCESS-CM2 / SSP5-8.5, Seasonal V2.1 minus Annual V1 is -0.262215 pp for future-period persistence and -0.001235 index for the mean of annual means over 2026–2046.
+  [E3-transfer-range] Across the registered model/scenario pairs, future-period Seasonal-minus-Annual persistence differences range from -0.274901 to -0.206298 pp.
+B / Model-conditional interpretation: The difference isolates the existing solar-transfer representation under identical forcing and response parameters. Annual transfer uses normalized supplied annual radiation; seasonal transfer uses the fixed annual maximum to normalize seasonal coefficients. The experiments do not demonstrate which transfer is more physically accurate.
+C / Conditional implication: Faces with larger representation effects may be candidates for future research on façade radiation and exposure assumptions. Any conservation interpretation remains conditional on the simplified index and unrecovered offline solar-analysis provenance.
+Limitation: Daily cached trajectories and seasonal summaries have original Float32 precision; authoritative annual classifications are not reconstructed from rounded histories.
+Limitation: Orientation groups retain supplied IDs without assigning unverified cardinal directions.
+Limitation: No observations establish physical superiority of either formulation.
+
+Solar representation: Seasonal minus Annual under identical forcing
+  Model/scenario | Δall-years meanindex | Δreference persistencepp | Δfuture persistencepp
+  ACCESS-CM2|ssp245 | -0.001232 | -0.271892 | -0.226128
+  ACCESS-CM2|ssp585 | -0.001235 | -0.260709 | -0.262215
+  MRI-ESM2-0|ssp245 | -0.001249 | -0.278371 | -0.241912
+  MRI-ESM2-0|ssp585 | -0.001217 | -0.237942 | -0.274901
+  MIROC6|ssp245 | -0.001175 | -0.217076 | -0.206298
+  MIROC6|ssp585 | -0.001174 | -0.225958 | -0.253288
+  Evidence: legacy/summary.json#/E3/cases; all-years equally averages annual metrics; exact values/pointers: findings-data.json#/tables/3
+
+E4 — PARAMETER SENSITIVITY AND RANKING ROBUSTNESS
+Question: Which locations are sensitive to existing wetting/drying assumptions, and which rankings persist?
+Method: Use the unchanged V7 design for all models/scenarios, both transfers and 2026/2046: α0.10/0.15/0.20 × β0.15/0.20/0.25 at θ0.40, plus θ0.30/0.50 at baseline. Canonical results identify ACCESS-CM2 / SSP5-8.5 / 2046 / Seasonal V2.1; fixed normalization/warm-up are preserved.
+A / Direct computational results:
+  [E4-alpha] In the canonical experiment, lower and upper wetting-coefficient settings change persistence from baseline by -7.391098 and +5.364418 pp, respectively.
+  [E4-beta] Lower and upper drying-coefficient settings change canonical persistence by +5.905312 and -4.443251 pp; these are response differences under computational assumptions.
+  [E4-rank-robustness] Across registered sensitivity configurations, the lowest baseline-versus-factorial highest-area Jaccard is 0.974960 for mean-index ranking and 0.717402 for persistence ranking. Rank stability depends on the metric.
+B / Model-conditional interpretation: Wetting/drying assumptions materially alter response levels, and thresholded persistence rankings can change more than mean-index rankings. The tested ranges are not measured material-property bounds or measurement-calibrated uncertainty. High modeled exposure is distinct from high parameter sensitivity.
+C / Conditional implication: Conditional monitoring proposals can include both high modeled exposure and complementary sensitivity-response directions, while retaining low positive-exposure comparisons. These computations do not establish actual parameter identifiability or calibration effectiveness.
+Limitation: Ranges and thresholds are explicit computational experiment assumptions, not physically calibrated bounds.
+Limitation: Threshold changes alter classification; they do not change mean or peak recurrence states.
+Limitation: Ranking overlap does not represent parameter-dependent reselection of monitoring sites.
+
+Canonical original parameter runs: ACCESS-CM2 / SSP5-8.5 / 2046 / Seasonal
+  α | β | Threshold | Meanindex | Persistence%
+  0.100000 | 0.150000 | 0.400000 | 0.235891 | 19.707726
+  0.100000 | 0.200000 | 0.400000 | 0.201792 | 15.184516
+  0.100000 | 0.250000 | 0.400000 | 0.176540 | 11.987653
+  0.150000 | 0.150000 | 0.400000 | 0.286091 | 28.480927
+  0.150000 | 0.200000 | 0.400000 | 0.246925 | 22.575614
+  0.150000 | 0.250000 | 0.400000 | 0.217501 | 18.132363
+  0.200000 | 0.150000 | 0.400000 | 0.322546 | 34.511498
+  0.200000 | 0.200000 | 0.400000 | 0.280175 | 27.940033
+  0.200000 | 0.250000 | 0.400000 | 0.247997 | 23.063797
+  0.150000 | 0.200000 | 0.300000 | 0.246925 | 33.609748
+  0.150000 | 0.200000 | 0.500000 | 0.246925 | 13.609689
+  Evidence: legacy/summary.json canonical E4 factorial; threshold-only runs preserve states and only change classification; exact values/pointers: findings-data.json#/tables/4
+
+E5 — HISTORICAL WEATHER EVENT RESPONSE
+Question: How does the existing model respond to objectively selected historical forcing sequences?
+Method: Apply the original actual-date engine to NASA POWER 2024, with complete 2023 warm-up, α0.15 / β0.20 / θ0.40, both transfers and frozen 2023 versus 2014–2023 profiles. Primary event responses use Seasonal V2.1 / frozen 2023 reference. Events are selected from UTC daily weather before response interpretation.
+A / Direct computational results:
+  [E5-max-rain] The forcing-selected maximum-rain day (2024-03-23) has 72.860000 mm. In Seasonal V2.1 with the fixed historical reference, the building mean is 0.166147 beforehand, reaches 0.664486 on that day and is 0.399639 after 7 days of actual subsequent forcing.
+  [E5-rainy-run] The longest registered rainy sequence (2024-07-11 to 2024-07-18) spans 8 days with 47.200000 mm, yet its seasonal building-mean peak is 0.169239 and its area-weighted event persistence is 0%. Rainy duration alone does not determine this modeled response.
+  [E5-dry-run] The longest low-precipitation sequence (2024-10-15 to 2024-11-10) spans 27 days and totals 0.710000 mm; the seasonal area-weighted index changes from antecedent 0.022426 to end-state 0.000930. This is not an observed masonry drying rate.
+  [E5-profile] For identical historical forcing and warm-up, the seasonal annual mean is 0.227998 with the frozen 2023 reference and 0.249149 with the existing 2014–2023 reference. Reference scaling changes the index; neither is established as physically more accurate.
+B / Model-conditional interpretation: The event responses reflect antecedent modeled state, forcing intensity, wind, radiation and atmospheric drying terms jointly. Post-event weather is not held constant, so follow-up changes are not controlled dry-down experiments. The maximum-day and maximum-three-day selections overlap and are not independent events.
+C / Conditional implication: Contrasting forcing-selected events can guide the timing of possible future inspection campaigns, provided the distinction between gridded weather estimates and material observations is maintained. No physical observation or calibration module is implemented.
+Limitation: NASA POWER is gridded reanalysis meteorology plus satellite-derived or modeled solar, not direct Avery or masonry observations.
+Limitation: Event runs retain the full annual trajectory; event boundaries do not reset state.
+Limitation: Daily resolution cannot recover subdaily peaks or measured drying rates.
+
+Forcing-selected events and seasonal response under fixed 2023 reference
+  Event | Start | End | Days | Rainmm | Antecedentindex | Eventpeak buildingindex | Endindex | Follow-upindex
+  max-daily-rain | 2024-03-23 | 2024-03-23 | 1 | 72.860000 | 0.166147 | 0.664486 | 0.664486 | 0.399639
+  max-three-day-rain | 2024-03-21 | 2024-03-23 | 3 | 72.860000 | 0.216670 | 0.664486 | 0.664486 | 0.399639
+  longest-rainy-run | 2024-07-11 | 2024-07-18 | 8 | 47.200000 | 0.066883 | 0.169239 | 0.169239 | 0.067395
+  longest-dry-run | 2024-10-15 | 2024-11-10 | 27 | 0.710000 | 0.022426 | 0.018658 | 0.000930 | 0.025263
+  Evidence: events/e5-summary.json; follow-up is end+registered context days under actual subsequent forcing, not controlled drying; exact values/pointers: findings-data.json#/tables/5
+
+Historical annual summaries under unchanged transfers and frozen profiles
+  Run | Meanindex | Meanfacepeak | Persistence% | Meanlongestdays | Meanevents/year
+  E5-HIST-2024-ANNUAL-REF2023 | 0.229346 | 0.771864 | 23.010580 | 25.601900 | 10.018698
+  E5-HIST-2024-SEASONAL-REF2023 | 0.227998 | 0.768244 | 22.584196 | 24.569444 | 9.973079
+  E5-HIST-2024-ANNUAL-REF2014-2023 | 0.250489 | 0.790757 | 26.783337 | 28.361725 | 10.570665
+  E5-HIST-2024-SEASONAL-REF2014-2023 | 0.249149 | 0.787269 | 26.376695 | 27.460641 | 10.712731
+  Evidence: events/e5-summary.json#/runs; identical annual forcing, profile varied only in explicit reference-sensitivity arms; exact values/pointers: findings-data.json#/tables/6
+
+E6 — MONITORING STRATEGY COMPARISON
+Question: How do the four preserved strategies trade off representation, proximity and response complementarity?
+Method: Run both scenarios/transfers and representative ACCESS-CM2 years 2026/2046, matched periods 2026–2035 versus 2037–2046, Balanced persistence priority, unchanged α0.15 / β0.20 / θ0.40 and fixed references/warm-up. Compare budgets 4/6/8/12 with identical within-budget constraints; primary illustration is SSP5-8.5 / Seasonal / representative2046 / budget6.
+A / Direct computational results:
+  [E6-nearest-distance] At the preregistered primary site budget, original-area mean nearest-site distances are A 53.648708 ft, B 29.927371 ft, C 33.640212 ft and D 31.858989 ft. This proximity descriptor is not physical sensor measurement coverage.
+  [E6-proposal] The preregistered conditional mixed-role illustration selects original face IDs 23277, 23166, 22960, 22366, 8880, 23469. Field-verified status is false; the proposal was not chosen as a data-selected best plan.
+  [E6-controlled-stability] For the mixed-role method at the primary budget, controlled one-axis mean selected-face Jaccard is 0.200000 for scenario, 0.375000 for solar transfer and 0.333333 for representative year. These isolate one registered configuration factor at a time.
+B / Model-conditional interpretation: Priority, spatial dispersion and response complementarity produce different computational site sets. A lower mean nearest-site distance is one descriptor, not proof of higher physical information value. Controlled configuration comparisons are distinct from pooled comparisons that change several factors simultaneously.
+C / Conditional implication: Use the mixed-role plan as a reviewable computational starting point only. Heritage/access constraints, installation feasibility, actual material conditions and a future observational research design require independent review; no claim of optimal real-world calibration or measurement information is supported.
+Limitation: All proposed sites remain computational and unverified in the field.
+Limitation: Three-dimensional supplied-center proximity is not a route, façade geodesic, clearance or measurement footprint.
+Limitation: The original dynamic monitoring API fixes response parameters; selected-site factorial robustness is reported without inventing nonbaseline reselection.
+
+Primary source strategy/budget comparison: SSP5-8.5 / Seasonal / representative ACCESS-CM2 2046
+  Budget | Method | Actualsites | OrientationIDs | Meanpriority | Mean nearestft | Area in proximity% | Min spacingft
+  4 | A | 4 | 1, 4 | 0.646224 | 53.985029 | 2.055993 | 9.940475
+  4 | B | 4 | 1, 2, 4, 8 | 0.595833 | 34.403149 | 1.759962 | 56.895870
+  4 | C | 4 | 1, 4, 8 | 0.481168 | 38.136544 | 1.777156 | 17.536049
+  4 | D | 4 | 4 | 0.483264 | 37.275157 | 1.788292 | 20.285778
+  6 | A | 6 | 1, 4 | 0.699191 | 53.648708 | 2.909396 | 6.954561
+  6 | B | 6 | 0, 1, 2, 4, 8 | 0.647911 | 29.927371 | 2.771400 | 49.464772
+  6 | C | 6 | 1, 4, 8 | 0.492077 | 33.640212 | 2.812936 | 13.986200
+  6 | D | 6 | 1, 2, 4 | 0.478207 | 31.858989 | 2.660109 | 20.285778
+  8 | A | 8 | 1, 4 | 0.723199 | 35.276050 | 3.764582 | 6.954561
+  8 | B | 8 | 0, 1, 2, 3, 4, 8 | 0.660182 | 25.120026 | 3.660105 | 49.464772
+  8 | C | 8 | 1, 4, 8 | 0.498968 | 31.122300 | 3.742108 | 13.986200
+  8 | D | 8 | 1, 2, 4, 8 | 0.487141 | 28.430290 | 3.636555 | 14.599230
+  12 | A | 12 | 1, 4, 8 | 0.695705 | 26.546286 | 5.575320 | 6.954561
+  12 | B | 12 | 0, 1, 2, 3, 4, 8 | 0.649285 | 21.353042 | 5.513613 | 17.071813
+  12 | C | 12 | 1, 2, 4, 8 | 0.505521 | 25.862064 | 5.624786 | 13.986200
+  12 | D | 12 | 1, 2, 4, 8 | 0.496651 | 26.538607 | 5.281396 | 9.194816
+  Evidence: monitoring/e6-summary.json; same registered hard constraints within each budget; proximity radius is fixed original3%-diagonal criterion; exact values/pointers: findings-data.json#/tables/7
+
+Primary-budget controlled configuration stability (one factor differs per pair)
+  Method | Changedfactor | Pairs | MeanJaccard | MinJaccard | MaxJaccard
+  A | scenario | 4 | 0.068182 | 0 | 0.090909
+  A | solarMethod | 4 | 0.172727 | 0.090909 | 0.200000
+  A | representativeYear | 4 | 0.068182 | 0 | 0.090909
+  B | scenario | 4 | 0.068182 | 0 | 0.090909
+  B | solarMethod | 4 | 0.118182 | 0.090909 | 0.200000
+  B | representativeYear | 4 | 0.095455 | 0 | 0.200000
+  C | scenario | 4 | 0.068182 | 0 | 0.090909
+  C | solarMethod | 4 | 0.145455 | 0.090909 | 0.200000
+  C | representativeYear | 4 | 0.068182 | 0 | 0.090909
+  D | scenario | 4 | 0.200000 | 0.200000 | 0.200000
+  D | solarMethod | 4 | 0.375000 | 0.333333 | 0.500000
+  D | representativeYear | 4 | 0.333333 | 0.333333 | 0.333333
+  Evidence: monitoring/e6-controlled-stability.json#/summary; no mixed-axis causal attribution; exact values/pointers: findings-data.json#/tables/8
+
+The recommended plan is the preregistered mixed-role illustration, conditional on the original constraint checks. Its label is not a claim of best measured information value. Recommended-plan JSON/CSV retain original IDs, supplied coordinates, model-source provenance, roles, feasibility notes and fieldVerified=false.
+Parameter-response robustness is exported for selected sites; the original fixed-baseline monitoring API does not permit altered-parameter reselection. That unavailable comparison is disclosed rather than approximated with a new algorithm.
+
+CONSERVATION AND FUTURE MONITORING — CONDITIONAL ONLY
+Relative exposure, response sensitivity, directional model agreement and geometric dispersion are different computational criteria. They should not be collapsed into a single claim of measured building risk.
+A possible future field campaign could evaluate whether the modeled spatial ordering or response differences are informative, after access/heritage/material review. V9.2 builds none of the physical-observation, sensor-integration, virtual-sensing, inversion or calibration modules.
+
+COMPUTATIONAL VERIFICATION AND REPRODUCIBILITY
+All result values above originate executed original engines and machine-readable exports. Full-building browser/Node comparison, reference values, ID/area alignment, normalization, event selection, parameter consistency and actual-pixel regression records are documented separately in validation/v9.2/VALIDATION.txt.
+The independent full legacy batch rerun retained byte-identical scientific outputs; its source paths, checked-file hashes and semantic comparison are in validation/v9.2/research-determinism.json. Additional E5/E6 deterministic checks and browser limitations are reported in their validation records.
+Software agreement establishes numerical consistency within tested environments. It does not establish physical masonry prediction accuracy. Safari/WebKit execution restrictions, where present, are environmental limitations rather than page-pass evidence.
+
+KNOWN SCIENTIFIC LIMITATIONS AND UNRESOLVED PROVENANCE
+The index is dimensionless and physically uncalibrated. Uniform empirical wetting/drying coefficients are not measured material properties; daily rain×wind and daily-mean VPD omit subdaily coincidences and resolved transport. Fixed seasonal transfers simplify environmental radiation.
+Each CMIP6 experiment is normalized to its own original reference climate. Cross-model/scenario results compare normalized indicators, not absolute material moisture. Historical reference choices explicitly change scaling.
+Finite periods and a small structured model/scenario design do not exhaust weather, parameter or structural uncertainty. Event selections can overlap; their daily response does not identify observed material wetting or drying.
+No direct masonry moisture measurement, physical calibration, independent field validation, validated deterioration probability or field-verified vulnerability is available.
+The unresolved original-source register remains unchanged:
+  U-ORIGINAL-GH-PYTHON — Original Grasshopper/Rhino and Python research records absent from reviewed materials
+  U-GH-WDR — Original directional WDR formulation and assumptions
+  U-GH-SOLAR — Original solar-analysis solver and coefficient construction
+  U-PYTHON-MEMORY — Original recurrence source and empirical constants
+  U-MATERIAL-PARAMETERS — Material property and physical calibration evidence
+  U-CMIP6-EXPORT — Original six-experiment climate extraction and processing provenance
+  U-IMPORTED-PRIORITY — Original imported fixed six-experiment monitoring-priority derivation
+
+DATA, FIGURES AND DOWNLOADS
+Human report: research/report.txt. Machine-readable claims and every table cell: research/findings-data.json.
+Registered design: research/experiment-matrix.json and research/config/. Lossless vectors: research/results/legacy/vectors/; E5/E6 spatial and history data: research/results/events/ and research/results/monitoring/.
+CSV summaries and selected daily histories: research/results/legacy/*.csv, research/results/tables/, events/event-summary.csv and monitoring/strategy-summary.csv.
+Publication figures: research/figures/*.svg and high-resolution PNG. Chart/map manifests record plotted arrays or exact vector sources, scales, legends and dataset identity.
+No original large climate or geometry assets are duplicated into research exports. The package manifest links original immutable inputs and optional full-face downloads.
+V9.3 remains future interface consolidation and publication work. No new physical-validation claim is introduced by this research stage.

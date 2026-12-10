@@ -1,0 +1,870 @@
+{
+  "schemaVersion": "avery-research-map-manifest/1.0",
+  "sourceCodeRevision": "d3ce1fe1c59f2f9c15dbc34b71a83d662d76f42f",
+  "matrixSha256": "19717eddf3137d5381a6f2767afcdd873cf467ea63528d25fc579313dc681e86",
+  "outputDirectory": "research/figures/maps",
+  "generatorSha256": "8f53deb1dd67ea0a44b7bd5c010f68cd2a2948f1549dc3784d9b3e69f4df0102",
+  "maps": [
+    {
+      "id": "E1-reference",
+      "vectorFile": "research/results/legacy/vectors/E1-ACCESS-CM2-ssp585-1.json.gz",
+      "vectorField": "period.persistence.reference",
+      "title": "E1 | Reference-period wetness persistence",
+      "units": "% of days",
+      "minimum": 0,
+      "maximum": 100,
+      "palette": [
+        "#F2EEE6",
+        "#D5E3E4",
+        "#83B1BC",
+        "#386E85",
+        "#203E54"
+      ],
+      "experimentId": "E1-ACCESS-CM2-ssp585-1",
+      "caption": "Mean annual face persistence, 2026–2035. Absolute scale is shared with the future map.",
+      "context": "ACCESS-CM2 / SSP5-8.5 / Seasonal V2.1; 2026–2035 → 2037–2046; α0.15 / β0.20 / θ0.40; fixed own-experiment 2021–2031 reference; independent preceding-year warm-up",
+      "actualDataRange": {
+        "minimum": 0,
+        "maximum": 53.39523916460812
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "26da908685fb69abf26ac8dd40c7f89499aa520cdb1a1126251021daab87df61"
+    },
+    {
+      "id": "E1-future",
+      "vectorFile": "research/results/legacy/vectors/E1-ACCESS-CM2-ssp585-1.json.gz",
+      "vectorField": "period.persistence.comparison",
+      "title": "E1 | Future-period wetness persistence",
+      "units": "% of days",
+      "minimum": 0,
+      "maximum": 100,
+      "palette": [
+        "#F2EEE6",
+        "#D5E3E4",
+        "#83B1BC",
+        "#386E85",
+        "#203E54"
+      ],
+      "experimentId": "E1-ACCESS-CM2-ssp585-1",
+      "caption": "Mean annual face persistence, 2037–2046. The index is not material moisture content.",
+      "context": "ACCESS-CM2 / SSP5-8.5 / Seasonal V2.1; 2026–2035 → 2037–2046; α0.15 / β0.20 / θ0.40; fixed own-experiment 2021–2031 reference; independent preceding-year warm-up",
+      "actualDataRange": {
+        "minimum": 0,
+        "maximum": 50.19028370387005
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "26da908685fb69abf26ac8dd40c7f89499aa520cdb1a1126251021daab87df61"
+    },
+    {
+      "id": "E1-difference",
+      "vectorFile": "research/results/legacy/vectors/E1-ACCESS-CM2-ssp585-1.json.gz",
+      "vectorField": "period.persistence.difference",
+      "title": "E1 | Persistence change",
+      "units": "percentage points",
+      "minimum": -25,
+      "maximum": 25,
+      "palette": [
+        "#2D6A9F",
+        "#B4CCDF",
+        "#FBFAF7",
+        "#D9A99B",
+        "#A33C2C"
+      ],
+      "experimentId": "E1-ACCESS-CM2-ssp585-1",
+      "caption": "Future minus reference annual persistence. Blue decrease / white zero / red increase.",
+      "context": "ACCESS-CM2 / SSP5-8.5 / Seasonal V2.1; 2026–2035 → 2037–2046; α0.15 / β0.20 / θ0.40; fixed own-experiment 2021–2031 reference; independent preceding-year warm-up",
+      "signed": true,
+      "actualDataRange": {
+        "minimum": -3.6977318661576604,
+        "maximum": 0.16505726476532878
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "26da908685fb69abf26ac8dd40c7f89499aa520cdb1a1126251021daab87df61"
+    },
+    {
+      "id": "E1-mean-difference",
+      "vectorFile": "research/results/legacy/vectors/E1-ACCESS-CM2-ssp585-1.json.gz",
+      "vectorField": "period.mean.difference",
+      "title": "E1 | Mean-index change",
+      "units": "dimensionless index",
+      "minimum": -0.1,
+      "maximum": 0.1,
+      "palette": [
+        "#2D6A9F",
+        "#B4CCDF",
+        "#FBFAF7",
+        "#D9A99B",
+        "#A33C2C"
+      ],
+      "experimentId": "E1-ACCESS-CM2-ssp585-1",
+      "caption": "Future minus reference mean index; same original face IDs and area weights.",
+      "context": "ACCESS-CM2 / SSP5-8.5 / Seasonal V2.1; 2026–2035 → 2037–2046; α0.15 / β0.20 / θ0.40; fixed own-experiment 2021–2031 reference; independent preceding-year warm-up",
+      "signed": true,
+      "actualDataRange": {
+        "minimum": -0.020309012616684385,
+        "maximum": 0
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "26da908685fb69abf26ac8dd40c7f89499aa520cdb1a1126251021daab87df61"
+    },
+    {
+      "id": "E2-ACCESS-CM2-ssp245",
+      "vectorFile": "research/results/legacy/vectors/E1-ACCESS-CM2-ssp245-1.json.gz",
+      "vectorField": "period.persistence.difference",
+      "title": "E2 | ACCESS-CM2 / ssp245 change",
+      "units": "percentage points",
+      "minimum": -25,
+      "maximum": 25,
+      "palette": [
+        "#2D6A9F",
+        "#B4CCDF",
+        "#FBFAF7",
+        "#D9A99B",
+        "#A33C2C"
+      ],
+      "experimentId": "E1-ACCESS-CM2-ssp245-1",
+      "caption": "Individual-model period persistence change; shared symmetric scale.",
+      "context": "ACCESS-CM2 / ssp245 / Seasonal V2.1; 2026–2035 → 2037–2046; α0.15 / β0.20 / θ0.40; fixed own-experiment 2021–2031 reference; independent preceding-year warm-up",
+      "signed": true,
+      "key": "ACCESS-CM2|ssp245",
+      "actualDataRange": {
+        "minimum": -7.6118721461187135,
+        "maximum": 0
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "52c7ecc500433290f95e8e240cc15c0fe1c83ff6d2ebbd80623a565602a0b4f1"
+    },
+    {
+      "id": "E2-MRI-ESM2-0-ssp245",
+      "vectorFile": "research/results/legacy/vectors/E1-MRI-ESM2-0-ssp245-1.json.gz",
+      "vectorField": "period.persistence.difference",
+      "title": "E2 | MRI-ESM2-0 / ssp245 change",
+      "units": "percentage points",
+      "minimum": -25,
+      "maximum": 25,
+      "palette": [
+        "#2D6A9F",
+        "#B4CCDF",
+        "#FBFAF7",
+        "#D9A99B",
+        "#A33C2C"
+      ],
+      "experimentId": "E1-MRI-ESM2-0-ssp245-1",
+      "caption": "Individual-model period persistence change; shared symmetric scale.",
+      "context": "MRI-ESM2-0 / ssp245 / Seasonal V2.1; 2026–2035 → 2037–2046; α0.15 / β0.20 / θ0.40; fixed own-experiment 2021–2031 reference; independent preceding-year warm-up",
+      "signed": true,
+      "key": "MRI-ESM2-0|ssp245",
+      "actualDataRange": {
+        "minimum": -3.582603488285045,
+        "maximum": 1.3181375851485893
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "70b0c1efb193732a68357c29762ab60f53168a8a7fe95d4131b6d3fdbe1ebff2"
+    },
+    {
+      "id": "E2-MRI-ESM2-0-ssp585",
+      "vectorFile": "research/results/legacy/vectors/E1-MRI-ESM2-0-ssp585-1.json.gz",
+      "vectorField": "period.persistence.difference",
+      "title": "E2 | MRI-ESM2-0 / ssp585 change",
+      "units": "percentage points",
+      "minimum": -25,
+      "maximum": 25,
+      "palette": [
+        "#2D6A9F",
+        "#B4CCDF",
+        "#FBFAF7",
+        "#D9A99B",
+        "#A33C2C"
+      ],
+      "experimentId": "E1-MRI-ESM2-0-ssp585-1",
+      "caption": "Individual-model period persistence change; shared symmetric scale.",
+      "context": "MRI-ESM2-0 / ssp585 / Seasonal V2.1; 2026–2035 → 2037–2046; α0.15 / β0.20 / θ0.40; fixed own-experiment 2021–2031 reference; independent preceding-year warm-up",
+      "signed": true,
+      "key": "MRI-ESM2-0|ssp585",
+      "actualDataRange": {
+        "minimum": -3.204581181226132,
+        "maximum": 2.8499139157122535
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "bd4153c77612126774d676e558fb1e409facdbe522223ce1e80596aa727a577c"
+    },
+    {
+      "id": "E2-MIROC6-ssp245",
+      "vectorFile": "research/results/legacy/vectors/E1-MIROC6-ssp245-1.json.gz",
+      "vectorField": "period.persistence.difference",
+      "title": "E2 | MIROC6 / ssp245 change",
+      "units": "percentage points",
+      "minimum": -25,
+      "maximum": 25,
+      "palette": [
+        "#2D6A9F",
+        "#B4CCDF",
+        "#FBFAF7",
+        "#D9A99B",
+        "#A33C2C"
+      ],
+      "experimentId": "E1-MIROC6-ssp245-1",
+      "caption": "Individual-model period persistence change; shared symmetric scale.",
+      "context": "MIROC6 / ssp245 / Seasonal V2.1; 2026–2035 → 2037–2046; α0.15 / β0.20 / θ0.40; fixed own-experiment 2021–2031 reference; independent preceding-year warm-up",
+      "signed": true,
+      "key": "MIROC6|ssp245",
+      "actualDataRange": {
+        "minimum": -2.3784714424732414,
+        "maximum": 1.5352197020735119
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "9bc87eb6a2fb8c551afcecab6b3bb751ba06189da73bfcaea96dd581ded6cd4c"
+    },
+    {
+      "id": "E2-MIROC6-ssp585",
+      "vectorFile": "research/results/legacy/vectors/E1-MIROC6-ssp585-1.json.gz",
+      "vectorField": "period.persistence.difference",
+      "title": "E2 | MIROC6 / ssp585 change",
+      "units": "percentage points",
+      "minimum": -25,
+      "maximum": 25,
+      "palette": [
+        "#2D6A9F",
+        "#B4CCDF",
+        "#FBFAF7",
+        "#D9A99B",
+        "#A33C2C"
+      ],
+      "experimentId": "E1-MIROC6-ssp585-1",
+      "caption": "Individual-model period persistence change; shared symmetric scale.",
+      "context": "MIROC6 / ssp585 / Seasonal V2.1; 2026–2035 → 2037–2046; α0.15 / β0.20 / θ0.40; fixed own-experiment 2021–2031 reference; independent preceding-year warm-up",
+      "signed": true,
+      "key": "MIROC6|ssp585",
+      "actualDataRange": {
+        "minimum": -2.9874990643012183,
+        "maximum": 0
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "c4c604e9d6b9effabfe1e9e91704d5f54076750299f99321f2a0f30d2139cfc4"
+    },
+    {
+      "id": "E2-ensemble-ssp245",
+      "vectorFile": "research/results/legacy/vectors/E2-ssp245-1.json.gz",
+      "vectorField": "persistence.mean",
+      "title": "E2 | ssp245 ensemble change",
+      "units": "percentage points",
+      "minimum": -25,
+      "maximum": 25,
+      "palette": [
+        "#2D6A9F",
+        "#B4CCDF",
+        "#FBFAF7",
+        "#D9A99B",
+        "#A33C2C"
+      ],
+      "experimentId": "E2-ssp245-1",
+      "caption": "Facewise mean of three model period changes. The three models are not a probabilistic sample.",
+      "context": "3 equally weighted models / ssp245 / Seasonal V2.1; 2026–2035 → 2037–2046; α0.15 / β0.20 / θ0.40; fixed own-experiment 2021–2031 reference; independent preceding-year warm-up",
+      "signed": true,
+      "actualDataRange": {
+        "minimum": -3.4020510517254317,
+        "maximum": 0
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "e17506df61a5df62a8ba001fab7ef1ea3ef8ab8478c2fe06332039a010318c72"
+    },
+    {
+      "id": "E2-agreement-ssp245",
+      "vectorFile": "research/figures/map-derived-vectors.json.gz",
+      "vectorField": "ssp245.signBalance",
+      "title": "E2 | ssp245 directional count balance",
+      "units": "increase count − decrease count",
+      "minimum": -3,
+      "maximum": 3,
+      "palette": [
+        "#2D6A9F",
+        "#B4CCDF",
+        "#FBFAF7",
+        "#D9A99B",
+        "#A33C2C"
+      ],
+      "experimentId": "E2-ssp245-1",
+      "caption": "Signed descriptive balance of three model directions: −3 all decrease, +3 all increase, 0 balance/unchanged. Not confidence.",
+      "context": "3 equally weighted models / ssp245 / Seasonal V2.1; 2026–2035 → 2037–2046; α0.15 / β0.20 / θ0.40; fixed own-experiment 2021–2031 reference; independent preceding-year warm-up",
+      "signed": true,
+      "actualDataRange": {
+        "minimum": -3,
+        "maximum": 0
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "1aaf388a6366de65593e2dd0577c25e7bddaa3f4a9f44fa647e6b7e7cdd2fb37"
+    },
+    {
+      "id": "E2-spread-ssp245",
+      "vectorFile": "research/results/legacy/vectors/E2-ssp245-1.json.gz",
+      "vectorField": "persistence.sd",
+      "title": "E2 | ssp245 inter-model spread",
+      "units": "population SD (pp)",
+      "minimum": 0,
+      "maximum": 4,
+      "palette": [
+        "#F2EEE6",
+        "#D5E3E4",
+        "#83B1BC",
+        "#386E85",
+        "#203E54"
+      ],
+      "experimentId": "E2-ssp245-1",
+      "caption": "Population SD of three per-face period changes. A common rounded maximum over all comparable ensembles determines the positive scale.",
+      "context": "3 equally weighted models / ssp245 / Seasonal V2.1; 2026–2035 → 2037–2046; α0.15 / β0.20 / θ0.40; fixed own-experiment 2021–2031 reference; independent preceding-year warm-up",
+      "actualDataRange": {
+        "minimum": 0,
+        "maximum": 3.44640935000318
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "e17506df61a5df62a8ba001fab7ef1ea3ef8ab8478c2fe06332039a010318c72"
+    },
+    {
+      "id": "E2-ensemble-ssp585",
+      "vectorFile": "research/results/legacy/vectors/E2-ssp585-1.json.gz",
+      "vectorField": "persistence.mean",
+      "title": "E2 | ssp585 ensemble change",
+      "units": "percentage points",
+      "minimum": -25,
+      "maximum": 25,
+      "palette": [
+        "#2D6A9F",
+        "#B4CCDF",
+        "#FBFAF7",
+        "#D9A99B",
+        "#A33C2C"
+      ],
+      "experimentId": "E2-ssp585-1",
+      "caption": "Facewise mean of three model period changes. The three models are not a probabilistic sample.",
+      "context": "3 equally weighted models / ssp585 / Seasonal V2.1; 2026–2035 → 2037–2046; α0.15 / β0.20 / θ0.40; fixed own-experiment 2021–2031 reference; independent preceding-year warm-up",
+      "signed": true,
+      "actualDataRange": {
+        "minimum": -3.0591860668213684,
+        "maximum": 0.5750180901764107
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "c58ede17b71a310a584982e4020667737e3eae006ad83c3144a4e84c33ae675b"
+    },
+    {
+      "id": "E2-agreement-ssp585",
+      "vectorFile": "research/figures/map-derived-vectors.json.gz",
+      "vectorField": "ssp585.signBalance",
+      "title": "E2 | ssp585 directional count balance",
+      "units": "increase count − decrease count",
+      "minimum": -3,
+      "maximum": 3,
+      "palette": [
+        "#2D6A9F",
+        "#B4CCDF",
+        "#FBFAF7",
+        "#D9A99B",
+        "#A33C2C"
+      ],
+      "experimentId": "E2-ssp585-1",
+      "caption": "Signed descriptive balance of three model directions: −3 all decrease, +3 all increase, 0 balance/unchanged. Not confidence.",
+      "context": "3 equally weighted models / ssp585 / Seasonal V2.1; 2026–2035 → 2037–2046; α0.15 / β0.20 / θ0.40; fixed own-experiment 2021–2031 reference; independent preceding-year warm-up",
+      "signed": true,
+      "actualDataRange": {
+        "minimum": -3,
+        "maximum": 1
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "1aaf388a6366de65593e2dd0577c25e7bddaa3f4a9f44fa647e6b7e7cdd2fb37"
+    },
+    {
+      "id": "E2-spread-ssp585",
+      "vectorFile": "research/results/legacy/vectors/E2-ssp585-1.json.gz",
+      "vectorField": "persistence.sd",
+      "title": "E2 | ssp585 inter-model spread",
+      "units": "population SD (pp)",
+      "minimum": 0,
+      "maximum": 4,
+      "palette": [
+        "#F2EEE6",
+        "#D5E3E4",
+        "#83B1BC",
+        "#386E85",
+        "#203E54"
+      ],
+      "experimentId": "E2-ssp585-1",
+      "caption": "Population SD of three per-face period changes. A common rounded maximum over all comparable ensembles determines the positive scale.",
+      "context": "3 equally weighted models / ssp585 / Seasonal V2.1; 2026–2035 → 2037–2046; α0.15 / β0.20 / θ0.40; fixed own-experiment 2021–2031 reference; independent preceding-year warm-up",
+      "actualDataRange": {
+        "minimum": 0,
+        "maximum": 1.9779994024924878
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "c58ede17b71a310a584982e4020667737e3eae006ad83c3144a4e84c33ae675b"
+    },
+    {
+      "id": "E3-transfer-difference",
+      "vectorFile": "research/results/legacy/vectors/E3-ACCESS-CM2-ssp585.json.gz",
+      "vectorField": "futurePeriod.persistence.difference",
+      "title": "E3 | Seasonal minus annual persistence",
+      "units": "percentage points",
+      "minimum": -25,
+      "maximum": 25,
+      "palette": [
+        "#2D6A9F",
+        "#B4CCDF",
+        "#FBFAF7",
+        "#D9A99B",
+        "#A33C2C"
+      ],
+      "experimentId": "E3-ACCESS-CM2-ssp585",
+      "caption": "Identical forcing/parameters; future-period Seasonal V2.1 minus Annual V1. No accuracy ranking is implied.",
+      "context": "ACCESS-CM2 / SSP5-8.5 / Seasonal V2.1; 2026–2035 → 2037–2046; α0.15 / β0.20 / θ0.40; fixed own-experiment 2021–2031 reference; independent preceding-year warm-up",
+      "signed": true,
+      "actualDataRange": {
+        "minimum": -2.27247548469197,
+        "maximum": 1.1774084886593386
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "dcde2da5210955c7d289ab0cf4e915a8eaec5bfc20078a6f50496c4ec752f652"
+    },
+    {
+      "id": "E4-alpha-response",
+      "vectorFile": "research/results/legacy/vectors/E4-ACCESS-CM2-ssp585-1-2046.json.gz",
+      "vectorField": "persistence.alphaUpper",
+      "title": "E4 | Wetting-parameter response",
+      "units": "percentage points",
+      "minimum": -25,
+      "maximum": 25,
+      "palette": [
+        "#2D6A9F",
+        "#B4CCDF",
+        "#FBFAF7",
+        "#D9A99B",
+        "#A33C2C"
+      ],
+      "experimentId": "E4-ACCESS-CM2-ssp585-1-2046",
+      "caption": "α0.20 minus baseline α0.15, with β0.20 and θ0.40. Computational response, not calibrated uncertainty.",
+      "context": "ACCESS-CM2 / SSP5-8.5 / 2046 / Seasonal V2.1; existing nine-cell α–β design / θ0.40; fixed 2021–2031 reference / 2045 warm-up",
+      "signed": true,
+      "actualDataRange": {
+        "minimum": 0,
+        "maximum": 9.863013698630134
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "b8b7e5a3a2f9dccae8d8811bc257257592a30c50bd79eaca1a9313632439102a"
+    },
+    {
+      "id": "E4-beta-response",
+      "vectorFile": "research/results/legacy/vectors/E4-ACCESS-CM2-ssp585-1-2046.json.gz",
+      "vectorField": "persistence.betaUpper",
+      "title": "E4 | Drying-parameter response",
+      "units": "percentage points",
+      "minimum": -25,
+      "maximum": 25,
+      "palette": [
+        "#2D6A9F",
+        "#B4CCDF",
+        "#FBFAF7",
+        "#D9A99B",
+        "#A33C2C"
+      ],
+      "experimentId": "E4-ACCESS-CM2-ssp585-1-2046",
+      "caption": "β0.25 minus baseline β0.20, with α0.15 and θ0.40. Same symmetric scale as α response.",
+      "context": "ACCESS-CM2 / SSP5-8.5 / 2046 / Seasonal V2.1; existing nine-cell α–β design / θ0.40; fixed 2021–2031 reference / 2045 warm-up",
+      "signed": true,
+      "actualDataRange": {
+        "minimum": -8.767123287671232,
+        "maximum": 0
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "b8b7e5a3a2f9dccae8d8811bc257257592a30c50bd79eaca1a9313632439102a"
+    },
+    {
+      "id": "E4-factorial-range",
+      "vectorFile": "research/results/legacy/vectors/E4-ACCESS-CM2-ssp585-1-2046.json.gz",
+      "vectorField": "persistence.range",
+      "title": "E4 | Nine-cell persistence range",
+      "units": "percentage points",
+      "minimum": 0,
+      "maximum": 45,
+      "palette": [
+        "#F2EEE6",
+        "#D5E3E4",
+        "#83B1BC",
+        "#386E85",
+        "#203E54"
+      ],
+      "experimentId": "E4-ACCESS-CM2-ssp585-1-2046",
+      "caption": "Maximum minus minimum across the existing nine α–β cells. Common rounded maximum across all 24 designs.",
+      "context": "ACCESS-CM2 / SSP5-8.5 / 2046 / Seasonal V2.1; existing nine-cell α–β design / θ0.40; fixed 2021–2031 reference / 2045 warm-up",
+      "actualDataRange": {
+        "minimum": 0,
+        "maximum": 35.06849315068494
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "b8b7e5a3a2f9dccae8d8811bc257257592a30c50bd79eaca1a9313632439102a"
+    },
+    {
+      "id": "E5-max-daily-rain",
+      "vectorFile": "research/results/events/e5-primary-spatial.json.gz",
+      "vectorField": "events.max-daily-rain.mean",
+      "title": "E5 | max daily rain mean response",
+      "units": "dimensionless index",
+      "minimum": 0,
+      "maximum": 1,
+      "palette": [
+        "#F2EEE6",
+        "#D5E3E4",
+        "#83B1BC",
+        "#386E85",
+        "#203E54"
+      ],
+      "experimentId": "E5-HIST-2024-SEASONAL-REF2023",
+      "caption": "Mean of actual simulated end-of-day states over the objectively selected event; not measured masonry moisture.",
+      "context": "NASA POWER gridded MERRA-2 + satellite/model solar / UTC 2024; 2024-03-23 → 2024-03-23; Seasonal V2.1; α0.15/β0.20/θ0.40; frozen2023 reference / 2023warm-up",
+      "actualDataRange": {
+        "minimum": 0,
+        "maximum": 0.9161570852534008
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "daa7244217cee3aa8d6ffd5184c7a000d1aaa4449eebd208030b48bc4645a693"
+    },
+    {
+      "id": "E5-max-three-day-rain",
+      "vectorFile": "research/results/events/e5-primary-spatial.json.gz",
+      "vectorField": "events.max-three-day-rain.mean",
+      "title": "E5 | max three day rain mean response",
+      "units": "dimensionless index",
+      "minimum": 0,
+      "maximum": 1,
+      "palette": [
+        "#F2EEE6",
+        "#D5E3E4",
+        "#83B1BC",
+        "#386E85",
+        "#203E54"
+      ],
+      "experimentId": "E5-HIST-2024-SEASONAL-REF2023",
+      "caption": "Mean of actual simulated end-of-day states over the objectively selected event; not measured masonry moisture.",
+      "context": "NASA POWER gridded MERRA-2 + satellite/model solar / UTC 2024; 2024-03-21 → 2024-03-23; Seasonal V2.1; α0.15/β0.20/θ0.40; frozen2023 reference / 2023warm-up",
+      "actualDataRange": {
+        "minimum": 0,
+        "maximum": 0.533255087132724
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "daa7244217cee3aa8d6ffd5184c7a000d1aaa4449eebd208030b48bc4645a693"
+    },
+    {
+      "id": "E5-longest-rainy-run",
+      "vectorFile": "research/results/events/e5-primary-spatial.json.gz",
+      "vectorField": "events.longest-rainy-run.mean",
+      "title": "E5 | longest rainy run mean response",
+      "units": "dimensionless index",
+      "minimum": 0,
+      "maximum": 1,
+      "palette": [
+        "#F2EEE6",
+        "#D5E3E4",
+        "#83B1BC",
+        "#386E85",
+        "#203E54"
+      ],
+      "experimentId": "E5-HIST-2024-SEASONAL-REF2023",
+      "caption": "Mean of actual simulated end-of-day states over the objectively selected event; not measured masonry moisture.",
+      "context": "NASA POWER gridded MERRA-2 + satellite/model solar / UTC 2024; 2024-07-11 → 2024-07-18; Seasonal V2.1; α0.15/β0.20/θ0.40; frozen2023 reference / 2023warm-up",
+      "actualDataRange": {
+        "minimum": 0,
+        "maximum": 0.2101361606375147
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "daa7244217cee3aa8d6ffd5184c7a000d1aaa4449eebd208030b48bc4645a693"
+    },
+    {
+      "id": "E5-longest-dry-run",
+      "vectorFile": "research/results/events/e5-primary-spatial.json.gz",
+      "vectorField": "events.longest-dry-run.mean",
+      "title": "E5 | longest dry run mean response",
+      "units": "dimensionless index",
+      "minimum": 0,
+      "maximum": 1,
+      "palette": [
+        "#F2EEE6",
+        "#D5E3E4",
+        "#83B1BC",
+        "#386E85",
+        "#203E54"
+      ],
+      "experimentId": "E5-HIST-2024-SEASONAL-REF2023",
+      "caption": "Mean of actual simulated end-of-day states over the objectively selected event; not measured masonry moisture.",
+      "context": "NASA POWER gridded MERRA-2 + satellite/model solar / UTC 2024; 2024-10-15 → 2024-11-10; Seasonal V2.1; α0.15/β0.20/θ0.40; frozen2023 reference / 2023warm-up",
+      "actualDataRange": {
+        "minimum": 0,
+        "maximum": 0.011477855379698339
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "daa7244217cee3aa8d6ffd5184c7a000d1aaa4449eebd208030b48bc4645a693"
+    },
+    {
+      "id": "E6-method-A",
+      "vectorFile": "research/results/monitoring/e6-primary-spatial.json.gz",
+      "vectorField": "priority",
+      "title": "E6 | Method A / six selected faces",
+      "units": "dynamic priority index",
+      "minimum": 0,
+      "maximum": 1,
+      "palette": [
+        "#F2EEE6",
+        "#D5E3E4",
+        "#83B1BC",
+        "#386E85",
+        "#203E54"
+      ],
+      "experimentId": "E6-ssp585-SEASONAL-2046-B6-A",
+      "caption": "Same dynamic priority surface and fixed camera; black markers show original selected face IDs 28958, 23469, 17496, 17502, 17749, 23466. Computational candidates, all field unverified.",
+      "context": "Balanced / SSP5-8.5 / Seasonal / representative ACCESS-CM2 2046; periods2026–35→2037–46; α0.15 / β0.20 / θ0.40; fixed own-experiment 2021–2031 reference; independent preceding-year warm-up",
+      "selectedFaceIds": [
+        28958,
+        23469,
+        17496,
+        17502,
+        17749,
+        23466
+      ],
+      "actualDataRange": {
+        "minimum": 0,
+        "maximum": 0.8140394384283359
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "42490b2d83a1d9dc8a4202840c9bd67c61b8db44de0ef6a2dc94dff80abec0e9"
+    },
+    {
+      "id": "E6-method-B",
+      "vectorFile": "research/results/monitoring/e6-primary-spatial.json.gz",
+      "vectorField": "priority",
+      "title": "E6 | Method B / six selected faces",
+      "units": "dynamic priority index",
+      "minimum": 0,
+      "maximum": 1,
+      "palette": [
+        "#F2EEE6",
+        "#D5E3E4",
+        "#83B1BC",
+        "#386E85",
+        "#203E54"
+      ],
+      "experimentId": "E6-ssp585-SEASONAL-2046-B6-B",
+      "caption": "Same dynamic priority surface and fixed camera; black markers show original selected face IDs 28958, 23469, 20357, 28076, 14415, 17749. Computational candidates, all field unverified.",
+      "context": "Balanced / SSP5-8.5 / Seasonal / representative ACCESS-CM2 2046; periods2026–35→2037–46; α0.15 / β0.20 / θ0.40; fixed own-experiment 2021–2031 reference; independent preceding-year warm-up",
+      "selectedFaceIds": [
+        28958,
+        23469,
+        20357,
+        28076,
+        14415,
+        17749
+      ],
+      "actualDataRange": {
+        "minimum": 0,
+        "maximum": 0.8140394384283359
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "42490b2d83a1d9dc8a4202840c9bd67c61b8db44de0ef6a2dc94dff80abec0e9"
+    },
+    {
+      "id": "E6-method-C",
+      "vectorFile": "research/results/monitoring/e6-primary-spatial.json.gz",
+      "vectorField": "priority",
+      "title": "E6 | Method C / six selected faces",
+      "units": "dynamic priority index",
+      "minimum": 0,
+      "maximum": 1,
+      "palette": [
+        "#F2EEE6",
+        "#D5E3E4",
+        "#83B1BC",
+        "#386E85",
+        "#203E54"
+      ],
+      "experimentId": "E6-ssp585-SEASONAL-2046-B6-C",
+      "caption": "Same dynamic priority surface and fixed camera; black markers show original selected face IDs 20899, 23469, 22366, 20707, 16856, 21002. Computational candidates, all field unverified.",
+      "context": "Balanced / SSP5-8.5 / Seasonal / representative ACCESS-CM2 2046; periods2026–35→2037–46; α0.15 / β0.20 / θ0.40; fixed own-experiment 2021–2031 reference; independent preceding-year warm-up",
+      "selectedFaceIds": [
+        20899,
+        23469,
+        22366,
+        20707,
+        16856,
+        21002
+      ],
+      "actualDataRange": {
+        "minimum": 0,
+        "maximum": 0.8140394384283359
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "42490b2d83a1d9dc8a4202840c9bd67c61b8db44de0ef6a2dc94dff80abec0e9"
+    },
+    {
+      "id": "E6-method-D",
+      "vectorFile": "research/results/monitoring/e6-primary-spatial.json.gz",
+      "vectorField": "priority",
+      "title": "E6 | Method D / six selected faces",
+      "units": "dynamic priority index",
+      "minimum": 0,
+      "maximum": 1,
+      "palette": [
+        "#F2EEE6",
+        "#D5E3E4",
+        "#83B1BC",
+        "#386E85",
+        "#203E54"
+      ],
+      "experimentId": "E6-ssp585-SEASONAL-2046-B6-D",
+      "caption": "Same dynamic priority surface and fixed camera; black markers show original selected face IDs 23277, 23166, 22960, 22366, 8880, 23469. Computational candidates, all field unverified.",
+      "context": "Balanced / SSP5-8.5 / Seasonal / representative ACCESS-CM2 2046; periods2026–35→2037–46; α0.15 / β0.20 / θ0.40; fixed own-experiment 2021–2031 reference; independent preceding-year warm-up",
+      "selectedFaceIds": [
+        23277,
+        23166,
+        22960,
+        22366,
+        8880,
+        23469
+      ],
+      "actualDataRange": {
+        "minimum": 0,
+        "maximum": 0.8140394384283359
+      },
+      "clipping": {
+        "belowAreaFt2": 0,
+        "aboveAreaFt2": 0,
+        "belowPercent": 0,
+        "abovePercent": 0
+      },
+      "sourceFileSha256": "42490b2d83a1d9dc8a4202840c9bd67c61b8db44de0ef6a2dc94dff80abec0e9"
+    }
+  ]
+}
