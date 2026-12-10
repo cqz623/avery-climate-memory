@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "avery-methodology-verification/1.0",
+  "reviewedDate": "2026-12-09",
+  "reviewedTimezone": "America/New_York",
+  "baseCommit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+  "scope": "Index of actual existing verification evidence and its limits. Baseline counts refer to V8.1 historical execution; current V9.1 outcomes are reported separately and must not be inferred from this index.",
+  "baseline": {
+    "scientificTests": 166,
+    "browserChecks": 495,
+    "actualPixelRecords": 82
+  },
+  "v91ExecutionReport": "validation/v9.1/VALIDATION.txt",
+  "records": [
+    {
+      "id": "V-GH",
+      "title": "Supplied Grasshopper reference agreement",
+      "category": "numerical consistency",
+      "evidencePaths": [
+        "validation/v8.1/temporal-scientific-results.json",
+        "validation/v8.1/scientific-results.json",
+        "validation/v8.1/VALIDATION.txt"
+      ],
+      "establishes": "Preserved daily values match the researcher-supplied reference at six decimal places under ACCESS-CM2 / SSP5-8.5 / 2046-10-03 / Seasonal V2.1 / alpha 0.15 / beta 0.20 / threshold 0.40.",
+      "doesNotEstablish": "No original Grasshopper execution was rerun; the original definition is unavailable. Agreement is numerical consistency, not field calibration or physical predictive validation.",
+      "suppliedRoundedReference": {
+        "areaWeightedDailyMean": 0.276188,
+        "faceAverage": 0.25836,
+        "minimum": 0,
+        "maximum": 0.466406,
+        "faces": {
+          "23308": 0.344047,
+          "3359": 0.344929,
+          "21876": 0,
+          "28342": 0
+        },
+        "importedPriorityAreaWeightedMean": 37.511798
+      }
+    },
+    {
+      "id": "V-PARITY",
+      "title": "Full-building implementation parity",
+      "category": "numerical consistency",
+      "evidencePaths": [
+        "validation/v8.1/scientific-results.json",
+        "tests/observed-weather.test.cjs"
+      ],
+      "establishes": "Four existing CMIP6 parity cases compare every original face across mean, peak, persistence, longest and events with exact Float64 annual agreement; selected daily values agree after original Float32 rounding.",
+      "doesNotEstablish": "The two implementations share project assumptions. This does not validate real-weather accuracy, original GH exposure or masonry response.",
+      "faceCount": 29468,
+      "fixtureCount": 4
+    },
+    {
+      "id": "V-IDENTITY",
+      "title": "Original data, face mapping and registration preservation",
+      "category": "content identity",
+      "evidencePaths": [
+        "validation/v8.1/source-integrity.json",
+        "validation/v8.1/new-asset-integrity.json",
+        "tests/temporal-comparison.test.cjs"
+      ],
+      "establishes": "Original geometry, six climate blocks, spatial data, face IDs, display registration and protected runtime code are compared against source hashes.",
+      "doesNotEstablish": "A checksum establishes content identity, not source authenticity, a surveyed geometry or correct upstream environmental analysis."
+    },
+    {
+      "id": "V-FORCING",
+      "title": "Historical forcing and preprocessing checks",
+      "category": "processing consistency",
+      "evidencePaths": [
+        "validation/v8.1/actual-weather-data-summary.json",
+        "validation/v8.1/independent-reference-means.json",
+        "validation/v8.1/weather-source-audit.json",
+        "tests/weather-source-data.test.cjs",
+        "tests/weather-preprocess.test.cjs"
+      ],
+      "establishes": "Archived NASA daily source values/units, complete-day coverage, leap dates, QC/gap rejection, interval integration and DST rules are checked. Incomplete NOAA data remain separate.",
+      "doesNotEstablish": "Synthetic mathematical fixtures are software tests, not observations. Product-wide/provider validation is not local Avery weather or material validation."
+    },
+    {
+      "id": "V-NORMALIZATION",
+      "title": "Frozen reference reproducibility",
+      "category": "reproducibility",
+      "evidencePaths": [
+        "validation/v8.1/reference-profile-comparison.json",
+        "validation/v8.1/example-normalization-profile.json",
+        "validation/v8.1/example-browser-frozen-profile.json",
+        "data/observed-weather/reference-profiles/nasa-power-2014-2023-profile.json",
+        "tests/observed-weather.test.cjs"
+      ],
+      "establishes": "Explicit reference means, period, identity, checksum, export/import and no silent recomputation under date/window changes are tested.",
+      "doesNotEstablish": "Different reference profiles change a normalized index. Matching values/checksums do not establish a physically preferred normalization or representative observed climatology."
+    },
+    {
+      "id": "V-ANALYSIS",
+      "title": "Comparisons, sensitivities and monitoring criteria",
+      "category": "scientific software",
+      "evidencePaths": [
+        "validation/v8.1/temporal-scientific-results.json",
+        "validation/v8.1/scenario-scientific-results.json",
+        "validation/v8.1/ensemble-scientific-results.json",
+        "validation/v8.1/parameter-scientific-results.json",
+        "validation/v8.1/dynamic-scientific-results.json",
+        "validation/v8.1/site-selection-scientific-results.json"
+      ],
+      "establishes": "Comparison symmetries, all-face alignment, original-area statistics, factorial metrics, priority normalization, constraints, role counts and selection diagnostics are verified for the implemented design.",
+      "doesNotEstablish": "Three-model spread is not confidence; greedy selection is not global optimality; computational sensitivity is not calibrated measurement information."
+    },
+    {
+      "id": "V-HISTORY",
+      "title": "Historical recurrence, initialization and exports",
+      "category": "scientific software",
+      "evidencePaths": [
+        "validation/v8.1/scientific-results.json",
+        "validation/v8.1/example-predictions.json",
+        "validation/v8.1/example-weather-prediction.json",
+        "validation/v8.1/observed-weather-browser-results.json",
+        "tests/observed-weather.test.cjs"
+      ],
+      "establishes": "Actual-date recurrence, analysis/warm-up boundaries, fixed profiles, daily histories, initialization sensitivity and metadata-preserving JSON/CSV exports are checked.",
+      "doesNotEstablish": "State convergence does not show physical equilibrium, measured initial moisture or accurate masonry predictions."
+    },
+    {
+      "id": "V-SCIENCE-SUITES",
+      "title": "V8.1 scientific baseline",
+      "category": "executed historical baseline",
+      "evidencePaths": [
+        "validation/v8.1/legacy-scientific-execution.json",
+        "validation/v8.1/scientific-tests.log",
+        "validation/v8.1/weather-preprocess-tests.log",
+        "validation/v8.1/weather-source-data-tests.log",
+        "validation/v8.1/VALIDATION.txt"
+      ],
+      "establishes": "Historical baseline records 166 scientific tests: 104 previous-version, 42 historical-weather core, 16 preprocessing and 4 actual-source checks.",
+      "doesNotEstablish": "Historical passes do not substitute for the required V9.1 rerun. A tested scientific implementation is not independently validated physical science.",
+      "count": 166
+    },
+    {
+      "id": "V-BROWSER",
+      "title": "V8.1 browser baseline",
+      "category": "executed historical baseline",
+      "evidencePaths": [
+        "validation/v8.1/browser-validation-summary.json",
+        "validation/v8.1/legacy-browser-regression-summary.json",
+        "validation/v8.1/observed-weather-browser-results.json",
+        "validation/v8.1/isolated-observed-weather-benchmark.json"
+      ],
+      "establishes": "Historical baseline records 495 browser checks: 354 previous-version, 134 integration and 7 focused/benchmark checks, including controls, playback, selection, histories, exports and repository-subpath loading.",
+      "doesNotEstablish": "Covers the recorded browser/test environment only; not universal hardware/browser support. Historical results do not replace V9.1 execution.",
+      "count": 495
+    },
+    {
+      "id": "V-PIXELS",
+      "title": "V8.1 actual rendered-pixel baseline",
+      "category": "executed historical baseline",
+      "evidencePaths": [
+        "validation/v8.1/rendering/measurements.json",
+        "validation/v8.1/legacy-functional-results.json",
+        "tests/high-dpi-rendering.cjs",
+        "tests/responsive-layout.cjs"
+      ],
+      "establishes": "Historical baseline records 82 screenshot-based scene/coverage checks, separately counted from browser functionality. It checks actual painted scene extents at multiple viewports, zoom/DPR transitions.",
+      "doesNotEstablish": "DOM rectangles alone are not rendering proof. Screenshot checks cover recorded configurations, not all devices or native Safari.",
+      "count": 82
+    },
+    {
+      "id": "V-PLATFORMS",
+      "title": "Recorded browser-platform limits",
+      "category": "environmental limitation",
+      "evidencePaths": [
+        "validation/v8.1/safari-availability.json",
+        "validation/v8.1/webkit-availability.json",
+        "validation/v8.1/browser-platform-availability.json"
+      ],
+      "establishes": "The V8.1 availability record identifies native Safari remote automation as disabled and installed WebKit as crashing before a page opens.",
+      "doesNotEstablish": "No Safari/WebKit page validation passed in those records. V9.1 availability attempts and current restrictions must be read in its execution report; no preferences are changed."
+    }
+  ]
+}

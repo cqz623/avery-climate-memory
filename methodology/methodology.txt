@@ -1,0 +1,1750 @@
+AVERY HALL CLIMATE MEMORY — V9.1 RESEARCH METHODOLOGY
+
+All expandable technical details are included below.
+Tropicalizing Avery Hall · GSAPP
+
+Research Methodology
+& Scientific Traceability
+
+The methods, data and assumptions behind the interactive climate-memory platform—from supplied environmental analysis to computational monitoring recommendations.
+Version 9.1Documentation baseline: PR #11Reviewed 9 December 2026 · America/New_YorkOpen research simulationDownload traceability packagePrint / save PDF
+
+01 / Research objective
+
+A traceable model of environmental response
+
+How do climate forcing, façade exposure and solar transfer shape a simplified moisture-memory index for Avery Hall—and where could future monitoring be informative?
+
+This platform links supplied Rhino / Grasshopper spatial analysis to a daily response model, temporal comparisons, sensitivity analysis and computational monitoring recommendations. V9.1 documents the established implementation; it introduces no new simulations, scientific findings or physical calibration.
+
+The index is dimensionless and uncalibrated. It represents a project-specific response to environmental forcing. It is not measured masonry moisture content, a validated deterioration probability or an established physical moisture-transport equation.
+
+Research lineage reconstructed from supplied exports and version records. Steps 1–2 are offline provenance; their original calculation documents have not been recovered. The browser consumes the spatial export and recomputes the documented response model; it does not rerun Grasshopper environmental analysis.
+
+Three levels of evidence
+
+Literature-based methodOnly a verified publication or official technical source supports an explicitly delimited claim.
+
+Project-specific adaptationResponse equations, constants, normalization and design choices are identified as project choices unless their original source can be demonstrated.
+
+Computational implementationRegistry entries point to pinned source functions and protected source hashes. Agreement with those functions establishes implementation traceability, not physical validity.
+
+Roadmap: V9.1 methodology and traceability → V9.2 computational experiments and research findings → V9.3 final platform and publication. Previously proposed V8.2–V8.4 observation integration, field validation and physical calibration modules are cancelled. Virtual sensing, synthetic observation experiments and parameter inversion are outside this roadmap. Existing V7 plans remain computational recommendations for possible future fieldwork.
+
+02 / Building geometry and spatial discretization
+
+Original faces remain the unit of analysis
+
+The supplied spatial JSON contains 29,468 original analysis faces. Array positions preserve original face IDs across exposure inputs, simulated outputs, selected histories and monitoring exports. Face areas sum to 46,502.70309410289 ft², using the source declaration of Feet and Rhino Z-up coordinates. These are model units, not an independent survey.
+
+Computations use original geometry and supplied face centers. The centers closely match unique-vertex means; they are not generally triangle-area centroids. Original orientation-group labels are used because normals are not supplied. Distances for site selection are three-dimensional Euclidean center distances in feet, not façade geodesics or installation clearances.
+
+Registration, context and data identity
+
+The existing display-only registration rotates by 0.831664° about Z, translates by [−6.97125225, +0.00972549, +0.083333333333] ft and applies the viewer origin. This transform never changes computational face IDs, face areas or original-coordinate distances. Reference building details, surrounding geometry, ground rendering and all seven original candidate-site IDs are preserved.
+
+Original site IDs: 27916, 10650, 15665, 2750, 15238, 9693 and 13450. Their inclusion is not evidence of access approval or field verification. Data and implementation hashes are recorded in the implementation map.
+
+⟨x⟩A = Σᵢ Aᵢxᵢ / Σᵢ Aᵢ — use original face areas, not display-triangle counts.
+
+Exact implemented expressions · expandable details
+
+F-AREAOriginal-area weighted summary
+
+⟨x⟩A = Σ_i A_i x_i / Σ_i A_i
+
+Variables and units
+| Symbol | Definition | Unit / status
+| A_i | Original exported analysis-face area | ft²
+| x_i | Face value | index; persistence absolute values %, differences/SD percentage points; longest days
+| ⟨x⟩A | Building original-area weighted mean | index; persistence absolute values %, differences/SD percentage points; longest days
+
+Inputsgeometry.face_areas; aligned original face values
+
+Outputs and interpretationArea-weighted summary over all 29,468 original faces
+
+Assumptions
+• All original face areas positive; face indexing unchanged; no reweighting by display triangles.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+index.html · function temporalComparison(q) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1167]
+index.html · function monitoringCompose(normalized, areas, rawWeights, top = 10, next = 20) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1799]
+observed-weather.js · async function simulate(spatial, dataset, profile, input, options = {}) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L863]
+
+F-REGISTRATIONDisplay-only rigid registration
+
+p_display = Rz(0.831664°) p_source + [−6.97125225, 0.00972549, 0.083333333333] − [97.8, −7.4, 0]
+
+Variables and units
+| Symbol | Definition | Unit / status
+| p_source | Original Rhino Z-up source coordinates | ft
+| p_display | Registered viewer coordinates | ft
+| Rz | Rigid rotation about vertical Z axis | rotation
+
+InputsOriginal face geometry/centers; imported context origin
+
+Outputs and interpretationAligned analysis layer and monitoring markers in existing viewer
+
+Assumptions
+• Display transform applies when source units are Feet; original geometry/areas/IDs/scientific inputs stay unchanged; fitted wall-plane registration is not a geodetic survey and local details may differ.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+index.html · const registration = Object.freeze( [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L2356]
+
+03 / Climate data
+
+Projection experiments and historical gridded estimates
+
+The original branch embeds six daily experiments: ACCESS-CM2, MRI-ESM2-0 and MIROC6, each under SSP2-4.5 and SSP5-8.5. Every experiment covers 2021–2051. Records contain precipitation, wind speed, temperature, relative humidity and horizontal solar radiation. The source annotation identifies supplied NASA GDDP-CMIP6 CSVs; the exact extraction files, grid-cell selection and conversion scripts are unavailable, so the provider description does not certify their processing lineage.
+
+The GDDP-CMIP6 product is daily at 0.25° resolution according to its official documentation. This product resolution must not be interpreted as a verified coordinate, extraction method or façade-scale observation for the embedded CSVs. See the provenance table for verified product information and unresolved export details. [NASA NEX-GDDP-CMIP6] [CMIP6] [ScenarioMIP]
+
+V8.1 adds an optional observation-based hybrid weather forcing branch: NASA POWER reanalysis meteorology with satellite-derived or modeled solar radiation. The actual-date 2023–2024 demonstration uses MERRA-2 meteorology and CERES solar provenance. It contains no Avery Hall station or masonry measurements. A separate 2014–2023 reference dataset supports an optional fixed scaling profile. [POWER daily API] [Meteorological provenance] [Solar provenance]
+
+ACCESS-CM2|ssp245
+CMIP6-ACCESS-CM2-ssp245
+
+source Typeclimate_model_projection
+
+provenance StatusSource annotation reports supplied NASA GDDP-CMIP6 CSVs; embedded values/interpretation verified but original acquisition/export lineage unresolved
+
+coveragestart: 2021-01-01; end: 2051-12-31; records: 11322; temporalResolution: daily; calendar: Website interprets a continuous Gregorian date axis; original source calendar conversion unresolved
+
+variablesname: precipitation; packedOffset: 0; unit: mm per daily step; meaning: Daily precipitation accumulation as interpreted by existing code; original conversion unresolved; name: wind_speed; packedOffset: 1; unit: m/s; meaning: Daily scalar wind forcing; original measurement height and aggregation unresolved; name: global_horizontal_irradiation; packedOffset: 2; unit: kWh/m²/day; meaning: Daily horizontal solar energy as interpreted by existing code; original conversion unresolved; name: air_temperature; packedOffset: 3; unit: °C; meaning: Daily temperature as interpreted by code; original raw variable/aggregation unresolved; name: relative_humidity; packedOffset: 4; unit: %; meaning: Daily relative humidity as interpreted by code; original derivation unresolved
+
+spatial ResolutionactualExport: ; status: Unknown; neither native grid nor downscaled-product resolution can be assigned to these packed records without the original export record.; nativeModelContext: Native atmospheric model context: 1.25° latitude × 1.875° longitude.
+
+processingExisting base64-packed IEEE754 Float64 values, five variables per day; decoded without transformations in the browser.; Daily rain-wind forcing P×U and VPD from daily T/RH are calculated by the existing worker.; Raw provider filenames, variant/member, grid cell, spatial interpolation, bias correction/downscaling, source units, missing-data policy and original calendar/daily aggregation are not recoverable from the packed export.
+
+normalizationreferenceStart: 2021-01-01; referenceEnd: 2031-12-31; referenceDays: 4017; method: Each experiment independently freezes equal-daily arithmetic means of P×U, GHI and implemented VPD from its own first 4017 days; ratios are not clipped to one.
+
+warmupFor each target year, M starts at zero at the beginning of the preceding calendar year; warm-up is excluded from annual statistics.
+
+Repository source filesindex.html#climateData [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#climateData]
+
+Verified contextCMIP6-EYRING-2016 · SCENARIOMIP-2016 · NEX-GDDP-CMIP6 · ACCESS-CM2-2020
+
+Unresolved provenanceU-CMIP6-EXPORT
+
+MRI-ESM2-0|ssp245
+CMIP6-MRI-ESM2-0-ssp245
+
+source Typeclimate_model_projection
+
+provenance StatusSource annotation reports supplied NASA GDDP-CMIP6 CSVs; embedded values/interpretation verified but original acquisition/export lineage unresolved
+
+coveragestart: 2021-01-01; end: 2051-12-31; records: 11322; temporalResolution: daily; calendar: Website interprets a continuous Gregorian date axis; original source calendar conversion unresolved
+
+variablesname: precipitation; packedOffset: 0; unit: mm per daily step; meaning: Daily precipitation accumulation as interpreted by existing code; original conversion unresolved; name: wind_speed; packedOffset: 1; unit: m/s; meaning: Daily scalar wind forcing; original measurement height and aggregation unresolved; name: global_horizontal_irradiation; packedOffset: 2; unit: kWh/m²/day; meaning: Daily horizontal solar energy as interpreted by existing code; original conversion unresolved; name: air_temperature; packedOffset: 3; unit: °C; meaning: Daily temperature as interpreted by code; original raw variable/aggregation unresolved; name: relative_humidity; packedOffset: 4; unit: %; meaning: Daily relative humidity as interpreted by code; original derivation unresolved
+
+spatial ResolutionactualExport: ; status: Unknown; neither native grid nor downscaled-product resolution can be assigned to these packed records without the original export record.; nativeModelContext: Native model context: nominal 100 km atmospheric horizontal resolution.
+
+processingExisting base64-packed IEEE754 Float64 values, five variables per day; decoded without transformations in the browser.; Daily rain-wind forcing P×U and VPD from daily T/RH are calculated by the existing worker.; Raw provider filenames, variant/member, grid cell, spatial interpolation, bias correction/downscaling, source units, missing-data policy and original calendar/daily aggregation are not recoverable from the packed export.
+
+normalizationreferenceStart: 2021-01-01; referenceEnd: 2031-12-31; referenceDays: 4017; method: Each experiment independently freezes equal-daily arithmetic means of P×U, GHI and implemented VPD from its own first 4017 days; ratios are not clipped to one.
+
+warmupFor each target year, M starts at zero at the beginning of the preceding calendar year; warm-up is excluded from annual statistics.
+
+Repository source filesindex.html#climateData [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#climateData]
+
+Verified contextCMIP6-EYRING-2016 · SCENARIOMIP-2016 · NEX-GDDP-CMIP6 · MRI-ESM2-0-2019
+
+Unresolved provenanceU-CMIP6-EXPORT
+
+MRI-ESM2-0|ssp585
+CMIP6-MRI-ESM2-0-ssp585
+
+source Typeclimate_model_projection
+
+provenance StatusSource annotation reports supplied NASA GDDP-CMIP6 CSVs; embedded values/interpretation verified but original acquisition/export lineage unresolved
+
+coveragestart: 2021-01-01; end: 2051-12-31; records: 11322; temporalResolution: daily; calendar: Website interprets a continuous Gregorian date axis; original source calendar conversion unresolved
+
+variablesname: precipitation; packedOffset: 0; unit: mm per daily step; meaning: Daily precipitation accumulation as interpreted by existing code; original conversion unresolved; name: wind_speed; packedOffset: 1; unit: m/s; meaning: Daily scalar wind forcing; original measurement height and aggregation unresolved; name: global_horizontal_irradiation; packedOffset: 2; unit: kWh/m²/day; meaning: Daily horizontal solar energy as interpreted by existing code; original conversion unresolved; name: air_temperature; packedOffset: 3; unit: °C; meaning: Daily temperature as interpreted by code; original raw variable/aggregation unresolved; name: relative_humidity; packedOffset: 4; unit: %; meaning: Daily relative humidity as interpreted by code; original derivation unresolved
+
+spatial ResolutionactualExport: ; status: Unknown; neither native grid nor downscaled-product resolution can be assigned to these packed records without the original export record.; nativeModelContext: Native model context: nominal 100 km atmospheric horizontal resolution.
+
+processingExisting base64-packed IEEE754 Float64 values, five variables per day; decoded without transformations in the browser.; Daily rain-wind forcing P×U and VPD from daily T/RH are calculated by the existing worker.; Raw provider filenames, variant/member, grid cell, spatial interpolation, bias correction/downscaling, source units, missing-data policy and original calendar/daily aggregation are not recoverable from the packed export.
+
+normalizationreferenceStart: 2021-01-01; referenceEnd: 2031-12-31; referenceDays: 4017; method: Each experiment independently freezes equal-daily arithmetic means of P×U, GHI and implemented VPD from its own first 4017 days; ratios are not clipped to one.
+
+warmupFor each target year, M starts at zero at the beginning of the preceding calendar year; warm-up is excluded from annual statistics.
+
+Repository source filesindex.html#climateData [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#climateData]
+
+Verified contextCMIP6-EYRING-2016 · SCENARIOMIP-2016 · NEX-GDDP-CMIP6 · MRI-ESM2-0-2019
+
+Unresolved provenanceU-CMIP6-EXPORT
+
+MIROC6|ssp245
+CMIP6-MIROC6-ssp245
+
+source Typeclimate_model_projection
+
+provenance StatusSource annotation reports supplied NASA GDDP-CMIP6 CSVs; embedded values/interpretation verified but original acquisition/export lineage unresolved
+
+coveragestart: 2021-01-01; end: 2051-12-31; records: 11322; temporalResolution: daily; calendar: Website interprets a continuous Gregorian date axis; original source calendar conversion unresolved
+
+variablesname: precipitation; packedOffset: 0; unit: mm per daily step; meaning: Daily precipitation accumulation as interpreted by existing code; original conversion unresolved; name: wind_speed; packedOffset: 1; unit: m/s; meaning: Daily scalar wind forcing; original measurement height and aggregation unresolved; name: global_horizontal_irradiation; packedOffset: 2; unit: kWh/m²/day; meaning: Daily horizontal solar energy as interpreted by existing code; original conversion unresolved; name: air_temperature; packedOffset: 3; unit: °C; meaning: Daily temperature as interpreted by code; original raw variable/aggregation unresolved; name: relative_humidity; packedOffset: 4; unit: %; meaning: Daily relative humidity as interpreted by code; original derivation unresolved
+
+spatial ResolutionactualExport: ; status: Unknown; neither native grid nor downscaled-product resolution can be assigned to these packed records without the original export record.; nativeModelContext: Native atmospheric model context: T85, approximately 1.4°.
+
+processingExisting base64-packed IEEE754 Float64 values, five variables per day; decoded without transformations in the browser.; Daily rain-wind forcing P×U and VPD from daily T/RH are calculated by the existing worker.; Raw provider filenames, variant/member, grid cell, spatial interpolation, bias correction/downscaling, source units, missing-data policy and original calendar/daily aggregation are not recoverable from the packed export.
+
+normalizationreferenceStart: 2021-01-01; referenceEnd: 2031-12-31; referenceDays: 4017; method: Each experiment independently freezes equal-daily arithmetic means of P×U, GHI and implemented VPD from its own first 4017 days; ratios are not clipped to one.
+
+warmupFor each target year, M starts at zero at the beginning of the preceding calendar year; warm-up is excluded from annual statistics.
+
+Repository source filesindex.html#climateData [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#climateData]
+
+Verified contextCMIP6-EYRING-2016 · SCENARIOMIP-2016 · NEX-GDDP-CMIP6 · MIROC6-2019
+
+Unresolved provenanceU-CMIP6-EXPORT
+
+ACCESS-CM2|ssp585
+CMIP6-ACCESS-CM2-ssp585
+
+source Typeclimate_model_projection
+
+provenance StatusSource annotation reports supplied NASA GDDP-CMIP6 CSVs; embedded values/interpretation verified but original acquisition/export lineage unresolved
+
+coveragestart: 2021-01-01; end: 2051-12-31; records: 11322; temporalResolution: daily; calendar: Website interprets a continuous Gregorian date axis; original source calendar conversion unresolved
+
+variablesname: precipitation; packedOffset: 0; unit: mm per daily step; meaning: Daily precipitation accumulation as interpreted by existing code; original conversion unresolved; name: wind_speed; packedOffset: 1; unit: m/s; meaning: Daily scalar wind forcing; original measurement height and aggregation unresolved; name: global_horizontal_irradiation; packedOffset: 2; unit: kWh/m²/day; meaning: Daily horizontal solar energy as interpreted by existing code; original conversion unresolved; name: air_temperature; packedOffset: 3; unit: °C; meaning: Daily temperature as interpreted by code; original raw variable/aggregation unresolved; name: relative_humidity; packedOffset: 4; unit: %; meaning: Daily relative humidity as interpreted by code; original derivation unresolved
+
+spatial ResolutionactualExport: ; status: Unknown; neither native grid nor downscaled-product resolution can be assigned to these packed records without the original export record.; nativeModelContext: Native atmospheric model context: 1.25° latitude × 1.875° longitude.
+
+processingExisting base64-packed IEEE754 Float64 values, five variables per day; decoded without transformations in the browser.; Daily rain-wind forcing P×U and VPD from daily T/RH are calculated by the existing worker.; Raw provider filenames, variant/member, grid cell, spatial interpolation, bias correction/downscaling, source units, missing-data policy and original calendar/daily aggregation are not recoverable from the packed export.
+
+normalizationreferenceStart: 2021-01-01; referenceEnd: 2031-12-31; referenceDays: 4017; method: Each experiment independently freezes equal-daily arithmetic means of P×U, GHI and implemented VPD from its own first 4017 days; ratios are not clipped to one.
+
+warmupFor each target year, M starts at zero at the beginning of the preceding calendar year; warm-up is excluded from annual statistics.
+
+Repository source filesindex.html#climateData [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#climateData]
+
+Verified contextCMIP6-EYRING-2016 · SCENARIOMIP-2016 · NEX-GDDP-CMIP6 · ACCESS-CM2-2020
+
+Unresolved provenanceU-CMIP6-EXPORT
+
+MIROC6|ssp585
+CMIP6-MIROC6-ssp585
+
+source Typeclimate_model_projection
+
+provenance StatusSource annotation reports supplied NASA GDDP-CMIP6 CSVs; embedded values/interpretation verified but original acquisition/export lineage unresolved
+
+coveragestart: 2021-01-01; end: 2051-12-31; records: 11322; temporalResolution: daily; calendar: Website interprets a continuous Gregorian date axis; original source calendar conversion unresolved
+
+variablesname: precipitation; packedOffset: 0; unit: mm per daily step; meaning: Daily precipitation accumulation as interpreted by existing code; original conversion unresolved; name: wind_speed; packedOffset: 1; unit: m/s; meaning: Daily scalar wind forcing; original measurement height and aggregation unresolved; name: global_horizontal_irradiation; packedOffset: 2; unit: kWh/m²/day; meaning: Daily horizontal solar energy as interpreted by existing code; original conversion unresolved; name: air_temperature; packedOffset: 3; unit: °C; meaning: Daily temperature as interpreted by code; original raw variable/aggregation unresolved; name: relative_humidity; packedOffset: 4; unit: %; meaning: Daily relative humidity as interpreted by code; original derivation unresolved
+
+spatial ResolutionactualExport: ; status: Unknown; neither native grid nor downscaled-product resolution can be assigned to these packed records without the original export record.; nativeModelContext: Native atmospheric model context: T85, approximately 1.4°.
+
+processingExisting base64-packed IEEE754 Float64 values, five variables per day; decoded without transformations in the browser.; Daily rain-wind forcing P×U and VPD from daily T/RH are calculated by the existing worker.; Raw provider filenames, variant/member, grid cell, spatial interpolation, bias correction/downscaling, source units, missing-data policy and original calendar/daily aggregation are not recoverable from the packed export.
+
+normalizationreferenceStart: 2021-01-01; referenceEnd: 2031-12-31; referenceDays: 4017; method: Each experiment independently freezes equal-daily arithmetic means of P×U, GHI and implemented VPD from its own first 4017 days; ratios are not clipped to one.
+
+warmupFor each target year, M starts at zero at the beginning of the preceding calendar year; warm-up is excluded from annual statistics.
+
+Repository source filesindex.html#climateData [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#climateData]
+
+Verified contextCMIP6-EYRING-2016 · SCENARIOMIP-2016 · NEX-GDDP-CMIP6 · MIROC6-2019
+
+Unresolved provenanceU-CMIP6-EXPORT
+
+Original Avery analysis geometry and spatial coefficients
+ORIGINAL-SPATIAL
+
+source Typeoriginal_project_export
+
+provenance StatusCurrent export verified; original Rhino/Grasshopper source calculation documents unavailable
+
+coverageoriginalFaces: 29468; originalVertices: 106318; renderTriangles: 47382; monitoringSites: 7
+
+variablesname: wdr_base; unit: Original export units not documented; used as a relative spatial proxy; name: sr_base; unit: Original export units not documented; used as a relative spatial proxy; name: k_annual; unit: Original export units not documented; used as a relative spatial proxy; name: k_spring; unit: Original export units not documented; used as a relative spatial proxy; name: k_summer; unit: Original export units not documented; used as a relative spatial proxy; name: k_autumn; unit: Original export units not documented; used as a relative spatial proxy; name: k_winter; unit: Original export units not documented; used as a relative spatial proxy; name: face_areas; unit: ft²; meaning: Original areas used unchanged for every area-weighted calculation; name: face_centers; unit: ft; meaning: Original authoritative centers in Rhino Z-up coordinates; name: monitoring_priority; unit: 0–100 fixed imported score; meaning: Original six-experiment result; never recalculated by selecting a dynamic model or date
+
+spatial ResolutionOriginal building-mesh discretization, not a climate grid. Face ID is original array index; triangles map through triangle_face_ids.
+
+processingOriginal geometry, face-center, face-area and coefficient arrays are unchanged.; Registration transforms affect display only, not original face IDs or scientific values.; Original coefficient generation, directional exposure, weather file and radiation-engine settings require source verification.
+
+Repository source filesavery_spatial_data.json [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/avery_spatial_data.json]
+index.html#geomData [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#geomData]
+
+Verified context
+
+Unresolved provenanceU-ORIGINAL-GH-PYTHON · U-GH-WDR · U-GH-SOLAR · U-IMPORTED-PRIORITY
+
+Archived NASA POWER historical demonstration
+POWER-2023-2024
+
+source Typegridded_reanalysis_plus_satellite_modeled_solar
+
+provenance StatusArchived raw response, canonical records and variable-level metadata verified
+
+coveragestart: 2023-01-01; end: 2024-12-31; records: 731; temporalResolution: daily; dayBoundary: UTC midnight to midnight, explicitly requested; never relabeled as New York civil days
+
+variablesname: precipitation_mm; sourceVariable: PRECTOTCORR; sourceType: reanalysis; sourceUnits: mm/day; outputUnits: mm; transformation: Daily rate mm/day over a UTC 24-hour day is numerically mm accumulated in that day; no missing/trace replacement.; name: wind_speed_m_s; sourceVariable: WS10M; sourceType: reanalysis; sourceUnits: m/s; outputUnits: m/s; transformation: Provider daily mean, unchanged. Not a facade wind measurement; original fixed GH WDR spatial proxy is retained.; name: ghi_kwh_m2_day; sourceVariable: ALLSKY_SFC_SW_DWN; sourceType: satellite_or_modeled_solar; sourceUnits: kW-hr/m^2/day; outputUnits: kWh/m²/day; transformation: Provider daily horizontal irradiation already in kWh/m²/day; unchanged, never multiplied as if instantaneous irradiance.; name: air_temperature_c; sourceVariable: T2M; sourceType: reanalysis; sourceUnits: C; outputUnits: °C; transformation: Provider daily mean Celsius, unchanged.; name: relative_humidity_pct; sourceVariable: RH2M; sourceType: reanalysis; sourceUnits: %; outputUnits: %; transformation: Provider daily mean relative humidity %, unchanged. Not inferred from daily-mean dew point.
+
+spatial Resolutionmeteorology: MERRA-2: 0.5° latitude × 0.625° longitude; solar: CERES SYN1deg: 1° latitude × 1° longitude; requestedPoint: latitude: 40.8083479; longitude: -73.9611729; meaning: Requested point represents native coarse grids, not a station at the query point; exact grid indices/centers not returned.
+
+processingPOWER Daily API v2.10.5; raw header source tags MERRA2,SYN1DEG,POWER.; Provider daily means/energy retained; mm/day precipitation is numerically mm over each 24-hour UTC day.; No interpolation, missing-to-zero replacement, CMIP6 gap filling or hourly redistribution. Reject nonfinite/fill=-999/out-of-range values; no per-day scientific upstream QC is provided.; Satellite surface solar is a radiative-transfer estimate, not a direct Avery measurement.
+
+normalizationDemonstration explicitly freezes full 2023 as exploratory reference; optional 2014–2023 profile is separately imported. Changing the analysis window never silently recomputes denominators.
+
+warmup2024 analysis can use available 2023 preceding-year forcing. Historical mode also supports available user-selected warm-up or explicitly disclosed zero-day initialization; actual data coverage is required.
+
+Repository source filesdata/observed-weather/nasa-power-avery-2023-2024.json [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/data/observed-weather/nasa-power-avery-2023-2024.json]
+data/observed-weather/source-records/nasa-power-2023-2024-utc-raw.json [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/data/observed-weather/source-records/nasa-power-2023-2024-utc-raw.json]
+
+Verified contextNASA-POWER-DAILY · NASA-POWER-METEOROLOGY · MERRA2-2017 · NASA-POWER-FLUXES · CERES-SYN1DEG · COLUMBIA-AVERY
+
+Optional longer fixed historical reference
+POWER-REFERENCE-2014-2023
+
+source Typegridded_reanalysis_plus_satellite_modeled_solar
+
+provenance StatusArchived raw response, canonical records and variable-level metadata verified
+
+coveragestart: 2014-01-01; end: 2023-12-31; records: 3652; temporalResolution: daily; dayBoundary: UTC midnight to midnight, explicitly requested; never relabeled as New York civil days
+
+variablesname: precipitation_mm; sourceVariable: PRECTOTCORR; sourceType: reanalysis; sourceUnits: mm/day; outputUnits: mm; transformation: Daily rate mm/day over a UTC 24-hour day is numerically mm accumulated in that day; no missing/trace replacement.; name: wind_speed_m_s; sourceVariable: WS10M; sourceType: reanalysis; sourceUnits: m/s; outputUnits: m/s; transformation: Provider daily mean, unchanged. Not a facade wind measurement; original fixed GH WDR spatial proxy is retained.; name: ghi_kwh_m2_day; sourceVariable: ALLSKY_SFC_SW_DWN; sourceType: satellite_or_modeled_solar; sourceUnits: kW-hr/m^2/day; outputUnits: kWh/m²/day; transformation: Provider daily horizontal irradiation already in kWh/m²/day; unchanged, never multiplied as if instantaneous irradiance.; name: air_temperature_c; sourceVariable: T2M; sourceType: reanalysis; sourceUnits: C; outputUnits: °C; transformation: Provider daily mean Celsius, unchanged.; name: relative_humidity_pct; sourceVariable: RH2M; sourceType: reanalysis; sourceUnits: %; outputUnits: %; transformation: Provider daily mean relative humidity %, unchanged. Not inferred from daily-mean dew point.
+
+spatial Resolutionmeteorology: MERRA-2: 0.5° latitude × 0.625° longitude; solar: CERES SYN1deg: 1° latitude × 1° longitude; requestedPoint: latitude: 40.8083479; longitude: -73.9611729; meaning: Requested point represents native coarse grids, not a station at the query point; exact grid indices/centers not returned.
+
+processingPOWER Daily API v2.10.5; raw header source tags MERRA2,SYN1DEG,POWER.; Provider daily means/energy retained; mm/day precipitation is numerically mm over each 24-hour UTC day.; No interpolation, missing-to-zero replacement, CMIP6 gap filling or hourly redistribution. Reject nonfinite/fill=-999/out-of-range values; no per-day scientific upstream QC is provided.; Satellite surface solar is a radiative-transfer estimate, not a direct Avery measurement.
+
+normalizationOptional fixed 2014–2023 profile, 3652 daily records; separate from active forcing and explicitly frozen.
+
+warmupReference dataset supplies means only unless explicitly selected as active forcing; no automatic extension or hidden extra warm-up.
+
+Repository source filesdata/observed-weather/nasa-power-avery-reference-2014-2023.json [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/data/observed-weather/nasa-power-avery-reference-2014-2023.json]
+data/observed-weather/source-records/nasa-power-reference-2014-2023-utc-raw.json [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/data/observed-weather/source-records/nasa-power-reference-2014-2023-utc-raw.json]
+
+Verified contextNASA-POWER-DAILY · NASA-POWER-METEOROLOGY · MERRA2-2017 · NASA-POWER-FLUXES · CERES-SYN1DEG · COLUMBIA-AVERY
+
+Frozen 2014–2023 normalization profile
+POWER-FROZEN-PROFILE
+
+source Typederived_fixed_normalization
+
+provenance StatusExisting frozen profile preserved
+
+coveragestart: 2014-01-01; end: 2023-12-31; records: 3652
+
+variablesname: rain_wind; value: 13.54341141840091; unit: mm·m/s; name: solar; value: 4.0227892113910215; unit: kWh/m²/day; name: vpd; value: 0.3502929385699895; unit: kPa
+
+processingEqual daily arithmetic mean of P×daily mean wind, daily horizontal irradiation and original-formula daily VPD; no clipping.; Profile identity includes metadata, creation timestamp and checksum; use the existing file to retain exact identity.
+
+Repository source filesdata/observed-weather/reference-profiles/nasa-power-2014-2023-profile.json [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/data/observed-weather/reference-profiles/nasa-power-2014-2023-profile.json]
+
+Verified contextNASA-POWER-DAILY
+
+Archived LaGuardia daily summaries: investigated but not used as complete forcing
+NOAA-INVESTIGATED-NOT-FORCING
+
+source Typestation_data_investigation_only
+
+provenance StatusArchived investigation; not substituted for active weather
+
+coveragestart: 2023-01-01; end: 2024-12-31; note: Incomplete daily summary snapshots; missing Dec 31 in each acquired year and missing humidity/trace precipitation
+
+spatial ResolutionLaGuardia airport station, approximately 7.53 km from Avery; not an on-site station.
+
+processingThe archived station summaries contain gaps, suspect values, unknown trace rainfall amounts and no measured GHI.; They were not silently combined with differently bounded UTC radiation or used as a complete canonical forcing dataset.
+
+Repository source filesdata/observed-weather/source-records/noaa-lga-daily-summary-2023-2024.csv [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/data/observed-weather/source-records/noaa-lga-daily-summary-2023-2024.csv]
+data/observed-weather/source-records/retrieval-manifest.json [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/data/observed-weather/source-records/retrieval-manifest.json]
+data/observed-weather/SOURCE-INVESTIGATION.txt [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/data/observed-weather/SOURCE-INVESTIGATION.txt]
+
+Verified context
+
+Existing synthetic mathematical fixtures
+SOFTWARE-TEST-FIXTURES
+
+source Typesynthetic_software_test_fixture
+
+provenance StatusClearly labelled existing software tests; not observations
+
+processingExisting deterministic fixtures exercise numerical recurrence, aggregation, leap dates and daylight-saving boundaries.; V9.1 adds no synthetic observation experiments, virtual sensing, field-data database or parameter inversion.
+
+Repository source filesdata/observed-weather/synthetic-weather-test-fixture.json [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/data/observed-weather/synthetic-weather-test-fixture.json]
+tests/weather-preprocess.test.cjs [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/tests/weather-preprocess.test.cjs]
+tests/observed-weather.test.cjs [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/tests/observed-weather.test.cjs]
+
+Verified context
+
+Daily boundaries, missing values and preprocessing
+
+The historical demonstration uses UTC daily boundaries and explicit canonical units: precipitation accumulation mm per day-record, wind m/s, temperature °C, relative humidity %, GHI kWh/m²/day. The provider precipitation rate in mm/day is numerically equal to accumulated mm over each 24-hour UTC day; daily GHI is already integrated energy. Missing or invalid required fields, inconsistent dates, unsupported units and gaps are rejected; records are not silently imputed or extrapolated.
+
+Subdaily imports require explicit timestamp, time-zone, interval and aggregation metadata. The preprocessing utility sums non-overlapping interval precipitation accumulations, integrates interval-mean irradiance into daily energy, duration-weights meteorological means and checks complete day coverage. New York civil days can contain 23 or 25 hours. It rejects intervals crossing output midnight rather than inventing rainfall timing. It reports QC rather than inventing missing weather. Local-day and daylight-saving handling are tested. Inspect the source schema and preprocessing implementation for supported input conventions.
+
+The source investigation evaluated NOAA LaGuardia records but did not turn incomplete temperature, humidity, trace-precipitation and absent GHI fields into a fabricated complete station dataset. Existing artificial fixtures are labeled software test fixtures; V9.1 adds no synthetic observation experiment.
+
+Exact implemented expressions · expandable details
+
+F-PREPROCESSOptional interval-to-daily aggregation
+
+P_day=Σ_j P_interval,j; U_day,T_day,RH_day=Σ_j(x_j Δt_j)/D_day; GHI_day=Σ_j(I_j Δt_j_ms)/3,600,000,000
+
+Variables and units
+| Symbol | Definition | Unit / status
+| P_interval | Nonoverlapping interval accumulation | mm
+| I_j | Explicit interval-mean horizontal irradiance | W/m²
+| Δt_j_ms | Actual interval duration | milliseconds
+| D_day | Actual local-day duration (23/24/25 h where applicable) | milliseconds
+| GHI_day | Daily irradiation | kWh/m²/day
+
+InputsExplicit-offset interval records; source and IANA output time zones; per-variable QC
+
+Outputs and interpretationCanonical daily forcing for the unchanged daily recurrence
+
+Assumptions
+• Every required variable must cover full day; no overlap or crossing-midnight precipitation split; missing days withheld, no interpolation/zero fill; instantaneous irradiance not silently treated as interval mean; already aggregated UTC days cannot be relabeled local.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+weather-preprocess.js · function aggregateIntervals(input, options) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/weather-preprocess.js#L106]
+weather-preprocess.js · function dailyBounds(date, zone) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/weather-preprocess.js#L78]
+
+F-PREPROCESS-DIRECTIONOptional time-weighted circular wind direction
+
+θ_day = atan2[Σ Δt_j sin θ_j, Σ Δt_j cos θ_j] mod360°
+
+Variables and units
+| Symbol | Definition | Unit / status
+| θ_j | Interval wind direction | degrees
+| Δt_j | Actual valid interval duration | milliseconds
+
+InputsComplete optional direction coverage and valid QC
+
+Outputs and interpretationContextual circular mean direction
+
+Assumptions
+• Omitted unless complete direction coverage and resultant/duration>10⁻¹²; does not change original fixed WDR coefficients or recurrence.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+weather-preprocess.js · function aggregateIntervals(input, options) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/weather-preprocess.js#L106]
+
+04 / Wind-driven rain
+
+A fixed spatial exposure and a daily rain–wind proxy
+
+The browser uses the supplied face-level wdr_base spatial field. It divides that field by its building-wide maximum to obtain a dimensionless exposure factor. Dynamic daily forcing is precipitation multiplied by wind speed, then divided by the experiment's fixed reference mean. This is a daily proxy; it does not reconstruct directional hourly wind-driven rain.
+
+The original Grasshopper directional exposure calculation, wind-direction bins, shielding, catch ratios and any WDR coefficients cannot be independently recovered from the exported scalar field. They are explicitly unresolved. ISO 15927-3 supplies relevant wind-driven-rain context, but the platform is not documented as an implementation of that standard. Only the standard’s public abstract was reviewed. [ISO scope and limits]
+
+Exact implemented expressions · expandable details
+
+F-WDRImported spatial WDR proxy and daily rain–wind forcing
+
+W_i = wdr_base_i / max_j(wdr_base_j); R_t = P_t U_t
+
+Variables and units
+| Symbol | Definition | Unit / status
+| W_i | Normalized imported WDR spatial coefficient | dimensionless
+| wdr_base_i | Original precomputed spatial WDR value | exported source proxy; physical unit unverified
+| P_t | Daily precipitation accumulation | mm
+| U_t | Daily mean scalar wind speed | m/s
+| R_t | Daily precipitation × mean wind proxy | mm·m/s
+
+InputsOriginal face_data.wdr_base; daily precipitation and scalar wind
+
+Outputs and interpretationSpatial wetting multiplier and temporal rain–wind driver
+
+Assumptions
+• Browser does not recompute directional rain exposure; daily P×U is not the sum of hourly P×U; imported wind direction is context only.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+index.html · onmessage=({data:q})=>{try{if(q.type==='init') [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1236]
+index.html · function climate(key) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1133]
+observed-weather.js · function prepareSpatial(spatial) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L713]
+observed-weather.js · function forcing(row, profile) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L820]
+
+Source verification requiredU-GH-WDR · U-ORIGINAL-GH-PYTHON
+
+05 / Solar radiation
+
+Two transfers of the same daily horizontal forcing
+
+Annual V1 uses the supplied annual solar field sr_base divided by its building-wide maximum. Seasonal V2.1 uses the appropriate spring, summer, autumn or winter coefficient, each divided by the single fixed maximum of the annual coefficient. It does not normalize each season independently.
+
+Spring is March–May, summer June–August, autumn September–November and winter December–February. These fixed EPW-derived spatial transfers scale daily horizontal solar forcing. The annual recurrence uses normalized sr_base, not normalized k_annual. Original EPW identity, radiation solver, sky/obstruction settings and coefficient derivation remain unresolved without the original Grasshopper files. Historical POWER solar is a separate satellite-informed surface-radiation estimate; it does not recover the offline EPW analysis or directly measure façade irradiance. [POWER surface-radiation methodology] [CERES]
+
+Exact implemented expressions · expandable details
+
+F-SOLARAnnual and seasonal solar transfer normalization
+
+S_i = sr_base_i / max_j(sr_base_j); K_i,q = k_q,i / max_j(k_annual,j); k_i,t = S_i (Annual) or K_i,season(t) (Seasonal)
+
+Variables and units
+| Symbol | Definition | Unit / status
+| S_i | Annual transfer actually used in recurrence | dimensionless
+| K_i,q | Seasonal transfer, all sharing annual maximum denominator | dimensionless
+| k_q,i | Original k_annual/k_spring/k_summer/k_autumn/k_winter export | source coefficient; physical unit unverified
+| sr_base_i | Original annual radiation spatial proxy | source quantity; physical unit unverified
+| q | Spring March–May; summer June–August; autumn September–November; winter December–February | calendar category
+
+InputsOriginal sr_base and five k_* face arrays
+
+Outputs and interpretationFixed face transfer for daily global horizontal irradiation
+
+Assumptions
+• Annual simulation uses normalized sr_base, not K_annual; no per-season denominator; browser does not rerun solar/ray-tracing geometry calculations; EPW transfer is a proxy, not actual-day facade irradiation.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+index.html · onmessage=({data:q})=>{try{if(q.type==='init') [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1236]
+index.html · const season=(i)=> [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1131]
+observed-weather.js · function prepareSpatial(spatial) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L713]
+
+Source verification requiredU-GH-SOLAR · U-ORIGINAL-GH-PYTHON
+
+06 / Climate memory model
+
+A project-specific daily wetting–drying recurrence
+
+Each face retains its previous day's state. A bounded exponential wetting term increases the index in response to normalized rain–wind exposure; an exponential drying term then attenuates it using vapor-pressure deficit, solar transfer and a background term. The order of these two steps is part of the preserved calculation.
+
+Mᵢ,ₜ = [1 − (1 − Mᵢ,ₜ₋₁) exp(−rₜ Wᵢ)] exp[−(dₜ + sₜ kᵢ,ₜ)]
+
+rₜ = α(PₜUₜ)/Rref; sₜ = 0.5β GHIₜ/Sref; dₜ = 0.03 + 0.5β VPDₜ/Vref. Wetting rate α defaults to 0.15; drying rate β defaults to 0.20. These are dimensionless response parameters per daily update, not calibrated hydraulic or material properties. The 0.03 background term and equal 0.5 allocations are project assumptions whose original justification needs source verification.
+
+Temperature and relative humidity enter through VPD = 0.6108 exp[17.27T/(T + 237.3)](1 − RH/100) in kPa. Its saturation-pressure expression has a verified FAO-56 source; the use of daily mean T/RH and VPD inside this particular index is a project adaptation. FAO-56 explains that evaluating saturation pressure at daily mean temperature differs from its recommended minimum/maximum-temperature treatment. [FAO-56, Chapter 3] Zero spatial WDR means no modeled wetting, even if other real moisture sources could exist.
+
+Daily T in °C; RH in %; VPD in kPa. See F-VPD for verified source and the daily-mean approximation.
+
+Parameter defaults, domains and units
+
+| Parameter | Meaning | Default / domain | Unit / status
+| α | Daily empirical wetting coefficient | 0.15
+legacySliderMin: 0; legacySliderMax: 0.5; step: 0.01; actualWeatherEngineMin: 0; actualWeatherEngineMax: 1 | dimensionless
+project-defined; not physically calibrated
+| β | Daily empirical drying coefficient | 0.2
+legacySliderMin: 0; legacySliderMax: 0.5; step: 0.01; actualWeatherEngineMin: 0; actualWeatherEngineMax: 1 | dimensionless
+project-defined; not physically calibrated
+| θ | Index wet-day classification threshold; no change to recurrence | 0.4
+legacySliderMin: 0.05; legacySliderMax: 0.95; step: 0.01; actualWeatherEngineMin: 0; actualWeatherEngineMax: 1 | dimensionless
+project-defined; not physically calibrated
+| d0 | Fixed daily background drying exponent | 0.03
+fixed:  | dimensionless
+project-defined; not physically calibrated
+| cSolar,cVPD | Existing equal solar/VPD β factors | 0.5
+fixed:  | dimensionless
+project-defined; not physically calibrated
+| M0 | Initial model state before warm-up | 0
+legacy: fixed zero; actualWeather: 0; 1; diagnostics: 0; 0.5; 1 | dimensionless
+project-defined; not physically calibrated
+| warmup | Pre-analysis recurrence period | preceding full calendar year
+actualWeatherPolicies: preceding_year; custom; none; precedingYearRequiresJan1:  | calendar days
+computational initialization convention; convergence not physical validation
+| nref | Embedded experiment-specific reference daily count | 4017
+period: 2021-01-01; 2031-12-31; actualWeather: explicit complete fixed reference interval/profile | days
+fixed normalization convention; each experiment independently scaled
+| method | Annual V1 or Seasonal V2.1 transfer | 1
+values: 0: Annual: sr_base/maxSR; 1: Seasonal: k_season/maxKannual | category
+imported spatial transfer proxy
+| factorial | Existing fixed sensitivity experiment levels | alphas: 0.1; 0.15; 0.2; betas: 0.15; 0.2; 0.25; thresholds: 0.3; 0.4; 0.5
+annualCalls: 11; factorialCells: 9 | dimensionless
+fixed computational experiment; not parameter calibration
+| ensemble | Equal existing model and equal year aggregation | models: 3; yearsPerPeriod: 10
+models: ACCESS-CM2; MRI-ESM2-0; MIROC6; periodStartMin: 2022; periodStartMax: 2042 | counts
+selected small ensemble; no probability interpretation
+| w | Decision-priority strategy weights in E/C/P/S order | balanced: 25; 25; 25; 25; exposure: 70; 10; 10; 10; climate: 10; 70; 10; 10; parameter: 10; 10; 70; 10; solar: 10; 10; 10; 70
+nonnegative: ; positiveSum: ; normalization: max-scale then divide sum | dimensionless
+research decision weights, not inferred material properties
+| top,next | Tie-safe dynamic-priority class targets | highest: 10; nextElevated: 20
+nonnegative: ; sumMax: 100 | %
+relative classes; actual tie-preserving shares may differ
+| budget | Maximum unique proposed monitoring locations | 6
+integerMin: 0; integerMax: 1000 | sites
+computational proposal budget
+| minSeparation | Default .03 × original full-vertex bounding-box diagonal | diagonalFraction: 0.03
+min: 0 | ft
+geometric constraint; not validated physical sensor clearance
+| wP,wD,wO | Method B trade-offs | priority: 0.5; distance: 0.35; orientation: 0.15
+nonnegative: ; positiveSum:  | dimensionless
+user-controlled exploratory trade-offs
+| roles | Method D unique-site role allocations | exposure: 1; climate: 1; parameter: 2; solar: 1; control: 1
+sameBudget:  | sites
+research allocation, not validated information gain
+| λ | Regularization of sensitivity matrix for selection criterion | 0.000001
+strictlyPositive: ; diagnosticReruns: 1e-8; 0.000001; 0.0001 | dimensionless
+regularization proxy; unregularized rank reported separately
+| controlFraction | Lowest positive reference-exposure target | 0.2
+exactTiePositiveAreaMidrank: ; optionalAlternative: explicit zeroWDR model diagnostic | fraction
+modeled low exposure does not certify physical dryness
+| εinit | Descriptive initialization spread warning | 0.01
+criterion: max(endWarmupSpread,maxAnalysisSpread)>threshold | dimensionless
+descriptive model sensitivity threshold; not sensor precision
+| forcing | Canonical daily forcing units | precipitation_mm: mm; wind_speed_m_s: m/s; ghi_kwh_m2_day: kWh/m²/day; air_temperature_c: °C; relative_humidity_pct: %
+strictUnits: ; missing: reject/withhold; no imputation | mixed
+explicit meteorological source units, not material moisture
+
+Exact source functions are linked in the parameter registry.
+
+Exact implemented expressions · expandable details
+
+F-VPDTemperature and humidity drying proxy
+
+V_t = 0.6108 exp[17.27 T_t / (T_t + 237.3)] (1 − RH_t/100)
+
+Variables and units
+| Symbol | Definition | Unit / status
+| V_t | Vapour-pressure-deficit proxy calculated from daily mean T/RH | kPa
+| T_t | Daily mean air temperature | °C
+| RH_t | Daily mean relative humidity | %
+
+InputsDaily T and RH
+
+Outputs and interpretationDaily atmospheric drying proxy
+
+Assumptions
+• Daily mean T/RH substitution is project adaptation; not full FAO-56 evapotranspiration or its preferred Tmin/Tmax humidity calculation; no material moisture content derived.
+
+A · Literature-based methodFAO-56 Eq.11 supports saturation vapour-pressure coefficients. The combination using daily mean T and RH is explicitly a project simplification.
+FAO56-1998
+
+B · Project-specific adaptationUses FAO-56 Eq.11 saturation-pressure constants with daily mean temperature and daily mean RH; the full daily procedure in FAO-56 is not asserted.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+index.html · function climate(key) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1133]
+observed-weather.js · function vpd(t, rh) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L161]
+
+F-COEFFICIENTSDaily wetting and drying coefficients
+
+r_t = α R_t/Rref; s_t = 0.5 β GHI_t/Sref; d_t = 0.03 + 0.5 β V_t/Vref
+
+Variables and units
+| Symbol | Definition | Unit / status
+| r_t | Daily wetting exponent multiplier | dimensionless
+| s_t | Daily solar drying exponent multiplier | dimensionless
+| d_t | Daily background plus VPD drying exponent | dimensionless
+| α | Wetting-rate model coefficient | dimensionless
+| β | Drying-rate model coefficient | dimensionless
+| 0.03, 0.5 | Fixed existing empirical coefficients | dimensionless
+
+InputsNormalized daily drivers; α and β
+
+Outputs and interpretationDaily recurrence coefficients
+
+Assumptions
+• Daily-step empirical coefficients are not calibrated physical transport/material properties; background 0.03 and equal 0.5 factors preserved without invented external attribution.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+index.html · function simulate(key,y,method,a,b,th,history) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1134]
+observed-weather.js · function dayCoefficients(row, profile, c) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L841]
+
+Source verification requiredU-PYTHON-MEMORY · U-MATERIAL-PARAMETERS
+
+F-MEMORYDaily climate-memory recurrence
+
+M_i,t = [1 − (1 − M_i,t−1) exp(−r_t W_i)] exp[−(d_t + s_t k_i,t)]
+
+Variables and units
+| Symbol | Definition | Unit / status
+| M_i,t | End-of-declared-day modeled moisture index | dimensionless
+| M_i,t−1 | Previous daily state | dimensionless
+| W_i | Fixed normalized WDR proxy | dimensionless
+| k_i,t | Annual S_i or seasonal K_i,q transfer | dimensionless
+| r_t, d_t, s_t | Daily empirical forcing coefficients | dimensionless
+
+InputsPrevious state; original spatial proxies; fixed profile; daily weather
+
+Outputs and interpretationSimplified modeled index retaining previous state
+
+Assumptions
+• Wetting update precedes exponential drying; exact arithmetic order retained; no heat/moisture diffusion, sorption, material calibration or measured content interpretation; no observation feedback or parameter inference.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+index.html · function simulate(key,y,method,a,b,th,history) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1134]
+observed-weather.js · function step(M, spatial, row, profile, c) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L853]
+observed-weather.js · async function simulate(spatial, dataset, profile, input, options = {}) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L863]
+observed-weather.js · function historyForFace(result, face) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L1060]
+
+Source verification requiredU-PYTHON-MEMORY · U-MATERIAL-PARAMETERS
+
+07 / Temporal simulation
+
+Initialization, daily histories and annual metrics
+
+Legacy CMIP6 annual simulations start at index zero and apply one complete preceding calendar year as warm-up. Each target year is an independent run with that warm-up; a ten-year comparison is not one uninterrupted ten-year state trajectory. Gregorian dates preserve February 29.
+
+The historical branch supports an explicitly available preceding year, a user-defined available warm-up interval or no warm-up with an explicit initial index. It never extrapolates unavailable weather. Parallel initial-state runs at 0, 0.5 and 1 disclose initialization sensitivity; a descriptive warning is triggered when the end-warm-up or any analysis-day area-weighted spread exceeds 0.01.
+
+Only analysis days contribute to reported metrics. Annual mean is the arithmetic daily mean; peak is the maximum; wetness persistence is the percentage of days with index ≥ threshold; longest wet period counts consecutive qualifying days truncated at the analysis boundary. A wetting event is a dry-to-wet transition after the first analysis day, so an initially wet first day is not a new event. Default threshold is 0.40 and does not change the recurrence itself.
+
+Daily playback and selected-face charts reuse cached simulations. Legacy display histories are Float32; recurrence states and annual accumulations use Float64. Historical histories and summaries use Float64 and bounded caches/checkpoints. Small daily display differences from Float32 rounding are distinguished from equation changes.
+
+Existing V8.1 software demonstration using 2023 warm-up and 2024 NASA POWER forcing. This is a simulated response curve to gridded weather, not a measured masonry history. Open the image to inspect the original interface.
+
+Exact implemented expressions · expandable details
+
+F-WARMUPInitialization and analysis window
+
+M_i,t0−1 = 0 (legacy); simulate Jan 1 of y−1 through Dec 31 of y; report only y
+
+Variables and units
+| Symbol | Definition | Unit / status
+| t0 | First warm-up forcing day | calendar date
+| y | Selected target year | calendar year
+| D_y | Actual 365/366 analyzed calendar days | days
+
+InputsFull preceding calendar year plus selected year
+
+Outputs and interpretationContinuous recurrence with warm-up excluded from summaries
+
+Assumptions
+• Legacy annual runs restart from zero before their own independent preceding-year warm-up; wet-period/event counters reset at analysis boundary. Actual-date mode explicitly supports preceding_year, custom or none and user-entered initial index in [0,1]; no gap filling or unavailable coverage extrapolation.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+index.html · function simulate(key,y,method,a,b,th,history) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1134]
+observed-weather.js · function validateConfig(dataset, profile, input) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L776]
+observed-weather.js · async function simulate(spatial, dataset, profile, input, options = {}) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L863]
+
+Source verification requiredU-PYTHON-MEMORY
+
+F-ANNUALTemporal aggregates from actual simulated daily states
+
+mean_i = Σ_t M_i,t/D; peak_i = max_t M_i,t; w_i,t = 1[M_i,t ≥ θ]; wetDays_i = Σ_t w_i,t; persistence_i = 100 wetDays_i/D; longest_i = longest consecutive run of w_i,t = 1; events_i = Σ_t=2..D 1[w_i,t=1 and w_i,t−1=0]
+
+Variables and units
+| Symbol | Definition | Unit / status
+| D | Analyzed days excluding warm-up | days
+| θ | Wetness classification threshold | dimensionless
+| mean_i, peak_i | Mean and maximum modeled index | dimensionless
+| persistence_i | Wet-day proportion | %
+| wetDays_i, longest_i | Wet-day count and longest continuous wet run | days
+| events_i | Dry-to-wet transitions after first analysis day | events
+
+InputsUnrounded simulated daily states over complete analysis window
+
+Outputs and interpretationFour annual comparison metrics plus wet-day and event context
+
+Assumptions
+• Wet includes equality to threshold; longest runs truncated at boundaries; a wet first analyzed day is not a new event; threshold affects classifications, not recurrence; legacy daily display histories are Float32 while states/summaries are Float64.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+index.html · function simulate(key,y,method,a,b,th,history) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1134]
+observed-weather.js · async function simulate(spatial, dataset, profile, input, options = {}) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L863]
+
+F-INITIAL-SPREADExisting initialization sensitivity diagnostic
+
+Δinit_t = Σ_i A_i [M_i,t(initial=1) − M_i,t(initial=0)] / Σ_i A_i; warn if max(Δinit_endWarmup, max_analysis Δinit_t) > 0.01
+
+Variables and units
+| Symbol | Definition | Unit / status
+| Δinit_t | Area-mean separation under identical forcing | dimensionless
+| M(initial=0,0.5,1) | Three parallel model initialization states | dimensionless
+| 0.01 | Existing descriptive warning level | dimensionless
+
+InputsSame weather/profile/parameters, three explicit initial indices
+
+Outputs and interpretationInitialization diagnostics for building and selected faces
+
+Assumptions
+• Exploratory convergence diagnostic; no evidence of physical material equilibrium or sensor error; does not hide an early analysis-day spread through later convergence.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+observed-weather.js · async function simulate(spatial, dataset, profile, input, options = {}) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L863]
+observed-weather.js · function historyForFace(result, face) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L1060]
+
+Source verification requiredU-MATERIAL-PARAMETERS
+
+08 / Normalization and scenario comparison
+
+Fixed scaling, explicit comparison meanings
+
+Every CMIP6 experiment uses its own 2021–2031 arithmetic mean of daily precipitation × wind, horizontal solar and VPD (4,017 days). These fixed denominators remain unchanged when the selected year, comparison window or parameters change. Scenario and model differences therefore compare indices scaled by their respective experiment reference climates; they are not absolute physical moisture differences.
+
+The historical branch creates or imports an explicit frozen profile with reference dates, positive denominators, units, source and checksum. The demonstration's one-year 2023 reference is a scaling sample, not a representative climatology. The optional 2014–2023 profile is a distinct reference choice. Checksums establish content identity, not provider authenticity or physical accuracy.
+
+Existing comparison operations
+| Operation | Held equal | Reported difference / interpretation
+| Temporal · V6.1 | Model, scenario, solar, parameters | Comparison year − reference year
+| Scenario · V6.2 | Model, shared year, solar, parameters | Comparison scenario − reference scenario; includes interannual weather variability
+| Ensemble · V6.3 | Scenario, solar, parameters; three equal models | Mean of model-specific future-period minus reference-period annual-metric means
+| Original Mode 10 | Experiment and original comparison years | Seasonal minus annual transfer response to the selected-year−2026 persistence change; the fixed six-experiment maps use 2046−2026. This is a separate method comparison
+
+All spatial differences preserve face alignment and use comparison minus reference. Absolute-year views share a scale; difference views use fixed symmetric blue–white–red scales. Original face areas weight means and increasing/decreasing/unchanged shares. Persistence differences are percentage points. A comparison of two individual realizations cannot isolate long-term emissions forcing, and SSP5-8.5 is not assumed to produce greater moisture.
+
+Exact implemented expressions · expandable details
+
+F-NORMALIZATIONFrozen reference forcing scales
+
+Rref = (1/n) Σ_ref(P_t U_t); Sref = (1/n) Σ_ref GHI_t; Vref = (1/n) Σ_ref V_t; R̂_t = R_t/Rref; Ŝ_t = GHI_t/Sref; V̂_t = V_t/Vref
+
+Variables and units
+| Symbol | Definition | Unit / status
+| Rref | Equal-day reference mean rain–wind proxy | mm·m/s
+| Sref | Equal-day reference mean horizontal irradiation | kWh/m²/day
+| Vref | Equal-day reference mean VPD proxy | kPa
+| n | Complete reference days | days
+| R̂_t, Ŝ_t, V̂_t | Normalized forcing, not clipped at one | dimensionless
+
+InputsComplete fixed reference interval; five canonical weather variables
+
+Outputs and interpretationThree finite positive frozen denominators and normalized forcing
+
+Assumptions
+• Each embedded CMIP6 experiment uses its own first 4,017 days (2021–2031 inclusive); actual-date weather uses explicitly selected reference dataset/profile; changing analysis windows does not renormalize; scenario/model differences remain normalized indicators rather than absolute physical moisture differences.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+index.html · function climate(key) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1133]
+observed-weather.js · function createProfile(dataset, options) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L609]
+observed-weather.js · function legacyProfile(raw, key) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L663]
+observed-weather.js · function forcing(row, profile) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L820]
+
+Source verification requiredU-CMIP6-EXPORT
+
+F-COMPARISONTemporal and scenario difference with original-area statistics
+
+Δ_i = x_comparison,i − x_reference,i; ⟨Δ⟩A = Σ A_i Δ_i/Σ A_i; ⟨|Δ|⟩A = Σ A_i |Δ_i|/Σ A_i; area_direction = 100 Σ A_i 1[sign(Δ_i)=direction]/Σ A_i
+
+Variables and units
+| Symbol | Definition | Unit / status
+| x_i | One of mean, persistence, longest or peak | index; persistence absolute values %, differences/SD percentage points; longest days
+| Δ_i | Signed comparison-minus-reference | index; persistence absolute values %, differences/SD percentage points; longest days
+| area_direction | Increase/decrease/exact-zero area | %
+
+InputsAligned annual outputs; original face areas
+
+Outputs and interpretationSigned/absolute weighted difference, area shares, facewise minimum and maximum
+
+Assumptions
+• Temporal mode holds model/scenario/method/parameters identical; scenario mode holds model/year/method/parameters identical; persistence differences are percentage points; exact sign, no arbitrary epsilon; individual-year realizations include weather variability and are not long-term trends.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+index.html · function temporalComparison(q) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1167]
+
+F-MODE10Existing Mode 10 solar-method response comparison
+
+response_i(y) = [persistence_Seasonal,i(y) − persistence_Seasonal,i(2026)] − [persistence_Annual,i(y) − persistence_Annual,i(2026)]
+
+Variables and units
+| Symbol | Definition | Unit / status
+| response_i | Difference of climate-year responses between transfer methods | percentage points
+| y | Selected analysis year | year
+
+InputsFour existing annual persistence outputs under same experiment/parameters
+
+Outputs and interpretationMethod-response difference, distinct from V6 temporal/scenario difference
+
+Assumptions
+• 2026 fixed baseline; preserves each annual run warm-up; no claim of material deterioration.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+index.html · function response(key,y,a,b,th) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1138]
+
+F-FIXED-SIXExisting fixed six-experiment response maps
+
+signed_i = Σ_e response_e,i/6; abs_i = Σ_e |response_e,i|/6; spread_i = sqrt[Σ_e(response_e,i − signed_i)²/6]; robust_i = count_e(|response_e,i| ≥ 1 − 10⁻⁶)
+
+Variables and units
+| Symbol | Definition | Unit / status
+| e | Three models × two scenarios | experiment
+| signed_i, abs_i, spread_i | Fixed response summaries | percentage points
+| robust_i | Experiments meeting the original ≥1 pp tolerance | count 0–6
+
+InputsMode10 response at 2046 for six embedded experiments; α=.15 β=.20 θ=.40
+
+Outputs and interpretationFixed six-experiment computational summaries
+
+Assumptions
+• Population SD; original 1−1e−6 comparison retained; no statistical probability interpretation; separate imported fixed monitoring-priority score is not dynamically recalculated by this function.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+index.html · function multi(id) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1139]
+
+Source verification requiredU-IMPORTED-PRIORITY
+
+09 / Sensitivity and uncertainty
+
+Descriptive responses across defined experiments
+
+V6.3 defaults to three equally weighted models, reference 2022–2031 and future 2042–2051 under SSP5-8.5: 60 annual calls, each with its own preceding-year warm-up. Inter-model spread is the population standard deviation of three model-specific period changes. Interannual variability is the mean of three within-model population standard deviations of annual values; it is not a pooled statistic or a confidence interval. Period peak metrics are means of annual maxima, not the maximum of all years.
+
+V7.1 evaluates α ∈ {0.10, 0.15, 0.20} and β ∈ {0.15, 0.20, 0.25} in a nine-cell factorial at threshold 0.40. Two additional threshold runs use 0.30 and 0.50 at baseline α/β. The factorial range is max−min across the nine cells. The corner interaction is a difference of differences, not a derivative or a globally calibrated parameter effect.
+
+Signed α and β responses are lower/upper changes from the baseline. Threshold changes classify the same modeled state differently; they do not change mean or peak moisture. These targeted response experiments, model spread and agreement counts describe the selected computational design, rather than exhaustive uncertainty or probabilistic confidence.
+
+Exact implemented expressions · expandable details
+
+F-ENSEMBLE-PERIODTen-year period means and within-model variability
+
+μ_m,p,i = (1/10) Σ_y∈p x_m,y,i; σ_m,p,i = sqrt[(1/10) Σ_y∈p(x_m,y,i − μ_m,p,i)²]
+
+Variables and units
+| Symbol | Definition | Unit / status
+| m | One of three existing models | model
+| p | One selected ten-year period | 10 years
+| μ, σ | Equal-year mean and population SD | index; persistence absolute values %, differences/SD percentage points; longest days
+
+InputsTen original annual summaries per model/period
+
+Outputs and interpretationModel-specific period mean and interannual variability
+
+Assumptions
+• Each annual call retains original independent preceding-year warm-up; population divisor10; no pooled daily recomputation or model-year variance.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+index.html · function aggregateEnsemblePeriod(annual, metrics, model, period) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1345]
+
+F-ENSEMBLEEqual-model change, spread and directional agreement
+
+δ_m,i = μ_m,future,i − μ_m,reference,i; Δ_i = (1/3) Σ_m δ_m,i; spread_i = sqrt[(1/3) Σ_m(δ_m,i − Δ_i)²]; variability_p,i = (1/3) Σ_m σ_m,p,i; agreement_i = max(count(δ>0), count(δ<0), count(δ=0))
+
+Variables and units
+| Symbol | Definition | Unit / status
+| δ_m,i | Within-model period change | index; persistence absolute values %, differences/SD percentage points; longest days
+| Δ_i | Equal-model mean change | index; persistence absolute values %, differences/SD percentage points; longest days
+| spread_i | Population SD of three model changes | index; persistence absolute values %, differences/SD percentage points; longest days
+| agreement_i | Largest sign-category count | count 1–3
+
+InputsThree model period means/SDs under one scenario
+
+Outputs and interpretationEqual-model mean, minimum/maximum change, intermodel spread and sign agreement
+
+Assumptions
+• Three models are a small selected ensemble; agreement is not probability or confidence; interannual map averages three within-model SDs, not pooled variance; original experiment-specific normalization remains.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+index.html · function finishEnsemble(annual, q, metrics) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1369]
+
+F-SENSITIVITYExisting factorial parameter sensitivity
+
+B_i = Y_i(0.15,0.20,0.40); Δα_low = Y(0.10,0.20,0.40)−B; Δα_high = Y(0.20,0.20,0.40)−B; Δβ_low = Y(0.15,0.15,0.40)−B; Δβ_high = Y(0.15,0.25,0.40)−B; range = max_9cells Y − min_9cells Y; interaction = [Y(0.20,0.25)−Y(0.20,0.15)] − [Y(0.10,0.25)−Y(0.10,0.15)]
+
+Variables and units
+| Symbol | Definition | Unit / status
+| Y(α,β,θ) | One existing annual metric | index; persistence absolute values %, differences/SD percentage points; longest days
+| B | Fixed factorial central baseline | index; persistence absolute values %, differences/SD percentage points; longest days
+| range, interaction | Nine-cell range and unnormalized corner contrast | index; persistence absolute values %, differences/SD percentage points; longest days
+
+Inputs3×3 α/β factorial at θ=.40 plus θ=.30/.50 at baseline α/β
+
+Outputs and interpretation11 existing annual runs, signed responses, range, interaction and threshold context
+
+Assumptions
+• Threshold-only runs excluded from nine-cell range; corner contrast is not a normalized elasticity; no parameter inversion or optimal calibration.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+index.html · function aggregateSensitivity(annual) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1568]
+
+10 / Monitoring strategy
+
+Exposure and information value are different objectives
+
+Imported six-experiment monitoring priority remains a fixed 0–100 field from the original study. V7.2 dynamic priority is a separate 0–1 weighted composition: exposure E, climate spread C, parameter range P and solar-method difference S. Changing runtime simulations does not recalculate the imported field.
+
+E is the reference ensemble mean; C is the population standard deviation of model period changes; P is the nine-cell α–β range; S is the absolute representative-year seasonal−annual difference. Each positive component uses original-area empirical midranks with exact ties; raw zero remains zero. Normalized nonnegative weights sum to one. The five preserved presets are Balanced, Exposure, Climate uncertainty, Calibration research and Solar representation. The historical “Calibration” label means parameter-sensitivity priority for potential research; no physical calibration is implemented.
+
+Priority classes use descending area midranks with exact ties. Tied values remain together, so nominal 10% highest and next 20% area targets need not be met exactly. Strategy overlap is original-area intersection/union (Jaccard); empty unions are unavailable. Membership in 0–5 strategies is a descriptive agreement count.
+
+Four implemented V7.3 selection methods—all obey the same hard constraints
+| Method | Objective | Interpretation
+| A · Priority | Greedy highest current dynamic priority | Concentrate on the chosen weighted research objective.
+| B · Spatial coverage | Default score = 0.50 priority + 0.35 min(1, nearest-site distance / building diagonal) + 0.15 / (1 + selected orientation count) | Balance priority, spatial separation and group coverage; editable normalized weights.
+| C · Sensitivity complementarity | Greedy incremental log determinant of regularized summed outer products of scaled signed α/β response vectors | Seek complementary local response directions, not simply the wettest faces.
+| D · Mixed research roles | Default 1 exposure, 1 climate, 2 parameter, 1 solar and 1 control site | Allocate distinct roles; parameter slots use the same complementarity criterion.
+
+Signed finite differences use an α or β span of 0.10 and fixed full-building original-area RMS scaling. The regularizer λ defaults to 10⁻⁶, with actual alternative reruns at 10⁻⁸ and 10⁻⁴ for C/D. Unregularized rank and condition diagnostics remain separate. This is a local computational design heuristic, without an observation model, calibrated error covariance, parameter inversion or a claim of optimal real-world identifiability. Determinant maximization provides design context; the scaled sensitivities, ridge and constrained greedy procedure are project adaptations. [NIST D-optimal design context]
+
+Constraints, controls, manual revision and export
+
+Candidate filtering includes original orientation, Z range, face area, priority class/value, allow/exclude IDs, original-site status and explicit user approval. All 29,468 faces are initially computationally eligible; field feasibility is unknown. Locks, required groups, budget, maximum count per orientation and three-dimensional minimum separation stay hard constraints. Default budget is 6; default spacing is 3% of the original bounding-box diagonal (6.3722269665 ft). Greedy shortfalls are reported without claiming global infeasibility.
+
+A control is low positive modeled exposure: the lowest 20% of positive E by original-area tie-midrank. It is not a verified dry surface; zero WDR is not substituted as ground truth. Optional matching uses orientation and a Z tolerance. Unavailable matching and unmet research roles are disclosed.
+
+Manual add/remove/lock/exclude actions refresh all plan diagnostics without running a new climate simulation. Explicit accessibility, material, contact, obstruction and field-verification notes are user inputs; approval alone is not field verification. JSON/CSV plans retain original face IDs, original and display coordinates, source signatures, parameters, roles, constraints and limitations. The retained blank future-observation template is an archival export format, not an implemented observation-integration module.
+
+Existing monitoring-plan visualization, reproduced as software evidence only. Proposed sites have not been field verified.
+
+Exact implemented expressions · expandable details
+
+F-MONITORING-COMPONENTSDynamic monitoring decision components
+
+E_i = ensemble reference-period mean; C_i = population SD of three model period changes; P_i = nine-cell α/β metric range; S_i = |Y_Seasonal,i − Y_Annual,i|
+
+Variables and units
+| Symbol | Definition | Unit / status
+| E | Modeled reference exposure | index; persistence absolute values %, differences/SD percentage points; longest days
+| C | Climate-model change disagreement | index; persistence absolute values %, differences/SD percentage points; longest days
+| P | Parameter response range | index; persistence absolute values %, differences/SD percentage points; longest days
+| S | Solar transfer method discrepancy | index; persistence absolute values %, differences/SD percentage points; longest days
+
+InputsExisting ensemble/sensitivity results and opposite-method representative-year run
+
+Outputs and interpretationFour nonnegative decision-support maps
+
+Assumptions
+• Uses fixed α=.15 β=.20 θ=.40 baseline; E/C use chosen ensemble periods and P/S use selected representative model/year; high component values are not measured damage or proven information value.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+index.html · async function calculateMonitoring(request, generation) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L2043]
+
+F-MONITORING-RANKPositive original-area midrank normalization
+
+n_i(x)=0 if x_i=0; n_i(x)=[Σ_{j:0<x_j<x_i} A_j + 0.5 Σ_{j:x_j=x_i} A_j] / Σ_{j:x_j>0} A_j otherwise
+
+Variables and units
+| Symbol | Definition | Unit / status
+| x_i | Nonnegative component raw value | index; persistence absolute values %, differences/SD percentage points; longest days
+| n_i | Positive-area empirical midrank | dimensionless
+
+InputsEach component map and original face areas
+
+Outputs and interpretationRelative score in [0,1] preserving exact ties
+
+Assumptions
+• Reject negative/nonfinite values; all-zero map remains zero; constant positive map maps to .5; not a physical probability or calibrated risk score.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+index.html · function monitoringNormalize(values, areas, label = 'component') [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1700]
+
+F-MONITORING-PRIORITYWeighted dynamic monitoring priority
+
+w_d = (raw_w_d/max raw_w) / Σ_k(raw_w_k/max raw_w); priority_i = Σ_{d∈E,C,P,S} w_d n_i(d)
+
+Variables and units
+| Symbol | Definition | Unit / status
+| w_d | Normalized nonnegative decision weight | dimensionless
+| priority_i | Relative computed monitoring priority in [0,1] | dimensionless
+
+InputsFour normalized components; explicit nonnegative positive-sum weights
+
+Outputs and interpretationRelative priority and component contributions
+
+Assumptions
+• Weights are research priorities, not inferred physical coefficients; equal balanced preset25%each and four70/10/10/10presets; floating-point output clamp [0,1] retained; imported six-experiment fixed score remains unchanged.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+index.html · function monitoringWeights(raw) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1728]
+index.html · function monitoringCompose(normalized, areas, rawWeights, top = 10, next = 20) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1799]
+
+Source verification requiredU-IMPORTED-PRIORITY
+
+F-MONITORING-CLASSTie-safe priority classes
+
+rank_group = 100 (higher_positive_area + 0.5 tied_group_area)/all_original_area; class=3 if rank≤top; class=2 if rank≤top+next; class=1 otherwise; exact zero→class0
+
+Variables and units
+| Symbol | Definition | Unit / status
+| top,next | User class target area percentages | %
+| rank_group | Descending original-total-area midrank | %
+| class | Highest/elevated/lower/zero priority | category 3/2/1/0
+
+InputsDynamic priority, original areas; default top10 next20
+
+Outputs and interpretationWhole tied groups classified together and actual shares reported
+
+Assumptions
+• Denominator includes zero-score area; exact equality belongs to upper class; actual class shares can differ from targets; relative classes are not risk thresholds.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+index.html · function monitoringClassify(scores, areas, top = 10, next = 20) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1737]
+
+F-SITE-DISTANCESource-coordinate separation and default spacing
+
+distance(i,j)=sqrt[(x_i−x_j)²+(y_i−y_j)²+(z_i−z_j)²]; default_minSeparation=0.03 × original_bbox_diagonal
+
+Variables and units
+| Symbol | Definition | Unit / status
+| x_i,y_i,z_i | Original supplied face center | ft
+| distance | Three-dimensional Euclidean source distance | ft
+| diagonal | Original full-analysis-vertex bounding-box diagonal | ft
+
+InputsOriginal supplied face_centers and vertices; source units Feet
+
+Outputs and interpretationHard geometric separation criterion
+
+Assumptions
+• Not facade geodesic, walking distance or verified sensor clearance; registration is display only; supplied centers used unchanged, fallback derived triangle centroid only when centers absent.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+site-selection.js · function distance(ctx, a, b) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L48]
+site-selection.js · function spatialAudit(spatial) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L89]
+site-selection.js · function defaults(ctx) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L312]
+
+F-SITE-AMethod A — priority-only baseline
+
+choose feasible i maximizing priority_i; exact criterion ties → lower original Face ID
+
+Variables and units
+| Symbol | Definition | Unit / status
+| priority_i | Dynamic V7 relative priority | dimensionless
+| feasible | Current hard eligibility/spatial constraints | boolean
+
+InputsFull eligible pool, current plan and constraints
+
+Outputs and interpretationDeterministic greedy priority proposal
+
+Assumptions
+• Existing locks, required orientations and optional controls are handled first according to code; A/B/C may establish main anchor before matched control; not global optimization or field verification.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+site-selection.js · function select(ctx, supplied, method = 'A', options = {}) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L728]
+site-selection.js · function constraints(ctx, supplied) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L340]
+
+F-SITE-BMethod B — spatially distributed priority
+
+score_i = wP priority_i + wD min(1, nearestSelectedDistance_i/diagonal) + wO/(1 + selectedCount_orientation_i)
+
+Variables and units
+| Symbol | Definition | Unit / status
+| wP,wD,wO | Normalized spatial trade-off weights, default .50/.35/.15 | dimensionless
+| nearestSelectedDistance_i | Distance to closest selected center; normalized term=1 for empty plan | ft
+| selectedCount_orientation_i | Count in same supplied orientation group | sites
+
+InputsFull eligible pool; original source centers; current selected plan
+
+Outputs and interpretationGreedy spatially distributed priority proposal
+
+Assumptions
+• Weights user-declared, not validated spatial information gain; same hard constraints and lower-Face-ID ties; no dense N×N matrix or global optimum claim.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+site-selection.js · function select(ctx, supplied, method = 'A', options = {}) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L728]
+site-selection.js · function defaults(ctx) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L312]
+
+F-SITE-RESPONSESigned central response vectors and fixed scaling
+
+gα_i = (Δα_high,i − Δα_low,i)/0.10; gβ_i = (Δβ_high,i − Δβ_low,i)/0.10; RMS_k = sqrt[Σ_i A_i gk_i²/Σ_i A_i]; ĝk_i = gk_i/RMS_k if RMS_k>0 else0
+
+Variables and units
+| Symbol | Definition | Unit / status
+| gα,gβ | Signed central metric response per unit coefficient | metric units / unit coefficient
+| RMS | Full-original-area root mean square response | same response units
+| ĝ_i | Two-axis scaled signed response vector | dimensionless
+
+InputsExisting V7.1 signed maps; all original areas
+
+Outputs and interpretationFixed full-face response axes for complementary selection
+
+Assumptions
+• Both coefficient intervals equal .10; preserves signs; RMS fixed across candidate filtering and proposed plans; threshold=.40; zero RMS maps axis to zero.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+site-selection.js · function responseScaling(areas, sourceContext) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L161]
+
+F-SITE-CMethod C — sensitivity-based complementary selection
+
+H(S)=Σ_{i∈S} ĝ_i ĝ_iᵀ; J(S)=log det[H(S)+λI]; choose feasible i maximizing J(S∪{i})−J(S)
+
+Variables and units
+| Symbol | Definition | Unit / status
+| H | Equal-site sum of sensitivity-vector outer products | dimensionless
+| J | Regularized log determinant | dimensionless
+| λ | Positive ridge, default10⁻⁶ | dimensionless
+
+InputsScaled signed response vectors; current selected set; λ
+
+Outputs and interpretationGreedy complementary model-response proposal
+
+Assumptions
+• D-optimality provides mathematical context only; this project proxy has no calibrated observation/noise model or validated information/identifiability interpretation; same hard constraints and tie-break; λ reruns10⁻⁸/10⁻⁶/10⁻⁴ are descriptive.
+
+A · Literature-based methodNIST describes determinant maximization for D-optimal experimental design. The project uses a regularized response-space criterion as an exploratory adaptation, not a calibrated Fisher-information model.
+NIST-D-OPTIMAL
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+site-selection.js · function select(ctx, supplied, method = 'A', options = {}) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L728]
+site-selection.js · function responseMatrix(ctx, selected) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L493]
+site-selection.js · function matrixDiagnostics(H, lambda = 1e-6) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L454]
+
+F-SITE-DIAGNOSTICSUnregularized matrix and signed-angle diagnostics
+
+det(H)=ac−b²; eigen_hi=(a+c+sqrt[(a−c)²+4b²])/2; eigen_lo=max(0,det/eigen_hi) if eigen_hi>0 else0; tol=max(10⁻¹²,eigen_hi×10⁻¹⁰); rank=count(eigen>tol); condition=eigen_hi/eigen_lo only if rank=2; angle_ij=acos[clamp(ĝ_i·ĝ_j/(‖ĝ_i‖‖ĝ_j‖),−1,1)]×180/π
+
+Variables and units
+| Symbol | Definition | Unit / status
+| a,b,c | H=[[a,b],[b,c]] elements | dimensionless
+| rank | Unregularized numerical rank | 0,1,2
+| condition | Unregularized spectral condition number or unavailable | dimensionless
+| angle_ij | Signed response-vector angle, nonzero vectors only | degrees
+
+InputsSelected response vectors and matrix
+
+Outputs and interpretationRank/conditioning/determinant/mean pairwise angle diagnostics
+
+Assumptions
+• Tiny negative determinant within1e−12×max(1,|ac|,b²) is rounded to0; regularized J uses log(eigen_hi+λ)+log(eigen_lo+λ); ridge is never used to conceal unregularized rank deficiency; angles not sensor accuracy.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+site-selection.js · function matrixDiagnostics(H, lambda = 1e-6) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L454]
+site-selection.js · function diagnostics(ctx, selected, lambda = 1e-6) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L509]
+
+F-SITE-DMethod D — research-balanced design
+
+role sequence: exposure → climate → parameter → solar → control; defaults1E +1C +2parameter +1S +1control =6 unique sites
+
+Variables and units
+| Symbol | Definition | Unit / status
+| exposure,climate,solar | Maximize corresponding normalized E/C/S score | dimensionless
+| parameter | Maximize marginal regularized log determinant | dimensionless
+| control | Lowest positive E eligible candidate or explicit zero-WDR diagnostic | role
+
+InputsSame priority/components/signed responses; user role counts, locks and controls
+
+Outputs and interpretationDeterministic research-role allocation under common hard constraints
+
+Assumptions
+• Role counts may be unmet under budget/feasibility; unique original IDs count once with secondary roles; control reservation and current orientation/elevation matching apply; not a new monitoring algorithm or proven experimental information gain.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+site-selection.js · function select(ctx, supplied, method = 'A', options = {}) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L728]
+
+F-SITE-CONTROLLow-exposure controls and overlap
+
+control cutoff: largest exact-tie positive E group with ascending positive-area midrank≤0.20; Jaccard_ab = area(highest_a ∩ highest_b)/area(highest_a ∪ highest_b)
+
+Variables and units
+| Symbol | Definition | Unit / status
+| control | Lowest20%positive modeled E by area with whole ties | category
+| Jaccard_ab | Area overlap of unchanged highest-priority strategy classes | dimensionless
+
+InputsPositive E and original areas; five V7 weight strategies
+
+Outputs and interpretationEligible modeled controls; overlap matrix and membership count0–5
+
+Assumptions
+• If no first tied group meets20%, positive cutoff unavailable; empty union→null; explicit zero-WDR option is a model-assumption diagnostic, not confirmed physically dry surface; overlap count is not confidence.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+site-selection.js · function positiveCutoff(values, areas, fraction) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L293]
+site-selection.js · function overlap(areas, strategies) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L198]
+
+F-SITE-SUMMARYSelected-site summaries and manual revision
+
+site_mean(x)=Σ_{i∈selected}x_i/number_of_sites
+
+Variables and units
+| Symbol | Definition | Unit / status
+| x | Selected-location value | metric or priority units
+| site_mean | Equal-location arithmetic summary | same units
+
+InputsUnique proposed locations; edits/export constraints
+
+Outputs and interpretationSite summaries, reproducible plan metadata and source/display coordinates
+
+Assumptions
+• Site summaries are not face-area weighted; manual revisions recheck hard constraints and clear stale strategy comparisons; export retains original IDs/coordinates/provenance, installation status remains unverified unless explicitly user-annotated.
+
+A · Literature-based methodNo original literature attribution established for this project-specific expression.
+
+B · Project-specific adaptationProject-specific definition or adaptation; no external provenance is inferred from mathematical resemblance.
+
+C · Computational implementationExact existing implementation at the pinned baseline; V9.1 adds documentation only.
+site-selection.js · function edit(ctx, plan, action) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L1068]
+site-selection.js · function exportPlan(ctx, plan, metadata = {}) [https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L1163]
+
+11 / Computational verification
+
+Consistency checks with explicit evidentiary limits
+
+Prior reports establish a baseline of 166 scientific tests, 495 browser checks and 82 actual-pixel rendering records. V9.1 reruns these suites and separately tests documentation, registries and downloads. See the V9.1 execution report for actual outcomes, versions, file identity checks and environmental limitations. Historical V8.1 totals are a baseline, not a substitute for a new execution.
+
+What each existing verification category establishes
+| Category | Evidence | Limit
+| Grasshopper reference agreement | ACCESS-CM2 / SSP5-8.5 / 2046-10-03, Seasonal V2.1, α 0.15, β 0.20, threshold 0.40; rounded values supplied by the researcher | Agreement at supplied precision; no original Grasshopper rerun or independent physical validation.
+| Full-building numerical parity | All 29,468 faces in four legacy/historical-engine software fixtures; Float64 annual metrics agree exactly, daily histories agree after original Float32 rounding | Consistency between implementations sharing assumptions.
+| Geometry and data identity | Spatial, geometry and climate hashes; stable face indexing; fixed source units and display registration | Content preservation, not surveyed geometric accuracy.
+| Data and normalization | Actual source values, units, daily coverage, gap rejection, reference means, checksums and frozen-profile round trips | Reproducible processing, not on-site representativeness.
+| Scientific software | Recurrence, aggregation, comparison symmetries, sensitivity, selection and historical initialization tests | Tested computational behavior within the defined experiment design.
+| Browser and rendering | Playback, picking, charts, exports, layout and screenshot-based scene/coverage tests at multiple sizes and DPRs | Supported tested environments; not a universal device or physical-performance claim.
+
+Previously supplied reference values
+
+Daily area-weighted mean 0.276188; face-average 0.258360; minimum 0; maximum 0.466406. Face 23308 = 0.344047; face 3359 = 0.344929; faces 21876 and 28342 = 0. Imported priority area-weighted mean = 37.511798. The preserved browser calculation agrees when rounded to six decimals. Full values and discrepancies are retained in execution reports; formulas were not tuned to force agreement.
+
+Inspect reproducibility records
+
+Supplied Grasshopper reference agreement
+Preserved daily values match the researcher-supplied reference at six decimal places under ACCESS-CM2 / SSP5-8.5 / 2046-10-03 / Seasonal V2.1 / alpha 0.15 / beta 0.20 / threshold 0.40.
+validation/v8.1/temporal-scientific-results.json
+validation/v8.1/scientific-results.json
+validation/v8.1/VALIDATION.txt
+
+Full-building implementation parity
+Four existing CMIP6 parity cases compare every original face across mean, peak, persistence, longest and events with exact Float64 annual agreement; selected daily values agree after original Float32 rounding.
+validation/v8.1/scientific-results.json
+tests/observed-weather.test.cjs
+
+Original data, face mapping and registration preservation
+Original geometry, six climate blocks, spatial data, face IDs, display registration and protected runtime code are compared against source hashes.
+validation/v8.1/source-integrity.json
+validation/v8.1/new-asset-integrity.json
+tests/temporal-comparison.test.cjs
+
+Historical forcing and preprocessing checks
+Archived NASA daily source values/units, complete-day coverage, leap dates, QC/gap rejection, interval integration and DST rules are checked. Incomplete NOAA data remain separate.
+validation/v8.1/actual-weather-data-summary.json
+validation/v8.1/independent-reference-means.json
+validation/v8.1/weather-source-audit.json
+tests/weather-source-data.test.cjs
+tests/weather-preprocess.test.cjs
+
+Frozen reference reproducibility
+Explicit reference means, period, identity, checksum, export/import and no silent recomputation under date/window changes are tested.
+validation/v8.1/reference-profile-comparison.json
+validation/v8.1/example-normalization-profile.json
+validation/v8.1/example-browser-frozen-profile.json
+data/observed-weather/reference-profiles/nasa-power-2014-2023-profile.json
+tests/observed-weather.test.cjs
+
+Comparisons, sensitivities and monitoring criteria
+Comparison symmetries, all-face alignment, original-area statistics, factorial metrics, priority normalization, constraints, role counts and selection diagnostics are verified for the implemented design.
+validation/v8.1/temporal-scientific-results.json
+validation/v8.1/scenario-scientific-results.json
+validation/v8.1/ensemble-scientific-results.json
+validation/v8.1/parameter-scientific-results.json
+validation/v8.1/dynamic-scientific-results.json
+validation/v8.1/site-selection-scientific-results.json
+
+Historical recurrence, initialization and exports
+Actual-date recurrence, analysis/warm-up boundaries, fixed profiles, daily histories, initialization sensitivity and metadata-preserving JSON/CSV exports are checked.
+validation/v8.1/scientific-results.json
+validation/v8.1/example-predictions.json
+validation/v8.1/example-weather-prediction.json
+validation/v8.1/observed-weather-browser-results.json
+tests/observed-weather.test.cjs
+
+V8.1 scientific baseline
+Historical baseline records 166 scientific tests: 104 previous-version, 42 historical-weather core, 16 preprocessing and 4 actual-source checks.
+validation/v8.1/legacy-scientific-execution.json
+validation/v8.1/scientific-tests.log
+validation/v8.1/weather-preprocess-tests.log
+validation/v8.1/weather-source-data-tests.log
+validation/v8.1/VALIDATION.txt
+
+V8.1 browser baseline
+Historical baseline records 495 browser checks: 354 previous-version, 134 integration and 7 focused/benchmark checks, including controls, playback, selection, histories, exports and repository-subpath loading.
+validation/v8.1/browser-validation-summary.json
+validation/v8.1/legacy-browser-regression-summary.json
+validation/v8.1/observed-weather-browser-results.json
+validation/v8.1/isolated-observed-weather-benchmark.json
+
+V8.1 actual rendered-pixel baseline
+Historical baseline records 82 screenshot-based scene/coverage checks, separately counted from browser functionality. It checks actual painted scene extents at multiple viewports, zoom/DPR transitions.
+validation/v8.1/rendering/measurements.json
+validation/v8.1/legacy-functional-results.json
+tests/high-dpi-rendering.cjs
+tests/responsive-layout.cjs
+
+Recorded browser-platform limits
+The V8.1 availability record identifies native Safari remote automation as disabled and installed WebKit as crashing before a page opens.
+validation/v8.1/safari-availability.json
+validation/v8.1/webkit-availability.json
+validation/v8.1/browser-platform-availability.json
+
+12 / Scientific limitations
+
+What this model cannot establish
+
+• Index interpretation. The state is dimensionless and uncalibrated. It is neither absolute material moisture nor a validated deterioration probability.
+• Moisture processes. Daily lumped wetting/drying omits resolved transport, capillary uptake, sorption, hysteresis, condensation, material layers and independently measured material properties. Uniform parameters are research assumptions.
+• Spatial and weather scales. Gridded projections and historical reanalysis/satellite estimates cannot resolve Avery façade microclimates. Original extraction and offline environmental-analysis provenance remains incomplete.
+• Temporal approximation. Daily mean T/RH and rain × wind omit hourly coincidence and wind direction; fixed seasonal transfers simplify radiation variability. Calendar-boundary warm-up and initialization can affect response.
+• Uncertainty. Selected parameter ranges, three models, two scenarios and finite periods do not exhaust structural, parameter or climate uncertainty. Spread, agreement and site-design scores are not statistical confidence.
+• Physical evidence. No direct masonry moisture measurements, field calibration, independent physical validation or completed real-world feedback loop are available. Computational agreement alone cannot supply them.
+• Monitoring feasibility. Suggested locations require independent access, heritage, installation and scientific review. High modeled exposure does not guarantee high information value or real deterioration.
+
+Future physical monitoring is a possible research extension only. V8.2–V8.4 physical observation, sensor integration, validation and calibration software modules are cancelled. V9.1 implements none of these, and introduces no virtual sensing, synthetic observations or inversion.
+
+Download limitations registry · Inspect unresolved original-source questions
+
+Original Grasshopper/Rhino and Python research records absent from reviewed materials
+U-ORIGINAL-GH-PYTHON
+
+status: unresolved — source verification required
+
+available Evidence: Original spatial JSON and browser implementation are available; no GH/Rhino/Python model or original methodology document located in reviewed repository history, project workspace or attachment filename inventory.
+
+missing Evidence: Original .gh/.ghx/.3dm definition and versioned Python model; author/date/software/plugin versions; original methods narrative/citations.
+
+interpretation Until Resolved: GH→Python→JSON→browser workflow is a project-reported lineage; software agreement with supplied numbers does not independently verify the unavailable original workflow.
+
+Original directional WDR formulation and assumptions
+U-GH-WDR
+
+status: unresolved — source verification required
+
+available Evidence: face_data.wdr_base, orientation_ids and face centers are exported and unchanged; browser normalizes wdr_base and multiplies daily P×U.
+
+missing Evidence: Original directional rain/wind equation; direction bins and normals; shielding/obstruction/aerodynamic coefficients; units; input weather; applicable standard or publication and implementation settings.
+
+interpretation Until Resolved: Treat WDR spatial data as an imported relative exposure proxy. Do not claim ISO15927-3 implementation, hourly directional reconstruction or measured incident rain.
+
+Original solar-analysis solver and coefficient construction
+U-GH-SOLAR
+
+status: unresolved — source verification required
+
+available Evidence: sr_base and k_annual/k_spring/k_summer/k_autumn/k_winter are imported; normalized exactly in existing worker.
+
+missing Evidence: Original EPW filename/version/checksum and reference period; radiation solver/plugin/version; units; sky/shadow/reflection settings; exact k derivation; original verification.
+
+interpretation Until Resolved: Describe annual/seasonal coefficients as fixed imported solar-transfer proxies; do not infer Ladybug/Radiance or claim dynamically recomputed facade radiation.
+
+Original recurrence source and empirical constants
+U-PYTHON-MEMORY
+
+status: unresolved — source verification required
+
+available Evidence: Exact recurrence and constants .03/.5/.6108/17.27/237.3 are visible in preserved JavaScript; supplied rounded GH numerical fixture agrees.
+
+missing Evidence: Original Python implementation and derivation; literature provenance for wetting/drying recurrence, fixed .03 and .5 coefficients; documented assumptions and version history.
+
+interpretation Until Resolved: Attribute recurrence and .03/.5 assumptions to project-specific simplified model until demonstrated otherwise; no attribution to a physical masonry law or external publication.
+
+Material property and physical calibration evidence
+U-MATERIAL-PARAMETERS
+
+status: unresolved — source verification required
+
+available Evidence: α/β/threshold defaults and implemented sensitivity experiments documented; no physical measurement/calibration software added.
+
+missing Evidence: Material-specific measurements, parameter determination, independent physical moisture validation, sensor model and uncertainty, if undertaken in a future separate research extension.
+
+interpretation Until Resolved: Index is dimensionless, uncalibrated; no material moisture content, deterioration probability, verified physical identifiability or predictive-accuracy claim.
+
+Original six-experiment climate extraction and processing provenance
+U-CMIP6-EXPORT
+
+status: unresolved — source verification required
+
+available Evidence: Six named model/scenario arrays; 2021–2051 daily axis and five packed variables visible; own2021–2031normalization exactly reproducible.
+
+missing Evidence: Original provider/catalog/file/DOI/member/grid/version identifiers; site extraction coordinates/method; native versus processed resolution; calendar harmonization, bias correction/downscaling/regridding; unit conversion and QC scripts.
+
+interpretation Until Resolved: Model names identify experiments, but general model documentation does not establish which realization or extraction/downscaling pipeline created these exact arrays. Native spatial resolution of the embedded point series is not established.
+
+Original imported fixed six-experiment monitoring-priority derivation
+U-IMPORTED-PRIORITY
+
+status: unresolved — source verification required
+
+available Evidence: Original spatial face_data contains monitoring_priority and retained imported score mean; distinct dynamic V7 decision-support maps have traceable code.
+
+missing Evidence: Original GH/Python formula, six-experiment weighting/normalization and score units/interpretation for imported monitoring_priority.
+
+interpretation Until Resolved: Preserve imported priority unchanged and label fixed; do not imply control changes recalculate it or invent an equivalence to new dynamic priorities.
+
+13 / References and data sources
+
+Verified sources and reproducible documentation
+
+References below support only the claims explicitly listed with each record. Product documentation describes provider methods; it does not recover missing original export scripts. Contextual standards and design literature are not presented as the source of project-specific coefficients or as evidence of physical calibration.
+
+FAO56-1998
+
+Crop evapotranspiration: Guidelines for computing crop water requirements. FAO Irrigation and Drainage Paper 56, Chapter 3 [https://www.fao.org/4/x0490e/x0490e07.htm]
+
+Allen, R. G.; Pereira, L. S.; Raes, D.; Smith, M. · 1998 · Food and Agriculture Organization of the United Nations
+
+Verified support: Equation 11 gives the implemented saturation-vapour-pressure coefficients and temperature units. Equations 19 and the VPD discussion explain the humidity relation and limitations of daily means.
+
+Does not establish: The project evaluates the expression at daily mean temperature and humidity; it does not implement the full FAO daily minimum/maximum treatment, Penman–Monteith evapotranspiration or a physical masonry equation.
+
+Official publication or technical-document page read; relevant passages checked. · Checked 2026-12-09.
+
+CMIP6-EYRING-2016
+
+Overview of the Coupled Model Intercomparison Project Phase 6 (CMIP6) experimental design and organization [https://gmd.copernicus.org/articles/9/1937/2016/]
+
+Eyring, V.; Bony, S.; Meehl, G. A.; Senior, C. A.; Stevens, B.; Stouffer, R. J.; Taylor, K. E. · 2016 · Geoscientific Model Development 9, 1937–1958
+
+Verified support: CMIP6 experimental framework and multi-model climate simulation context.
+
+Does not establish: Does not identify the provider, ensemble member, grid, bias correction or export procedure of the six packed project records.
+
+Official publication or technical-document page read; relevant passages checked. · Checked 2026-12-09.
+
+SCENARIOMIP-2016
+
+The Scenario Model Intercomparison Project (ScenarioMIP) for CMIP6 [https://gmd.copernicus.org/articles/9/3461/2016/]
+
+O’Neill, B. C., et al. · 2016 · Geoscientific Model Development 9, 3461–3482
+
+Verified support: Future projections under alternative emissions and land-use pathways; distinctions among scenario, model and internal variability.
+
+Does not establish: Does not show that one scenario produces greater moisture at Avery Hall, or that two individual years isolate emissions forcing.
+
+Official publication or technical-document page read; relevant passages checked. · Checked 2026-12-09.
+
+NEX-GDDP-CMIP6
+
+NASA Earth Exchange Global Daily Downscaled Projections (NEX-GDDP-CMIP6) [https://www.nccs.nasa.gov/data-collections/nex-gddp-cmip6/]
+
+NASA Center for Climate Simulation / NASA NEX · NASA official dataset documentation
+
+Verified support: Official product is daily bias-corrected downscaled CMIP6 on a 0.25° grid. The simulator source annotation names supplied NASA GDDP-CMIP6 CSVs.
+
+Does not establish: The annotation is not an independently recovered extraction record: exact files, version/member, point extraction, conversion, missing data and calendar processing remain unresolved.
+
+Official publication or technical-document page read; relevant passages checked. · Checked 2026-12-09.
+
+ACCESS-CM2-2020
+
+Configuration and spin-up of ACCESS-CM2, the new generation Australian Community Climate and Earth System Simulator Coupled Model [https://doi.org/10.1071/ES19040]
+
+Bi, D., et al. · 2020 · Journal of Southern Hemisphere Earth Systems Science 70, 225–251
+
+Verified support: ACCESS-CM2 configuration; native atmospheric horizontal grid is 1.25° latitude by 1.875° longitude in section 2.1.1.
+
+Does not establish: Native model resolution is context, not proof of the resolution or processing of the packed Avery climate export.
+
+Official publication or technical-document page read; relevant passages checked. · Checked 2026-12-09.
+
+MRI-ESM2-0-2019
+
+The Meteorological Research Institute Earth System Model Version 2.0, MRI-ESM2.0: Description and Basic Evaluation of the Physical Component [https://www.jstage.jst.go.jp/article/jmsj/97/5/97_2019-051/_article]
+
+Yukimoto, S., et al. · 2019 · Journal of the Meteorological Society of Japan 97, 931–965
+
+Verified support: MRI-ESM2.0 configuration and nominal 100 km atmosphere/ocean model-resolution context.
+
+Does not establish: Does not document the grid-cell extraction, ensemble member or transformations used for this repository’s packed records.
+
+Official publisher bibliographic record and abstract read; no claim of reviewing inaccessible component details. · Checked 2026-12-09.
+
+MIROC6-2019
+
+Description and basic evaluation of simulated mean state, internal variability, and climate sensitivity in MIROC6 [https://gmd.copernicus.org/articles/12/2727/2019/]
+
+Tatebe, H., et al. · 2019 · Geoscientific Model Development 12, 2727–2765
+
+Verified support: MIROC6 model configuration; section 2.1 describes atmospheric T85 truncation and approximately 1.4° grid spacing.
+
+Does not establish: Does not identify the actual spatial resolution, ensemble member or original conversion of the six project exports.
+
+Official publication or technical-document page read; relevant passages checked. · Checked 2026-12-09.
+
+NASA-POWER-DAILY
+
+POWER Daily API documentation [https://power.larc.nasa.gov/docs/services/api/temporal/daily/]
+
+NASA Langley Research Center POWER Project · NASA POWER official technical documentation
+
+Verified support: Daily analysis-ready source-grid values; UTC and Local Solar Time options, with LST as default. The archived project request explicitly selects UTC.
+
+Does not establish: A point query does not provide direct site observations, surveyed sensor coordinates or local civil-day conversion.
+
+Official publication or technical-document page read; relevant passages checked. · Checked 2026-12-09.
+
+NASA-POWER-METEOROLOGY
+
+POWER meteorological data sources and validation [https://power.larc.nasa.gov/docs/methodology/data/sources_meteorology/]
+
+NASA Langley Research Center POWER Project · NASA POWER official technical documentation
+
+Verified support: Historical meteorology derives from MERRA-2; the native grid is 0.5° latitude by 0.625° longitude. Low-latency continuation is a different GEOS product.
+
+Does not establish: Provider-wide validation is not Avery Hall weather validation or a masonry-moisture measurement.
+
+Official publication or technical-document page read; relevant passages checked. · Checked 2026-12-09.
+
+MERRA2-2017
+
+The Modern-Era Retrospective Analysis for Research and Applications, Version 2 (MERRA-2) [https://gmao.gsfc.nasa.gov/gmao-products/merra-2/documentation_merra-2/]
+
+Gelaro, R., et al. · 2017 · Journal of Climate 30, 5419–5454
+
+Verified support: NASA identifies this publication as the system overview of the observation-assimilating reanalysis used by POWER.
+
+Does not establish: Assimilation of observations does not make gridded meteorology direct observations at Avery Hall. No new local accuracy assessment is made.
+
+Official GMAO overview/documentation and citation checked. Publisher full text was inaccessible; no paper-specific numerical claims are drawn from it. · Checked 2026-12-09.
+
+NASA-POWER-FLUXES
+
+POWER energy-flux data sources and validation [https://power.larc.nasa.gov/docs/methodology/data/sources_fluxes/]
+
+NASA Langley Research Center POWER Project · NASA POWER official technical documentation
+
+Verified support: Surface radiation is inferred using satellite observations and radiative-transfer models. Current provider documentation identifies historical SYN1deg Edition 4.2 for the sample period.
+
+Does not establish: The archived API header states SYN1DEG without an edition. The edition is a documentation-based attribution, not an invented raw-header field.
+
+Official publication or technical-document page read; relevant passages checked. · Checked 2026-12-09.
+
+CERES-SYN1DEG
+
+CERES SYN1deg data products and POWER SYN1deg processing [https://ceres.larc.nasa.gov/Data/]
+
+NASA Langley Research Center CERES and POWER Projects · NASA official product documentation
+
+Verified support: SYN1deg combines satellite-informed fluxes/clouds with computed radiative-transfer surface fluxes. POWER documents a 1° by 1° source grid.
+
+Does not establish: No direct ground pyranometer reading, site-specific solar measurement or recomputation of the original Grasshopper shading analysis is established.
+
+Official CERES SYN product description and POWER SYN1deg grid documentation read; auxiliary URL listed. · Checked 2026-12-09.
+
+ISO15927-3-2009
+
+ISO 15927-3:2009 — Hygrothermal performance of buildings — Calculation and presentation of climatic data — Part 3: Calculation of a driving rain index for vertical surfaces from hourly wind and rain data [https://www.iso.org/standard/44281.html]
+
+International Organization for Standardization · 2009 · ISO official standard record
+
+Verified support: Context: driving-rain indices involve wall orientation, wind/rain coincidence, topography and sheltering.
+
+Does not establish: Only the public abstract was checked. No claim that the project’s P×U proxy or unavailable Grasshopper calculation implements this standard.
+
+Public ISO catalogue abstract and edition metadata read; the paid normative text was not acquired. · Checked 2026-12-09.
+
+NIST-D-OPTIMAL
+
+NIST/SEMATECH e-Handbook of Statistical Methods, 5.5.2.1: D-Optimal designs [https://www.itl.nist.gov/div898/handbook/pri/section5/pri521.htm]
+
+NIST/SEMATECH · National Institute of Standards and Technology
+
+Verified support: Determinant maximization is an established model-dependent experimental-design criterion; algorithm output need not be globally optimal.
+
+Does not establish: Project sensitivity outer products, ridge, constraints and greedy selection are adaptations, not measured Fisher information or proof of parameter identifiability.
+
+Official publication or technical-document page read; relevant passages checked. · Checked 2026-12-09.
+
+COLUMBIA-AVERY
+
+Avery Hall — Columbia University Operations [https://operations.cufo.columbia.edu/content/avery-hall]
+
+Columbia University Facilities and Operations · Columbia University
+
+Verified support: Institutional building/location reference used for the V8.1 weather-query point.
+
+Does not establish: Not a measured weather station, surveyed sensor position, original geometry authorship record or field-validation source.
+
+Official publication or technical-document page read; relevant passages checked. · Checked 2026-12-09.
+
+Research traceability package
+
+The static package includes this human-readable document, formula and data registries, parameters and units, verified references, pinned implementation cross-references, limitations, verification links and an unresolved-source register. It documents the existing platform and can be read without running the simulator.
+
+• Methodology document · TXT
+• Methodology document · HTML
+• Complete traceability package · ZIP
+• Package manifest and SHA-256 hashes
+• Formula registry · Parameters and units
+• Data-source registry · Verified references
+• Implementation map · Verification records
+• Original-source audit · Project contributions and scope
+
+Source baseline: merged PR #11, commit fe5a1a5c8668db312d4b1e10f6c203716954c61a. Research runtime and original datasets remain protected. Documentation records verified support and unresolved questions rather than assigning unsupported provenance.
+
+Avery Hall Climate Memory · V9.1
+Return to the existing interactive simulation

@@ -1,0 +1,684 @@
+{
+  "schemaVersion": "avery-methodology-implementation-map/1.0",
+  "version": "V9.1",
+  "baselineCommit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+  "scope": "Documentation of existing implementation only; no scientific computation or original source data changed.",
+  "repository": "cqz623/avery-climate-memory",
+  "implementations": [
+    {
+      "id": "display-registration",
+      "path": "index.html",
+      "symbol": "const registration = Object.freeze(",
+      "lineStart": 2356,
+      "lineEnd": 2365,
+      "lineCount": 10,
+      "excerptSha256": "8499f3e362093b0c226a56a101d4982521f1c86bc3046b76daed6e44b5a596ca",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L2356"
+    },
+    {
+      "id": "legacy-climate",
+      "path": "index.html",
+      "symbol": "function climate(key)",
+      "lineStart": 1133,
+      "lineEnd": 1133,
+      "lineCount": 1,
+      "excerptSha256": "06f18b121e23cd88362227009d48388ee0f2e269efe99f4c8d4d58ec536a8461",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1133"
+    },
+    {
+      "id": "legacy-simulate",
+      "path": "index.html",
+      "symbol": "function simulate(key,y,method,a,b,th,history)",
+      "lineStart": 1134,
+      "lineEnd": 1136,
+      "lineCount": 3,
+      "excerptSha256": "7c2c0a4053d85ecfa47360697122e342f7e6ff13588a7300c791184832c4b216",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1134"
+    },
+    {
+      "id": "legacy-init",
+      "path": "index.html",
+      "symbol": "onmessage=({data:q})=>{try{if(q.type==='init')",
+      "lineStart": 1236,
+      "lineEnd": 1236,
+      "lineCount": 1,
+      "excerptSha256": "90d4889060f42e598987ae34ffeefc0c1b634d28b5578e688cb6bd569ff52b0b",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1236"
+    },
+    {
+      "id": "legacy-season",
+      "path": "index.html",
+      "symbol": "const season=(i)=>",
+      "lineStart": 1131,
+      "lineEnd": 1131,
+      "lineCount": 1,
+      "excerptSha256": "f46bc99e1d761c0a0fd481b8d95dc1ffc7a41ef93daf8336344870b761beb35f",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1131"
+    },
+    {
+      "id": "legacy-response",
+      "path": "index.html",
+      "symbol": "function response(key,y,a,b,th)",
+      "lineStart": 1138,
+      "lineEnd": 1138,
+      "lineCount": 1,
+      "excerptSha256": "344489d91901cb674bb8507d4d9a388154737aeb67fe784945565a0df8c4a245",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1138"
+    },
+    {
+      "id": "legacy-multi",
+      "path": "index.html",
+      "symbol": "function multi(id)",
+      "lineStart": 1139,
+      "lineEnd": 1139,
+      "lineCount": 1,
+      "excerptSha256": "e041cbbc811ca5f30338b58ad4b00178c351b402e3ac257f3fa88f3eba1d123a",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1139"
+    },
+    {
+      "id": "comparison",
+      "path": "index.html",
+      "symbol": "function temporalComparison(q)",
+      "lineStart": 1167,
+      "lineEnd": 1230,
+      "lineCount": 64,
+      "excerptSha256": "1a963df18ecec34cf2032b37b80bba604ceb39e56301dec72cd3e10f416ab728",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1167"
+    },
+    {
+      "id": "ensemble-period",
+      "path": "index.html",
+      "symbol": "function aggregateEnsemblePeriod(annual, metrics, model, period)",
+      "lineStart": 1345,
+      "lineEnd": 1375,
+      "lineCount": 31,
+      "excerptSha256": "af80347272af149e262c464edcbb2404fc63d28cd1df2854e3909ddfe0d6334b",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1345"
+    },
+    {
+      "id": "ensemble-finish",
+      "path": "index.html",
+      "symbol": "function finishEnsemble(annual, q, metrics)",
+      "lineStart": 1369,
+      "lineEnd": 1436,
+      "lineCount": 68,
+      "excerptSha256": "46a1d4bcd703f78a2429b0329bf7027b4d45b89ff4b8af2f783fba002ac8d12b",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1369"
+    },
+    {
+      "id": "sensitivity",
+      "path": "index.html",
+      "symbol": "function aggregateSensitivity(annual)",
+      "lineStart": 1568,
+      "lineEnd": 1621,
+      "lineCount": 54,
+      "excerptSha256": "218276ed79230069bfcc5e27038a46be23d1e83aecbd4b3a07fa0fb16372ce67",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1568"
+    },
+    {
+      "id": "monitoring-normalize",
+      "path": "index.html",
+      "symbol": "function monitoringNormalize(values, areas, label = 'component')",
+      "lineStart": 1700,
+      "lineEnd": 1732,
+      "lineCount": 33,
+      "excerptSha256": "14893426fc8dabf23a330c82dac75bc6e80ba56ad9f2bd0bdee1a78f56e3a79b",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1700"
+    },
+    {
+      "id": "monitoring-classify",
+      "path": "index.html",
+      "symbol": "function monitoringClassify(scores, areas, top = 10, next = 20)",
+      "lineStart": 1737,
+      "lineEnd": 1794,
+      "lineCount": 58,
+      "excerptSha256": "ed1a5f424979ab61dfba2dab4060f2134d992ddd8c50aab46b9f71a3c57ce64b",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1737"
+    },
+    {
+      "id": "monitoring-compose",
+      "path": "index.html",
+      "symbol": "function monitoringCompose(normalized, areas, rawWeights, top = 10, next = 20)",
+      "lineStart": 1799,
+      "lineEnd": 1833,
+      "lineCount": 35,
+      "excerptSha256": "3993ac5a4e5ee5be0936cc15af0716afb2e1274d8be44ef278347746ad79e1bd",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1799"
+    },
+    {
+      "id": "monitoring-weights",
+      "path": "index.html",
+      "symbol": "function monitoringWeights(raw)",
+      "lineStart": 1728,
+      "lineEnd": 1736,
+      "lineCount": 9,
+      "excerptSha256": "34e1aa3b77ee1c52aa42aea2d68f110ae0d7ccdefef4e4593c0b2ae0b04fdf3d",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L1728"
+    },
+    {
+      "id": "monitoring-sources",
+      "path": "index.html",
+      "symbol": "async function calculateMonitoring(request, generation)",
+      "lineStart": 2043,
+      "lineEnd": 2249,
+      "lineCount": 207,
+      "excerptSha256": "9ad0f9078210de22a86158c9b43ec84bf07a0c73bf6620ea4fb575a5d93d0da8",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/index.html#L2043"
+    },
+    {
+      "id": "site-distance",
+      "path": "site-selection.js",
+      "symbol": "function distance(ctx, a, b)",
+      "lineStart": 48,
+      "lineEnd": 55,
+      "lineCount": 8,
+      "excerptSha256": "0049366941241f47517fe8e07f044fc91084959fa8e4fef1a78d63ee906fa210",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L48"
+    },
+    {
+      "id": "site-spatial",
+      "path": "site-selection.js",
+      "symbol": "function spatialAudit(spatial)",
+      "lineStart": 89,
+      "lineEnd": 160,
+      "lineCount": 72,
+      "excerptSha256": "da7eafb35d6531ef823c76459f80f6e180229a4febdbde309472370b5d2cdfbf",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L89"
+    },
+    {
+      "id": "site-response",
+      "path": "site-selection.js",
+      "symbol": "function responseScaling(areas, sourceContext)",
+      "lineStart": 161,
+      "lineEnd": 197,
+      "lineCount": 37,
+      "excerptSha256": "1c5276bfce813cdaadd0b457e2c835398d71a881dd31cd4e797bde60f1c99bdf",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L161"
+    },
+    {
+      "id": "site-overlap",
+      "path": "site-selection.js",
+      "symbol": "function overlap(areas, strategies)",
+      "lineStart": 198,
+      "lineEnd": 243,
+      "lineCount": 46,
+      "excerptSha256": "0f397a0e7848ab77c1059f11c33de74089bee37f4005fee801e46ed1c3488602",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L198"
+    },
+    {
+      "id": "site-defaults",
+      "path": "site-selection.js",
+      "symbol": "function defaults(ctx)",
+      "lineStart": 312,
+      "lineEnd": 339,
+      "lineCount": 28,
+      "excerptSha256": "960ba74b46db308e767ea4960a22f2beee841ef767424ab74a4b4db749aab7f9",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L312"
+    },
+    {
+      "id": "site-control",
+      "path": "site-selection.js",
+      "symbol": "function positiveCutoff(values, areas, fraction)",
+      "lineStart": 293,
+      "lineEnd": 311,
+      "lineCount": 19,
+      "excerptSha256": "eb877fd2396bd11028c8653bd38d6b81cba216570b947b51ddbb2925b8a913a2",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L293"
+    },
+    {
+      "id": "site-matrix",
+      "path": "site-selection.js",
+      "symbol": "function matrixDiagnostics(H, lambda = 1e-6)",
+      "lineStart": 454,
+      "lineEnd": 492,
+      "lineCount": 39,
+      "excerptSha256": "266c0ea59f99972c87f64042da2472e058b8c1681d0207ed62f685f6becf7433",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L454"
+    },
+    {
+      "id": "site-response-matrix",
+      "path": "site-selection.js",
+      "symbol": "function responseMatrix(ctx, selected)",
+      "lineStart": 493,
+      "lineEnd": 508,
+      "lineCount": 16,
+      "excerptSha256": "24934c3a4a24e01f7f900fd5ce3a65d53e0a9c4fae370f0f7eb5807c5144edb8",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L493"
+    },
+    {
+      "id": "site-diagnostics",
+      "path": "site-selection.js",
+      "symbol": "function diagnostics(ctx, selected, lambda = 1e-6)",
+      "lineStart": 509,
+      "lineEnd": 540,
+      "lineCount": 32,
+      "excerptSha256": "8371d02e4f4ae6eddc0de0831b3988babec889b5e8ff5d4c672efc46a9d3bbf6",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L509"
+    },
+    {
+      "id": "site-select",
+      "path": "site-selection.js",
+      "symbol": "function select(ctx, supplied, method = 'A', options = {})",
+      "lineStart": 728,
+      "lineEnd": 1043,
+      "lineCount": 316,
+      "excerptSha256": "04a08b977cf22e121c8fdefe11d14ffc1e22bccd8fee782eba2b7efba62e32fe",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L728"
+    },
+    {
+      "id": "site-constraints",
+      "path": "site-selection.js",
+      "symbol": "function constraints(ctx, supplied)",
+      "lineStart": 340,
+      "lineEnd": 389,
+      "lineCount": 50,
+      "excerptSha256": "1c63532d8d44efbbbf201bdabeed163d75e5379422c793f23472de2d576216a2",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L340"
+    },
+    {
+      "id": "site-edit",
+      "path": "site-selection.js",
+      "symbol": "function edit(ctx, plan, action)",
+      "lineStart": 1068,
+      "lineEnd": 1162,
+      "lineCount": 95,
+      "excerptSha256": "fb48eea88a90e61059233e4c415dafc508079ec2dc625341cb9eac7f729365dc",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L1068"
+    },
+    {
+      "id": "site-export",
+      "path": "site-selection.js",
+      "symbol": "function exportPlan(ctx, plan, metadata = {})",
+      "lineStart": 1163,
+      "lineEnd": 1260,
+      "lineCount": 98,
+      "excerptSha256": "8b803f28cd81a1e2978aa31bacda29521805579936e6c634d5b85137550dba9b",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/site-selection.js#L1163"
+    },
+    {
+      "id": "weather-vpd",
+      "path": "observed-weather.js",
+      "symbol": "function vpd(t, rh)",
+      "lineStart": 161,
+      "lineEnd": 174,
+      "lineCount": 14,
+      "excerptSha256": "b71e857e48cc2eba0503986f46aedbbf0f8080672e8fdbf98c022d0db6dd9a4a",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L161"
+    },
+    {
+      "id": "weather-profile",
+      "path": "observed-weather.js",
+      "symbol": "function createProfile(dataset, options)",
+      "lineStart": 609,
+      "lineEnd": 662,
+      "lineCount": 54,
+      "excerptSha256": "10ba2bb82beebb12260b855fc7268c1a8e6e0ba10ddf27d0b22421b8c713c49f",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L609"
+    },
+    {
+      "id": "weather-legacy-profile",
+      "path": "observed-weather.js",
+      "symbol": "function legacyProfile(raw, key)",
+      "lineStart": 663,
+      "lineEnd": 712,
+      "lineCount": 50,
+      "excerptSha256": "2a11b84d510744cd35eb2745ed1aa99cb34db741643481ed69965ebc39754b1e",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L663"
+    },
+    {
+      "id": "weather-spatial",
+      "path": "observed-weather.js",
+      "symbol": "function prepareSpatial(spatial)",
+      "lineStart": 713,
+      "lineEnd": 765,
+      "lineCount": 53,
+      "excerptSha256": "2187121479c1f83cdd747524e2b4cc3960c770f460117411b268039a4d8e56de",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L713"
+    },
+    {
+      "id": "weather-config",
+      "path": "observed-weather.js",
+      "symbol": "function validateConfig(dataset, profile, input)",
+      "lineStart": 776,
+      "lineEnd": 809,
+      "lineCount": 34,
+      "excerptSha256": "6a6969e957186ffa0c468b25431c6196cdb041e6b058ae3f7159c80599919a47",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L776"
+    },
+    {
+      "id": "weather-forcing",
+      "path": "observed-weather.js",
+      "symbol": "function forcing(row, profile)",
+      "lineStart": 820,
+      "lineEnd": 840,
+      "lineCount": 21,
+      "excerptSha256": "f250b429e5a11142ef8e4c55ce6c3b7d894ca1cb2befb931233c9f3f790ce88a",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L820"
+    },
+    {
+      "id": "weather-coefficients",
+      "path": "observed-weather.js",
+      "symbol": "function dayCoefficients(row, profile, c)",
+      "lineStart": 841,
+      "lineEnd": 852,
+      "lineCount": 12,
+      "excerptSha256": "414859e7b72aaa4842903e95a4df87729fdfd4abc5e1204ef634e47fd34e662f",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L841"
+    },
+    {
+      "id": "weather-step",
+      "path": "observed-weather.js",
+      "symbol": "function step(M, spatial, row, profile, c)",
+      "lineStart": 853,
+      "lineEnd": 863,
+      "lineCount": 11,
+      "excerptSha256": "94ea57962b646223bd7721321097d55c6991ba5372175dfbb9ceaa692c099d2b",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L853"
+    },
+    {
+      "id": "weather-simulate",
+      "path": "observed-weather.js",
+      "symbol": "async function simulate(spatial, dataset, profile, input, options = {})",
+      "lineStart": 863,
+      "lineEnd": 1032,
+      "lineCount": 170,
+      "excerptSha256": "13e940b64a6d334bde76ef2606c226dbd4a8d5acec3196456e3395f7ec6fda8b",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L863"
+    },
+    {
+      "id": "weather-history",
+      "path": "observed-weather.js",
+      "symbol": "function historyForFace(result, face)",
+      "lineStart": 1060,
+      "lineEnd": 1125,
+      "lineCount": 66,
+      "excerptSha256": "68e627acce2276022c38ec981108c4f05557a0797acc3eef26a2be00f3aab5c2",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L1060"
+    },
+    {
+      "id": "weather-validation",
+      "path": "observed-weather.js",
+      "symbol": "function validateDataset(input)",
+      "lineStart": 350,
+      "lineEnd": 469,
+      "lineCount": 120,
+      "excerptSha256": "062283fd1bd4af12dfb75bcc5f2273efa57a6ffb56ed5ea2b09d9f735065a383",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/observed-weather.js#L350"
+    },
+    {
+      "id": "preprocess",
+      "path": "weather-preprocess.js",
+      "symbol": "function aggregateIntervals(input, options)",
+      "lineStart": 106,
+      "lineEnd": 253,
+      "lineCount": 148,
+      "excerptSha256": "19e877973b2c09cd3b2d261b1f61726788637a9f8e1692f48755b0d69a7929ca",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/weather-preprocess.js#L106"
+    },
+    {
+      "id": "preprocess-bounds",
+      "path": "weather-preprocess.js",
+      "symbol": "function dailyBounds(date, zone)",
+      "lineStart": 78,
+      "lineEnd": 90,
+      "lineCount": 13,
+      "excerptSha256": "e863ccaae834e28f81849859d4cca6ae9dc313c1ac12cc1cf108d6d68e6b021b",
+      "commit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+      "url": "https://github.com/cqz623/avery-climate-memory/blob/fe5a1a5c8668db312d4b1e10f6c203716954c61a/weather-preprocess.js#L78"
+    }
+  ],
+  "preservedSources": [
+    {
+      "id": "source-avery_spatial_data.json",
+      "path": "avery_spatial_data.json",
+      "kind": "file",
+      "bytes": 13536345,
+      "sha256": "c6579a0e9a38ee9a709a7eec04e297066eca7f8faaf43822afe1d3fd00a9f7ad"
+    },
+    {
+      "id": "source-site-selection.js",
+      "path": "site-selection.js",
+      "kind": "file",
+      "bytes": 54736,
+      "sha256": "b4b5d37949c1b7030a9507fc049f35cbb4cc4c4d96906e34bc0975084d1e8a22"
+    },
+    {
+      "id": "source-site-selection-worker.js",
+      "path": "site-selection-worker.js",
+      "kind": "file",
+      "bytes": 1325,
+      "sha256": "821453c0e654d272f1fc23ba2ca3af38f1912aedb954a93a9eed35b8a937d1d8"
+    },
+    {
+      "id": "source-site-selection-ui.js",
+      "path": "site-selection-ui.js",
+      "kind": "file",
+      "bytes": 59263,
+      "sha256": "8964107b485f3a173f3ec96862bf8be3400953b9c96244db95bd7937c2797246"
+    },
+    {
+      "id": "source-site-selection.css",
+      "path": "site-selection.css",
+      "kind": "file",
+      "bytes": 1729,
+      "sha256": "dc955d6983d22dd81d3ca8461bca433db91da77979139833752b7c268aaaebc7"
+    },
+    {
+      "id": "source-observed-weather.js",
+      "path": "observed-weather.js",
+      "kind": "file",
+      "bytes": 55634,
+      "sha256": "9327d04a0efccb737bc34c220fe313a6b43a2865afbe58ef7a2339fed33dddfa"
+    },
+    {
+      "id": "source-observed-weather-worker.js",
+      "path": "observed-weather-worker.js",
+      "kind": "file",
+      "bytes": 4885,
+      "sha256": "fbe45c75aa311a32c0979791be5915af7317ab70316aa2566134a79ef6d45440"
+    },
+    {
+      "id": "source-observed-weather-ui.js",
+      "path": "observed-weather-ui.js",
+      "kind": "file",
+      "bytes": 62547,
+      "sha256": "a1d2cf6ab181e9fe3f204381915ced6f2bf728d575da47317dc6f70f0dc215a2"
+    },
+    {
+      "id": "source-observed-weather.css",
+      "path": "observed-weather.css",
+      "kind": "file",
+      "bytes": 1244,
+      "sha256": "204ab2a4e7c7eb0b6dbbd0a949e9b446a4814fad99710191669e80c3ade372a1"
+    },
+    {
+      "id": "source-weather-preprocess.js",
+      "path": "weather-preprocess.js",
+      "kind": "file",
+      "bytes": 11493,
+      "sha256": "1d90c0b283a8f2fe68767addf21a32228db3ed7efc9d33c2224b9c7bb95fbd46"
+    },
+    {
+      "id": "source-tools-preprocess-weather.cjs",
+      "path": "tools/preprocess-weather.cjs",
+      "kind": "file",
+      "bytes": 2402,
+      "sha256": "b014651383f4bf24bb9d0400e6c7a8833d372d2f81ba87fc4091f59835c05199"
+    },
+    {
+      "id": "source-data-observed-weather-SOURCE-INVESTIGATION.txt",
+      "path": "data/observed-weather/SOURCE-INVESTIGATION.txt",
+      "kind": "file",
+      "bytes": 16696,
+      "sha256": "eaf242a6e6b741e6966ec7734c4ed0363ca5ab884e77b7f2f4e3ddac1df3fb85"
+    },
+    {
+      "id": "source-data-observed-weather-WEATHER-SCHEMA.txt",
+      "path": "data/observed-weather/WEATHER-SCHEMA.txt",
+      "kind": "file",
+      "bytes": 7982,
+      "sha256": "5b0760f3ff122fd609bc02992ea41504c08137c01f0e3671567524f799a589e3"
+    },
+    {
+      "id": "source-data-observed-weather-nasa-power-avery-2023-2024.csv",
+      "path": "data/observed-weather/nasa-power-avery-2023-2024.csv",
+      "kind": "file",
+      "bytes": 114945,
+      "sha256": "487468d9949507e194b7b9ee0e19c30e5e47f57381f6cfd06e5a8701adb4ddd0"
+    },
+    {
+      "id": "source-data-observed-weather-nasa-power-avery-2023-2024.json",
+      "path": "data/observed-weather/nasa-power-avery-2023-2024.json",
+      "kind": "file",
+      "bytes": 300755,
+      "sha256": "a20af6ae02a40952a3602cc6e041e1394f0349cfcb408485a58ac4c332b8b523"
+    },
+    {
+      "id": "source-data-observed-weather-nasa-power-avery-2023-2024.metadata.json",
+      "path": "data/observed-weather/nasa-power-avery-2023-2024.metadata.json",
+      "kind": "file",
+      "bytes": 11595,
+      "sha256": "1d1c6ee12d9ef7c00b01e3e88e42068829036429bc6286ae7004888e41e9bb60"
+    },
+    {
+      "id": "source-data-observed-weather-nasa-power-avery-reference-2014-2023.json",
+      "path": "data/observed-weather/nasa-power-avery-reference-2014-2023.json",
+      "kind": "file",
+      "bytes": 1520694,
+      "sha256": "53d0b9f489c1919bd973002908e26e3f09fabc89ac188c133b7db71ac94a6250"
+    },
+    {
+      "id": "source-data-observed-weather-reference-profiles-nasa-power-2014-2023-profile.json",
+      "path": "data/observed-weather/reference-profiles/nasa-power-2014-2023-profile.json",
+      "kind": "file",
+      "bytes": 8300,
+      "sha256": "86df9f78f94f3c0cdfbdb078d02ada0669cd221192385414ba6bc8c896045b7f"
+    },
+    {
+      "id": "source-data-observed-weather-source-records-nasa-power-2023-2024-utc-raw.json",
+      "path": "data/observed-weather/source-records/nasa-power-2023-2024-utc-raw.json",
+      "kind": "file",
+      "bytes": 61562,
+      "sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f"
+    },
+    {
+      "id": "source-data-observed-weather-source-records-nasa-power-reference-2014-2023-utc-raw.json",
+      "path": "data/observed-weather/source-records/nasa-power-reference-2014-2023-utc-raw.json",
+      "kind": "file",
+      "bytes": 304239,
+      "sha256": "0a24c9c0673b559f5dcdad0d8453035135d7ef185c07c2de324db6676d1b57d5"
+    },
+    {
+      "id": "source-data-observed-weather-source-records-noaa-lga-daily-summary-2023-2024.csv",
+      "path": "data/observed-weather/source-records/noaa-lga-daily-summary-2023-2024.csv",
+      "kind": "file",
+      "bytes": 745573,
+      "sha256": "4b810ec2560f935df2c47d7099228015358de7401020dd09cdc3da7bc1019588"
+    },
+    {
+      "id": "source-data-observed-weather-source-records-retrieval-manifest.json",
+      "path": "data/observed-weather/source-records/retrieval-manifest.json",
+      "kind": "file",
+      "bytes": 1696,
+      "sha256": "451fdc3d88b263dce45a8a2c46e27b2b51fcb60035c81c6afdb305654ba93038"
+    },
+    {
+      "id": "source-data-observed-weather-synthetic-weather-test-fixture.json",
+      "path": "data/observed-weather/synthetic-weather-test-fixture.json",
+      "kind": "file",
+      "bytes": 8691,
+      "sha256": "b4d8f634e5128c68234021b8a011a13f6227aee5e4d190099e7dae8a72bfdaf5"
+    },
+    {
+      "id": "source-data-observed-weather-templates-empty-daily-weather.csv",
+      "path": "data/observed-weather/templates/empty-daily-weather.csv",
+      "kind": "file",
+      "bytes": 147,
+      "sha256": "4a0037258a4b5638066da8a4a1ecfcc40122fa769c0b185b8e5476ae1443da1d"
+    },
+    {
+      "id": "source-data-observed-weather-templates-empty-interval-weather.json",
+      "path": "data/observed-weather/templates/empty-interval-weather.json",
+      "kind": "file",
+      "bytes": 1474,
+      "sha256": "0e868373c8c8f090227b0e80bf8b59a7ec2c9251b4b66919d10c85fa93d8f6ca"
+    },
+    {
+      "id": "source-data-observed-weather-templates-weather-metadata-template.json",
+      "path": "data/observed-weather/templates/weather-metadata-template.json",
+      "kind": "file",
+      "bytes": 2297,
+      "sha256": "2e77ac48de1ccbb03c0b6896d417a60c515427eb6f365f3434e237ec08962fa0"
+    },
+    {
+      "id": "workerCode",
+      "path": "index.html",
+      "kind": "script-text",
+      "selector": "workerCode",
+      "bytes": 46374,
+      "sha256": "d60b2c8b99383a2450ef6c209f2a04fa318220ed5fd0c4744dd68c5e37801dfe"
+    },
+    {
+      "id": "geomData",
+      "path": "index.html",
+      "kind": "script-text",
+      "selector": "geomData",
+      "bytes": 3482188,
+      "sha256": "7ab418a2ce228bc2fff3f5e326df7f322ab69130d02fdd4bbe43e5176da2d267"
+    },
+    {
+      "id": "climateData",
+      "path": "index.html",
+      "kind": "script-text",
+      "selector": "climateData",
+      "bytes": 3623171,
+      "sha256": "22c1ac1b5a6a57de0a107cf53e090b4b00cf127f57bd1a41e6b4754f0865f8d8"
+    }
+  ],
+  "notes": [
+    "Pinned URLs and line ranges refer to the merged V8.1 baseline, not a moving main branch.",
+    "Excerpt hashes use UTF-8 baseline lines joined with LF and a terminal LF. Formula registry expressions are documentation, not alternative simulation code.",
+    "Original spatial JSON and all embedded climate/geometry/worker blocks are byte-identical. index.html may receive only the separately reviewed methodology navigation link."
+  ]
+}

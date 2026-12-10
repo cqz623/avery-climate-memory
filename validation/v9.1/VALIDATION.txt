@@ -1,0 +1,204 @@
+V9.1 — Research Methodology and Scientific Traceability
+Reviewed 2026-12-09, America/New_York
+Repository: https://github.com/cqz623/avery-climate-memory
+Branch: feature/v9-1-research-methodology-traceability
+Baseline: fe5a1a5c8668db312d4b1e10f6c203716954c61a (merged PR #11)
+
+1. PREREQUISITES AND DEPLOYED WEBSITE
+PR #11 was confirmed merged before documentation development. Main was rechecked and
+remains fe5a1a5. Live Pages HTML exactly matches the merged V8.1 SHA256 c6d5f30847fcd7d9e3e40bf7fa2ea33664781339f6704a8b76322639827f43ca.
+Original spatial JSON and all nine external V7/V8 runtime assets also match main.
+Native Chrome159 / Apple M3 Metal / DPR2: CSS viewer1050×1000, canvas attributes,
+actual drawing buffer and WebGL viewport2100×2000; scissor disabled; sidebar390px;
+timeline inside viewer; no page overflow. Actual PNG building extents are centered,
+not confined to the upper-left quarter. Evidence: deployed-prerequisite.json and
+its accompanying deployed-v8.1-baseline-dpr2.png.
+
+2. IMPLEMENTED SCOPE
+Independent methodology.html has13 requested sections, chapter navigation, workflow
+SVG, three native MathML expressions with readable text, expandable exact formulas,
+parameter/unit tables, data provenance, monitoring methods, verified citations,
+verification meaning, limitations and downloadable TXT/HTML/ZIP documentation.
+The simulator remains the primary interface. Its sole product change is one compact
+link opening the document alongside it. No extra WebGL canvas or simulation control
+panel is introduced. No scientific calculation, original data or algorithm changes.
+No backend, API key, required build system or external math-rendering dependency.
+The optional tools/build-methodology.cjs and tools/package-methodology.py reproduce
+committed static documentation; the latter is not the unavailable original model.
+
+3. REVISED ROADMAP
+V9.1 methodology and traceability → V9.2 computational experiments and research
+findings → V9.3 final platform and publication. Previously proposed V8.2–V8.4 physical
+observation/sensor integration, field validation and calibration modules are cancelled.
+No virtual sensing, synthetic-observation experiment, inversion, new climate scenario,
+new equation, new monitoring algorithm or new V9.2 finding is implemented. Existing
+mathematical software fixtures and archival blank plan templates remain unchanged.
+V7 recommendations remain computational suggestions for possible future fieldwork.
+
+4. ORIGINAL-SOURCE REVIEW AND UNRESOLVED ISSUES
+Reviewed current source, schemas, version reports and scientific documentation,
+repository/history filenames, project workspace and available attachment filenames.
+No original .gh/.ghx/.3dm, original Python moisture model or original research-method
+PDF/Word narrative was located in that reviewed scope. Development/report utilities
+and pasted specifications were not misidentified as original scientific documents.
+This does not assert that originals cannot exist elsewhere.
+Seven explicit issues remain:
+- Original Grasshopper/Rhino and Python research records.
+- Original directional WDR formula, exposure/shielding and units.
+- Solar solver/plugin, EPW identity and transfer-coefficient derivation.
+- Recurrence derivation and empirical0.03 /0.5 constant rationale.
+- Material-property and physical-calibration evidence.
+- Exact CMIP6 extraction/member/grid/calendar/QC/conversion provenance.
+- Original imported fixed six-experiment monitoring-priority derivation.
+See methodology/source-audit.txt and unresolved-sources.json. Missing provenance is
+not replaced by invented formulas or retrospective literature attribution.
+
+5. TRACEABILITY CONTENT
+32 exact formula/rule records;21 parameter/unit records;42 pinned implementation
+anchors;29 protected source units;15 verified authoritative references;12 data-source
+records;11 categories of existing verification evidence. Every formula distinguishes
+literature context, project adaptation and code implementation, with variables,
+units, inputs, interpretation, assumptions and explicit unresolved questions.
+FAO56 supports saturation-pressure coefficients; daily-mean T/RH use is an adaptation.
+ISO15927-3 public abstract and NIST determinant criterion provide context only.
+No ISO implementation, physical masonry equation or calibrated information-gain claim.
+Official NEX-GDDP product resolution is distinguished from unknown original extraction.
+NASA POWER is gridded MERRA-2 meteorology plus satellite/model surface solar, never
+Avery Hall field or masonry measurements. No missing weather values are fabricated.
+
+6. FULL PRESERVATION AUDIT
+All590 baseline tracked files were compared to their exact git blobs.589 are byte-
+identical. Removing the single documentation-link line from index.html recovers the
+original file exactly, including all original CSS, renderer, UI and scientific code.
+No protected runtime, spatial data, embedded geometry/climates, reference profiles,
+registration, monitoring algorithms, original tests or old validation records change.
+New validation/v9.1/.gitattributes only preserves CRLF in new browser-export evidence.
+See preservation.json and methodology/implementation-map.json.
+Original spatial SHA256:
+c6579a0e9a38ee9a709a7eec04e297066eca7f8faaf43822afe1d3fd00a9f7ad
+Embedded geometry SHA256:
+7ab418a2ce228bc2fff3f5e326df7f322ab69130d02fdd4bbe43e5176da2d267
+Embedded climate block SHA256:
+22c1ac1b5a6a57de0a107cf53e090b4b00cf127f57bd1a41e6b4754f0865f8d8
+All29,468 original IDs remain aligned; original area46502.70309410289ft² and seven
+original site IDs remain unchanged. Coordinates/centers remain authoritative supplied
+values; display registration is separate from computational geometry.
+
+7. SCIENTIFIC BASELINE —166/166 PASSED
+Existing suites executed without modification:
+Temporal8; Scenario11; Ensemble12; Parameter sensitivity13; Dynamic monitoring16;
+Site selection44; Historical-weather core42; Weather preprocessing16; Actual source4.
+See scientific-execution.json, nine scientific logs and numerical JSON reports.
+These correctness runs can overlap other correctness work; their elapsed times are
+not isolated algorithm-performance benchmarks.
+Additional original foundation suite tests/simulation.test.cjs also passed7/7 in
+118.4s, separately from the166 baseline. It includes every14 original worker-mode
+request contracts. The original VM harness was not changed to improve its timing.
+Total existing scientific checks executed:173. No physical predictive validation.
+
+8. GRASSHOPPER REFERENCE AND FULL-BUILDING PARITY
+ACCESS-CM2 /SSP5-8.5 /2046-10-03 /SeasonalV2.1 /alpha0.15 /beta0.20 /threshold0.40.
+Reference                 Preserved legacy Float32 daily output
+Area-weighted0.276188      0.27618768755676704
+Face-average0.258360       0.2583598808967082
+Minimum0                  0
+Maximum0.466406            0.46640557050704956
+Face23308 0.344047         0.3440472483634949
+Face3359  0.344929         0.3449285924434662
+Face21876 0               0
+Face28342 0               0
+Imported priority37.511798 37.51179757032604
+Every value agrees at supplied six-decimal precision. Differences are less than
+0.5×10^-6; exact non-rounded differences are recorded in reference-discrepancies.json.
+New historical engine Float64 daily weighted value0.2761876875118001 remains unchanged.
+Four all-face software fixtures retain exact agreement across29,468×5 annual outputs
+per fixture and16,071 selected daily Float32 parity checks. These are consistency
+checks against supplied numbers and existing implementations, not a new Grasshopper
+execution or evidence of accurate real-world masonry response.
+
+9. EXISTING BROWSER BASELINE —495/495 PASSED
+Temporal23; Scenario33; Ensemble33; Parameter47; Dynamic69; Site selection107;
+Site focused4; original viewer/playback38; Historical integration134; Native focused7.
+Zero uncaught browser exceptions. Existing test files remain byte-identical.
+Tests exercise daily playback/scrubbing/leap years, parameter changes, original maps,
+comparison views, annual histories, face/site selection, monitoring constraints/manual
+edits, historical forcing/profiles/QC/exports and repository-subpath spatial loading.
+See browser-validation-summary.json and legacy-browser-regression-summary.json.
+Native focused benchmark records existing runtime behavior, not a V9.1 optimization:
+2024 cold UI1131.2ms /worker1036.5ms; public result1,253,832bytes; checkpoints5,422,112bytes.
+Timing is a single recorded native run, not a universal performance guarantee.
+Site benchmark was repeated after scientific work finished to isolate timing evidence.
+
+10. EXISTING ACTUAL-PIXEL RENDERING —82/82 PASSED
+Screenshot-based scene41 and full-buffer coverage41 records. Recorded configurations
+include DPR1,1.25,1.5,2; desktop/mobile window sizes; real Chrome page zoom; resizing,
+DPR transitions and viewport/scissor-state drift. Native Apple M3 Metal rendering and
+fallback contexts are identified per record. Canvas CSS, attributes, actual GL buffer,
+viewport, scissor and actual colored pixels are checked together. This is not merely
+DOM rectangles or projected-coordinate verification. No quarter-view regression.
+See rendering/measurements.json, PNGs and rendering-browser-tests.log.
+A separate before/after native DPR2 comparison covers3,570,000 building-region pixels
+(2100×1700): zero changed channels, maximum channel difference0. It excludes the
+sidebar and bottom timeline. See before-after-scene-pixel-comparison.json.
+
+11. NEW DOCUMENTATION VALIDATION
+15/15 registry integrity tests passed: identifiers, units/defaults/domains, cross-links,
+pinned exact excerpts, unchanged source bytes, original face/triangle/center/site
+alignment, six climate records, normalization and scientifically bounded provenance.
+7/7 package tests passed: all manifest sizes/hashes, exact ZIP entries/decompression,
+complete independently readable TXT, static HTML evidence, deterministic generation,
+deterministic package bytes and every local asset/link resolving under the subpath.
+64/64 new browser checks passed (including8 additional actual-pixel assertions): all13 navigation targets and active chapter states,
+three native MathML expressions with actual glyph ink, formula/ref/parameter content,
+reference hrefs/local assets, actual browser TXT/ZIP downloads, simulator popup entry,
+retained canvas/controls, screenshot scene coverage, responsive1440/1024/800/390 widths,
+DPR1/2 and real Chrome100/125/150/200% zoom with nonblank screenshot-pixel assertions.
+Documentation tests are separate from scientific validation. Actual download bytes
+are rechecked after final report/package generation; report hashes are outside the
+ZIP to avoid a self-referential archive checksum. New JavaScript/Python syntax checks
+and git diff --check pass. See methodology-tests.log, methodology-package-tests.log,
+methodology-browser-results.json and final-download-verification.json.
+
+12. VISUAL REVIEW
+Reviewed desktop publication page, workflow, equations, mobile page, real200% Chrome
+zoom and the preserved viewer. Navigation offset/highlighting was corrected during
+this documentation work. A zoomed Playwright clipping capture was blank despite
+valid DOM; final zoom checks foreground the tab and use full-viewport CDP capture,
+then assert actual text ink. The final200% screenshot is readable and nonblank.
+These changes affect documentation/tests only; original rendering code is unchanged.
+Screenshots include methodology-desktop-dpr2.png, methodology-workflow-dpr2.png,
+methodology-equations-dpr2.png, methodology-mobile-dpr2.png,
+methodology-actual-chrome-zoom200.png and simulation-preserved-dpr2.png.
+
+13. SAFARI / WEBKIT LIMITATIONS
+Fresh attempts were made without changing settings. SafariDriver returned HTTP500:
+Allow Remote Automation is disabled. Installed Playwright WebKit crashed before a
+page opened (Buserror10 /exit138). No Safari/WebKit page pass is claimed. Chrome159
+headless/native Metal results are the executed evidence, not universal browser support.
+See safari-availability.json, webkit-availability.json and browser-platform-availability.json.
+
+14. DOWNLOADS AND REPRODUCTION
+methodology.html is a static independent document. All expandable content also appears
+in methodology/methodology.txt. methodology/avery-v9.1-traceability.zip contains static
+HTML/CSS/JS, human documentation, all registries, source audit, contribution/limitation
+notes, generator/packaging utilities, verification evidence and selected existing images.
+Package paths, sizes and SHA256 are in methodology/package-manifest.json. Original
+scientific data are referenced through immutable source links/hashes, not reprocessed.
+Obtain pinned repository sources, then run:
+node tools/build-methodology.cjs
+python3 tools/package-methodology.py
+node --test tests/methodology.test.cjs tests/methodology-package.test.cjs
+Browser test uses external Playwright/pngjs and a plain static HTTP server; BASE_URL
+is http://127.0.0.1:8765/avery-climate-memory/. No test dependency is required for Pages.
+
+15. CHANGED FILES AND REVIEW STATUS
+Only existing product file changed: index.html (one documentation link).
+New product/documentation: methodology.html, methodology.css, methodology.js and
+methodology/ content/registries/TXT/ZIP/manifest/source audit/contribution notes.
+New tests: methodology.test.cjs, methodology-package.test.cjs, methodology-browser.cjs
+and methodology-download.cjs (3 focused final ZIP/TXT/HTML download checks).
+New optional documentation utilities: tools/build-methodology.cjs, tools/package-methodology.py.
+New execution evidence: validation/v9.1/ reports, logs, numerical output, exports and PNGs.
+All original calculations, datasets, profiles and original tests remain unchanged.
+Changes are submitted for review in a new PR, not merged or deployed automatically.
+V9.2 and V9.3 remain future work; this release establishes no new research findings.

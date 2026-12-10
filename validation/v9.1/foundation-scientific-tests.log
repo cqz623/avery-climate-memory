@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: V4 spatial export, all face IDs and six climate datasets remain intact
+ok 1 - V4 spatial export, all face IDs and six climate datasets remain intact
+  ---
+  duration_ms: 19.277666
+  type: 'test'
+  ...
+# Subtest: Grasshopper reference agrees at all six-decimal targets
+ok 2 - Grasshopper reference agrees at all six-decimal targets
+  ---
+  duration_ms: 3697.881959
+  type: 'test'
+  ...
+# Subtest: selected-face history uses actual cached daily values and original summaries
+ok 3 - selected-face history uses actual cached daily values and original summaries
+  ---
+  duration_ms: 11.133041
+  type: 'test'
+  ...
+# Subtest: leap year has 366 continuous days including February 29 and December 31
+ok 4 - leap year has 366 continuous days including February 29 and December 31
+  ---
+  duration_ms: 3871.303167
+  type: 'test'
+  ...
+# Subtest: model, scenario, annual transfer and edited parameters use the correct recurrence
+ok 5 - model, scenario, annual transfer and edited parameters use the correct recurrence
+  ---
+  duration_ms: 3763.555959
+  type: 'test'
+  ...
+# Subtest: all original worker visualization modes return finite values; daily difference is seasonal minus annual
+ok 6 - all original worker visualization modes return finite values; daily difference is seasonal minus annual
+  ---
+  duration_ms: 103219.669084
+  type: 'test'
+  ...
+# Subtest: history cache stays bounded during edits and transfers are independent copies
+ok 7 - history cache stays bounded during edits and transfers are independent copies
+  ---
+  duration_ms: 3678.079667
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 118367.960959

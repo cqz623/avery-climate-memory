@@ -1,0 +1,92 @@
+{
+  "baselineCommit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+  "startedUtc": "2026-12-10T04:21:05.244Z",
+  "jobs": [
+    {
+      "name": "temporal",
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 26815.746875,
+      "expectedTests": 8,
+      "actualTests": 8,
+      "passed": 8,
+      "executionNote": "Temporal suite executed first in this same V9.1 run. Reporter was the Node default spec format; results retained unchanged, parsed after switching subsequent jobs to explicit TAP."
+    },
+    {
+      "name": "scenario",
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 60662,
+      "expectedTests": 11,
+      "actualTests": 11,
+      "passed": 11
+    },
+    {
+      "name": "ensemble",
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 48856,
+      "expectedTests": 12,
+      "actualTests": 12,
+      "passed": 12
+    },
+    {
+      "name": "parameter",
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 16714,
+      "expectedTests": 13,
+      "actualTests": 13,
+      "passed": 13
+    },
+    {
+      "name": "dynamic",
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 129506,
+      "expectedTests": 16,
+      "actualTests": 16,
+      "passed": 16
+    },
+    {
+      "name": "site-selection",
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 20839,
+      "expectedTests": 44,
+      "actualTests": 44,
+      "passed": 44
+    },
+    {
+      "name": "observed-weather",
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 7296,
+      "expectedTests": 42,
+      "actualTests": 42,
+      "passed": 42
+    },
+    {
+      "name": "weather-preprocess",
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 243,
+      "expectedTests": 16,
+      "actualTests": 16,
+      "passed": 16
+    },
+    {
+      "name": "weather-source-data",
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 246,
+      "expectedTests": 4,
+      "actualTests": 4,
+      "passed": 4
+    }
+  ],
+  "finishedUtc": "2026-12-10T04:25:49.612Z",
+  "totalTests": 166,
+  "totalPassed": 166,
+  "timingNote": "Regression jobs may overlap browser correctness checks; these wall times are not isolated algorithm benchmarks."
+}

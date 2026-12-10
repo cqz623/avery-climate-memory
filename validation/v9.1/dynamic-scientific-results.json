@@ -1,0 +1,6000 @@
+{
+  "base": "5f439fab76129433a1671da1a9c491a56e5991e0",
+  "faces": 29468,
+  "totalArea": 46502.70309410289,
+  "configuration": {
+    "type": "monitoring",
+    "scenario": "ssp585",
+    "referenceStart": 2022,
+    "futureStart": 2042,
+    "model": "ACCESS-CM2",
+    "year": 2026,
+    "method": 1,
+    "metric": "persistence"
+  },
+  "definitions": {
+    "normalization": "Original-area positive-distribution ascending midrank; exact zeros remain zero; exact ties grouped.",
+    "classification": "Descending original-total-area midrank of positive exact-score tie groups; boundaries belong to upper class; zeros separate.",
+    "components": "E reference ensemble mean; C population SD of three model changes; P nine-cell factorial range; S absolute seasonal minus annual representative-year baseline."
+  },
+  "metrics": {
+    "mean": {
+      "rawStatistics": {
+        "E": {
+          "mean": 0.24493765053064695,
+          "min": 0,
+          "max": 0.4190466430194306,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "C": {
+          "mean": 0.0029903031515055795,
+          "min": 0,
+          "max": 0.004219948496976644,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "P": {
+          "mean": 0.15958648375449266,
+          "min": 0,
+          "max": 0.20444216413618382,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "S": {
+          "mean": 0.0017749809397531893,
+          "min": 0,
+          "max": 0.007813026183508653,
+          "zeroAreaPercent": 7.869891900437469
+        }
+      },
+      "normalizedStatistics": {
+        "E": {
+          "mean": 0.4606505404978145,
+          "min": 0,
+          "max": 0.9999660775560693,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "C": {
+          "mean": 0.46065054049780796,
+          "min": 0,
+          "max": 0.9999660775560706,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "P": {
+          "mean": 0.4606505404978158,
+          "min": 0,
+          "max": 0.999999987793217,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "S": {
+          "mean": 0.46065054049781495,
+          "min": 0,
+          "max": 0.9999679761842735,
+          "zeroAreaPercent": 7.869891900437469
+        }
+      },
+      "thresholdWouldChangeParameterRangeFaces": 0,
+      "presets": {
+        "Balanced": {
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "statistics": {
+            "mean": 0.46065054049781057,
+            "min": 0,
+            "max": 0.8822727330337101,
+            "zeroAreaPercent": 7.869891900437469
+          },
+          "targets": {
+            "highest": 10,
+            "elevated": 20,
+            "remaining": 70
+          },
+          "actualShares": {
+            "highest": 9.999893056357232,
+            "elevated": 19.99877368656518,
+            "lower": 62.13144135663995,
+            "zero": 7.869891900437469,
+            "remaining": 70.00133325707742
+          },
+          "distribution": {
+            "histogram": [
+              {
+                "lower": 0,
+                "upper": 0.1,
+                "upperInclusive": false,
+                "areaPercent": 9.57251203936397
+              },
+              {
+                "lower": 0.1,
+                "upper": 0.2,
+                "upperInclusive": false,
+                "areaPercent": 9.58784735817903
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.3,
+                "upperInclusive": false,
+                "areaPercent": 9.458828164996277
+              },
+              {
+                "lower": 0.3,
+                "upper": 0.4,
+                "upperInclusive": false,
+                "areaPercent": 13.718919075361352
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.5,
+                "upperInclusive": false,
+                "areaPercent": 9.801914594690912
+              },
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "upperInclusive": false,
+                "areaPercent": 4.990565275644723
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "upperInclusive": false,
+                "areaPercent": 21.435280959559478
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "upperInclusive": false,
+                "areaPercent": 18.663490758468168
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "upperInclusive": false,
+                "areaPercent": 2.7706417737352353
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "upperInclusive": true,
+                "areaPercent": 0
+              }
+            ],
+            "quantiles": {
+              "Q10": 0.10463854445057123,
+              "Q50": 0.46645684473498805,
+              "Q90": 0.7642618694092838
+            },
+            "methodology": "Ten fixed score bins [0,.1),...,[.9,1], weighted by all original face areas. Qp is the minimum score whose ascending cumulative original area reaches p; exact ties remain whole, zero scores included, no interpolation."
+          }
+        },
+        "Exposure": {
+          "weights": [
+            0.7000000000000001,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "statistics": {
+            "mean": 0.46065054049781146,
+            "min": 0,
+            "max": 0.9512328748526565,
+            "zeroAreaPercent": 7.869891900437469
+          },
+          "targets": {
+            "highest": 10,
+            "elevated": 20,
+            "remaining": 70
+          },
+          "actualShares": {
+            "highest": 9.999050762323595,
+            "elevated": 20.00138394134633,
+            "lower": 62.1296733958927,
+            "zero": 7.869891900437469,
+            "remaining": 69.99956529633018
+          },
+          "distribution": {
+            "histogram": [
+              {
+                "lower": 0,
+                "upper": 0.1,
+                "upperInclusive": false,
+                "areaPercent": 10.341374306430733
+              },
+              {
+                "lower": 0.1,
+                "upper": 0.2,
+                "upperInclusive": false,
+                "areaPercent": 15.693727631404764
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.3,
+                "upperInclusive": false,
+                "areaPercent": 6.865837048072986
+              },
+              {
+                "lower": 0.3,
+                "upper": 0.4,
+                "upperInclusive": false,
+                "areaPercent": 11.17736648843509
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.5,
+                "upperInclusive": false,
+                "areaPercent": 9.161675975210372
+              },
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "upperInclusive": false,
+                "areaPercent": 8.424175956242394
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "upperInclusive": false,
+                "areaPercent": 13.330934249563608
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "upperInclusive": false,
+                "areaPercent": 10.474538403987316
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "upperInclusive": false,
+                "areaPercent": 12.093504173816724
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "upperInclusive": true,
+                "areaPercent": 2.43686576683534
+              }
+            ],
+            "quantiles": {
+              "Q10": 0.0982523821001149,
+              "Q50": 0.4510431375450601,
+              "Q90": 0.8313955565544691
+            },
+            "methodology": "Ten fixed score bins [0,.1),...,[.9,1], weighted by all original face areas. Qp is the minimum score whose ascending cumulative original area reaches p; exact ties remain whole, zero scores included, no interpolation."
+          }
+        },
+        "Climate": {
+          "weights": [
+            0.1,
+            0.7000000000000001,
+            0.1,
+            0.1
+          ],
+          "statistics": {
+            "mean": 0.46065054049780735,
+            "min": 0,
+            "max": 0.9516983875088717,
+            "zeroAreaPercent": 7.869891900437469
+          },
+          "targets": {
+            "highest": 10,
+            "elevated": 20,
+            "remaining": 70
+          },
+          "actualShares": {
+            "highest": 9.99962706155971,
+            "elevated": 20.00070304814624,
+            "lower": 62.12977798985665,
+            "zero": 7.869891900437469,
+            "remaining": 69.99966989029413
+          },
+          "distribution": {
+            "histogram": [
+              {
+                "lower": 0,
+                "upper": 0.1,
+                "upperInclusive": false,
+                "areaPercent": 7.973865203209568
+              },
+              {
+                "lower": 0.1,
+                "upper": 0.2,
+                "upperInclusive": false,
+                "areaPercent": 16.677783986712306
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.3,
+                "upperInclusive": false,
+                "areaPercent": 9.43150515017105
+              },
+              {
+                "lower": 0.3,
+                "upper": 0.4,
+                "upperInclusive": false,
+                "areaPercent": 10.912611172890793
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.5,
+                "upperInclusive": false,
+                "areaPercent": 8.235704161862003
+              },
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "upperInclusive": false,
+                "areaPercent": 8.245080016337731
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "upperInclusive": false,
+                "areaPercent": 13.559285881231324
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "upperInclusive": false,
+                "areaPercent": 10.58877550529974
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "upperInclusive": false,
+                "areaPercent": 11.90523563576943
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "upperInclusive": true,
+                "areaPercent": 2.470153286515429
+              }
+            ],
+            "quantiles": {
+              "Q10": 0.1136730823804258,
+              "Q50": 0.4437240268715741,
+              "Q90": 0.833058984479892
+            },
+            "methodology": "Ten fixed score bins [0,.1),...,[.9,1], weighted by all original face areas. Qp is the minimum score whose ascending cumulative original area reaches p; exact ties remain whole, zero scores included, no interpolation."
+          }
+        },
+        "Calibration": {
+          "weights": [
+            0.1,
+            0.1,
+            0.7000000000000001,
+            0.1
+          ],
+          "statistics": {
+            "mean": 0.46065054049780835,
+            "min": 0,
+            "max": 0.9500302982560185,
+            "zeroAreaPercent": 7.869891900437469
+          },
+          "targets": {
+            "highest": 10,
+            "elevated": 20,
+            "remaining": 70
+          },
+          "actualShares": {
+            "highest": 10.00032450464524,
+            "elevated": 20.0017008940015,
+            "lower": 62.12808270091583,
+            "zero": 7.869891900437469,
+            "remaining": 69.9979746013533
+          },
+          "distribution": {
+            "histogram": [
+              {
+                "lower": 0,
+                "upper": 0.1,
+                "upperInclusive": false,
+                "areaPercent": 11.256452178430273
+              },
+              {
+                "lower": 0.1,
+                "upper": 0.2,
+                "upperInclusive": false,
+                "areaPercent": 13.65450173326394
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.3,
+                "upperInclusive": false,
+                "areaPercent": 8.187231179929775
+              },
+              {
+                "lower": 0.3,
+                "upper": 0.4,
+                "upperInclusive": false,
+                "areaPercent": 11.043903543468483
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.5,
+                "upperInclusive": false,
+                "areaPercent": 8.984920438426187
+              },
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "upperInclusive": false,
+                "areaPercent": 8.558803980481255
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "upperInclusive": false,
+                "areaPercent": 13.247724865786903
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "upperInclusive": false,
+                "areaPercent": 9.646369949354892
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "upperInclusive": false,
+                "areaPercent": 13.248957200164508
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "upperInclusive": true,
+                "areaPercent": 2.1711349306931123
+              }
+            ],
+            "quantiles": {
+              "Q10": 0.08826631036974775,
+              "Q50": 0.45453915535455414,
+              "Q90": 0.8382840921582924
+            },
+            "methodology": "Ten fixed score bins [0,.1),...,[.9,1], weighted by all original face areas. Qp is the minimum score whose ascending cumulative original area reaches p; exact ties remain whole, zero scores included, no interpolation."
+          }
+        },
+        "Solar": {
+          "weights": [
+            0.09999999999999999,
+            0.09999999999999999,
+            0.09999999999999999,
+            0.7
+          ],
+          "statistics": {
+            "mean": 0.4606505404978188,
+            "min": 0,
+            "max": 0.8967652097858636,
+            "zeroAreaPercent": 7.869891900437469
+          },
+          "targets": {
+            "highest": 10,
+            "elevated": 20,
+            "remaining": 70
+          },
+          "actualShares": {
+            "highest": 10.001725588129592,
+            "elevated": 19.99716811635369,
+            "lower": 62.13121439507919,
+            "zero": 7.869891900437469,
+            "remaining": 70.00110629551666
+          },
+          "distribution": {
+            "histogram": [
+              {
+                "lower": 0,
+                "upper": 0.1,
+                "upperInclusive": false,
+                "areaPercent": 9.697248810785917
+              },
+              {
+                "lower": 0.1,
+                "upper": 0.2,
+                "upperInclusive": false,
+                "areaPercent": 11.501405499806944
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.3,
+                "upperInclusive": false,
+                "areaPercent": 6.620415694585981
+              },
+              {
+                "lower": 0.3,
+                "upper": 0.4,
+                "upperInclusive": false,
+                "areaPercent": 9.0871976918578
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.5,
+                "upperInclusive": false,
+                "areaPercent": 11.433250985633913
+              },
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "upperInclusive": false,
+                "areaPercent": 12.0562202367811
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "upperInclusive": false,
+                "areaPercent": 23.721234878794768
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "upperInclusive": false,
+                "areaPercent": 15.194787285498832
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "upperInclusive": false,
+                "areaPercent": 0.6882389162542918
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "upperInclusive": true,
+                "areaPercent": 0
+              }
+            ],
+            "quantiles": {
+              "Q10": 0.10366381622151667,
+              "Q50": 0.5148032879397799,
+              "Q90": 0.7311239746921019
+            },
+            "methodology": "Ten fixed score bins [0,.1),...,[.9,1], weighted by all original face areas. Qp is the minimum score whose ascending cumulative original area reaches p; exact ties remain whole, zero scores included, no interpolation."
+          }
+        }
+      },
+      "faces": {
+        "2750": {
+          "label": "G1-L",
+          "area": 0.07510390073613311,
+          "orientation": 1,
+          "raw": {
+            "E": 0.3309773524715747,
+            "C": 0.003506487159521931,
+            "P": 0.19922848271271001,
+            "S": 0.000688405789534996
+          },
+          "normalized": {
+            "E": 0.6623975558109892,
+            "C": 0.6706236995777164,
+            "P": 0.6429690778589301,
+            "S": 0.3834778570879563
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.1655993889527473,
+            "C": 0.1676559248944291,
+            "P": 0.16074226946473252,
+            "S": 0.09586946427198907
+          },
+          "priority": 0.5898670475838981,
+          "class": 1,
+          "context": {
+            "futureExposure": 0.31592849792144884,
+            "referenceVariability": 0.031059821453711795,
+            "futureVariability": 0.02607866388208375,
+            "parameterBaseline": 0.34238191430516696,
+            "alphaLower": -0.063631533684123,
+            "alphaUpper": 0.04542905034126721,
+            "betaLower": 0.05228709371105883,
+            "betaUpper": -0.04015110109279968,
+            "interaction": -0.014759317002975586,
+            "thresholdLowValue": 0.34238191430516696,
+            "thresholdHighValue": 0.34238191430516696,
+            "solarAnnual": 0.34307032009470195,
+            "solarSeasonal": 0.34238191430516696
+          },
+          "thresholdEvents": {
+            "lower": 29,
+            "baseline": 28,
+            "upper": 19
+          },
+          "importedFixedPriority": 17.311816655150373
+        },
+        "9693": {
+          "label": "G0-L",
+          "area": 0.8091082989606824,
+          "orientation": 0,
+          "raw": {
+            "E": 0.4112311860983125,
+            "C": 0.004112897740404608,
+            "P": 0.20374199610353366,
+            "S": 0.00003137648703399609
+          },
+          "normalized": {
+            "E": 0.9994488337939651,
+            "C": 0.9996131004880052,
+            "P": 0.8592359430303802,
+            "S": 0.010384695990130057
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.24986220844849127,
+            "C": 0.2499032751220013,
+            "P": 0.21480898575759505,
+            "S": 0.0025961739975325143
+          },
+          "priority": 0.7171706433256201,
+          "class": 2,
+          "context": {
+            "futureExposure": 0.38891725550233397,
+            "referenceVariability": 0.035696627464565145,
+            "futureVariability": 0.027492951229126875,
+            "parameterBaseline": 0.4287696013487636,
+            "alphaLower": -0.06937838643343991,
+            "alphaUpper": 0.04752131935831644,
+            "betaLower": 0.04934171831603973,
+            "betaUpper": -0.039719762748915366,
+            "interaction": -0.0073995098386572256,
+            "thresholdLowValue": 0.4287696013487636,
+            "thresholdHighValue": 0.4287696013487636,
+            "solarAnnual": 0.42880097783579757,
+            "solarSeasonal": 0.4287696013487636
+          },
+          "thresholdEvents": {
+            "lower": 19,
+            "baseline": 28,
+            "upper": 25
+          },
+          "importedFixedPriority": 12.47511784278023
+        },
+        "10650": {
+          "label": "G2-L",
+          "area": 0.8091091954579094,
+          "orientation": 2,
+          "raw": {
+            "E": 0.19030452607718676,
+            "C": 0.0029517858100944535,
+            "P": 0.15244980224764715,
+            "S": 0.0022442933531060527
+          },
+          "normalized": {
+            "E": 0.4328673681603671,
+            "C": 0.35523877557970285,
+            "P": 0.44806705158800064,
+            "S": 0.6735313486335653
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.10821684204009177,
+            "C": 0.08880969389492571,
+            "P": 0.11201676289700016,
+            "S": 0.16838283715839134
+          },
+          "priority": 0.47742613599040895,
+          "class": 1,
+          "context": {
+            "futureExposure": 0.18448222008144233,
+            "referenceVariability": 0.024159699840402074,
+            "futureVariability": 0.021845037421699066,
+            "parameterBaseline": 0.19369494826683764,
+            "alphaLower": -0.04943175431157887,
+            "alphaUpper": 0.0403266172875244,
+            "betaLower": 0.03673894410855058,
+            "betaUpper": -0.026705550301269726,
+            "interaction": -0.021946821367728908,
+            "thresholdLowValue": 0.19369494826683764,
+            "thresholdHighValue": 0.19369494826683764,
+            "solarAnnual": 0.1959392416199437,
+            "solarSeasonal": 0.19369494826683764
+          },
+          "thresholdEvents": {
+            "lower": 16,
+            "baseline": 8,
+            "upper": 4
+          },
+          "importedFixedPriority": 17.31181665515034
+        },
+        "13450": {
+          "label": "G3-L-Reference",
+          "area": 2.8519464341538683,
+          "orientation": 3,
+          "raw": {
+            "E": 0.20160935365116975,
+            "C": 0.003095184302783909,
+            "P": 0.15582987682625762,
+            "S": 0.0002058837251533996
+          },
+          "normalized": {
+            "E": 0.4846269764044812,
+            "C": 0.4795263919202894,
+            "P": 0.48035517198643307,
+            "S": 0.0759114302376438
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.1211567441011203,
+            "C": 0.11988159798007235,
+            "P": 0.12008879299660827,
+            "S": 0.01897785755941095
+          },
+          "priority": 0.38010499263721187,
+          "class": 1,
+          "context": {
+            "futureExposure": 0.19436054813794104,
+            "referenceVariability": 0.025854759303656924,
+            "futureVariability": 0.022704009191431923,
+            "parameterBaseline": 0.20676942222108782,
+            "alphaLower": -0.05240943357732064,
+            "alphaUpper": 0.04257760545617287,
+            "betaLower": 0.035413471321693146,
+            "betaUpper": -0.026315479966543237,
+            "interaction": -0.020762929939111247,
+            "thresholdLowValue": 0.20676942222108782,
+            "thresholdHighValue": 0.20676942222108782,
+            "solarAnnual": 0.20697530594624122,
+            "solarSeasonal": 0.20676942222108782
+          },
+          "thresholdEvents": {
+            "lower": 13,
+            "baseline": 10,
+            "upper": 3
+          },
+          "importedFixedPriority": 0
+        },
+        "15238": {
+          "label": "G0-H",
+          "area": 0.8091082989606824,
+          "orientation": 0,
+          "raw": {
+            "E": 0.396169582966001,
+            "C": 0.003995013754043072,
+            "P": 0.20388741194646082,
+            "S": 0.0007828713659809861
+          },
+          "normalized": {
+            "E": 0.9792928797186933,
+            "C": 0.9782077441978791,
+            "P": 0.8949324161163272,
+            "S": 0.4152377927047196
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.24482321992967332,
+            "C": 0.2445519360494698,
+            "P": 0.2237331040290818,
+            "S": 0.1038094481761799
+          },
+          "priority": 0.8169177081844048,
+          "class": 3,
+          "context": {
+            "futureExposure": 0.37539461134178165,
+            "referenceVariability": 0.034696380135750854,
+            "futureVariability": 0.027192200179432895,
+            "parameterBaseline": 0.41255153713984544,
+            "alphaLower": -0.0683929150304125,
+            "alphaUpper": 0.047183696560889166,
+            "betaLower": 0.050377535355291325,
+            "betaUpper": -0.040200133732726795,
+            "interaction": -0.008802698013150978,
+            "thresholdLowValue": 0.41255153713984544,
+            "thresholdHighValue": 0.41255153713984544,
+            "solarAnnual": 0.41176866577386445,
+            "solarSeasonal": 0.41255153713984544
+          },
+          "thresholdEvents": {
+            "lower": 21,
+            "baseline": 27,
+            "upper": 19
+          },
+          "importedFixedPriority": 84.17342982674269
+        },
+        "15665": {
+          "label": "G1-H",
+          "area": 2.427325199438806,
+          "orientation": 1,
+          "raw": {
+            "E": 0.35940972672589044,
+            "C": 0.003687359018122222,
+            "P": 0.2017640746339901,
+            "S": 0.0026398965123217155
+          },
+          "normalized": {
+            "E": 0.782686704144921,
+            "C": 0.7764761226398968,
+            "P": 0.7625898987310671,
+            "S": 0.7107274586825948
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.19567167603623026,
+            "C": 0.1941190306599742,
+            "P": 0.19064747468276677,
+            "S": 0.1776818646706487
+          },
+          "priority": 0.7581200460496199,
+          "class": 2,
+          "context": {
+            "futureExposure": 0.34199796921016795,
+            "referenceVariability": 0.032769415165212396,
+            "futureVariability": 0.0265264728787447,
+            "parameterBaseline": 0.372869210838046,
+            "alphaLower": -0.06617775456236935,
+            "alphaUpper": 0.04664344402789172,
+            "betaLower": 0.051184905875770736,
+            "betaUpper": -0.040037393117072606,
+            "interaction": -0.012152135604438175,
+            "thresholdLowValue": 0.372869210838046,
+            "thresholdHighValue": 0.372869210838046,
+            "solarAnnual": 0.37022931432572426,
+            "solarSeasonal": 0.372869210838046
+          },
+          "thresholdEvents": {
+            "lower": 26,
+            "baseline": 29,
+            "upper": 18
+          },
+          "importedFixedPriority": 100
+        },
+        "23308": {
+          "label": "Reference face",
+          "area": 1.453329579034252,
+          "orientation": 4,
+          "raw": {
+            "E": 0.3034129408745683,
+            "C": 0.0034431973484021746,
+            "P": 0.19435971604079993,
+            "S": 0.0026527443165968445
+          },
+          "normalized": {
+            "E": 0.5002243243221063,
+            "C": 0.6098278034601631,
+            "P": 0.5002243243221076,
+            "S": 0.7114339810514504
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.12505608108052657,
+            "C": 0.15245695086504077,
+            "P": 0.1250560810805269,
+            "S": 0.1778584952628626
+          },
+          "priority": 0.5804276082889568,
+          "class": 1,
+          "context": {
+            "futureExposure": 0.2898205915234162,
+            "referenceVariability": 0.031194941937396897,
+            "futureVariability": 0.02599658675779735,
+            "parameterBaseline": 0.3132973041815451,
+            "alphaLower": -0.06384774439046231,
+            "alphaUpper": 0.04696749509884973,
+            "betaLower": 0.048599672233144264,
+            "betaUpper": -0.0370719600025744,
+            "interaction": -0.016662972964601563,
+            "thresholdLowValue": 0.3132973041815451,
+            "thresholdHighValue": 0.3132973041815451,
+            "solarAnnual": 0.31595004849814196,
+            "solarSeasonal": 0.3132973041815451
+          },
+          "thresholdEvents": {
+            "lower": 24,
+            "baseline": 16,
+            "upper": 17
+          },
+          "importedFixedPriority": 91.09589041095889
+        },
+        "27916": {
+          "label": "G2-H",
+          "area": 3.2727292397923575,
+          "orientation": 2,
+          "raw": {
+            "E": 0.16285178442193218,
+            "C": 0.002374809736331864,
+            "P": 0.1394541013149463,
+            "S": 0.007057094952307691
+          },
+          "normalized": {
+            "E": 0.04570248458074292,
+            "C": 0.027304426398736273,
+            "P": 0.047133411636004305,
+            "S": 0.9826311602114722
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.01142562114518573,
+            "C": 0.006826106599684068,
+            "P": 0.011783352909001076,
+            "S": 0.24565779005286806
+          },
+          "priority": 0.2756928707067389,
+          "class": 1,
+          "context": {
+            "futureExposure": 0.15835513511683583,
+            "referenceVariability": 0.021028731022411835,
+            "futureVariability": 0.019683547117697552,
+            "parameterBaseline": 0.16511207886269819,
+            "alphaLower": -0.043717098573427315,
+            "alphaUpper": 0.03640223488944419,
+            "betaLower": 0.03495968907043362,
+            "betaUpper": -0.02468532904477,
+            "interaction": -0.02280265128512851,
+            "thresholdLowValue": 0.16511207886269819,
+            "thresholdHighValue": 0.16511207886269819,
+            "solarAnnual": 0.17216917381500588,
+            "solarSeasonal": 0.16511207886269819
+          },
+          "thresholdEvents": {
+            "lower": 16,
+            "baseline": 8,
+            "upper": 3
+          },
+          "importedFixedPriority": 100
+        }
+      }
+    },
+    "persistence": {
+      "rawStatistics": {
+        "E": {
+          "mean": 21.246473657284522,
+          "min": 0,
+          "max": 51.233650223320105,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "C": {
+          "mean": 0.5596876701548129,
+          "min": 0,
+          "max": 1.401343784133788,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "P": {
+          "mean": 26.66572942853301,
+          "min": 0,
+          "max": 43.83561643835617,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "S": {
+          "mean": 0.3530510310820889,
+          "min": 0,
+          "max": 3.2876712328767113,
+          "zeroAreaPercent": 41.31159082755149
+        }
+      },
+      "normalizedStatistics": {
+        "E": {
+          "mean": 0.460650540497808,
+          "min": 0,
+          "max": 0.9999660775560641,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "C": {
+          "mean": 0.4606505404978165,
+          "min": 0,
+          "max": 0.999978175605112,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "P": {
+          "mean": 0.46065054049780507,
+          "min": 0,
+          "max": 0.9999660776759166,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "S": {
+          "mean": 0.29344204586223543,
+          "min": 0,
+          "max": 0.9999521430806949,
+          "zeroAreaPercent": 41.31159082755149
+        }
+      },
+      "thresholdWouldChangeParameterRangeFaces": 1,
+      "presets": {
+        "Balanced": {
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "statistics": {
+            "mean": 0.41884841683890905,
+            "min": 0,
+            "max": 0.9235329780914343,
+            "zeroAreaPercent": 7.869891900437469
+          },
+          "targets": {
+            "highest": 10,
+            "elevated": 20,
+            "remaining": 70
+          },
+          "actualShares": {
+            "highest": 9.996788345421589,
+            "elevated": 20.006235466524004,
+            "lower": 62.12708428761668,
+            "zero": 7.869891900437469,
+            "remaining": 69.99697618805415
+          },
+          "distribution": {
+            "histogram": [
+              {
+                "lower": 0,
+                "upper": 0.1,
+                "upperInclusive": false,
+                "areaPercent": 7.919403667946296
+              },
+              {
+                "lower": 0.1,
+                "upper": 0.2,
+                "upperInclusive": false,
+                "areaPercent": 15.683981878992013
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.3,
+                "upperInclusive": false,
+                "areaPercent": 10.278894134980359
+              },
+              {
+                "lower": 0.3,
+                "upper": 0.4,
+                "upperInclusive": false,
+                "areaPercent": 11.909260219932314
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.5,
+                "upperInclusive": false,
+                "areaPercent": 9.73916330964386
+              },
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "upperInclusive": false,
+                "areaPercent": 14.494073310842806
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "upperInclusive": false,
+                "areaPercent": 18.586684338349215
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "upperInclusive": false,
+                "areaPercent": 8.41828202002634
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "upperInclusive": false,
+                "areaPercent": 2.9203830301299143
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "upperInclusive": true,
+                "areaPercent": 0.049874089156132694
+              }
+            ],
+            "quantiles": {
+              "Q10": 0.1275986121412089,
+              "Q50": 0.45464083366338404,
+              "Q90": 0.7124457925191274
+            },
+            "methodology": "Ten fixed score bins [0,.1),...,[.9,1], weighted by all original face areas. Qp is the minimum score whose ascending cumulative original area reaches p; exact ties remain whole, zero scores included, no interpolation."
+          }
+        },
+        "Exposure": {
+          "weights": [
+            0.7000000000000001,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "statistics": {
+            "mean": 0.44392969103424784,
+            "min": 0,
+            "max": 0.9583666583019177,
+            "zeroAreaPercent": 7.869891900437469
+          },
+          "targets": {
+            "highest": 10,
+            "elevated": 20,
+            "remaining": 70
+          },
+          "actualShares": {
+            "highest": 10.002070893534949,
+            "elevated": 20.018786254654707,
+            "lower": 62.10925095137295,
+            "zero": 7.869891900437469,
+            "remaining": 69.97914285181042
+          },
+          "distribution": {
+            "histogram": [
+              {
+                "lower": 0,
+                "upper": 0.1,
+                "upperInclusive": false,
+                "areaPercent": 9.835332266721368
+              },
+              {
+                "lower": 0.1,
+                "upper": 0.2,
+                "upperInclusive": false,
+                "areaPercent": 16.639933639727015
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.3,
+                "upperInclusive": false,
+                "areaPercent": 8.418963714479704
+              },
+              {
+                "lower": 0.3,
+                "upper": 0.4,
+                "upperInclusive": false,
+                "areaPercent": 9.713126610574719
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.5,
+                "upperInclusive": false,
+                "areaPercent": 9.271405499578607
+              },
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "upperInclusive": false,
+                "areaPercent": 9.74750418910756
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "upperInclusive": false,
+                "areaPercent": 8.440342941543285
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "upperInclusive": false,
+                "areaPercent": 19.92976269863711
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "upperInclusive": false,
+                "areaPercent": 7.435217767299866
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "upperInclusive": true,
+                "areaPercent": 0.5684106723303033
+              }
+            ],
+            "quantiles": {
+              "Q10": 0.10067925314713208,
+              "Q50": 0.4468797831339278,
+              "Q90": 0.783488643224379
+            },
+            "methodology": "Ten fixed score bins [0,.1),...,[.9,1], weighted by all original face areas. Qp is the minimum score whose ascending cumulative original area reaches p; exact ties remain whole, zero scores included, no interpolation."
+          }
+        },
+        "Climate": {
+          "weights": [
+            0.1,
+            0.7000000000000001,
+            0.1,
+            0.1
+          ],
+          "statistics": {
+            "mean": 0.4439296910342453,
+            "min": 0,
+            "max": 0.9563397875479059,
+            "zeroAreaPercent": 7.869891900437469
+          },
+          "targets": {
+            "highest": 10,
+            "elevated": 20,
+            "remaining": 70
+          },
+          "actualShares": {
+            "highest": 9.995988209197092,
+            "elevated": 20.0032521729007,
+            "lower": 62.130867717464646,
+            "zero": 7.869891900437469,
+            "remaining": 70.0007596179021
+          },
+          "distribution": {
+            "histogram": [
+              {
+                "lower": 0,
+                "upper": 0.1,
+                "upperInclusive": false,
+                "areaPercent": 9.563494326909188
+              },
+              {
+                "lower": 0.1,
+                "upper": 0.2,
+                "upperInclusive": false,
+                "areaPercent": 22.9521142941911
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.3,
+                "upperInclusive": false,
+                "areaPercent": 4.565752380706764
+              },
+              {
+                "lower": 0.3,
+                "upper": 0.4,
+                "upperInclusive": false,
+                "areaPercent": 6.1888345142692245
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.5,
+                "upperInclusive": false,
+                "areaPercent": 11.446766609955054
+              },
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "upperInclusive": false,
+                "areaPercent": 9.0936254497103
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "upperInclusive": false,
+                "areaPercent": 14.982630025503795
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "upperInclusive": false,
+                "areaPercent": 10.734856282368238
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "upperInclusive": false,
+                "areaPercent": 9.406514301538465
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "upperInclusive": true,
+                "areaPercent": 1.065411814847398
+              }
+            ],
+            "quantiles": {
+              "Q10": 0.10490590100496916,
+              "Q50": 0.4615890460384981,
+              "Q90": 0.8057905452084948
+            },
+            "methodology": "Ten fixed score bins [0,.1),...,[.9,1], weighted by all original face areas. Qp is the minimum score whose ascending cumulative original area reaches p; exact ties remain whole, zero scores included, no interpolation."
+          }
+        },
+        "Calibration": {
+          "weights": [
+            0.1,
+            0.1,
+            0.7000000000000001,
+            0.1
+          ],
+          "statistics": {
+            "mean": 0.4439296910342518,
+            "min": 0,
+            "max": 0.964151532551907,
+            "zeroAreaPercent": 7.869891900437469
+          },
+          "targets": {
+            "highest": 10,
+            "elevated": 20,
+            "remaining": 70
+          },
+          "actualShares": {
+            "highest": 9.995637999551143,
+            "elevated": 20.007224607500394,
+            "lower": 62.127245492510916,
+            "zero": 7.869891900437469,
+            "remaining": 69.99713739294839
+          },
+          "distribution": {
+            "histogram": [
+              {
+                "lower": 0,
+                "upper": 0.1,
+                "upperInclusive": false,
+                "areaPercent": 9.94488762038413
+              },
+              {
+                "lower": 0.1,
+                "upper": 0.2,
+                "upperInclusive": false,
+                "areaPercent": 17.821377776594684
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.3,
+                "upperInclusive": false,
+                "areaPercent": 6.930976234133363
+              },
+              {
+                "lower": 0.3,
+                "upper": 0.4,
+                "upperInclusive": false,
+                "areaPercent": 9.7533210602417
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.5,
+                "upperInclusive": false,
+                "areaPercent": 9.880456477080317
+              },
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "upperInclusive": false,
+                "areaPercent": 8.150119137111506
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "upperInclusive": false,
+                "areaPercent": 11.072857526250903
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "upperInclusive": false,
+                "areaPercent": 17.80753008424719
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "upperInclusive": false,
+                "areaPercent": 8.20589945426347
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "upperInclusive": true,
+                "areaPercent": 0.4325746296920412
+              }
+            ],
+            "quantiles": {
+              "Q10": 0.10160056378076916,
+              "Q50": 0.4450049625715294,
+              "Q90": 0.7910388508323032
+            },
+            "methodology": "Ten fixed score bins [0,.1),...,[.9,1], weighted by all original face areas. Qp is the minimum score whose ascending cumulative original area reaches p; exact ties remain whole, zero scores included, no interpolation."
+          }
+        },
+        "Solar": {
+          "weights": [
+            0.09999999999999999,
+            0.09999999999999999,
+            0.09999999999999999,
+            0.7
+          ],
+          "statistics": {
+            "mean": 0.3436045942529065,
+            "min": 0,
+            "max": 0.9390774194482803,
+            "zeroAreaPercent": 7.869891900437469
+          },
+          "targets": {
+            "highest": 10,
+            "elevated": 20,
+            "remaining": 70
+          },
+          "actualShares": {
+            "highest": 9.997061057975413,
+            "elevated": 20.008084794527477,
+            "lower": 62.124962247059166,
+            "zero": 7.869891900437469,
+            "remaining": 69.99485414749664
+          },
+          "distribution": {
+            "histogram": [
+              {
+                "lower": 0,
+                "upper": 0.1,
+                "upperInclusive": false,
+                "areaPercent": 23.9342245592254
+              },
+              {
+                "lower": 0.1,
+                "upper": 0.2,
+                "upperInclusive": false,
+                "areaPercent": 7.998524426717918
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.3,
+                "upperInclusive": false,
+                "areaPercent": 16.293755149446433
+              },
+              {
+                "lower": 0.3,
+                "upper": 0.4,
+                "upperInclusive": false,
+                "areaPercent": 16.806742287751245
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.5,
+                "upperInclusive": false,
+                "areaPercent": 1.6356811343921842
+              },
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "upperInclusive": false,
+                "areaPercent": 12.855501827258559
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "upperInclusive": false,
+                "areaPercent": 10.636185545315922
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "upperInclusive": false,
+                "areaPercent": 6.0829835570075925
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "upperInclusive": false,
+                "areaPercent": 2.1216113095575198
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "upperInclusive": true,
+                "areaPercent": 1.6347902033266262
+              }
+            ],
+            "quantiles": {
+              "Q10": 0.051039444856483554,
+              "Q50": 0.31015262683095934,
+              "Q90": 0.6987430825599057
+            },
+            "methodology": "Ten fixed score bins [0,.1),...,[.9,1], weighted by all original face areas. Qp is the minimum score whose ascending cumulative original area reaches p; exact ties remain whole, zero scores included, no interpolation."
+          }
+        }
+      },
+      "faces": {
+        "2750": {
+          "label": "G1-L",
+          "area": 0.07510390073613311,
+          "orientation": 1,
+          "raw": {
+            "E": 34.03755271103126,
+            "C": 0.7928018719228794,
+            "P": 40,
+            "S": 0
+          },
+          "normalized": {
+            "E": 0.6669906811860171,
+            "C": 0.7459558004639782,
+            "P": 0.725598264670685,
+            "S": 0
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.16674767029650428,
+            "C": 0.18648895011599456,
+            "P": 0.18139956616767125,
+            "S": 0
+          },
+          "priority": 0.5346361865801701,
+          "class": 1,
+          "context": {
+            "futureExposure": 31.746288394839937,
+            "referenceVariability": 5.765732293182892,
+            "futureVariability": 5.637953769856053,
+            "parameterBaseline": 32.87671232876712,
+            "alphaLower": -10.958904109589039,
+            "alphaUpper": 11.232876712328775,
+            "betaLower": 12.05479452054795,
+            "betaUpper": -6.5753424657534225,
+            "interaction": -7.945205479452053,
+            "thresholdLowValue": 54.24657534246575,
+            "thresholdHighValue": 19.17808219178082,
+            "solarAnnual": 32.87671232876712,
+            "solarSeasonal": 32.87671232876712
+          },
+          "thresholdEvents": {
+            "lower": 29,
+            "baseline": 28,
+            "upper": 19
+          },
+          "importedFixedPriority": 17.311816655150373
+        },
+        "9693": {
+          "label": "G0-L",
+          "area": 0.8091082989606824,
+          "orientation": 0,
+          "raw": {
+            "E": 49.99233974598897,
+            "C": 0.6619357131755373,
+            "P": 41.64383561643835,
+            "S": 0.27397260273972535
+          },
+          "normalized": {
+            "E": 0.9996225429546716,
+            "C": 0.6189201625343345,
+            "P": 0.8073977613282632,
+            "S": 0.15901570970784823
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.2499056357386679,
+            "C": 0.15473004063358362,
+            "P": 0.2018494403320658,
+            "S": 0.03975392742696206
+          },
+          "priority": 0.6462390441312793,
+          "class": 2,
+          "context": {
+            "futureExposure": 45.06272924620106,
+            "referenceVariability": 6.795324445932832,
+            "futureVariability": 5.661621789055537,
+            "parameterBaseline": 51.78082191780822,
+            "alphaLower": -15.61643835616438,
+            "alphaUpper": 10.958904109589042,
+            "betaLower": 11.506849315068486,
+            "betaUpper": -7.3972602739725986,
+            "interaction": -1.6438356164383627,
+            "thresholdLowValue": 69.86301369863014,
+            "thresholdHighValue": 34.24657534246575,
+            "solarAnnual": 51.50684931506849,
+            "solarSeasonal": 51.78082191780822
+          },
+          "thresholdEvents": {
+            "lower": 19,
+            "baseline": 28,
+            "upper": 25
+          },
+          "importedFixedPriority": 12.47511784278023
+        },
+        "10650": {
+          "label": "G2-L",
+          "area": 0.8091091954579094,
+          "orientation": 2,
+          "raw": {
+            "E": 9.091523816652943,
+            "C": 0.6461218453277993,
+            "P": 21.095890410958905,
+            "S": 0.5479452054794525
+          },
+          "normalized": {
+            "E": 0.44203312700951786,
+            "C": 0.6023710141094754,
+            "P": 0.4471832096320288,
+            "S": 0.6046736057860004
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.11050828175237946,
+            "C": 0.15059275352736884,
+            "P": 0.1117958024080072,
+            "S": 0.1511684014465001
+          },
+          "priority": 0.5240652391342556,
+          "class": 1,
+          "context": {
+            "futureExposure": 10.059485490430921,
+            "referenceVariability": 3.727216833927475,
+            "futureVariability": 4.092974244097042,
+            "parameterBaseline": 7.123287671232877,
+            "alphaLower": -5.205479452054794,
+            "alphaUpper": 7.671232876712329,
+            "betaLower": 5.7534246575342465,
+            "betaUpper": -2.191780821917808,
+            "interaction": -9.589041095890412,
+            "thresholdLowValue": 20.273972602739725,
+            "thresholdHighValue": 2.4657534246575343,
+            "solarAnnual": 7.671232876712329,
+            "solarSeasonal": 7.123287671232877
+          },
+          "thresholdEvents": {
+            "lower": 16,
+            "baseline": 8,
+            "upper": 4
+          },
+          "importedFixedPriority": 17.31181665515034
+        },
+        "13450": {
+          "label": "G3-L-Reference",
+          "area": 2.8519464341538683,
+          "orientation": 3,
+          "raw": {
+            "E": 10.113880779499466,
+            "C": 0.5104138211951432,
+            "P": 23.561643835616437,
+            "S": 0
+          },
+          "normalized": {
+            "E": 0.47926974369048647,
+            "C": 0.3938720703215686,
+            "P": 0.4840921741583892,
+            "S": 0
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.11981743592262162,
+            "C": 0.09846801758039216,
+            "P": 0.1210230435395973,
+            "S": 0
+          },
+          "priority": 0.33930849704261107,
+          "class": 1,
+          "context": {
+            "futureExposure": 11.182224218379618,
+            "referenceVariability": 4.243501058926475,
+            "futureVariability": 4.61715009109314,
+            "parameterBaseline": 8.767123287671232,
+            "alphaLower": -6.84931506849315,
+            "alphaUpper": 8.493150684931507,
+            "betaLower": 4.931506849315069,
+            "betaUpper": -3.013698630136986,
+            "interaction": -8.21917808219178,
+            "thresholdLowValue": 24.10958904109589,
+            "thresholdHighValue": 1.9178082191780823,
+            "solarAnnual": 8.767123287671232,
+            "solarSeasonal": 8.767123287671232
+          },
+          "thresholdEvents": {
+            "lower": 13,
+            "baseline": 10,
+            "upper": 3
+          },
+          "importedFixedPriority": 0
+        },
+        "15238": {
+          "label": "G0-H",
+          "area": 0.8091082989606824,
+          "orientation": 0,
+          "raw": {
+            "E": 46.88883898495396,
+            "C": 0.8193015968919023,
+            "P": 42.465753424657535,
+            "S": 1.0958904109589085
+          },
+          "normalized": {
+            "E": 0.9787406287011524,
+            "C": 0.7937502985017232,
+            "P": 0.9427627121162604,
+            "S": 0.9112873361019405
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.2446851571752881,
+            "C": 0.1984375746254308,
+            "P": 0.2356906780290651,
+            "S": 0.22782183402548511
+          },
+          "priority": 0.9066352438552692,
+          "class": 3,
+          "context": {
+            "futureExposure": 42.571325198991936,
+            "referenceVariability": 6.4902995157227314,
+            "futureVariability": 5.579847486096727,
+            "parameterBaseline": 48.76712328767123,
+            "alphaLower": -15.890410958904113,
+            "alphaUpper": 10.136986301369866,
+            "betaLower": 11.232876712328768,
+            "betaUpper": -7.945205479452056,
+            "interaction": -1.095890410958905,
+            "thresholdLowValue": 67.67123287671232,
+            "thresholdHighValue": 30.136986301369863,
+            "solarAnnual": 49.86301369863014,
+            "solarSeasonal": 48.76712328767123
+          },
+          "thresholdEvents": {
+            "lower": 21,
+            "baseline": 27,
+            "upper": 19
+          },
+          "importedFixedPriority": 84.17342982674269
+        },
+        "15665": {
+          "label": "G1-H",
+          "area": 2.427325199438806,
+          "orientation": 1,
+          "raw": {
+            "E": 39.824562716770224,
+            "C": 1.2361226354025456,
+            "P": 40.82191780821918,
+            "S": 0.27397260273972535
+          },
+          "normalized": {
+            "E": 0.7838436567358403,
+            "C": 0.9981271087297674,
+            "P": 0.7790726059844572,
+            "S": 0.15901570970784823
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.19596091418396008,
+            "C": 0.24953177718244185,
+            "P": 0.1947681514961143,
+            "S": 0.03975392742696206
+          },
+          "priority": 0.6800147702894782,
+          "class": 2,
+          "context": {
+            "futureExposure": 36.5016343538688,
+            "referenceVariability": 6.038756277312426,
+            "futureVariability": 5.530087902405934,
+            "parameterBaseline": 40.54794520547945,
+            "alphaLower": -12.876712328767123,
+            "alphaUpper": 10.684931506849317,
+            "betaLower": 10.410958904109592,
+            "betaUpper": -9.041095890410958,
+            "interaction": -6.301369863013701,
+            "thresholdLowValue": 59.178082191780824,
+            "thresholdHighValue": 23.835616438356162,
+            "solarAnnual": 40.821917808219176,
+            "solarSeasonal": 40.54794520547945
+          },
+          "thresholdEvents": {
+            "lower": 26,
+            "baseline": 29,
+            "upper": 18
+          },
+          "importedFixedPriority": 100
+        },
+        "23308": {
+          "label": "Reference face",
+          "area": 1.453329579034252,
+          "orientation": 4,
+          "raw": {
+            "E": 28.442148863437883,
+            "C": 1.165032769982416,
+            "P": 35.06849315068493,
+            "S": 0
+          },
+          "normalized": {
+            "E": 0.5002243243221018,
+            "C": 0.9965982371126388,
+            "P": 0.50038445131601,
+            "S": 0
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.12505608108052546,
+            "C": 0.2491495592781597,
+            "P": 0.1250961128290025,
+            "S": 0
+          },
+          "priority": 0.49930175318768766,
+          "class": 1,
+          "context": {
+            "futureExposure": 27.2466751503356,
+            "referenceVariability": 5.8705295236718245,
+            "futureVariability": 5.607796407113028,
+            "parameterBaseline": 27.397260273972602,
+            "alphaLower": -9.863013698630137,
+            "alphaUpper": 10.136986301369863,
+            "betaLower": 9.315068493150687,
+            "betaUpper": -4.931506849315067,
+            "interaction": -9.315068493150681,
+            "thresholdLowValue": 46.3013698630137,
+            "thresholdHighValue": 16.43835616438356,
+            "solarAnnual": 27.397260273972602,
+            "solarSeasonal": 27.397260273972602
+          },
+          "thresholdEvents": {
+            "lower": 24,
+            "baseline": 16,
+            "upper": 17
+          },
+          "importedFixedPriority": 91.09589041095889
+        },
+        "27916": {
+          "label": "G2-H",
+          "area": 3.2727292397923575,
+          "orientation": 2,
+          "raw": {
+            "E": 6.188911345659604,
+            "C": 0.2390185209617448,
+            "P": 14.52054794520548,
+            "S": 0.8219178082191778
+          },
+          "normalized": {
+            "E": 0.04719961235898728,
+            "C": 0.04209714251717894,
+            "P": 0.04491219316824209,
+            "S": 0.7458685234324112
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.01179990308974682,
+            "C": 0.010524285629294736,
+            "P": 0.011228048292060522,
+            "S": 0.1864671308581028
+          },
+          "priority": 0.22001936786920487,
+          "class": 1,
+          "context": {
+            "futureExposure": 6.718466951119097,
+            "referenceVariability": 2.638186635334977,
+            "futureVariability": 2.8797976052192875,
+            "parameterBaseline": 4.657534246575342,
+            "alphaLower": -3.5616438356164384,
+            "alphaUpper": 6.301369863013698,
+            "betaLower": 2.191780821917808,
+            "betaUpper": -1.9178082191780823,
+            "interaction": -7.123287671232878,
+            "thresholdLowValue": 13.972602739726028,
+            "thresholdHighValue": 1.095890410958904,
+            "solarAnnual": 5.47945205479452,
+            "solarSeasonal": 4.657534246575342
+          },
+          "thresholdEvents": {
+            "lower": 16,
+            "baseline": 8,
+            "upper": 3
+          },
+          "importedFixedPriority": 100
+        }
+      }
+    },
+    "longest": {
+      "rawStatistics": {
+        "E": {
+          "mean": 15.76137977731211,
+          "min": 0,
+          "max": 40.2,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "C": {
+          "mean": 1.2262661516727738,
+          "min": 0,
+          "max": 4.553631029799797,
+          "zeroAreaPercent": 7.873751901998705
+        },
+        "P": {
+          "mean": 27.954166445799792,
+          "min": 0,
+          "max": 87,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "S": {
+          "mean": 1.3419994798503623,
+          "min": 0,
+          "max": 16,
+          "zeroAreaPercent": 66.15130366226913
+        }
+      },
+      "normalizedStatistics": {
+        "E": {
+          "mean": 0.4606505404978043,
+          "min": 0,
+          "max": 0.9999527864473436,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "C": {
+          "mean": 0.46063124048999726,
+          "min": 0,
+          "max": 0.9999505337347183,
+          "zeroAreaPercent": 7.873751901998705
+        },
+        "P": {
+          "mean": 0.46065054049780124,
+          "min": 0,
+          "max": 0.999978320509148,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "S": {
+          "mean": 0.16924348168865289,
+          "min": 0,
+          "max": 0.9997079674031826,
+          "zeroAreaPercent": 66.15130366226913
+        }
+      },
+      "thresholdWouldChangeParameterRangeFaces": 3066,
+      "presets": {
+        "Balanced": {
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "statistics": {
+            "mean": 0.38779395079357043,
+            "min": 0,
+            "max": 0.8372157797788924,
+            "zeroAreaPercent": 7.869891900437469
+          },
+          "targets": {
+            "highest": 10,
+            "elevated": 20,
+            "remaining": 70
+          },
+          "actualShares": {
+            "highest": 10.016863803185432,
+            "elevated": 19.981647380345784,
+            "lower": 62.131596916030894,
+            "zero": 7.869891900437469,
+            "remaining": 70.00148881646837
+          },
+          "distribution": {
+            "histogram": [
+              {
+                "lower": 0,
+                "upper": 0.1,
+                "upperInclusive": false,
+                "areaPercent": 8.963673297136712
+              },
+              {
+                "lower": 0.1,
+                "upper": 0.2,
+                "upperInclusive": false,
+                "areaPercent": 21.553682344020984
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.3,
+                "upperInclusive": false,
+                "areaPercent": 16.29980516667252
+              },
+              {
+                "lower": 0.3,
+                "upper": 0.4,
+                "upperInclusive": false,
+                "areaPercent": 6.514090374559854
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.5,
+                "upperInclusive": false,
+                "areaPercent": 3.3475220616707295
+              },
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "upperInclusive": false,
+                "areaPercent": 12.052616332130672
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "upperInclusive": false,
+                "areaPercent": 24.975146897056096
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "upperInclusive": false,
+                "areaPercent": 6.28054237406091
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "upperInclusive": false,
+                "areaPercent": 0.012921152690827378
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "upperInclusive": true,
+                "areaPercent": 0
+              }
+            ],
+            "quantiles": {
+              "Q10": 0.11879468041087082,
+              "Q50": 0.32123525861647806,
+              "Q90": 0.6813546934297773
+            },
+            "methodology": "Ten fixed score bins [0,.1),...,[.9,1], weighted by all original face areas. Qp is the minimum score whose ascending cumulative original area reaches p; exact ties remain whole, zero scores included, no interpolation."
+          }
+        },
+        "Exposure": {
+          "weights": [
+            0.7000000000000001,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "statistics": {
+            "mean": 0.4315079046161131,
+            "min": 0,
+            "max": 0.898836485316996,
+            "zeroAreaPercent": 7.869891900437469
+          },
+          "targets": {
+            "highest": 10,
+            "elevated": 20,
+            "remaining": 70
+          },
+          "actualShares": {
+            "highest": 10.044993040295171,
+            "elevated": 19.986730041823865,
+            "lower": 62.098385017442915,
+            "zero": 7.869891900437469,
+            "remaining": 69.96827691788039
+          },
+          "distribution": {
+            "histogram": [
+              {
+                "lower": 0,
+                "upper": 0.1,
+                "upperInclusive": false,
+                "areaPercent": 12.864517314631188
+              },
+              {
+                "lower": 0.1,
+                "upper": 0.2,
+                "upperInclusive": false,
+                "areaPercent": 16.945017778404054
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.3,
+                "upperInclusive": false,
+                "areaPercent": 6.74497510713057
+              },
+              {
+                "lower": 0.3,
+                "upper": 0.4,
+                "upperInclusive": false,
+                "areaPercent": 13.764835436866086
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.5,
+                "upperInclusive": false,
+                "areaPercent": 3.5288645993371595
+              },
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "upperInclusive": false,
+                "areaPercent": 10.287166082443383
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "upperInclusive": false,
+                "areaPercent": 12.24451754542403
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "upperInclusive": false,
+                "areaPercent": 12.35475056183807
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "upperInclusive": false,
+                "areaPercent": 11.265355573924813
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "upperInclusive": true,
+                "areaPercent": 0
+              }
+            ],
+            "quantiles": {
+              "Q10": 0.07841557845395382,
+              "Q50": 0.39550978755929217,
+              "Q90": 0.8061266812585539
+            },
+            "methodology": "Ten fixed score bins [0,.1),...,[.9,1], weighted by all original face areas. Qp is the minimum score whose ascending cumulative original area reaches p; exact ties remain whole, zero scores included, no interpolation."
+          }
+        },
+        "Climate": {
+          "weights": [
+            0.1,
+            0.7000000000000001,
+            0.1,
+            0.1
+          ],
+          "statistics": {
+            "mean": 0.43149632461142684,
+            "min": 0,
+            "max": 0.9089629228479099,
+            "zeroAreaPercent": 7.869891900437469
+          },
+          "targets": {
+            "highest": 10,
+            "elevated": 20,
+            "remaining": 70
+          },
+          "actualShares": {
+            "highest": 10.000023731476695,
+            "elevated": 20.044342837796602,
+            "lower": 62.08574153028875,
+            "zero": 7.869891900437469,
+            "remaining": 69.95563343072622
+          },
+          "distribution": {
+            "histogram": [
+              {
+                "lower": 0,
+                "upper": 0.1,
+                "upperInclusive": false,
+                "areaPercent": 9.680249563928637
+              },
+              {
+                "lower": 0.1,
+                "upper": 0.2,
+                "upperInclusive": false,
+                "areaPercent": 15.784072478387134
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.3,
+                "upperInclusive": false,
+                "areaPercent": 10.595022212609972
+              },
+              {
+                "lower": 0.3,
+                "upper": 0.4,
+                "upperInclusive": false,
+                "areaPercent": 13.106351700599328
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.5,
+                "upperInclusive": false,
+                "areaPercent": 8.842455903145089
+              },
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "upperInclusive": false,
+                "areaPercent": 5.072822426638056
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "upperInclusive": false,
+                "areaPercent": 14.472791424790707
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "upperInclusive": false,
+                "areaPercent": 12.338747965753699
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "upperInclusive": false,
+                "areaPercent": 10.083864543698429
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "upperInclusive": true,
+                "areaPercent": 0.023621780448144364
+              }
+            ],
+            "quantiles": {
+              "Q10": 0.10608953467255394,
+              "Q50": 0.4181263755008719,
+              "Q90": 0.8007878457804304
+            },
+            "methodology": "Ten fixed score bins [0,.1),...,[.9,1], weighted by all original face areas. Qp is the minimum score whose ascending cumulative original area reaches p; exact ties remain whole, zero scores included, no interpolation."
+          }
+        },
+        "Calibration": {
+          "weights": [
+            0.1,
+            0.1,
+            0.7000000000000001,
+            0.1
+          ],
+          "statistics": {
+            "mean": 0.43150790461610994,
+            "min": 0,
+            "max": 0.8966933335977603,
+            "zeroAreaPercent": 7.869891900437469
+          },
+          "targets": {
+            "highest": 10,
+            "elevated": 20,
+            "remaining": 70
+          },
+          "actualShares": {
+            "highest": 9.997362278260127,
+            "elevated": 20.01631143932138,
+            "lower": 62.11643438198057,
+            "zero": 7.869891900437469,
+            "remaining": 69.98632628241803
+          },
+          "distribution": {
+            "histogram": [
+              {
+                "lower": 0,
+                "upper": 0.1,
+                "upperInclusive": false,
+                "areaPercent": 14.642411452241888
+              },
+              {
+                "lower": 0.1,
+                "upper": 0.2,
+                "upperInclusive": false,
+                "areaPercent": 19.573919176609582
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.3,
+                "upperInclusive": false,
+                "areaPercent": 1.9173206940913716
+              },
+              {
+                "lower": 0.3,
+                "upper": 0.4,
+                "upperInclusive": false,
+                "areaPercent": 15.579735556360404
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.5,
+                "upperInclusive": false,
+                "areaPercent": 0.2909286045332444
+              },
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "upperInclusive": false,
+                "areaPercent": 11.58292863973783
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "upperInclusive": false,
+                "areaPercent": 14.34296830839769
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "upperInclusive": false,
+                "areaPercent": 11.405724105270505
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "upperInclusive": false,
+                "areaPercent": 10.664063462756978
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "upperInclusive": true,
+                "areaPercent": 0
+              }
+            ],
+            "quantiles": {
+              "Q10": 0.07702534414458564,
+              "Q50": 0.3765461690642519,
+              "Q90": 0.8019952257734714
+            },
+            "methodology": "Ten fixed score bins [0,.1),...,[.9,1], weighted by all original face areas. Qp is the minimum score whose ascending cumulative original area reaches p; exact ties remain whole, zero scores included, no interpolation."
+          }
+        },
+        "Solar": {
+          "weights": [
+            0.09999999999999999,
+            0.09999999999999999,
+            0.09999999999999999,
+            0.7
+          ],
+          "statistics": {
+            "mean": 0.2566636693306201,
+            "min": 0,
+            "max": 0.888024820971129,
+            "zeroAreaPercent": 7.869891900437469
+          },
+          "targets": {
+            "highest": 10,
+            "elevated": 20,
+            "remaining": 70
+          },
+          "actualShares": {
+            "highest": 10.005815526848222,
+            "elevated": 20.004903064738773,
+            "lower": 62.11938950797518,
+            "zero": 7.869891900437469,
+            "remaining": 69.98928140841264
+          },
+          "distribution": {
+            "histogram": [
+              {
+                "lower": 0,
+                "upper": 0.1,
+                "upperInclusive": false,
+                "areaPercent": 26.107989474217298
+              },
+              {
+                "lower": 0.1,
+                "upper": 0.2,
+                "upperInclusive": false,
+                "areaPercent": 22.287491889537733
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.3,
+                "upperInclusive": false,
+                "areaPercent": 27.368126914069858
+              },
+              {
+                "lower": 0.3,
+                "upper": 0.4,
+                "upperInclusive": false,
+                "areaPercent": 3.229963502769031
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.5,
+                "upperInclusive": false,
+                "areaPercent": 4.218905100605991
+              },
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "upperInclusive": false,
+                "areaPercent": 3.502174603312578
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "upperInclusive": false,
+                "areaPercent": 3.3700692458252366
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "upperInclusive": false,
+                "areaPercent": 6.495149777371169
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "upperInclusive": false,
+                "areaPercent": 3.420129492290855
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "upperInclusive": true,
+                "areaPercent": 0
+              }
+            ],
+            "quantiles": {
+              "Q10": 0.04751787216434833,
+              "Q50": 0.20596299617834857,
+              "Q90": 0.6918661861716868
+            },
+            "methodology": "Ten fixed score bins [0,.1),...,[.9,1], weighted by all original face areas. Qp is the minimum score whose ascending cumulative original area reaches p; exact ties remain whole, zero scores included, no interpolation."
+          }
+        }
+      },
+      "faces": {
+        "2750": {
+          "label": "G1-L",
+          "area": 0.07510390073613311,
+          "orientation": 1,
+          "raw": {
+            "E": 22.8,
+            "C": 1.3912424503139464,
+            "P": 31,
+            "S": 0
+          },
+          "normalized": {
+            "E": 0.6836603202812489,
+            "C": 0.6422790948194316,
+            "P": 0.7341878717746143,
+            "S": 0
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.17091508007031223,
+            "C": 0.1605697737048579,
+            "P": 0.18354696794365358,
+            "S": 0
+          },
+          "priority": 0.5150318217188237,
+          "class": 1,
+          "context": {
+            "futureExposure": 23.03333333333333,
+            "referenceVariability": 7.414259966746826,
+            "futureVariability": 7.690663723467139,
+            "parameterBaseline": 23,
+            "alphaLower": -8,
+            "alphaUpper": 8,
+            "betaLower": 9,
+            "betaUpper": -12,
+            "interaction": -6,
+            "thresholdLowValue": 39,
+            "thresholdHighValue": 8,
+            "solarAnnual": 23,
+            "solarSeasonal": 23
+          },
+          "thresholdEvents": {
+            "lower": 29,
+            "baseline": 28,
+            "upper": 19
+          },
+          "importedFixedPriority": 17.311816655150373
+        },
+        "9693": {
+          "label": "G0-L",
+          "area": 0.8091082989606824,
+          "orientation": 0,
+          "raw": {
+            "E": 40.166666666666664,
+            "C": 1.9905331502444832,
+            "P": 71,
+            "S": 0
+          },
+          "normalized": {
+            "E": 0.9998489166159347,
+            "C": 0.7659640444273735,
+            "P": 0.8396371082691739,
+            "S": 0
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.24996222915398367,
+            "C": 0.19149101110684338,
+            "P": 0.20990927706729348,
+            "S": 0
+          },
+          "priority": 0.6513625173281206,
+          "class": 2,
+          "context": {
+            "futureExposure": 38.23333333333334,
+            "referenceVariability": 10.503114149146334,
+            "futureVariability": 12.906765293896663,
+            "parameterBaseline": 35,
+            "alphaLower": -2,
+            "alphaUpper": 66,
+            "betaLower": 66,
+            "betaUpper": -2,
+            "interaction": -64,
+            "thresholdLowValue": 102,
+            "thresholdHighValue": 31,
+            "solarAnnual": 35,
+            "solarSeasonal": 35
+          },
+          "thresholdEvents": {
+            "lower": 19,
+            "baseline": 28,
+            "upper": 25
+          },
+          "importedFixedPriority": 12.47511784278023
+        },
+        "10650": {
+          "label": "G2-L",
+          "area": 0.8091091954579094,
+          "orientation": 2,
+          "raw": {
+            "E": 8.799999999999999,
+            "C": 0.9285592184789409,
+            "P": 20,
+            "S": 0
+          },
+          "normalized": {
+            "E": 0.3960830303664064,
+            "C": 0.4783723804287886,
+            "P": 0.3173991371038463,
+            "S": 0
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.0990207575916016,
+            "C": 0.11959309510719715,
+            "P": 0.07934978427596158,
+            "S": 0
+          },
+          "priority": 0.2979636369747603,
+          "class": 1,
+          "context": {
+            "futureExposure": 9.966666666666667,
+            "referenceVariability": 3.882556261811105,
+            "futureVariability": 3.8731282882782927,
+            "parameterBaseline": 5,
+            "alphaLower": -2,
+            "alphaUpper": 3,
+            "betaLower": 3,
+            "betaUpper": -1,
+            "interaction": -14,
+            "thresholdLowValue": 22,
+            "thresholdHighValue": 3,
+            "solarAnnual": 5,
+            "solarSeasonal": 5
+          },
+          "thresholdEvents": {
+            "lower": 16,
+            "baseline": 8,
+            "upper": 4
+          },
+          "importedFixedPriority": 17.31181665515034
+        },
+        "13450": {
+          "label": "G3-L-Reference",
+          "area": 2.8519464341538683,
+          "orientation": 3,
+          "raw": {
+            "E": 10.066666666666666,
+            "C": 0.20548046676563259,
+            "P": 27,
+            "S": 0
+          },
+          "normalized": {
+            "E": 0.48241195755283967,
+            "C": 0.014453041291242176,
+            "P": 0.6624332802935585,
+            "S": 0
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.12060298938820992,
+            "C": 0.003613260322810544,
+            "P": 0.16560832007338963,
+            "S": 0
+          },
+          "priority": 0.28982456978441007,
+          "class": 1,
+          "context": {
+            "futureExposure": 11.933333333333332,
+            "referenceVariability": 4.7734070169910625,
+            "futureVariability": 4.286210274138157,
+            "parameterBaseline": 6,
+            "alphaLower": -3,
+            "alphaUpper": 9,
+            "betaLower": 2,
+            "betaUpper": -1,
+            "interaction": -18,
+            "thresholdLowValue": 29,
+            "thresholdHighValue": 3,
+            "solarAnnual": 6,
+            "solarSeasonal": 6
+          },
+          "thresholdEvents": {
+            "lower": 13,
+            "baseline": 10,
+            "upper": 3
+          },
+          "importedFixedPriority": 0
+        },
+        "15238": {
+          "label": "G0-H",
+          "area": 0.8091082989606824,
+          "orientation": 0,
+          "raw": {
+            "E": 36.333333333333336,
+            "C": 1.5923427883328276,
+            "P": 78,
+            "S": 0
+          },
+          "normalized": {
+            "E": 0.9869800591551567,
+            "C": 0.6761913319723578,
+            "P": 0.9008344952104337,
+            "S": 0
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.24674501478878919,
+            "C": 0.16904783299308945,
+            "P": 0.22520862380260842,
+            "S": 0
+          },
+          "priority": 0.6410014715844871,
+          "class": 2,
+          "context": {
+            "futureExposure": 35.266666666666666,
+            "referenceVariability": 10.730746637747892,
+            "futureVariability": 11.464079689874728,
+            "parameterBaseline": 34,
+            "alphaLower": -2,
+            "alphaUpper": 7,
+            "betaLower": 7,
+            "betaUpper": -2,
+            "interaction": -57,
+            "thresholdLowValue": 101,
+            "thresholdHighValue": 23,
+            "solarAnnual": 34,
+            "solarSeasonal": 34
+          },
+          "thresholdEvents": {
+            "lower": 21,
+            "baseline": 27,
+            "upper": 19
+          },
+          "importedFixedPriority": 84.17342982674269
+        },
+        "15665": {
+          "label": "G1-H",
+          "area": 2.427325199438806,
+          "orientation": 1,
+          "raw": {
+            "E": 28.833333333333332,
+            "C": 3.390509630653709,
+            "P": 26,
+            "S": 1
+          },
+          "normalized": {
+            "E": 0.7924277310724828,
+            "C": 0.9557820771827216,
+            "P": 0.640258330635703,
+            "S": 0.2313458555913169
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.1981069327681207,
+            "C": 0.2389455192956804,
+            "P": 0.16006458265892576,
+            "S": 0.057836463897829225
+          },
+          "priority": 0.6549534986205561,
+          "class": 2,
+          "context": {
+            "futureExposure": 28.46666666666667,
+            "referenceVariability": 8.364006523421631,
+            "futureVariability": 9.000307808050769,
+            "parameterBaseline": 32,
+            "alphaLower": -2,
+            "alphaUpper": 2,
+            "betaLower": 2,
+            "betaUpper": -1,
+            "interaction": 8,
+            "thresholdLowValue": 72,
+            "thresholdHighValue": 10,
+            "solarAnnual": 31,
+            "solarSeasonal": 32
+          },
+          "thresholdEvents": {
+            "lower": 26,
+            "baseline": 29,
+            "upper": 18
+          },
+          "importedFixedPriority": 100
+        },
+        "23308": {
+          "label": "Reference face",
+          "area": 1.453329579034252,
+          "orientation": 4,
+          "raw": {
+            "E": 20.133333333333336,
+            "C": 1.0338708279513893,
+            "P": 26,
+            "S": 0
+          },
+          "normalized": {
+            "E": 0.5717669760241004,
+            "C": 0.509673093374834,
+            "P": 0.640258330635703,
+            "S": 0
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.1429417440060251,
+            "C": 0.1274182733437085,
+            "P": 0.16006458265892576,
+            "S": 0
+          },
+          "priority": 0.43042460000865934,
+          "class": 1,
+          "context": {
+            "futureExposure": 20.7,
+            "referenceVariability": 5.703121795094144,
+            "futureVariability": 6.916121293658986,
+            "parameterBaseline": 23,
+            "alphaLower": -14,
+            "alphaUpper": 8,
+            "betaLower": 8,
+            "betaUpper": -14,
+            "interaction": -4,
+            "thresholdLowValue": 32,
+            "thresholdHighValue": 8,
+            "solarAnnual": 23,
+            "solarSeasonal": 23
+          },
+          "thresholdEvents": {
+            "lower": 24,
+            "baseline": 16,
+            "upper": 17
+          },
+          "importedFixedPriority": 91.09589041095889
+        },
+        "27916": {
+          "label": "G2-H",
+          "area": 3.2727292397923575,
+          "orientation": 2,
+          "raw": {
+            "E": 5.766666666666667,
+            "C": 0.8379870059984357,
+            "P": 7,
+            "S": 2
+          },
+          "normalized": {
+            "E": 0.04994849327780936,
+            "C": 0.43518132191524306,
+            "P": 0.04299254608298629,
+            "S": 0.48759129741915663
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.01248712331945234,
+            "C": 0.10879533047881076,
+            "P": 0.010748136520746573,
+            "S": 0.12189782435478916
+          },
+          "priority": 0.25392841467379884,
+          "class": 1,
+          "context": {
+            "futureExposure": 6.233333333333333,
+            "referenceVariability": 2.4528242454033755,
+            "futureVariability": 2.1651129755188294,
+            "parameterBaseline": 3,
+            "alphaLower": -1,
+            "alphaUpper": 3,
+            "betaLower": 2,
+            "betaUpper": 0,
+            "interaction": -2,
+            "thresholdLowValue": 8,
+            "thresholdHighValue": 2,
+            "solarAnnual": 5,
+            "solarSeasonal": 3
+          },
+          "thresholdEvents": {
+            "lower": 16,
+            "baseline": 8,
+            "upper": 3
+          },
+          "importedFixedPriority": 100
+        }
+      }
+    },
+    "peak": {
+      "rawStatistics": {
+        "E": {
+          "mean": 0.714983939148204,
+          "min": 0,
+          "max": 0.9254134963799535,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "C": {
+          "mean": 0.011914903964685655,
+          "min": 0,
+          "max": 0.023081456178990788,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "P": {
+          "mean": 0.1688338520659807,
+          "min": 0,
+          "max": 0.2597004455751535,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "S": {
+          "mean": 0.00432577685728594,
+          "min": 0,
+          "max": 0.02800365636863389,
+          "zeroAreaPercent": 7.869891900437469
+        }
+      },
+      "normalizedStatistics": {
+        "E": {
+          "mean": 0.4606505404978137,
+          "min": 0,
+          "max": 0.9999660775560733,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "C": {
+          "mean": 0.46065054049781806,
+          "min": 0,
+          "max": 0.9999770371868216,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "P": {
+          "mean": 0.4606505404978145,
+          "min": 0,
+          "max": 0.9999683390818658,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "S": {
+          "mean": 0.46065054049781906,
+          "min": 0,
+          "max": 0.9999684614997345,
+          "zeroAreaPercent": 7.869891900437469
+        }
+      },
+      "thresholdWouldChangeParameterRangeFaces": 0,
+      "presets": {
+        "Balanced": {
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "statistics": {
+            "mean": 0.46065054049780985,
+            "min": 0,
+            "max": 0.7041180705738612,
+            "zeroAreaPercent": 7.869891900437469
+          },
+          "targets": {
+            "highest": 10,
+            "elevated": 20,
+            "remaining": 70
+          },
+          "actualShares": {
+            "highest": 9.99958052019275,
+            "elevated": 19.999436144282843,
+            "lower": 62.131091435087704,
+            "zero": 7.869891900437469,
+            "remaining": 70.00098333552518
+          },
+          "distribution": {
+            "histogram": [
+              {
+                "lower": 0,
+                "upper": 0.1,
+                "upperInclusive": false,
+                "areaPercent": 7.869891900437469
+              },
+              {
+                "lower": 0.1,
+                "upper": 0.2,
+                "upperInclusive": false,
+                "areaPercent": 0
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.3,
+                "upperInclusive": false,
+                "areaPercent": 4.1252892989988
+              },
+              {
+                "lower": 0.3,
+                "upper": 0.4,
+                "upperInclusive": false,
+                "areaPercent": 14.623005973476289
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.5,
+                "upperInclusive": false,
+                "areaPercent": 22.035613191530594
+              },
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "upperInclusive": false,
+                "areaPercent": 32.5804981155773
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "upperInclusive": false,
+                "areaPercent": 18.74453183065675
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "upperInclusive": false,
+                "areaPercent": 0.02116968932235589
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "upperInclusive": false,
+                "areaPercent": 0
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "upperInclusive": true,
+                "areaPercent": 0
+              }
+            ],
+            "quantiles": {
+              "Q10": 0.2793775875007257,
+              "Q50": 0.5037281413022482,
+              "Q90": 0.6269028567289214
+            },
+            "methodology": "Ten fixed score bins [0,.1),...,[.9,1], weighted by all original face areas. Qp is the minimum score whose ascending cumulative original area reaches p; exact ties remain whole, zero scores included, no interpolation."
+          }
+        },
+        "Exposure": {
+          "weights": [
+            0.7000000000000001,
+            0.1,
+            0.1,
+            0.1
+          ],
+          "statistics": {
+            "mean": 0.4606505404978189,
+            "min": 0,
+            "max": 0.7639008752298071,
+            "zeroAreaPercent": 7.869891900437469
+          },
+          "targets": {
+            "highest": 10,
+            "elevated": 20,
+            "remaining": 70
+          },
+          "actualShares": {
+            "highest": 9.992346959615713,
+            "elevated": 20.009318027178814,
+            "lower": 62.1284431127681,
+            "zero": 7.869891900437469,
+            "remaining": 69.99833501320558
+          },
+          "distribution": {
+            "histogram": [
+              {
+                "lower": 0,
+                "upper": 0.1,
+                "upperInclusive": false,
+                "areaPercent": 7.869891900437469
+              },
+              {
+                "lower": 0.1,
+                "upper": 0.2,
+                "upperInclusive": false,
+                "areaPercent": 2.031412614849126
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.3,
+                "upperInclusive": false,
+                "areaPercent": 10.399215113987044
+              },
+              {
+                "lower": 0.3,
+                "upper": 0.4,
+                "upperInclusive": false,
+                "areaPercent": 13.007294817486434
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.5,
+                "upperInclusive": false,
+                "areaPercent": 14.202643655946593
+              },
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "upperInclusive": false,
+                "areaPercent": 24.14199854681143
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "upperInclusive": false,
+                "areaPercent": 23.409754398403464
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "upperInclusive": false,
+                "areaPercent": 4.937788952077969
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "upperInclusive": false,
+                "areaPercent": 0
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "upperInclusive": true,
+                "areaPercent": 0
+              }
+            ],
+            "quantiles": {
+              "Q10": 0.20189234441775997,
+              "Q50": 0.5119108378036803,
+              "Q90": 0.6751334307157977
+            },
+            "methodology": "Ten fixed score bins [0,.1),...,[.9,1], weighted by all original face areas. Qp is the minimum score whose ascending cumulative original area reaches p; exact ties remain whole, zero scores included, no interpolation."
+          }
+        },
+        "Climate": {
+          "weights": [
+            0.1,
+            0.7000000000000001,
+            0.1,
+            0.1
+          ],
+          "statistics": {
+            "mean": 0.46065054049781085,
+            "min": 0,
+            "max": 0.8637354923995021,
+            "zeroAreaPercent": 7.869891900437469
+          },
+          "targets": {
+            "highest": 10,
+            "elevated": 20,
+            "remaining": 70
+          },
+          "actualShares": {
+            "highest": 9.975653694085306,
+            "elevated": 20.023386357834603,
+            "lower": 62.13106804764328,
+            "zero": 7.869891900437469,
+            "remaining": 70.00095994808075
+          },
+          "distribution": {
+            "histogram": [
+              {
+                "lower": 0,
+                "upper": 0.1,
+                "upperInclusive": false,
+                "areaPercent": 7.869891900437469
+              },
+              {
+                "lower": 0.1,
+                "upper": 0.2,
+                "upperInclusive": false,
+                "areaPercent": 9.839506367709772
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.3,
+                "upperInclusive": false,
+                "areaPercent": 8.792189622900395
+              },
+              {
+                "lower": 0.3,
+                "upper": 0.4,
+                "upperInclusive": false,
+                "areaPercent": 11.165528288920063
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.5,
+                "upperInclusive": false,
+                "areaPercent": 14.780052817088954
+              },
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "upperInclusive": false,
+                "areaPercent": 10.600853672946005
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "upperInclusive": false,
+                "areaPercent": 21.991943289111564
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "upperInclusive": false,
+                "areaPercent": 9.187791989482438
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "upperInclusive": false,
+                "areaPercent": 5.772242051402807
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "upperInclusive": true,
+                "areaPercent": 0
+              }
+            ],
+            "quantiles": {
+              "Q10": 0.14051612748331707,
+              "Q50": 0.47420460206625636,
+              "Q90": 0.7382827154402012
+            },
+            "methodology": "Ten fixed score bins [0,.1),...,[.9,1], weighted by all original face areas. Qp is the minimum score whose ascending cumulative original area reaches p; exact ties remain whole, zero scores included, no interpolation."
+          }
+        },
+        "Calibration": {
+          "weights": [
+            0.1,
+            0.1,
+            0.7000000000000001,
+            0.1
+          ],
+          "statistics": {
+            "mean": 0.46065054049781173,
+            "min": 0,
+            "max": 0.8649370407230732,
+            "zeroAreaPercent": 7.869891900437469
+          },
+          "targets": {
+            "highest": 10,
+            "elevated": 20,
+            "remaining": 70
+          },
+          "actualShares": {
+            "highest": 10.226604494796296,
+            "elevated": 19.774126048478642,
+            "lower": 62.12937755628876,
+            "zero": 7.869891900437469,
+            "remaining": 69.99926945672624
+          },
+          "distribution": {
+            "histogram": [
+              {
+                "lower": 0,
+                "upper": 0.1,
+                "upperInclusive": false,
+                "areaPercent": 7.869891900437469
+              },
+              {
+                "lower": 0.1,
+                "upper": 0.2,
+                "upperInclusive": false,
+                "areaPercent": 10.12302072487711
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.3,
+                "upperInclusive": false,
+                "areaPercent": 8.875015864392473
+              },
+              {
+                "lower": 0.3,
+                "upper": 0.4,
+                "upperInclusive": false,
+                "areaPercent": 11.853513199427436
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.5,
+                "upperInclusive": false,
+                "areaPercent": 13.129704571371603
+              },
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "upperInclusive": false,
+                "areaPercent": 12.598570079010518
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "upperInclusive": false,
+                "areaPercent": 14.626450992818999
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "upperInclusive": false,
+                "areaPercent": 17.685908377616077
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "upperInclusive": false,
+                "areaPercent": 3.2379242900476273
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "upperInclusive": true,
+                "areaPercent": 0
+              }
+            ],
+            "quantiles": {
+              "Q10": 0.14298482167891274,
+              "Q50": 0.4877894023745509,
+              "Q90": 0.7390116413594632
+            },
+            "methodology": "Ten fixed score bins [0,.1),...,[.9,1], weighted by all original face areas. Qp is the minimum score whose ascending cumulative original area reaches p; exact ties remain whole, zero scores included, no interpolation."
+          }
+        },
+        "Solar": {
+          "weights": [
+            0.09999999999999999,
+            0.09999999999999999,
+            0.09999999999999999,
+            0.7
+          ],
+          "statistics": {
+            "mean": 0.4606505404978148,
+            "min": 0,
+            "max": 0.8789409580148945,
+            "zeroAreaPercent": 7.869891900437469
+          },
+          "targets": {
+            "highest": 10,
+            "elevated": 20,
+            "remaining": 70
+          },
+          "actualShares": {
+            "highest": 9.999822964676206,
+            "elevated": 20.00010209721566,
+            "lower": 62.13018303767076,
+            "zero": 7.869891900437469,
+            "remaining": 70.00007493810823
+          },
+          "distribution": {
+            "histogram": [
+              {
+                "lower": 0,
+                "upper": 0.1,
+                "upperInclusive": false,
+                "areaPercent": 7.869891900437469
+              },
+              {
+                "lower": 0.1,
+                "upper": 0.2,
+                "upperInclusive": false,
+                "areaPercent": 6.907895122421366
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.3,
+                "upperInclusive": false,
+                "areaPercent": 11.534871644118887
+              },
+              {
+                "lower": 0.3,
+                "upper": 0.4,
+                "upperInclusive": false,
+                "areaPercent": 15.794298594034045
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.5,
+                "upperInclusive": false,
+                "areaPercent": 10.748751136258349
+              },
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "upperInclusive": false,
+                "areaPercent": 13.73772431905278
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "upperInclusive": false,
+                "areaPercent": 14.578344257068427
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "upperInclusive": false,
+                "areaPercent": 11.116390552657391
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "upperInclusive": false,
+                "areaPercent": 7.711832473950546
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "upperInclusive": true,
+                "areaPercent": 0
+              }
+            ],
+            "quantiles": {
+              "Q10": 0.13731798087967276,
+              "Q50": 0.4749844181915652,
+              "Q90": 0.7830213398680828
+            },
+            "methodology": "Ten fixed score bins [0,.1),...,[.9,1], weighted by all original face areas. Qp is the minimum score whose ascending cumulative original area reaches p; exact ties remain whole, zero scores included, no interpolation."
+          }
+        }
+      },
+      "faces": {
+        "2750": {
+          "label": "G1-L",
+          "area": 0.07510390073613311,
+          "orientation": 1,
+          "raw": {
+            "E": 0.889345136275427,
+            "C": 0.004973203790727571,
+            "P": 0.11437848690242902,
+            "S": 0.00007485606709978221
+          },
+          "normalized": {
+            "E": 0.6666027474967747,
+            "C": 0.464549750579107,
+            "P": 0.3094360100681668,
+            "S": 0.014872130405169546
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.16665068687419368,
+            "C": 0.11613743764477676,
+            "P": 0.0773590025170417,
+            "S": 0.0037180326012923866
+          },
+          "priority": 0.36386515963730454,
+          "class": 1,
+          "context": {
+            "futureExposure": 0.8976325757002076,
+            "referenceVariability": 0.028936738012657667,
+            "futureVariability": 0.02974619130579102,
+            "parameterBaseline": 0.8784389452051119,
+            "alphaLower": -0.06050257190482322,
+            "alphaUpper": 0.020342165591634487,
+            "betaLower": 0.016967508080681926,
+            "betaUpper": -0.016309354578363244,
+            "interaction": 0.00596329109964866,
+            "thresholdLowValue": 0.8784389452051119,
+            "thresholdHighValue": 0.8784389452051119,
+            "solarAnnual": 0.8785138012722117,
+            "solarSeasonal": 0.8784389452051119
+          },
+          "thresholdEvents": {
+            "lower": 29,
+            "baseline": 28,
+            "upper": 19
+          },
+          "importedFixedPriority": 17.311816655150373
+        },
+        "9693": {
+          "label": "G0-L",
+          "area": 0.8091082989606824,
+          "orientation": 0,
+          "raw": {
+            "E": 0.9197234953754904,
+            "C": 0.0018853606789073151,
+            "P": 0.0914013556164992,
+            "S": 0.00010671934709927111
+          },
+          "normalized": {
+            "E": 0.9982329784839985,
+            "C": 0.00204048919693311,
+            "P": 0.002625987047196363,
+            "S": 0.021128323692170124
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.24955824462099963,
+            "C": 0.0005101222992332775,
+            "P": 0.0006564967617990907,
+            "S": 0.005282080923042531
+          },
+          "priority": 0.2560069446050745,
+          "class": 1,
+          "context": {
+            "futureExposure": 0.9253365680748159,
+            "referenceVariability": 0.0224152047334813,
+            "futureVariability": 0.022684436752201446,
+            "parameterBaseline": 0.9063912674214931,
+            "alphaLower": -0.051513280828632824,
+            "alphaUpper": 0.01587604064193604,
+            "betaLower": 0.011809661702295582,
+            "betaUpper": -0.011428017986940375,
+            "interaction": 0.00657085916854927,
+            "thresholdLowValue": 0.9063912674214931,
+            "thresholdHighValue": 0.9063912674214931,
+            "solarAnnual": 0.9064979867685924,
+            "solarSeasonal": 0.9063912674214931
+          },
+          "thresholdEvents": {
+            "lower": 19,
+            "baseline": 28,
+            "upper": 25
+          },
+          "importedFixedPriority": 12.47511784278023
+        },
+        "10650": {
+          "label": "G2-L",
+          "area": 0.8091091954579094,
+          "orientation": 2,
+          "raw": {
+            "E": 0.6790060808455248,
+            "C": 0.022222968199090108,
+            "P": 0.257221146124053,
+            "S": 0.004569809721791773
+          },
+          "normalized": {
+            "E": 0.46570961459998156,
+            "C": 0.663658450349227,
+            "P": 0.5357907288879266,
+            "S": 0.6824772421778972
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.11642740364999539,
+            "C": 0.16591461258730675,
+            "P": 0.13394768222198164,
+            "S": 0.1706193105444743
+          },
+          "priority": 0.5869090090037581,
+          "class": 2,
+          "context": {
+            "futureExposure": 0.7092416917852242,
+            "referenceVariability": 0.07368148473483722,
+            "futureVariability": 0.08687078373658137,
+            "parameterBaseline": 0.6338422330535554,
+            "alphaLower": -0.1323502806736836,
+            "alphaUpper": 0.08856834217831966,
+            "betaLower": 0.020631367064609663,
+            "betaUpper": -0.01770528871472632,
+            "interaction": -0.0032050167220497583,
+            "thresholdLowValue": 0.6338422330535554,
+            "thresholdHighValue": 0.6338422330535554,
+            "solarAnnual": 0.6384120427753471,
+            "solarSeasonal": 0.6338422330535554
+          },
+          "thresholdEvents": {
+            "lower": 16,
+            "baseline": 8,
+            "upper": 4
+          },
+          "importedFixedPriority": 17.31181665515034
+        },
+        "13450": {
+          "label": "G3-L-Reference",
+          "area": 2.8519464341538683,
+          "orientation": 3,
+          "raw": {
+            "E": 0.6638471686408015,
+            "C": 0.022207868082173288,
+            "P": 0.2585483412542172,
+            "S": 0.0007175910068645264
+          },
+          "normalized": {
+            "E": 0.39967379743956505,
+            "C": 0.66212791579588,
+            "P": 0.6080510788253223,
+            "S": 0.2808624753467709
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.09991844935989126,
+            "C": 0.16553197894897,
+            "P": 0.15201276970633057,
+            "S": 0.07021561883669272
+          },
+          "priority": 0.4876788168518845,
+          "class": 1,
+          "context": {
+            "futureExposure": 0.6956778259542693,
+            "referenceVariability": 0.07351617158074993,
+            "futureVariability": 0.08758851451915461,
+            "parameterBaseline": 0.6102206021784289,
+            "alphaLower": -0.13312505771835115,
+            "alphaUpper": 0.09241694221490915,
+            "betaLower": 0.019042883085481632,
+            "betaUpper": -0.015888042212805487,
+            "interaction": -0.0019593497354195577,
+            "thresholdLowValue": 0.6102206021784289,
+            "thresholdHighValue": 0.6102206021784289,
+            "solarAnnual": 0.6109381931852934,
+            "solarSeasonal": 0.6102206021784289
+          },
+          "thresholdEvents": {
+            "lower": 13,
+            "baseline": 10,
+            "upper": 3
+          },
+          "importedFixedPriority": 0
+        },
+        "15238": {
+          "label": "G0-H",
+          "area": 0.8091082989606824,
+          "orientation": 0,
+          "raw": {
+            "E": 0.9148688414229932,
+            "C": 0.002487667879728611,
+            "P": 0.09329860423243697,
+            "S": 0.0009333602632842775
+          },
+          "normalized": {
+            "E": 0.9792036221658776,
+            "C": 0.0474479094009909,
+            "P": 0.013812165549937595,
+            "S": 0.3392343460283521
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.2448009055414694,
+            "C": 0.011861977350247724,
+            "P": 0.0034530413874843987,
+            "S": 0.08480858650708803
+          },
+          "priority": 0.3449245107862896,
+          "class": 1,
+          "context": {
+            "futureExposure": 0.9209640335104821,
+            "referenceVariability": 0.022640639012987074,
+            "futureVariability": 0.023639657563521294,
+            "parameterBaseline": 0.903109631233002,
+            "alphaLower": -0.0518600490984128,
+            "alphaUpper": 0.016030749907775865,
+            "betaLower": 0.01254964949140569,
+            "betaUpper": -0.012140310160324241,
+            "interaction": 0.006462911192664067,
+            "thresholdLowValue": 0.903109631233002,
+            "thresholdHighValue": 0.903109631233002,
+            "solarAnnual": 0.9021762709697178,
+            "solarSeasonal": 0.903109631233002
+          },
+          "thresholdEvents": {
+            "lower": 21,
+            "baseline": 27,
+            "upper": 19
+          },
+          "importedFixedPriority": 84.17342982674269
+        },
+        "15665": {
+          "label": "G1-H",
+          "area": 2.427325199438806,
+          "orientation": 1,
+          "raw": {
+            "E": 0.8999012969458078,
+            "C": 0.005212180388197192,
+            "P": 0.10682742663498979,
+            "S": 0.005279150231973895
+          },
+          "normalized": {
+            "E": 0.7847355780324033,
+            "C": 0.48184993210648464,
+            "P": 0.20413165060217697,
+            "S": 0.7076928981742082
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.19618389450810084,
+            "C": 0.12046248302662116,
+            "P": 0.05103291265054424,
+            "S": 0.17692322454355205
+          },
+          "priority": 0.5446025147288183,
+          "class": 2,
+          "context": {
+            "futureExposure": 0.908076332243719,
+            "referenceVariability": 0.026782026244376228,
+            "futureVariability": 0.02722003055088278,
+            "parameterBaseline": 0.892664875106906,
+            "alphaLower": -0.059410941048044785,
+            "alphaUpper": 0.019730904995509668,
+            "betaLower": 0.013844774284766381,
+            "betaUpper": -0.013320366862104693,
+            "interaction": 0.006666897661067095,
+            "thresholdLowValue": 0.892664875106906,
+            "thresholdHighValue": 0.892664875106906,
+            "solarAnnual": 0.8873857248749321,
+            "solarSeasonal": 0.892664875106906
+          },
+          "thresholdEvents": {
+            "lower": 26,
+            "baseline": 29,
+            "upper": 18
+          },
+          "importedFixedPriority": 100
+        },
+        "23308": {
+          "label": "Reference face",
+          "area": 1.453329579034252,
+          "orientation": 4,
+          "raw": {
+            "E": 0.8560331819861435,
+            "C": 0.009460878685449689,
+            "P": 0.1680133224432695,
+            "S": 0.004699223176651501
+          },
+          "normalized": {
+            "E": 0.5002243243221101,
+            "C": 0.4997851602048386,
+            "P": 0.49937809315029186,
+            "S": 0.6870131772984561
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.12505608108052751,
+            "C": 0.12494629005120965,
+            "P": 0.12484452328757296,
+            "S": 0.17175329432461403
+          },
+          "priority": 0.5466001887439241,
+          "class": 2,
+          "context": {
+            "futureExposure": 0.8721955275558299,
+            "referenceVariability": 0.0431388234988318,
+            "futureVariability": 0.0450216500289795,
+            "parameterBaseline": 0.8380530192548468,
+            "alphaLower": -0.09307243923642328,
+            "alphaUpper": 0.040851930951948945,
+            "betaLower": 0.01793122479577325,
+            "betaUpper": -0.01676995462095132,
+            "interaction": 0.005839539705529195,
+            "thresholdLowValue": 0.8380530192548468,
+            "thresholdHighValue": 0.8380530192548468,
+            "solarAnnual": 0.8427522424314983,
+            "solarSeasonal": 0.8380530192548468
+          },
+          "thresholdEvents": {
+            "lower": 24,
+            "baseline": 16,
+            "upper": 17
+          },
+          "importedFixedPriority": 91.09589041095889
+        },
+        "27916": {
+          "label": "G2-H",
+          "area": 3.2727292397923575,
+          "orientation": 2,
+          "raw": {
+            "E": 0.6525952081836183,
+            "C": 0.01906605167453628,
+            "P": 0.25925347266093685,
+            "S": 0.024702271231255457
+          },
+          "normalized": {
+            "E": 0.28486220969959847,
+            "C": 0.5255284421173945,
+            "P": 0.9714907423756441,
+            "S": 0.9825703344654034
+          },
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "contributions": {
+            "E": 0.07121555242489962,
+            "C": 0.13138211052934862,
+            "P": 0.24287268559391104,
+            "S": 0.24564258361635086
+          },
+          "priority": 0.6911129321645101,
+          "class": 3,
+          "context": {
+            "futureExposure": 0.6877182129574839,
+            "referenceVariability": 0.08144614826365652,
+            "futureVariability": 0.08956032921825481,
+            "parameterBaseline": 0.6008955243790258,
+            "alphaLower": -0.12823170643216503,
+            "alphaUpper": 0.0869803794551699,
+            "betaLower": 0.024503002469669966,
+            "betaUpper": -0.021689535077620614,
+            "interaction": -0.008601144504635339,
+            "thresholdLowValue": 0.6008955243790258,
+            "thresholdHighValue": 0.6008955243790258,
+            "solarAnnual": 0.6255977956102813,
+            "solarSeasonal": 0.6008955243790258
+          },
+          "thresholdEvents": {
+            "lower": 16,
+            "baseline": 8,
+            "upper": 3
+          },
+          "importedFixedPriority": 100
+        }
+      }
+    }
+  },
+  "validations": [
+    "Original data bytes, complete V7.1 scientific prefix, all29,468 IDs/areas and seven sites unchanged.",
+    "Independent weighted midranks, exact ties/near-ties, zeros, neutral constant positive distributions and missing/invalid values checked.",
+    "Nonnegative normalized weights, overflow-safe finite inputs, invalid/all-zero rejection and exact one-hot component reproduction.",
+    "Cold source computation72calls, separate recurrence/cache counts, stage progress and bounded compact buffers; genuine result transfer used.",
+    "Every face/four metrics matches original reference E, model-change spread C, nine-cell-only P, and independent method-only S; original contextual arrays/events exact.",
+    "All four dimensions/all metrics independently normalized with original areas; complete raw/normalized statistics verified.",
+    "Five presets/all metrics: weighted contributions reproduce priority, bounds/one-hot identity, tie classes, actual-vs-target original-area distributions, ten-bin original-area histograms and noninterpolated area quantiles including zeros.",
+    "All4400 zero-WDR faces remain zero; all seven original site IDs/areas/positions preserved and full raw/normalized/contribution/context records retained.",
+    "Compatible compact sources reused across real buffer transfers; response mutation cannot corrupt caches; metric/preset composition requires no simulations.",
+    "Invalid source settings and missing/nonfinite normalized inputs fail explicitly; no zero substitution.",
+    "Actual cancellation stops incomplete work; no partial source bundle reused on the subsequent valid job.",
+    "Additional SSP2-4.5/MRI-ESM2-0/leap2032/AnnualV1 case: all faces/four raw components agree with independent original sources and exact provenance.",
+    "Actual prior V6.3/V7.1 jobs seed compact compatible sources before transfers; monitoring needs only one opposite-method run; worker init clears all source/annual caches.",
+    "Overlapping raw worker requests cancel stale work, retain the replacement stage/provenance and complete consistent actual-call/cache accounting."
+  ],
+  "classificationDiagnostic": {
+    "scores": [
+      0.9,
+      0.8,
+      0.8,
+      0.1,
+      0
+    ],
+    "areas": [
+      5,
+      10,
+      15,
+      50,
+      20
+    ],
+    "targets": {
+      "highest": 10,
+      "elevated": 20,
+      "remaining": 70
+    },
+    "actualShares": {
+      "highest": 5,
+      "elevated": 25,
+      "lower": 50,
+      "zero": 20,
+      "remaining": 70
+    },
+    "classes": [
+      3,
+      2,
+      2,
+      1,
+      0
+    ],
+    "policy": "Positive exact-score ties use descending original-total-area midrank; boundary equality belongs to the upper class. Zero is separate."
+  },
+  "benchmark": {
+    "environment": {
+      "node": "v24.16.0",
+      "platform": "darwin",
+      "arch": "arm64"
+    },
+    "elapsedMs": 15359.282833,
+    "performance": {
+      "elapsedMs": 15356,
+      "simulationCalls": 72,
+      "recurrenceRuns": 72,
+      "annualCacheHits": 0,
+      "stageCalls": {
+        "ensemble": 60,
+        "parameter": 11,
+        "solar": 1
+      },
+      "sourceReuse": {
+        "ensemble": false,
+        "parameter": false,
+        "solar": false
+      },
+      "resultBytes": 19036328,
+      "sourceCacheBytes": 14321448,
+      "cacheEntries": 6,
+      "historyEntries": 0,
+      "requestedDailyHistories": 0
+    },
+    "memoryBefore": {
+      "rss": 154206208,
+      "heapUsed": 39008664,
+      "external": 22479671,
+      "arrayBuffers": 20054628
+    },
+    "memoryAfter": {
+      "rss": 241909760,
+      "heapUsed": 28198696,
+      "external": 60826300,
+      "arrayBuffers": 58363028
+    },
+    "progress": [
+      {
+        "id": 1,
+        "aggregatedPeriods": 0,
+        "progress": "Climate ensemble · Annual summaries 1 / 60 · ACCESS-CM2|ssp585 · 2022 · 1 completed annual calls (1 recurrence runs)",
+        "completed": 1,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 1,
+        "recurrenceRuns": 1,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 0,
+        "progress": "Climate ensemble · Annual summaries 2 / 60 · ACCESS-CM2|ssp585 · 2023 · 2 completed annual calls (2 recurrence runs)",
+        "completed": 2,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 2,
+        "recurrenceRuns": 2,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 0,
+        "progress": "Climate ensemble · Annual summaries 3 / 60 · ACCESS-CM2|ssp585 · 2024 · 3 completed annual calls (3 recurrence runs)",
+        "completed": 3,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 3,
+        "recurrenceRuns": 3,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 0,
+        "progress": "Climate ensemble · Annual summaries 4 / 60 · ACCESS-CM2|ssp585 · 2025 · 4 completed annual calls (4 recurrence runs)",
+        "completed": 4,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 4,
+        "recurrenceRuns": 4,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 0,
+        "progress": "Climate ensemble · Annual summaries 5 / 60 · ACCESS-CM2|ssp585 · 2026 · 5 completed annual calls (5 recurrence runs)",
+        "completed": 5,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 5,
+        "recurrenceRuns": 5,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 0,
+        "progress": "Climate ensemble · Annual summaries 6 / 60 · ACCESS-CM2|ssp585 · 2027 · 6 completed annual calls (6 recurrence runs)",
+        "completed": 6,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 6,
+        "recurrenceRuns": 6,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 0,
+        "progress": "Climate ensemble · Annual summaries 7 / 60 · ACCESS-CM2|ssp585 · 2028 · 7 completed annual calls (7 recurrence runs)",
+        "completed": 7,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 7,
+        "recurrenceRuns": 7,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 0,
+        "progress": "Climate ensemble · Annual summaries 8 / 60 · ACCESS-CM2|ssp585 · 2029 · 8 completed annual calls (8 recurrence runs)",
+        "completed": 8,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 8,
+        "recurrenceRuns": 8,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 0,
+        "progress": "Climate ensemble · Annual summaries 9 / 60 · ACCESS-CM2|ssp585 · 2030 · 9 completed annual calls (9 recurrence runs)",
+        "completed": 9,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 9,
+        "recurrenceRuns": 9,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 1,
+        "progress": "Climate ensemble · Annual summaries 10 / 60 · ACCESS-CM2|ssp585 · 2031 · 10 completed annual calls (10 recurrence runs)",
+        "completed": 10,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 10,
+        "recurrenceRuns": 10,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 1,
+        "progress": "Climate ensemble · Annual summaries 11 / 60 · ACCESS-CM2|ssp585 · 2042 · 11 completed annual calls (11 recurrence runs)",
+        "completed": 11,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 11,
+        "recurrenceRuns": 11,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 1,
+        "progress": "Climate ensemble · Annual summaries 12 / 60 · ACCESS-CM2|ssp585 · 2043 · 12 completed annual calls (12 recurrence runs)",
+        "completed": 12,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 12,
+        "recurrenceRuns": 12,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 1,
+        "progress": "Climate ensemble · Annual summaries 13 / 60 · ACCESS-CM2|ssp585 · 2044 · 13 completed annual calls (13 recurrence runs)",
+        "completed": 13,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 13,
+        "recurrenceRuns": 13,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 1,
+        "progress": "Climate ensemble · Annual summaries 14 / 60 · ACCESS-CM2|ssp585 · 2045 · 14 completed annual calls (14 recurrence runs)",
+        "completed": 14,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 14,
+        "recurrenceRuns": 14,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 1,
+        "progress": "Climate ensemble · Annual summaries 15 / 60 · ACCESS-CM2|ssp585 · 2046 · 15 completed annual calls (15 recurrence runs)",
+        "completed": 15,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 15,
+        "recurrenceRuns": 15,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 1,
+        "progress": "Climate ensemble · Annual summaries 16 / 60 · ACCESS-CM2|ssp585 · 2047 · 16 completed annual calls (16 recurrence runs)",
+        "completed": 16,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 16,
+        "recurrenceRuns": 16,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 1,
+        "progress": "Climate ensemble · Annual summaries 17 / 60 · ACCESS-CM2|ssp585 · 2048 · 17 completed annual calls (17 recurrence runs)",
+        "completed": 17,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 17,
+        "recurrenceRuns": 17,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 1,
+        "progress": "Climate ensemble · Annual summaries 18 / 60 · ACCESS-CM2|ssp585 · 2049 · 18 completed annual calls (18 recurrence runs)",
+        "completed": 18,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 18,
+        "recurrenceRuns": 18,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 1,
+        "progress": "Climate ensemble · Annual summaries 19 / 60 · ACCESS-CM2|ssp585 · 2050 · 19 completed annual calls (19 recurrence runs)",
+        "completed": 19,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 19,
+        "recurrenceRuns": 19,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 2,
+        "progress": "Climate ensemble · Annual summaries 20 / 60 · ACCESS-CM2|ssp585 · 2051 · 20 completed annual calls (20 recurrence runs)",
+        "completed": 20,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 20,
+        "recurrenceRuns": 20,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 2,
+        "progress": "Climate ensemble · Annual summaries 21 / 60 · MRI-ESM2-0|ssp585 · 2022 · 21 completed annual calls (21 recurrence runs)",
+        "completed": 21,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 21,
+        "recurrenceRuns": 21,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 2,
+        "progress": "Climate ensemble · Annual summaries 22 / 60 · MRI-ESM2-0|ssp585 · 2023 · 22 completed annual calls (22 recurrence runs)",
+        "completed": 22,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 22,
+        "recurrenceRuns": 22,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 2,
+        "progress": "Climate ensemble · Annual summaries 23 / 60 · MRI-ESM2-0|ssp585 · 2024 · 23 completed annual calls (23 recurrence runs)",
+        "completed": 23,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 23,
+        "recurrenceRuns": 23,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 2,
+        "progress": "Climate ensemble · Annual summaries 24 / 60 · MRI-ESM2-0|ssp585 · 2025 · 24 completed annual calls (24 recurrence runs)",
+        "completed": 24,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 24,
+        "recurrenceRuns": 24,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 2,
+        "progress": "Climate ensemble · Annual summaries 25 / 60 · MRI-ESM2-0|ssp585 · 2026 · 25 completed annual calls (25 recurrence runs)",
+        "completed": 25,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 25,
+        "recurrenceRuns": 25,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 2,
+        "progress": "Climate ensemble · Annual summaries 26 / 60 · MRI-ESM2-0|ssp585 · 2027 · 26 completed annual calls (26 recurrence runs)",
+        "completed": 26,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 26,
+        "recurrenceRuns": 26,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 2,
+        "progress": "Climate ensemble · Annual summaries 27 / 60 · MRI-ESM2-0|ssp585 · 2028 · 27 completed annual calls (27 recurrence runs)",
+        "completed": 27,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 27,
+        "recurrenceRuns": 27,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 2,
+        "progress": "Climate ensemble · Annual summaries 28 / 60 · MRI-ESM2-0|ssp585 · 2029 · 28 completed annual calls (28 recurrence runs)",
+        "completed": 28,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 28,
+        "recurrenceRuns": 28,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 2,
+        "progress": "Climate ensemble · Annual summaries 29 / 60 · MRI-ESM2-0|ssp585 · 2030 · 29 completed annual calls (29 recurrence runs)",
+        "completed": 29,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 29,
+        "recurrenceRuns": 29,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 3,
+        "progress": "Climate ensemble · Annual summaries 30 / 60 · MRI-ESM2-0|ssp585 · 2031 · 30 completed annual calls (30 recurrence runs)",
+        "completed": 30,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 30,
+        "recurrenceRuns": 30,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 3,
+        "progress": "Climate ensemble · Annual summaries 31 / 60 · MRI-ESM2-0|ssp585 · 2042 · 31 completed annual calls (31 recurrence runs)",
+        "completed": 31,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 31,
+        "recurrenceRuns": 31,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 3,
+        "progress": "Climate ensemble · Annual summaries 32 / 60 · MRI-ESM2-0|ssp585 · 2043 · 32 completed annual calls (32 recurrence runs)",
+        "completed": 32,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 32,
+        "recurrenceRuns": 32,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 3,
+        "progress": "Climate ensemble · Annual summaries 33 / 60 · MRI-ESM2-0|ssp585 · 2044 · 33 completed annual calls (33 recurrence runs)",
+        "completed": 33,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 33,
+        "recurrenceRuns": 33,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 3,
+        "progress": "Climate ensemble · Annual summaries 34 / 60 · MRI-ESM2-0|ssp585 · 2045 · 34 completed annual calls (34 recurrence runs)",
+        "completed": 34,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 34,
+        "recurrenceRuns": 34,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 3,
+        "progress": "Climate ensemble · Annual summaries 35 / 60 · MRI-ESM2-0|ssp585 · 2046 · 35 completed annual calls (35 recurrence runs)",
+        "completed": 35,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 35,
+        "recurrenceRuns": 35,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 3,
+        "progress": "Climate ensemble · Annual summaries 36 / 60 · MRI-ESM2-0|ssp585 · 2047 · 36 completed annual calls (36 recurrence runs)",
+        "completed": 36,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 36,
+        "recurrenceRuns": 36,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 3,
+        "progress": "Climate ensemble · Annual summaries 37 / 60 · MRI-ESM2-0|ssp585 · 2048 · 37 completed annual calls (37 recurrence runs)",
+        "completed": 37,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 37,
+        "recurrenceRuns": 37,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 3,
+        "progress": "Climate ensemble · Annual summaries 38 / 60 · MRI-ESM2-0|ssp585 · 2049 · 38 completed annual calls (38 recurrence runs)",
+        "completed": 38,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 38,
+        "recurrenceRuns": 38,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 3,
+        "progress": "Climate ensemble · Annual summaries 39 / 60 · MRI-ESM2-0|ssp585 · 2050 · 39 completed annual calls (39 recurrence runs)",
+        "completed": 39,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 39,
+        "recurrenceRuns": 39,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 4,
+        "progress": "Climate ensemble · Annual summaries 40 / 60 · MRI-ESM2-0|ssp585 · 2051 · 40 completed annual calls (40 recurrence runs)",
+        "completed": 40,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 40,
+        "recurrenceRuns": 40,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 4,
+        "progress": "Climate ensemble · Annual summaries 41 / 60 · MIROC6|ssp585 · 2022 · 41 completed annual calls (41 recurrence runs)",
+        "completed": 41,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 41,
+        "recurrenceRuns": 41,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 4,
+        "progress": "Climate ensemble · Annual summaries 42 / 60 · MIROC6|ssp585 · 2023 · 42 completed annual calls (42 recurrence runs)",
+        "completed": 42,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 42,
+        "recurrenceRuns": 42,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 4,
+        "progress": "Climate ensemble · Annual summaries 43 / 60 · MIROC6|ssp585 · 2024 · 43 completed annual calls (43 recurrence runs)",
+        "completed": 43,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 43,
+        "recurrenceRuns": 43,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 4,
+        "progress": "Climate ensemble · Annual summaries 44 / 60 · MIROC6|ssp585 · 2025 · 44 completed annual calls (44 recurrence runs)",
+        "completed": 44,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 44,
+        "recurrenceRuns": 44,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 4,
+        "progress": "Climate ensemble · Annual summaries 45 / 60 · MIROC6|ssp585 · 2026 · 45 completed annual calls (45 recurrence runs)",
+        "completed": 45,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 45,
+        "recurrenceRuns": 45,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 4,
+        "progress": "Climate ensemble · Annual summaries 46 / 60 · MIROC6|ssp585 · 2027 · 46 completed annual calls (46 recurrence runs)",
+        "completed": 46,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 46,
+        "recurrenceRuns": 46,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 4,
+        "progress": "Climate ensemble · Annual summaries 47 / 60 · MIROC6|ssp585 · 2028 · 47 completed annual calls (47 recurrence runs)",
+        "completed": 47,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 47,
+        "recurrenceRuns": 47,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 4,
+        "progress": "Climate ensemble · Annual summaries 48 / 60 · MIROC6|ssp585 · 2029 · 48 completed annual calls (48 recurrence runs)",
+        "completed": 48,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 48,
+        "recurrenceRuns": 48,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 4,
+        "progress": "Climate ensemble · Annual summaries 49 / 60 · MIROC6|ssp585 · 2030 · 49 completed annual calls (49 recurrence runs)",
+        "completed": 49,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 49,
+        "recurrenceRuns": 49,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 5,
+        "progress": "Climate ensemble · Annual summaries 50 / 60 · MIROC6|ssp585 · 2031 · 50 completed annual calls (50 recurrence runs)",
+        "completed": 50,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 50,
+        "recurrenceRuns": 50,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 5,
+        "progress": "Climate ensemble · Annual summaries 51 / 60 · MIROC6|ssp585 · 2042 · 51 completed annual calls (51 recurrence runs)",
+        "completed": 51,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 51,
+        "recurrenceRuns": 51,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 5,
+        "progress": "Climate ensemble · Annual summaries 52 / 60 · MIROC6|ssp585 · 2043 · 52 completed annual calls (52 recurrence runs)",
+        "completed": 52,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 52,
+        "recurrenceRuns": 52,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 5,
+        "progress": "Climate ensemble · Annual summaries 53 / 60 · MIROC6|ssp585 · 2044 · 53 completed annual calls (53 recurrence runs)",
+        "completed": 53,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 53,
+        "recurrenceRuns": 53,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 5,
+        "progress": "Climate ensemble · Annual summaries 54 / 60 · MIROC6|ssp585 · 2045 · 54 completed annual calls (54 recurrence runs)",
+        "completed": 54,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 54,
+        "recurrenceRuns": 54,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 5,
+        "progress": "Climate ensemble · Annual summaries 55 / 60 · MIROC6|ssp585 · 2046 · 55 completed annual calls (55 recurrence runs)",
+        "completed": 55,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 55,
+        "recurrenceRuns": 55,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 5,
+        "progress": "Climate ensemble · Annual summaries 56 / 60 · MIROC6|ssp585 · 2047 · 56 completed annual calls (56 recurrence runs)",
+        "completed": 56,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 56,
+        "recurrenceRuns": 56,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 5,
+        "progress": "Climate ensemble · Annual summaries 57 / 60 · MIROC6|ssp585 · 2048 · 57 completed annual calls (57 recurrence runs)",
+        "completed": 57,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 57,
+        "recurrenceRuns": 57,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 5,
+        "progress": "Climate ensemble · Annual summaries 58 / 60 · MIROC6|ssp585 · 2049 · 58 completed annual calls (58 recurrence runs)",
+        "completed": 58,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 58,
+        "recurrenceRuns": 58,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 5,
+        "progress": "Climate ensemble · Annual summaries 59 / 60 · MIROC6|ssp585 · 2050 · 59 completed annual calls (59 recurrence runs)",
+        "completed": 59,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 59,
+        "recurrenceRuns": 59,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "aggregatedPeriods": 6,
+        "progress": "Climate ensemble · Annual summaries 60 / 60 · MIROC6|ssp585 · 2051 · 60 completed annual calls (60 recurrence runs)",
+        "completed": 60,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 60,
+        "recurrenceRuns": 60,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "completed": 1,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 1 / 11 · wetting 0.10 · drying 0.15 · threshold 0.40 · 61 completed annual calls (61 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 61,
+        "recurrenceRuns": 61,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "completed": 2,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 2 / 11 · wetting 0.10 · drying 0.20 · threshold 0.40 · 62 completed annual calls (62 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 62,
+        "recurrenceRuns": 62,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "completed": 3,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 3 / 11 · wetting 0.10 · drying 0.25 · threshold 0.40 · 63 completed annual calls (63 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 63,
+        "recurrenceRuns": 63,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "completed": 4,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 4 / 11 · wetting 0.15 · drying 0.15 · threshold 0.40 · 64 completed annual calls (64 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 64,
+        "recurrenceRuns": 64,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "completed": 5,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 5 / 11 · wetting 0.15 · drying 0.20 · threshold 0.40 · 65 completed annual calls (65 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 65,
+        "recurrenceRuns": 65,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "completed": 6,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 6 / 11 · wetting 0.15 · drying 0.25 · threshold 0.40 · 66 completed annual calls (66 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 66,
+        "recurrenceRuns": 66,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "completed": 7,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 7 / 11 · wetting 0.20 · drying 0.15 · threshold 0.40 · 67 completed annual calls (67 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 67,
+        "recurrenceRuns": 67,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "completed": 8,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 8 / 11 · wetting 0.20 · drying 0.20 · threshold 0.40 · 68 completed annual calls (68 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 68,
+        "recurrenceRuns": 68,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "completed": 9,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 9 / 11 · wetting 0.20 · drying 0.25 · threshold 0.40 · 69 completed annual calls (69 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 69,
+        "recurrenceRuns": 69,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "completed": 10,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 10 / 11 · wetting 0.15 · drying 0.20 · threshold 0.30 · 70 completed annual calls (70 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 70,
+        "recurrenceRuns": 70,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "completed": 11,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 11 / 11 · wetting 0.15 · drying 0.20 · threshold 0.50 · 71 completed annual calls (71 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 71,
+        "recurrenceRuns": 71,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 1,
+        "progress": "Solar method pair · completed opposite-method baseline · 72 annual calls",
+        "stage": "solar",
+        "completedSimulations": 72,
+        "recurrenceRuns": 72
+      },
+      {
+        "id": 2,
+        "progress": "Climate ensemble · reusing a compatible completed compact source",
+        "stage": "ensemble",
+        "completedSimulations": 0,
+        "recurrenceRuns": 0
+      },
+      {
+        "id": 2,
+        "progress": "Parameter experiment · reusing a compatible completed compact source",
+        "stage": "parameter",
+        "completedSimulations": 0,
+        "recurrenceRuns": 0
+      },
+      {
+        "id": 2,
+        "progress": "Solar method pair · reused compatible baseline · 0 annual calls",
+        "stage": "solar",
+        "completedSimulations": 0,
+        "recurrenceRuns": 0
+      },
+      {
+        "id": 3,
+        "progress": "Climate ensemble · reusing a compatible completed compact source",
+        "stage": "ensemble",
+        "completedSimulations": 0,
+        "recurrenceRuns": 0
+      },
+      {
+        "id": 3,
+        "progress": "Parameter experiment · reusing a compatible completed compact source",
+        "stage": "parameter",
+        "completedSimulations": 0,
+        "recurrenceRuns": 0
+      },
+      {
+        "id": 3,
+        "progress": "Solar method pair · reused compatible baseline · 0 annual calls",
+        "stage": "solar",
+        "completedSimulations": 0,
+        "recurrenceRuns": 0
+      },
+      {
+        "id": 4,
+        "progress": "Climate ensemble · reusing a compatible completed compact source",
+        "stage": "ensemble",
+        "completedSimulations": 0,
+        "recurrenceRuns": 0
+      },
+      {
+        "id": 4,
+        "completed": 1,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 1 / 11 · wetting 0.10 · drying 0.15 · threshold 0.40 · 1 completed annual calls (1 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 1,
+        "recurrenceRuns": 1,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 4,
+        "completed": 2,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 2 / 11 · wetting 0.10 · drying 0.20 · threshold 0.40 · 2 completed annual calls (2 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 2,
+        "recurrenceRuns": 2,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 4,
+        "completed": 3,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 3 / 11 · wetting 0.10 · drying 0.25 · threshold 0.40 · 3 completed annual calls (3 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 3,
+        "recurrenceRuns": 3,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 4,
+        "completed": 4,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 4 / 11 · wetting 0.15 · drying 0.15 · threshold 0.40 · 4 completed annual calls (4 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 4,
+        "recurrenceRuns": 4,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 4,
+        "completed": 5,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 5 / 11 · wetting 0.15 · drying 0.20 · threshold 0.40 · 5 completed annual calls (5 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 5,
+        "recurrenceRuns": 5,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 4,
+        "completed": 6,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 6 / 11 · wetting 0.15 · drying 0.25 · threshold 0.40 · 6 completed annual calls (6 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 6,
+        "recurrenceRuns": 6,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 4,
+        "completed": 7,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 7 / 11 · wetting 0.20 · drying 0.15 · threshold 0.40 · 7 completed annual calls (7 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 7,
+        "recurrenceRuns": 7,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 4,
+        "completed": 8,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 8 / 11 · wetting 0.20 · drying 0.20 · threshold 0.40 · 8 completed annual calls (8 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 8,
+        "recurrenceRuns": 8,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 4,
+        "completed": 9,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 9 / 11 · wetting 0.20 · drying 0.25 · threshold 0.40 · 9 completed annual calls (9 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 9,
+        "recurrenceRuns": 9,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 4,
+        "completed": 10,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 10 / 11 · wetting 0.15 · drying 0.20 · threshold 0.30 · 10 completed annual calls (10 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 10,
+        "recurrenceRuns": 10,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 4,
+        "completed": 11,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 11 / 11 · wetting 0.15 · drying 0.20 · threshold 0.50 · 11 completed annual calls (11 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 11,
+        "recurrenceRuns": 11,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 4,
+        "progress": "Solar method pair · completed opposite-method baseline · 12 annual calls",
+        "stage": "solar",
+        "completedSimulations": 12,
+        "recurrenceRuns": 12
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 0,
+        "progress": "Climate ensemble · Annual summaries 1 / 60 · ACCESS-CM2|ssp245 · 2022 · 1 completed annual calls (1 recurrence runs)",
+        "completed": 1,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 1,
+        "recurrenceRuns": 1,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 0,
+        "progress": "Climate ensemble · Annual summaries 2 / 60 · ACCESS-CM2|ssp245 · 2023 · 2 completed annual calls (2 recurrence runs)",
+        "completed": 2,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 2,
+        "recurrenceRuns": 2,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 0,
+        "progress": "Climate ensemble · Annual summaries 3 / 60 · ACCESS-CM2|ssp245 · 2024 · 3 completed annual calls (3 recurrence runs)",
+        "completed": 3,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 3,
+        "recurrenceRuns": 3,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 0,
+        "progress": "Climate ensemble · Annual summaries 4 / 60 · ACCESS-CM2|ssp245 · 2025 · 4 completed annual calls (4 recurrence runs)",
+        "completed": 4,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 4,
+        "recurrenceRuns": 4,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 0,
+        "progress": "Climate ensemble · Annual summaries 5 / 60 · ACCESS-CM2|ssp245 · 2026 · 5 completed annual calls (5 recurrence runs)",
+        "completed": 5,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 5,
+        "recurrenceRuns": 5,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 0,
+        "progress": "Climate ensemble · Annual summaries 6 / 60 · ACCESS-CM2|ssp245 · 2027 · 6 completed annual calls (6 recurrence runs)",
+        "completed": 6,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 6,
+        "recurrenceRuns": 6,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 0,
+        "progress": "Climate ensemble · Annual summaries 7 / 60 · ACCESS-CM2|ssp245 · 2028 · 7 completed annual calls (7 recurrence runs)",
+        "completed": 7,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 7,
+        "recurrenceRuns": 7,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 0,
+        "progress": "Climate ensemble · Annual summaries 8 / 60 · ACCESS-CM2|ssp245 · 2029 · 8 completed annual calls (8 recurrence runs)",
+        "completed": 8,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 8,
+        "recurrenceRuns": 8,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 0,
+        "progress": "Climate ensemble · Annual summaries 9 / 60 · ACCESS-CM2|ssp245 · 2030 · 9 completed annual calls (9 recurrence runs)",
+        "completed": 9,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 9,
+        "recurrenceRuns": 9,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 1,
+        "progress": "Climate ensemble · Annual summaries 10 / 60 · ACCESS-CM2|ssp245 · 2031 · 10 completed annual calls (10 recurrence runs)",
+        "completed": 10,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 10,
+        "recurrenceRuns": 10,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 1,
+        "progress": "Climate ensemble · Annual summaries 11 / 60 · ACCESS-CM2|ssp245 · 2042 · 11 completed annual calls (11 recurrence runs)",
+        "completed": 11,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 11,
+        "recurrenceRuns": 11,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 1,
+        "progress": "Climate ensemble · Annual summaries 12 / 60 · ACCESS-CM2|ssp245 · 2043 · 12 completed annual calls (12 recurrence runs)",
+        "completed": 12,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 12,
+        "recurrenceRuns": 12,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 1,
+        "progress": "Climate ensemble · Annual summaries 13 / 60 · ACCESS-CM2|ssp245 · 2044 · 13 completed annual calls (13 recurrence runs)",
+        "completed": 13,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 13,
+        "recurrenceRuns": 13,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 1,
+        "progress": "Climate ensemble · Annual summaries 14 / 60 · ACCESS-CM2|ssp245 · 2045 · 14 completed annual calls (14 recurrence runs)",
+        "completed": 14,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 14,
+        "recurrenceRuns": 14,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 1,
+        "progress": "Climate ensemble · Annual summaries 15 / 60 · ACCESS-CM2|ssp245 · 2046 · 15 completed annual calls (15 recurrence runs)",
+        "completed": 15,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 15,
+        "recurrenceRuns": 15,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 1,
+        "progress": "Climate ensemble · Annual summaries 16 / 60 · ACCESS-CM2|ssp245 · 2047 · 16 completed annual calls (16 recurrence runs)",
+        "completed": 16,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 16,
+        "recurrenceRuns": 16,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 1,
+        "progress": "Climate ensemble · Annual summaries 17 / 60 · ACCESS-CM2|ssp245 · 2048 · 17 completed annual calls (17 recurrence runs)",
+        "completed": 17,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 17,
+        "recurrenceRuns": 17,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 1,
+        "progress": "Climate ensemble · Annual summaries 18 / 60 · ACCESS-CM2|ssp245 · 2049 · 18 completed annual calls (18 recurrence runs)",
+        "completed": 18,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 18,
+        "recurrenceRuns": 18,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 1,
+        "progress": "Climate ensemble · Annual summaries 19 / 60 · ACCESS-CM2|ssp245 · 2050 · 19 completed annual calls (19 recurrence runs)",
+        "completed": 19,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 19,
+        "recurrenceRuns": 19,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 2,
+        "progress": "Climate ensemble · Annual summaries 20 / 60 · ACCESS-CM2|ssp245 · 2051 · 20 completed annual calls (20 recurrence runs)",
+        "completed": 20,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 20,
+        "recurrenceRuns": 20,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 2,
+        "progress": "Climate ensemble · Annual summaries 21 / 60 · MRI-ESM2-0|ssp245 · 2022 · 21 completed annual calls (21 recurrence runs)",
+        "completed": 21,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 21,
+        "recurrenceRuns": 21,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 2,
+        "progress": "Climate ensemble · Annual summaries 22 / 60 · MRI-ESM2-0|ssp245 · 2023 · 22 completed annual calls (22 recurrence runs)",
+        "completed": 22,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 22,
+        "recurrenceRuns": 22,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 2,
+        "progress": "Climate ensemble · Annual summaries 23 / 60 · MRI-ESM2-0|ssp245 · 2024 · 23 completed annual calls (23 recurrence runs)",
+        "completed": 23,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 23,
+        "recurrenceRuns": 23,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 2,
+        "progress": "Climate ensemble · Annual summaries 24 / 60 · MRI-ESM2-0|ssp245 · 2025 · 24 completed annual calls (24 recurrence runs)",
+        "completed": 24,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 24,
+        "recurrenceRuns": 24,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 2,
+        "progress": "Climate ensemble · Annual summaries 25 / 60 · MRI-ESM2-0|ssp245 · 2026 · 25 completed annual calls (25 recurrence runs)",
+        "completed": 25,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 25,
+        "recurrenceRuns": 25,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 2,
+        "progress": "Climate ensemble · Annual summaries 26 / 60 · MRI-ESM2-0|ssp245 · 2027 · 26 completed annual calls (26 recurrence runs)",
+        "completed": 26,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 26,
+        "recurrenceRuns": 26,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 2,
+        "progress": "Climate ensemble · Annual summaries 27 / 60 · MRI-ESM2-0|ssp245 · 2028 · 27 completed annual calls (27 recurrence runs)",
+        "completed": 27,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 27,
+        "recurrenceRuns": 27,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 2,
+        "progress": "Climate ensemble · Annual summaries 28 / 60 · MRI-ESM2-0|ssp245 · 2029 · 28 completed annual calls (28 recurrence runs)",
+        "completed": 28,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 28,
+        "recurrenceRuns": 28,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 2,
+        "progress": "Climate ensemble · Annual summaries 29 / 60 · MRI-ESM2-0|ssp245 · 2030 · 29 completed annual calls (29 recurrence runs)",
+        "completed": 29,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 29,
+        "recurrenceRuns": 29,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 3,
+        "progress": "Climate ensemble · Annual summaries 30 / 60 · MRI-ESM2-0|ssp245 · 2031 · 30 completed annual calls (30 recurrence runs)",
+        "completed": 30,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 30,
+        "recurrenceRuns": 30,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 3,
+        "progress": "Climate ensemble · Annual summaries 31 / 60 · MRI-ESM2-0|ssp245 · 2042 · 31 completed annual calls (31 recurrence runs)",
+        "completed": 31,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 31,
+        "recurrenceRuns": 31,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 3,
+        "progress": "Climate ensemble · Annual summaries 32 / 60 · MRI-ESM2-0|ssp245 · 2043 · 32 completed annual calls (32 recurrence runs)",
+        "completed": 32,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 32,
+        "recurrenceRuns": 32,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 3,
+        "progress": "Climate ensemble · Annual summaries 33 / 60 · MRI-ESM2-0|ssp245 · 2044 · 33 completed annual calls (33 recurrence runs)",
+        "completed": 33,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 33,
+        "recurrenceRuns": 33,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 3,
+        "progress": "Climate ensemble · Annual summaries 34 / 60 · MRI-ESM2-0|ssp245 · 2045 · 34 completed annual calls (34 recurrence runs)",
+        "completed": 34,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 34,
+        "recurrenceRuns": 34,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 3,
+        "progress": "Climate ensemble · Annual summaries 35 / 60 · MRI-ESM2-0|ssp245 · 2046 · 35 completed annual calls (35 recurrence runs)",
+        "completed": 35,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 35,
+        "recurrenceRuns": 35,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 3,
+        "progress": "Climate ensemble · Annual summaries 36 / 60 · MRI-ESM2-0|ssp245 · 2047 · 36 completed annual calls (36 recurrence runs)",
+        "completed": 36,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 36,
+        "recurrenceRuns": 36,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 3,
+        "progress": "Climate ensemble · Annual summaries 37 / 60 · MRI-ESM2-0|ssp245 · 2048 · 37 completed annual calls (37 recurrence runs)",
+        "completed": 37,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 37,
+        "recurrenceRuns": 37,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 3,
+        "progress": "Climate ensemble · Annual summaries 38 / 60 · MRI-ESM2-0|ssp245 · 2049 · 38 completed annual calls (38 recurrence runs)",
+        "completed": 38,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 38,
+        "recurrenceRuns": 38,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 3,
+        "progress": "Climate ensemble · Annual summaries 39 / 60 · MRI-ESM2-0|ssp245 · 2050 · 39 completed annual calls (39 recurrence runs)",
+        "completed": 39,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 39,
+        "recurrenceRuns": 39,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 4,
+        "progress": "Climate ensemble · Annual summaries 40 / 60 · MRI-ESM2-0|ssp245 · 2051 · 40 completed annual calls (40 recurrence runs)",
+        "completed": 40,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 40,
+        "recurrenceRuns": 40,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 4,
+        "progress": "Climate ensemble · Annual summaries 41 / 60 · MIROC6|ssp245 · 2022 · 41 completed annual calls (41 recurrence runs)",
+        "completed": 41,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 41,
+        "recurrenceRuns": 41,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 4,
+        "progress": "Climate ensemble · Annual summaries 42 / 60 · MIROC6|ssp245 · 2023 · 42 completed annual calls (42 recurrence runs)",
+        "completed": 42,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 42,
+        "recurrenceRuns": 42,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 4,
+        "progress": "Climate ensemble · Annual summaries 43 / 60 · MIROC6|ssp245 · 2024 · 43 completed annual calls (43 recurrence runs)",
+        "completed": 43,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 43,
+        "recurrenceRuns": 43,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 4,
+        "progress": "Climate ensemble · Annual summaries 44 / 60 · MIROC6|ssp245 · 2025 · 44 completed annual calls (44 recurrence runs)",
+        "completed": 44,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 44,
+        "recurrenceRuns": 44,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 4,
+        "progress": "Climate ensemble · Annual summaries 45 / 60 · MIROC6|ssp245 · 2026 · 45 completed annual calls (45 recurrence runs)",
+        "completed": 45,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 45,
+        "recurrenceRuns": 45,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 4,
+        "progress": "Climate ensemble · Annual summaries 46 / 60 · MIROC6|ssp245 · 2027 · 46 completed annual calls (46 recurrence runs)",
+        "completed": 46,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 46,
+        "recurrenceRuns": 46,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 4,
+        "progress": "Climate ensemble · Annual summaries 47 / 60 · MIROC6|ssp245 · 2028 · 47 completed annual calls (47 recurrence runs)",
+        "completed": 47,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 47,
+        "recurrenceRuns": 47,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 4,
+        "progress": "Climate ensemble · Annual summaries 48 / 60 · MIROC6|ssp245 · 2029 · 48 completed annual calls (48 recurrence runs)",
+        "completed": 48,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 48,
+        "recurrenceRuns": 48,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 4,
+        "progress": "Climate ensemble · Annual summaries 49 / 60 · MIROC6|ssp245 · 2030 · 49 completed annual calls (49 recurrence runs)",
+        "completed": 49,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 49,
+        "recurrenceRuns": 49,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 5,
+        "progress": "Climate ensemble · Annual summaries 50 / 60 · MIROC6|ssp245 · 2031 · 50 completed annual calls (50 recurrence runs)",
+        "completed": 50,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 50,
+        "recurrenceRuns": 50,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 5,
+        "progress": "Climate ensemble · Annual summaries 51 / 60 · MIROC6|ssp245 · 2042 · 51 completed annual calls (51 recurrence runs)",
+        "completed": 51,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 51,
+        "recurrenceRuns": 51,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 5,
+        "progress": "Climate ensemble · Annual summaries 52 / 60 · MIROC6|ssp245 · 2043 · 52 completed annual calls (52 recurrence runs)",
+        "completed": 52,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 52,
+        "recurrenceRuns": 52,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 5,
+        "progress": "Climate ensemble · Annual summaries 53 / 60 · MIROC6|ssp245 · 2044 · 53 completed annual calls (53 recurrence runs)",
+        "completed": 53,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 53,
+        "recurrenceRuns": 53,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 5,
+        "progress": "Climate ensemble · Annual summaries 54 / 60 · MIROC6|ssp245 · 2045 · 54 completed annual calls (54 recurrence runs)",
+        "completed": 54,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 54,
+        "recurrenceRuns": 54,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 5,
+        "progress": "Climate ensemble · Annual summaries 55 / 60 · MIROC6|ssp245 · 2046 · 55 completed annual calls (55 recurrence runs)",
+        "completed": 55,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 55,
+        "recurrenceRuns": 55,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 5,
+        "progress": "Climate ensemble · Annual summaries 56 / 60 · MIROC6|ssp245 · 2047 · 56 completed annual calls (56 recurrence runs)",
+        "completed": 56,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 56,
+        "recurrenceRuns": 56,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 5,
+        "progress": "Climate ensemble · Annual summaries 57 / 60 · MIROC6|ssp245 · 2048 · 57 completed annual calls (57 recurrence runs)",
+        "completed": 57,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 57,
+        "recurrenceRuns": 57,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 5,
+        "progress": "Climate ensemble · Annual summaries 58 / 60 · MIROC6|ssp245 · 2049 · 58 completed annual calls (58 recurrence runs)",
+        "completed": 58,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 58,
+        "recurrenceRuns": 58,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 5,
+        "progress": "Climate ensemble · Annual summaries 59 / 60 · MIROC6|ssp245 · 2050 · 59 completed annual calls (59 recurrence runs)",
+        "completed": 59,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 59,
+        "recurrenceRuns": 59,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "aggregatedPeriods": 6,
+        "progress": "Climate ensemble · Annual summaries 60 / 60 · MIROC6|ssp245 · 2051 · 60 completed annual calls (60 recurrence runs)",
+        "completed": 60,
+        "total": 60,
+        "stage": "ensemble",
+        "completedSimulations": 60,
+        "recurrenceRuns": 60,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "completed": 1,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 1 / 11 · wetting 0.10 · drying 0.15 · threshold 0.40 · 61 completed annual calls (61 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 61,
+        "recurrenceRuns": 61,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "completed": 2,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 2 / 11 · wetting 0.10 · drying 0.20 · threshold 0.40 · 62 completed annual calls (62 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 62,
+        "recurrenceRuns": 62,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "completed": 3,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 3 / 11 · wetting 0.10 · drying 0.25 · threshold 0.40 · 63 completed annual calls (63 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 63,
+        "recurrenceRuns": 63,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "completed": 4,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 4 / 11 · wetting 0.15 · drying 0.15 · threshold 0.40 · 64 completed annual calls (64 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 64,
+        "recurrenceRuns": 64,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "completed": 5,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 5 / 11 · wetting 0.15 · drying 0.20 · threshold 0.40 · 65 completed annual calls (65 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 65,
+        "recurrenceRuns": 65,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "completed": 6,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 6 / 11 · wetting 0.15 · drying 0.25 · threshold 0.40 · 66 completed annual calls (66 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 66,
+        "recurrenceRuns": 66,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "completed": 7,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 7 / 11 · wetting 0.20 · drying 0.15 · threshold 0.40 · 67 completed annual calls (67 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 67,
+        "recurrenceRuns": 67,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "completed": 8,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 8 / 11 · wetting 0.20 · drying 0.20 · threshold 0.40 · 68 completed annual calls (68 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 68,
+        "recurrenceRuns": 68,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "completed": 9,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 9 / 11 · wetting 0.20 · drying 0.25 · threshold 0.40 · 69 completed annual calls (69 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 69,
+        "recurrenceRuns": 69,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "completed": 10,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 10 / 11 · wetting 0.15 · drying 0.20 · threshold 0.30 · 70 completed annual calls (70 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 70,
+        "recurrenceRuns": 70,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "completed": 11,
+        "total": 11,
+        "progress": "Parameter experiment · Parameter experiment 11 / 11 · wetting 0.15 · drying 0.20 · threshold 0.50 · 71 completed annual calls (71 recurrence runs)",
+        "stage": "parameter",
+        "completedSimulations": 71,
+        "recurrenceRuns": 71,
+        "annualCacheHits": 0
+      },
+      {
+        "id": 17,
+        "progress": "Solar method pair · completed opposite-method baseline · 72 annual calls",
+        "stage": "solar",
+        "completedSimulations": 72,
+        "recurrenceRuns": 72
+      }
+    ],
+    "note": "Exact source in native lexical scope; genuine structured-clone transfers. Node process samples include test/source/data and exclude browser/GPU."
+  },
+  "zeroWDR": {
+    "faces": 4400,
+    "areaPercent": 7.869891900437469
+  },
+  "importedFixedPriority": {
+    "mean": 37.51179757032604,
+    "unit": "original fixed score0..100; not directly comparable in physical magnitude to dynamic0..1 priority"
+  },
+  "reuse": {
+    "sameConfiguration": {
+      "elapsedMs": 96,
+      "simulationCalls": 0,
+      "recurrenceRuns": 0,
+      "annualCacheHits": 0,
+      "stageCalls": {
+        "ensemble": 0,
+        "parameter": 0,
+        "solar": 0
+      },
+      "sourceReuse": {
+        "ensemble": true,
+        "parameter": true,
+        "solar": true
+      },
+      "resultBytes": 19036328,
+      "sourceCacheBytes": 14321448,
+      "cacheEntries": 6,
+      "historyEntries": 0,
+      "requestedDailyHistories": 0
+    },
+    "realTransferredBufferCount": 249
+  },
+  "additionalRepresentative": {
+    "configuration": {
+      "type": "monitoring",
+      "scenario": "ssp585",
+      "referenceStart": 2022,
+      "futureStart": 2042,
+      "model": "MIROC6",
+      "year": 2030,
+      "method": 1,
+      "metric": "persistence"
+    },
+    "performance": {
+      "elapsedMs": 4149,
+      "simulationCalls": 12,
+      "recurrenceRuns": 12,
+      "annualCacheHits": 0,
+      "stageCalls": {
+        "ensemble": 0,
+        "parameter": 11,
+        "solar": 1
+      },
+      "sourceReuse": {
+        "ensemble": true,
+        "parameter": false,
+        "solar": false
+      },
+      "resultBytes": 19036328,
+      "sourceCacheBytes": 14321448,
+      "cacheEntries": 6,
+      "historyEntries": 0,
+      "requestedDailyHistories": 0
+    }
+  },
+  "cancellation": {
+    "cancelledAt": 1,
+    "cancelled": true,
+    "retry": {
+      "elapsedMs": 18194,
+      "simulationCalls": 72,
+      "recurrenceRuns": 71,
+      "annualCacheHits": 1,
+      "stageCalls": {
+        "ensemble": 60,
+        "parameter": 11,
+        "solar": 1
+      },
+      "sourceReuse": {
+        "ensemble": false,
+        "parameter": false,
+        "solar": false
+      },
+      "resultBytes": 19036328,
+      "sourceCacheBytes": 14321448,
+      "cacheEntries": 6,
+      "historyEntries": 0,
+      "requestedDailyHistories": 0
+    }
+  },
+  "additionalScenario": {
+    "configuration": {
+      "type": "monitoring",
+      "scenario": "ssp245",
+      "referenceStart": 2022,
+      "futureStart": 2042,
+      "model": "MRI-ESM2-0",
+      "year": 2032,
+      "method": 0,
+      "metric": "persistence"
+    },
+    "performance": {
+      "elapsedMs": 18656,
+      "simulationCalls": 72,
+      "recurrenceRuns": 72,
+      "annualCacheHits": 0,
+      "stageCalls": {
+        "ensemble": 60,
+        "parameter": 11,
+        "solar": 1
+      },
+      "sourceReuse": {
+        "ensemble": false,
+        "parameter": false,
+        "solar": false
+      },
+      "resultBytes": 19036328,
+      "sourceCacheBytes": 14321448,
+      "cacheEntries": 6,
+      "historyEntries": 0,
+      "requestedDailyHistories": 0
+    },
+    "rawStatistics": {
+      "mean": {
+        "E": {
+          "mean": 0.24514242388390214,
+          "min": 0,
+          "max": 0.4152014214909534,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "C": {
+          "mean": 0.0055754266668306225,
+          "min": 0,
+          "max": 0.008499028815562878,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "P": {
+          "mean": 0.1461804456438687,
+          "min": 0,
+          "max": 0.18317885284836416,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "S": {
+          "mean": 0.002520999353361408,
+          "min": 0,
+          "max": 0.01226844203728475,
+          "zeroAreaPercent": 7.869891900437469
+        }
+      },
+      "persistence": {
+        "E": {
+          "mean": 21.517001738905808,
+          "min": 0,
+          "max": 50.44811238366145,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "C": {
+          "mean": 1.3695515181843376,
+          "min": 0,
+          "max": 2.974482396197992,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "P": {
+          "mean": 23.680264232296,
+          "min": 0,
+          "max": 36.88524590163935,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "S": {
+          "mean": 0.5706195126369109,
+          "min": 0,
+          "max": 3.278688524590166,
+          "zeroAreaPercent": 39.67480707364237
+        }
+      },
+      "longest": {
+        "E": {
+          "mean": 16.473129354096763,
+          "min": 0,
+          "max": 41,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "C": {
+          "mean": 1.7481794284967103,
+          "min": 0,
+          "max": 4.608928532991397,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "P": {
+          "mean": 19.12541800093658,
+          "min": 0,
+          "max": 53,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "S": {
+          "mean": 0.819473059644245,
+          "min": 0,
+          "max": 11,
+          "zeroAreaPercent": 67.82690778664893
+        }
+      },
+      "peak": {
+        "E": {
+          "mean": 0.7216306313874044,
+          "min": 0,
+          "max": 0.9286256070996699,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "C": {
+          "mean": 0.018357848988852135,
+          "min": 0,
+          "max": 0.03384410697692714,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "P": {
+          "mean": 0.1465199770027925,
+          "min": 0,
+          "max": 0.25921767731712625,
+          "zeroAreaPercent": 7.869891900437469
+        },
+        "S": {
+          "mean": 0.0023873471252706534,
+          "min": 0,
+          "max": 0.016284742269189967,
+          "zeroAreaPercent": 7.869891900437469
+        }
+      }
+    }
+  },
+  "standaloneReuse": {
+    "performance": {
+      "elapsedMs": 341,
+      "simulationCalls": 1,
+      "recurrenceRuns": 1,
+      "annualCacheHits": 0,
+      "stageCalls": {
+        "ensemble": 0,
+        "parameter": 0,
+        "solar": 1
+      },
+      "sourceReuse": {
+        "ensemble": true,
+        "parameter": true,
+        "solar": false
+      },
+      "resultBytes": 19036328,
+      "sourceCacheBytes": 14321448,
+      "cacheEntries": 6,
+      "historyEntries": 0,
+      "requestedDailyHistories": 0
+    },
+    "sourceSignatures": {
+      "ensemble": {
+        "signature": "[\"ssp585\",2022,2042,1,0.15,0.2,0.4]",
+        "config": {
+          "scenario": "ssp585",
+          "referenceStart": 2022,
+          "futureStart": 2042,
+          "method": 1,
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4
+        },
+        "reused": true
+      },
+      "parameter": {
+        "signature": "[\"ACCESS-CM2|ssp585\",2026,1,[0.1,0.15,0.2],[0.15,0.2,0.25],[0.3,0.4,0.5]]",
+        "config": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2026,
+          "method": 1,
+          "alphas": [
+            0.1,
+            0.15,
+            0.2
+          ],
+          "betas": [
+            0.15,
+            0.2,
+            0.25
+          ],
+          "thresholds": [
+            0.3,
+            0.4,
+            0.5
+          ]
+        },
+        "reused": true
+      },
+      "solar": {
+        "signature": "[\"ACCESS-CM2|ssp585\",2026,0.15,0.2,0.4,[0,1]]",
+        "config": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2026,
+          "methods": [
+            0,
+            1
+          ],
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4
+        },
+        "reused": false
+      }
+    },
+    "transferredBuffers": 200,
+    "initCleared": true
+  },
+  "overlappingStaleRequests": {
+    "staleCancelled": true,
+    "replacementConfiguration": {
+      "type": "monitoring",
+      "scenario": "ssp585",
+      "referenceStart": 2022,
+      "futureStart": 2042,
+      "model": "MIROC6",
+      "year": 2030,
+      "method": 1,
+      "metric": "persistence"
+    },
+    "performance": {
+      "elapsedMs": 17702,
+      "simulationCalls": 72,
+      "recurrenceRuns": 71,
+      "annualCacheHits": 1,
+      "stageCalls": {
+        "ensemble": 60,
+        "parameter": 11,
+        "solar": 1
+      },
+      "sourceReuse": {
+        "ensemble": false,
+        "parameter": false,
+        "solar": false
+      },
+      "resultBytes": 19036328,
+      "sourceCacheBytes": 14321448,
+      "cacheEntries": 6,
+      "historyEntries": 0,
+      "requestedDailyHistories": 0
+    }
+  }
+}

@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: V6.2 preserves immutable data, all original face IDs, normalization and recurrence
+ok 1 - V6.2 preserves immutable data, all original face IDs, normalization and recurrence
+  ---
+  duration_ms: 18.636083
+  type: 'test'
+  ...
+# Subtest: every experiment retains its own 2021–2031 rain-wind, solar and VPD normalization statistics
+ok 2 - every experiment retains its own 2021–2031 rain-wind, solar and VPD normalization statistics
+  ---
+  duration_ms: 10.172625
+  type: 'test'
+  ...
+# Subtest: all four scenario metrics match legacy single-experiment outputs for every original face and area statistic
+ok 3 - all four scenario metrics match legacy single-experiment outputs for every original face and area statistic
+  ---
+  duration_ms: 7610.401416
+  type: 'test'
+  ...
+# Subtest: identical scenarios produce exact zero differences for every metric under either scenario
+ok 4 - identical scenarios produce exact zero differences for every metric under either scenario
+  ---
+  duration_ms: 79.931542
+  type: 'test'
+  ...
+# Subtest: reversing scenarios negates every difference and swaps sign-area statistics
+ok 5 - reversing scenarios negates every difference and swaps sign-area statistics
+  ---
+  duration_ms: 80.220334
+  type: 'test'
+  ...
+# Subtest: all three models and edited shared transfer/parameters use the correct paired scenario outputs
+ok 6 - all three models and edited shared transfer/parameters use the correct paired scenario outputs
+  ---
+  duration_ms: 16154.912416
+  type: 'test'
+  ...
+# Subtest: selected-face scenario histories match the original recurrence for both sites and leap/common years
+ok 7 - selected-face scenario histories match the original recurrence for both sites and leap/common years
+  ---
+  duration_ms: 16002.445209
+  type: 'test'
+  ...
+# Subtest: V6.1 legacy and explicit temporal comparisons remain identical to original annual outputs
+ok 8 - V6.1 legacy and explicit temporal comparisons remain identical to original annual outputs
+  ---
+  duration_ms: 8255.734541
+  type: 'test'
+  ...
+# Subtest: Grasshopper daily reference and imported monitoring priority remain unchanged
+ok 9 - Grasshopper daily reference and imported monitoring priority remain unchanged
+  ---
+  duration_ms: 4123.0575
+  type: 'test'
+  ...
+# Subtest: scenario buffers are independent cache-safe copies and annual caches remain bounded
+ok 10 - scenario buffers are independent cache-safe copies and annual caches remain bounded
+  ---
+  duration_ms: 8174.805625
+  type: 'test'
+  ...
+# Subtest: scenario mode rejects mixed years/models, unsupported experiment keys and future model comparison
+ok 11 - scenario mode rejects mixed years/models, unsupported experiment keys and future model comparison
+  ---
+  duration_ms: 0.217417
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 60634.215417

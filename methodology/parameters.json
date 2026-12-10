@@ -1,0 +1,447 @@
+{
+  "schemaVersion": "avery-methodology-parameters/1.0",
+  "version": "V9.1",
+  "baselineCommit": "fe5a1a5c8668db312d4b1e10f6c203716954c61a",
+  "scope": "Documentation of existing implementation only; no scientific computation or original source data changed.",
+  "parameters": [
+    {
+      "id": "P-ALPHA",
+      "symbol": "α",
+      "definition": "Daily empirical wetting coefficient",
+      "unit": "dimensionless",
+      "default": 0.15,
+      "domain": {
+        "legacySliderMin": 0,
+        "legacySliderMax": 0.5,
+        "step": 0.01,
+        "actualWeatherEngineMin": 0,
+        "actualWeatherEngineMax": 1
+      },
+      "status": "project-defined; not physically calibrated",
+      "implementationIds": [
+        "legacy-simulate",
+        "weather-config"
+      ]
+    },
+    {
+      "id": "P-BETA",
+      "symbol": "β",
+      "definition": "Daily empirical drying coefficient",
+      "unit": "dimensionless",
+      "default": 0.2,
+      "domain": {
+        "legacySliderMin": 0,
+        "legacySliderMax": 0.5,
+        "step": 0.01,
+        "actualWeatherEngineMin": 0,
+        "actualWeatherEngineMax": 1
+      },
+      "status": "project-defined; not physically calibrated",
+      "implementationIds": [
+        "legacy-simulate",
+        "weather-config"
+      ]
+    },
+    {
+      "id": "P-THRESHOLD",
+      "symbol": "θ",
+      "definition": "Index wet-day classification threshold; no change to recurrence",
+      "unit": "dimensionless",
+      "default": 0.4,
+      "domain": {
+        "legacySliderMin": 0.05,
+        "legacySliderMax": 0.95,
+        "step": 0.01,
+        "actualWeatherEngineMin": 0,
+        "actualWeatherEngineMax": 1
+      },
+      "status": "project-defined; not physically calibrated",
+      "implementationIds": [
+        "legacy-simulate",
+        "weather-config"
+      ]
+    },
+    {
+      "id": "P-BACKGROUND",
+      "symbol": "d0",
+      "definition": "Fixed daily background drying exponent",
+      "unit": "dimensionless",
+      "default": 0.03,
+      "domain": {
+        "fixed": true
+      },
+      "status": "project-defined; not physically calibrated",
+      "implementationIds": [
+        "legacy-simulate",
+        "weather-coefficients"
+      ]
+    },
+    {
+      "id": "P-DRYING-SPLIT",
+      "symbol": "cSolar,cVPD",
+      "definition": "Existing equal solar/VPD β factors",
+      "unit": "dimensionless",
+      "default": 0.5,
+      "domain": {
+        "fixed": true
+      },
+      "status": "project-defined; not physically calibrated",
+      "implementationIds": [
+        "legacy-simulate",
+        "weather-coefficients"
+      ]
+    },
+    {
+      "id": "P-INITIAL",
+      "symbol": "M0",
+      "definition": "Initial model state before warm-up",
+      "unit": "dimensionless",
+      "default": 0,
+      "domain": {
+        "legacy": "fixed zero",
+        "actualWeather": [
+          0,
+          1
+        ],
+        "diagnostics": [
+          0,
+          0.5,
+          1
+        ]
+      },
+      "status": "project-defined; not physically calibrated",
+      "implementationIds": [
+        "legacy-simulate",
+        "weather-config",
+        "weather-simulate"
+      ]
+    },
+    {
+      "id": "P-WARMUP",
+      "symbol": "warmup",
+      "definition": "Pre-analysis recurrence period",
+      "unit": "calendar days",
+      "default": "preceding full calendar year",
+      "domain": {
+        "actualWeatherPolicies": [
+          "preceding_year",
+          "custom",
+          "none"
+        ],
+        "precedingYearRequiresJan1": true
+      },
+      "status": "computational initialization convention; convergence not physical validation",
+      "implementationIds": [
+        "legacy-simulate",
+        "weather-config"
+      ]
+    },
+    {
+      "id": "P-NORMALIZATION",
+      "symbol": "nref",
+      "definition": "Embedded experiment-specific reference daily count",
+      "unit": "days",
+      "default": 4017,
+      "domain": {
+        "period": [
+          "2021-01-01",
+          "2031-12-31"
+        ],
+        "actualWeather": "explicit complete fixed reference interval/profile"
+      },
+      "status": "fixed normalization convention; each experiment independently scaled",
+      "implementationIds": [
+        "legacy-climate",
+        "weather-profile",
+        "weather-legacy-profile"
+      ]
+    },
+    {
+      "id": "P-SOLAR-METHOD",
+      "symbol": "method",
+      "definition": "Annual V1 or Seasonal V2.1 transfer",
+      "unit": "category",
+      "default": 1,
+      "domain": {
+        "values": {
+          "0": "Annual: sr_base/maxSR",
+          "1": "Seasonal: k_season/maxKannual"
+        }
+      },
+      "status": "imported spatial transfer proxy",
+      "implementationIds": [
+        "legacy-init",
+        "legacy-season",
+        "weather-step"
+      ]
+    },
+    {
+      "id": "P-SENSITIVITY",
+      "symbol": "factorial",
+      "definition": "Existing fixed sensitivity experiment levels",
+      "unit": "dimensionless",
+      "default": {
+        "alphas": [
+          0.1,
+          0.15,
+          0.2
+        ],
+        "betas": [
+          0.15,
+          0.2,
+          0.25
+        ],
+        "thresholds": [
+          0.3,
+          0.4,
+          0.5
+        ]
+      },
+      "domain": {
+        "annualCalls": 11,
+        "factorialCells": 9
+      },
+      "status": "fixed computational experiment; not parameter calibration",
+      "implementationIds": [
+        "sensitivity"
+      ]
+    },
+    {
+      "id": "P-ENSEMBLE",
+      "symbol": "ensemble",
+      "definition": "Equal existing model and equal year aggregation",
+      "unit": "counts",
+      "default": {
+        "models": 3,
+        "yearsPerPeriod": 10
+      },
+      "domain": {
+        "models": [
+          "ACCESS-CM2",
+          "MRI-ESM2-0",
+          "MIROC6"
+        ],
+        "periodStartMin": 2022,
+        "periodStartMax": 2042
+      },
+      "status": "selected small ensemble; no probability interpretation",
+      "implementationIds": [
+        "ensemble-period",
+        "ensemble-finish"
+      ]
+    },
+    {
+      "id": "P-MONITORING-WEIGHTS",
+      "symbol": "w",
+      "definition": "Decision-priority strategy weights in E/C/P/S order",
+      "unit": "dimensionless",
+      "default": {
+        "balanced": [
+          25,
+          25,
+          25,
+          25
+        ],
+        "exposure": [
+          70,
+          10,
+          10,
+          10
+        ],
+        "climate": [
+          10,
+          70,
+          10,
+          10
+        ],
+        "parameter": [
+          10,
+          10,
+          70,
+          10
+        ],
+        "solar": [
+          10,
+          10,
+          10,
+          70
+        ]
+      },
+      "domain": {
+        "nonnegative": true,
+        "positiveSum": true,
+        "normalization": "max-scale then divide sum"
+      },
+      "status": "research decision weights, not inferred material properties",
+      "implementationIds": [
+        "monitoring-weights",
+        "monitoring-compose"
+      ]
+    },
+    {
+      "id": "P-MONITORING-CLASSES",
+      "symbol": "top,next",
+      "definition": "Tie-safe dynamic-priority class targets",
+      "unit": "%",
+      "default": {
+        "highest": 10,
+        "nextElevated": 20
+      },
+      "domain": {
+        "nonnegative": true,
+        "sumMax": 100
+      },
+      "status": "relative classes; actual tie-preserving shares may differ",
+      "implementationIds": [
+        "monitoring-classify"
+      ]
+    },
+    {
+      "id": "P-SITE-BUDGET",
+      "symbol": "budget",
+      "definition": "Maximum unique proposed monitoring locations",
+      "unit": "sites",
+      "default": 6,
+      "domain": {
+        "integerMin": 0,
+        "integerMax": 1000
+      },
+      "status": "computational proposal budget",
+      "implementationIds": [
+        "site-defaults",
+        "site-constraints"
+      ]
+    },
+    {
+      "id": "P-SITE-SPACING",
+      "symbol": "minSeparation",
+      "definition": "Default .03 × original full-vertex bounding-box diagonal",
+      "unit": "ft",
+      "default": {
+        "diagonalFraction": 0.03
+      },
+      "domain": {
+        "min": 0
+      },
+      "status": "geometric constraint; not validated physical sensor clearance",
+      "implementationIds": [
+        "site-defaults",
+        "site-distance"
+      ]
+    },
+    {
+      "id": "P-SITE-SPATIAL-WEIGHTS",
+      "symbol": "wP,wD,wO",
+      "definition": "Method B trade-offs",
+      "unit": "dimensionless",
+      "default": {
+        "priority": 0.5,
+        "distance": 0.35,
+        "orientation": 0.15
+      },
+      "domain": {
+        "nonnegative": true,
+        "positiveSum": true
+      },
+      "status": "user-controlled exploratory trade-offs",
+      "implementationIds": [
+        "site-defaults",
+        "site-select"
+      ]
+    },
+    {
+      "id": "P-SITE-ROLES",
+      "symbol": "roles",
+      "definition": "Method D unique-site role allocations",
+      "unit": "sites",
+      "default": {
+        "exposure": 1,
+        "climate": 1,
+        "parameter": 2,
+        "solar": 1,
+        "control": 1
+      },
+      "domain": {
+        "sameBudget": true
+      },
+      "status": "research allocation, not validated information gain",
+      "implementationIds": [
+        "site-defaults",
+        "site-select"
+      ]
+    },
+    {
+      "id": "P-LAMBDA",
+      "symbol": "λ",
+      "definition": "Regularization of sensitivity matrix for selection criterion",
+      "unit": "dimensionless",
+      "default": 1e-06,
+      "domain": {
+        "strictlyPositive": true,
+        "diagnosticReruns": [
+          1e-08,
+          1e-06,
+          0.0001
+        ]
+      },
+      "status": "regularization proxy; unregularized rank reported separately",
+      "implementationIds": [
+        "site-matrix",
+        "site-select"
+      ]
+    },
+    {
+      "id": "P-CONTROL",
+      "symbol": "controlFraction",
+      "definition": "Lowest positive reference-exposure target",
+      "unit": "fraction",
+      "default": 0.2,
+      "domain": {
+        "exactTiePositiveAreaMidrank": true,
+        "optionalAlternative": "explicit zeroWDR model diagnostic"
+      },
+      "status": "modeled low exposure does not certify physical dryness",
+      "implementationIds": [
+        "site-control",
+        "site-select"
+      ]
+    },
+    {
+      "id": "P-INIT-WARNING",
+      "symbol": "εinit",
+      "definition": "Descriptive initialization spread warning",
+      "unit": "dimensionless",
+      "default": 0.01,
+      "domain": {
+        "criterion": "max(endWarmupSpread,maxAnalysisSpread)>threshold"
+      },
+      "status": "descriptive model sensitivity threshold; not sensor precision",
+      "implementationIds": [
+        "weather-simulate",
+        "weather-history"
+      ]
+    },
+    {
+      "id": "P-WEATHER-UNITS",
+      "symbol": "forcing",
+      "definition": "Canonical daily forcing units",
+      "unit": "mixed",
+      "default": {
+        "precipitation_mm": "mm",
+        "wind_speed_m_s": "m/s",
+        "ghi_kwh_m2_day": "kWh/m²/day",
+        "air_temperature_c": "°C",
+        "relative_humidity_pct": "%"
+      },
+      "domain": {
+        "strictUnits": true,
+        "missing": "reject/withhold; no imputation"
+      },
+      "status": "explicit meteorological source units, not material moisture",
+      "implementationIds": [
+        "weather-validation",
+        "preprocess"
+      ]
+    }
+  ]
+}
