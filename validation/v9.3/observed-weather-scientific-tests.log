@@ -1,0 +1,262 @@
+TAP version 13
+# Subtest: Synthetic math: pure SHA256 matches independent Node implementation for UTF8 and bytes
+ok 1 - Synthetic math: pure SHA256 matches independent Node implementation for UTF8 and bytes
+  ---
+  duration_ms: 1.310208
+  type: 'test'
+  ...
+# Subtest: Synthetic import: JSON and canonical CSV preserve explicit source category, quality and true zero
+ok 2 - Synthetic import: JSON and canonical CSV preserve explicit source category, quality and true zero
+  ---
+  duration_ms: 27.250708
+  type: 'test'
+  ...
+# Subtest: Synthetic import: CSV quoted commas/newlines/escaped quotes are parsed rather than split
+ok 3 - Synthetic import: CSV quoted commas/newlines/escaped quotes are parsed rather than split
+  ---
+  duration_ms: 0.501708
+  type: 'test'
+  ...
+# Subtest: Synthetic import: empty templates contain no invented weather or station metadata
+ok 4 - Synthetic import: empty templates contain no invented weather or station metadata
+  ---
+  duration_ms: 0.114917
+  type: 'test'
+  ...
+# Subtest: Synthetic import: required metadata, provenance and strict canonical units reject
+ok 5 - Synthetic import: required metadata, provenance and strict canonical units reject
+  ---
+  duration_ms: 0.616417
+  type: 'test'
+  ...
+# Subtest: Synthetic import: filenames never assign observation status and unknown categories reject
+ok 6 - Synthetic import: filenames never assign observation status and unknown categories reject
+  ---
+  duration_ms: 1.344042
+  type: 'test'
+  ...
+# Subtest: Synthetic QC: missing/nonfinite/negative precipitation wind solar, bad RH and invalid VPD temperature reject rows
+ok 7 - Synthetic QC: missing/nonfinite/negative precipitation wind solar, bad RH and invalid VPD temperature reject rows
+  ---
+  duration_ms: 3.49775
+  type: 'test'
+  ...
+# Subtest: Synthetic QC: rejected and unknown flags remain identifiable, never replaced by zero
+ok 8 - Synthetic QC: rejected and unknown flags remain identifiable, never replaced by zero
+  ---
+  duration_ms: 0.685833
+  type: 'test'
+  ...
+# Subtest: Synthetic dates: invalid calendar dates, duplicate and unsorted daily records report explicit errors
+ok 9 - Synthetic dates: invalid calendar dates, duplicate and unsorted daily records report explicit errors
+  ---
+  duration_ms: 0.933292
+  type: 'test'
+  ...
+# Subtest: Synthetic gaps: complete contiguous intervals remain selectable without filling unresolved rainfall gaps
+ok 10 - Synthetic gaps: complete contiguous intervals remain selectable without filling unresolved rainfall gaps
+  ---
+  duration_ms: 0.8445
+  type: 'test'
+  ...
+# Subtest: Synthetic leap/timezone: genuine2016/2024leap dates and arbitrary historical coverage supported
+ok 11 - Synthetic leap/timezone: genuine2016/2024leap dates and arbitrary historical coverage supported
+  ---
+  duration_ms: 0.252625
+  type: 'test'
+  ...
+# Subtest: Synthetic boundary: NewYork23/25hour intervals and UTC days are never silently interchanged
+ok 12 - Synthetic boundary: NewYork23/25hour intervals and UTC days are never silently interchanged
+  ---
+  duration_ms: 0.780791
+  type: 'test'
+  ...
+# Subtest: Synthetic VPD: independent actual legacy equation, zero RH deficit and invalid inputs
+ok 13 - Synthetic VPD: independent actual legacy equation, zero RH deficit and invalid inputs
+  ---
+  duration_ms: 0.06825
+  type: 'test'
+  ...
+# Subtest: Synthetic profile: means use complete reference days and P×dailymeanwind with exact immutable checksums
+ok 14 - Synthetic profile: means use complete reference days and P×dailymeanwind with exact immutable checksums
+  ---
+  duration_ms: 0.842875
+  type: 'test'
+  ...
+# Subtest: Synthetic profile: analysis window or selected Face ID cannot alter frozen denominators
+ok 15 - Synthetic profile: analysis window or selected Face ID cannot alter frozen denominators
+  ---
+  duration_ms: 9.680666
+  type: 'test'
+  ...
+# Subtest: Synthetic profile: zero/nonfinite denominators, unit reinterpretation and checksum tampering reject
+ok 16 - Synthetic profile: zero/nonfinite denominators, unit reinterpretation and checksum tampering reject
+  ---
+  duration_ms: 5.042667
+  type: 'test'
+  ...
+# Subtest: Synthetic normalization: genuine normalized forcing extremes exceed one without clamping
+ok 17 - Synthetic normalization: genuine normalized forcing extremes exceed one without clamping
+  ---
+  duration_ms: 0.534708
+  type: 'test'
+  ...
+# Subtest: Synthetic source integrity: edited weather after validation fails checksum and cannot use stale cache identity
+ok 18 - Synthetic source integrity: edited weather after validation fails checksum and cannot use stale cache identity
+  ---
+  duration_ms: 0.302459
+  type: 'test'
+  ...
+# Subtest: Synthetic spatial: W/sr annual and seasonal/annualKmax match original preparation separately
+ok 19 - Synthetic spatial: W/sr annual and seasonal/annualKmax match original preparation separately
+  ---
+  duration_ms: 0.063042
+  type: 'test'
+  ...
+# Subtest: Synthetic seasonal boundaries: MarchJuneSeptemberDecember are original UTCmonth groups
+ok 20 - Synthetic seasonal boundaries: MarchJuneSeptemberDecember are original UTCmonth groups
+  ---
+  duration_ms: 0.038417
+  type: 'test'
+  ...
+# Subtest: Synthetic recurrence: arbitrary-period Float64 daily states independently match exact formula for annual and seasonal
+ok 21 - Synthetic recurrence: arbitrary-period Float64 daily states independently match exact formula for annual and seasonal
+  ---
+  duration_ms: 6.761709
+  type: 'test'
+  ...
+# Subtest: Synthetic period metrics: original threshold>=, warmup excluded, first-day events omitted and boundary runs truncated
+ok 22 - Synthetic period metrics: original threshold>=, warmup excluded, first-day events omitted and boundary runs truncated
+  ---
+  duration_ms: 2.5085
+  type: 'test'
+  ...
+# Subtest: Synthetic initialization: actual0/.5/1daily trajectories and original-area spread independent of analysis metrics
+ok 23 - Synthetic initialization: actual0/.5/1daily trajectories and original-area spread independent of analysis metrics
+  ---
+  duration_ms: 3.662625
+  type: 'test'
+  ...
+# Subtest: Synthetic initialization: explicit no-warmup/custom/precedingyear policies and missingcoverage checks
+ok 24 - Synthetic initialization: explicit no-warmup/custom/precedingyear policies and missingcoverage checks
+  ---
+  duration_ms: 3.840209
+  type: 'test'
+  ...
+# Subtest: Synthetic initialization warning retains substantial early-analysis sensitivity after later convergence
+ok 25 - Synthetic initialization warning retains substantial early-analysis sensitivity after later convergence
+  ---
+  duration_ms: 26.213583
+  type: 'test'
+  ...
+# Subtest: Synthetic threshold precision: Float64 classification is not derived from rounded Float32 display state
+ok 26 - Synthetic threshold precision: Float64 classification is not derived from rounded Float32 display state
+  ---
+  duration_ms: 2.376084
+  type: 'test'
+  ...
+# Subtest: Synthetic first-day event convention: initial wet state countswetdays and boundary longest butnot a newevent
+ok 27 - Synthetic first-day event convention: initial wet state countswetdays and boundary longest butnot a newevent
+  ---
+  duration_ms: 3.464625
+  type: 'test'
+  ...
+# Subtest: Synthetic building summaries: original face areas used rather than face counts
+ok 28 - Synthetic building summaries: original face areas used rather than face counts
+  ---
+  duration_ms: 3.902917
+  type: 'test'
+  ...
+# Subtest: Synthetic bounded memory: nofullbuildingdaily matrix, mapLRU4 andhistoryLRU32 with arbitrarydates
+ok 29 - Synthetic bounded memory: nofullbuildingdaily matrix, mapLRU4 andhistoryLRU32 with arbitrarydates
+  ---
+  duration_ms: 26.553167
+  type: 'test'
+  ...
+# Subtest: Synthetic cancellation: generation predicate interrupts between yielded daily blocks
+ok 30 - Synthetic cancellation: generation predicate interrupts between yielded daily blocks
+  ---
+  duration_ms: 8.147583
+  type: 'test'
+  ...
+# Subtest: Synthetic plan import: geometryFaceIDcoordinatesSiteIDs validated while selectionclimate doesnot replace weather
+ok 31 - Synthetic plan import: geometryFaceIDcoordinatesSiteIDs validated while selectionclimate doesnot replace weather
+  ---
+  duration_ms: 0.544417
+  type: 'test'
+  ...
+# Subtest: Synthetic predictions: selectedsite/dayCSVJSON reproduce actualstates, allforcing/profile/init identifiers, no fake observations
+ok 32 - Synthetic predictions: selectedsite/dayCSVJSON reproduce actualstates, allforcing/profile/init identifiers, no fake observations
+  ---
+  duration_ms: 4.690708
+  type: 'test'
+  ...
+# Subtest: Actual original spatial preparation: all29468 FaceIDs W/S/K/areas andsevenmonitoringidentities exactly align
+ok 33 - Actual original spatial preparation: all29468 FaceIDs W/S/K/areas andsevenmonitoringidentities exactly align
+  ---
+  duration_ms: 0.211417
+  type: 'test'
+  ...
+# Subtest: Actual frozenlegacyprofiles: allsixexact4017day normalizers equal unchanged climate() and remainmodelderived
+ok 34 - Actual frozenlegacyprofiles: allsixexact4017day normalizers equal unchanged climate() and remainmodelderived
+  ---
+  duration_ms: 56.186042
+  type: 'test'
+  ...
+# Subtest: UNCHANGED CMIP6 parity software fixture: ACCESS-CM2|ssp585/2024/method1 allfaces metrics andselecteddaily
+ok 35 - UNCHANGED CMIP6 parity software fixture: ACCESS-CM2|ssp585/2024/method1 allfaces metrics andselecteddaily
+  ---
+  duration_ms: 917.769083
+  type: 'test'
+  ...
+# Subtest: UNCHANGED CMIP6 parity software fixture: MRI-ESM2-0|ssp245/2026/method0 allfaces metrics andselecteddaily
+ok 36 - UNCHANGED CMIP6 parity software fixture: MRI-ESM2-0|ssp245/2026/method0 allfaces metrics andselecteddaily
+  ---
+  duration_ms: 895.549875
+  type: 'test'
+  ...
+# Subtest: UNCHANGED CMIP6 parity software fixture: MIROC6|ssp585/2046/method1 allfaces metrics andselecteddaily
+ok 37 - UNCHANGED CMIP6 parity software fixture: MIROC6|ssp585/2046/method1 allfaces metrics andselecteddaily
+  ---
+  duration_ms: 904.114125
+  type: 'test'
+  ...
+# Subtest: UNCHANGED CMIP6 parity software fixture: ACCESS-CM2|ssp585/2046/method1 allfaces metrics andselecteddaily
+ok 38 - UNCHANGED CMIP6 parity software fixture: ACCESS-CM2|ssp585/2046/method1 allfaces metrics andselecteddaily
+  ---
+  duration_ms: 997.079625
+  type: 'test'
+  ...
+# Subtest: Actual V7.3plan import: originalgeometry/FaceIDs accepted, alternate selectionclimate remainsseparateprovenance
+ok 39 - Actual V7.3plan import: originalgeometry/FaceIDs accepted, alternate selectionclimate remainsseparateprovenance
+  ---
+  duration_ms: 6.203208
+  type: 'test'
+  ...
+# Subtest: Actual real-weather demonstration: NASA2023warmup2024analysis actualdata andalloriginalsites/summaries/initialsensitivity
+ok 40 - Actual real-weather demonstration: NASA2023warmup2024analysis actualdata andalloriginalsites/summaries/initialsensitivity
+  ---
+  duration_ms: 952.88325
+  type: 'test'
+  ...
+# Subtest: Worker cache: real transfer preserves retainedsummaries/daystates, bounded2runs/4days andexplicitmissingrunerror
+ok 41 - Worker cache: real transfer preserves retainedsummaries/daystates, bounded2runs/4days andexplicitmissingrunerror
+  ---
+  duration_ms: 24.004208
+  type: 'test'
+  ...
+# Subtest: Worker cancellation/stale: overlappingasyncjobs rejectoldgeneration and canceledrun neverbecomes current
+ok 42 - Worker cancellation/stale: overlappingasyncjobs rejectoldgeneration and canceledrun neverbecomes current
+  ---
+  duration_ms: 7.608916
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5020.338

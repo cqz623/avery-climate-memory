@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "avery-publication-overview/1.0",
+  "version": "V9.3",
+  "scientificSource": "research/findings-data.json",
+  "sourceSha256": "88381297df401398f45e970d034f529c31ace0ac71ffbeb64028c38f67463286",
+  "policy": "Reuse verified V9.2 assertions verbatim. Different metrics are not common-scale effect sizes; no new experiment or result.",
+  "items": [
+    {
+      "groupId": "E1",
+      "assertionIds": [
+        "E1-mean",
+        "E1-persistence"
+      ],
+      "methodChapters": [
+        "geometry",
+        "temporal-simulation",
+        "normalization"
+      ],
+      "qualification": "A finite individual-year contrast and a matched-period contrast are different designs; neither isolates long-term emissions forcing."
+    },
+    {
+      "groupId": "E2",
+      "assertionIds": [
+        "E2-agreement"
+      ],
+      "methodChapters": [
+        "climate-data",
+        "normalization",
+        "sensitivity"
+      ],
+      "qualification": "The three models are grouped within each scenario. Agreement is descriptive, not calibrated probability."
+    },
+    {
+      "groupId": "E3",
+      "assertionIds": [
+        "E3-transfer-range"
+      ],
+      "methodChapters": [
+        "solar-radiation",
+        "climate-memory"
+      ],
+      "qualification": "Differences concern model formulation under identical forcing; they do not rank physical accuracy."
+    },
+    {
+      "groupId": "E4",
+      "assertionIds": [
+        "E4-rank-robustness"
+      ],
+      "methodChapters": [
+        "sensitivity"
+      ],
+      "qualification": "The E4 area-weighted mean face-level sensitivity range is not a building-level climate-change effect size and is not directly comparable with E1 changes. Parameter ranges are computational assumptions."
+    },
+    {
+      "groupId": "E5",
+      "assertionIds": [
+        "E5-max-rain"
+      ],
+      "methodChapters": [
+        "climate-data",
+        "temporal-simulation"
+      ],
+      "qualification": "NASA POWER is gridded reanalysis meteorology and satellite/model solar. The trajectories are modeled, not measured masonry wetting or drying."
+    },
+    {
+      "groupId": "E6",
+      "assertionIds": [
+        "E6-nearest-distance"
+      ],
+      "methodChapters": [
+        "monitoring",
+        "sensitivity"
+      ],
+      "qualification": "Computational proximity is distinct from actual measurement coverage, installation feasibility and field verification."
+    }
+  ],
+  "figures": [
+    {
+      "id": "E1-annual-trajectory",
+      "title": "E1 | Annual realizations and matched ten-year windows",
+      "svg": "research/figures/E1-annual-trajectory.svg",
+      "png": "research/figures/E1-annual-trajectory.png",
+      "caption": "Each point is an executed independent annual run. Shaded periods are 2026–2035 and 2037–2046. Realization variability is not a calibrated trend estimate.",
+      "context": "All three models / two scenarios · Seasonal V2.1 · 2026–2046 | α 0.15 · β 0.20 · θ 0.40 | fixed own-experiment 2021–2031 normalization | independent preceding-year warm-up",
+      "sha256": {
+        "svg": "70baefedc5821d02fe9db02211ddb864fa1852219dda60b6e7d48065df08c2f0",
+        "png": "99b535336f27a2e47ec80fcfc3a8657b522f2ef1f32eb63d545f1047c57c8358"
+      }
+    },
+    {
+      "id": "E6-budget-comparison",
+      "title": "E6 | Same budgets and hard spatial constraints",
+      "svg": "research/figures/E6-budget-comparison.svg",
+      "png": "research/figures/E6-budget-comparison.png",
+      "caption": "Three-dimensional supplied-center proximity is a computational coverage descriptor, not physical measurement coverage or installation feasibility.",
+      "context": "SSP5-8.5 · Seasonal · representative ACCESS-CM2 / 2046 · periods 2026–35 / 2037–46 · Balanced | α 0.15 · β 0.20 · θ 0.40 | fixed own-experiment 2021–2031 normalization | independent preceding-year warm-up",
+      "sha256": {
+        "svg": "f16bd56b9e23b4f39e62ff116dded569898c2c0b9c8ec37843ff60f87cbe8b84",
+        "png": "55c0e4dbe6fb2b5f5fd579782a4afcf14e4735c22ea333032b881a61c7e2588e"
+      }
+    }
+  ],
+  "narrativeStages": [
+    "Research question",
+    "Environmental exposure",
+    "Climate memory simulation",
+    "Spatial and temporal response",
+    "Sensitivity and uncertainty",
+    "Monitoring and conservation implications"
+  ]
+}

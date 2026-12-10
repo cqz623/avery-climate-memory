@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "avery-publication-documentation-validation/1.0",
+  "version": "V9.3",
+  "baselineCommit": "b2e123fb7c304b10b96fc7951e32d4ca862b93a4",
+  "testCommand": "node --test tests/publication-documentation.test.cjs",
+  "tests": 11,
+  "passed": 11,
+  "failed": 0,
+  "skipped": 0,
+  "scope": "Project identity, exact archived resources/packages, 44 scientific figures, 46 face bundles, original registries and seven gaps, README numerical evidence and metric distinctions, 235 scientific-resource hashes, new-document screening, frozen presentation/privacy snapshot, licensing and review boundaries. No new scientific calculation.",
+  "artifactHashes": {
+    "README.md": "28174f134370e6421c1ca9cb74ee8a446ed891d00defcffd79eae90dad677f18",
+    "publication/resources.json": "7a5d04ce6e2984b6eb5d3b2cb92e6c40286b9e3f7c76089c7ebc9f7359e104e8",
+    "publication/project-inventory.json": "69c1ce706b132584a29f789b092309fceec5277ac5c6db047bacf4aa9ac2a926",
+    "publication/project-inventory.txt": "ad9a6cbd4256b387028eca9799eb7b1b35e35ce3ce65c40cbf4ed365cf9e90bb",
+    "publication/V9.3-release-notes.txt": "8d2e78f42f6bbe24d55b99199f08cd7e1e7b85dd65e09360372e205b6cc91793",
+    "publication/publication-readiness.txt": "dabf2ef37ea47d036834d3e755dd0d4e6b5d9dfaedbbbfcbfdf3ddbc028e1df7",
+    "publication/privacy-and-licensing-audit.json": "3c72e0bd6aee1bc5cd808f373287b715a95436de2599d8c4b715fe4e653a6128",
+    "publication/privacy-and-licensing-audit.txt": "aac796b2b9f4a464ee39abe9dd60b7d38ab459dbca35150455b1251cfc63fa78",
+    "tools/publication/resource-inventory.cjs": "e8f387842eef99fceb03d10083ea7d8805b9662d050fd7547da0e5d72ae74fbb",
+    "tests/publication-documentation.test.cjs": "48ef78aa6c19294501265ec4dd3989adafeaf80e0dc585e97a6a42d807d199ca"
+  },
+  "historicalPrivacyScope": {
+    "scannedTextUnits": 900,
+    "decodedBytesScanned": 685268551,
+    "credentialPatternHits": 0,
+    "emailHits": 0,
+    "primaryHtmlLocalUserPathHits": 0,
+    "retainedHistoricalLocalPathOccurrences": 63,
+    "textUnitsWithHistoricalPaths": 23
+  },
+  "limits": [
+    "Historical environment paths remain in original files and archives; preserved rather than falsely claimed redacted.",
+    "Pattern screening does not prove absence of every possible secret.",
+    "V9.3 complete regressions/performance/accessibility are separate root/browser-agent evidence; no unexecuted pass is inferred."
+  ],
+  "finalCandidatePrivacyScope": {
+    "scannedTextUnits": 150,
+    "bytesScanned": 44721688,
+    "credentialPatternHits": 0,
+    "emailHits": 0,
+    "localUserPathHits": 0,
+    "newDiagnosticFilesWithBoundedPrefixRedaction": 2,
+    "scope": "Changed and newly added UTF-8 text files present after the final V9.3 frontend, functional-browser and performance-report freeze. No raw match contents. Historical preserved files/packages were screened separately. Post-audit additions require final publication review."
+  }
+}

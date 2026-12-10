@@ -1,0 +1,319 @@
+{
+  "startedUtc": "2026-12-10T16:27:28.803Z",
+  "experimentId": "E5-HIST-2024-SEASONAL-REF2023",
+  "config": {
+    "analysisStart": "2024-01-01",
+    "analysisEnd": "2024-12-31",
+    "warmupPolicy": "preceding_year",
+    "initialState": 0,
+    "method": 1,
+    "a": 0.15,
+    "b": 0.2,
+    "th": 0.4,
+    "warmupStart": "2023-01-01",
+    "warmupDays": 365,
+    "days": 366
+  },
+  "profilePath": "validation/v8.1/example-normalization-profile.json",
+  "records": [
+    {
+      "name": "Actual historical browser worker preserves explicit frozen profile,2023warm-up and366day2024calendar",
+      "detail": {
+        "profileChecksum": "4f9254b1abdcfaf9768074b2b1d0e874a7d4af39744e1d15682fe69e2bd2a93c",
+        "weatherChecksum": "61e67f7e03ae8898ab2c8c51ee68b7e15620a0555eff01cfcb15e4e7fcdc56a4",
+        "sourceType": "reanalysis",
+        "days": 366,
+        "warmupDays": 365
+      }
+    },
+    {
+      "name": "E5 primary full-building mean agrees with browser worker",
+      "detail": {
+        "values": 29468,
+        "exactlyEqual": 22027,
+        "maximumAbsoluteDifference": 1.6653345369377348e-16
+      }
+    },
+    {
+      "name": "E5 primary full-building peak agrees with browser worker",
+      "detail": {
+        "values": 29468,
+        "exactlyEqual": 26794,
+        "maximumAbsoluteDifference": 2.220446049250313e-16
+      }
+    },
+    {
+      "name": "E5 primary full-building persistence agrees with browser worker",
+      "detail": {
+        "values": 29468,
+        "exactlyEqual": 29468,
+        "maximumAbsoluteDifference": 0
+      }
+    },
+    {
+      "name": "E5 primary full-building longest agrees with browser worker",
+      "detail": {
+        "values": 29468,
+        "exactlyEqual": 29468,
+        "maximumAbsoluteDifference": 0
+      }
+    },
+    {
+      "name": "E5 primary full-building events agrees with browser worker",
+      "detail": {
+        "values": 29468,
+        "exactlyEqual": 29468,
+        "maximumAbsoluteDifference": 0
+      }
+    },
+    {
+      "name": "E5 primary full-building wetDays agrees with browser worker",
+      "detail": {
+        "values": 29468,
+        "exactlyEqual": 29468,
+        "maximumAbsoluteDifference": 0
+      }
+    },
+    {
+      "name": "E5 actual366day area-weighted building history agrees with browser worker",
+      "detail": {
+        "values": 366,
+        "exactlyEqual": 227,
+        "maximumAbsoluteDifference": 2.220446049250313e-16
+      }
+    },
+    {
+      "name": "E5 selected Face 4827 actual daily trajectory agrees with browser worker",
+      "detail": {
+        "values": 366,
+        "exactlyEqual": 290,
+        "maximumAbsoluteDifference": 2.220446049250313e-16
+      }
+    },
+    {
+      "name": "E5 selected Face 14947 actual daily trajectory agrees with browser worker",
+      "detail": {
+        "values": 366,
+        "exactlyEqual": 253,
+        "maximumAbsoluteDifference": 2.7755575615628914e-16
+      }
+    },
+    {
+      "name": "E5 selected Face 19251 actual daily trajectory agrees with browser worker",
+      "detail": {
+        "values": 366,
+        "exactlyEqual": 283,
+        "maximumAbsoluteDifference": 2.7755575615628914e-16
+      }
+    },
+    {
+      "name": "E5 selected Face 6125 actual daily trajectory agrees with browser worker",
+      "detail": {
+        "values": 366,
+        "exactlyEqual": 294,
+        "maximumAbsoluteDifference": 1.942890293094024e-16
+      }
+    },
+    {
+      "name": "E5 selected Face 23307 actual daily trajectory agrees with browser worker",
+      "detail": {
+        "values": 366,
+        "exactlyEqual": 271,
+        "maximumAbsoluteDifference": 3.3306690738754696e-16
+      }
+    },
+    {
+      "name": "E5 selected Face 18257 actual daily trajectory agrees with browser worker",
+      "detail": {
+        "values": 366,
+        "exactlyEqual": 366,
+        "maximumAbsoluteDifference": 0
+      }
+    },
+    {
+      "name": "E5 selected Face 17758 actual daily trajectory agrees with browser worker",
+      "detail": {
+        "values": 366,
+        "exactlyEqual": 366,
+        "maximumAbsoluteDifference": 0
+      }
+    },
+    {
+      "name": "E5 selected Face 29107 actual daily trajectory agrees with browser worker",
+      "detail": {
+        "values": 366,
+        "exactlyEqual": 266,
+        "maximumAbsoluteDifference": 2.220446049250313e-16
+      }
+    },
+    {
+      "name": "E5 selected Face 27916 actual daily trajectory agrees with browser worker",
+      "detail": {
+        "values": 366,
+        "exactlyEqual": 291,
+        "maximumAbsoluteDifference": 2.7755575615628914e-16
+      }
+    },
+    {
+      "name": "E5 selected Face 10650 actual daily trajectory agrees with browser worker",
+      "detail": {
+        "values": 366,
+        "exactlyEqual": 292,
+        "maximumAbsoluteDifference": 1.6653345369377348e-16
+      }
+    },
+    {
+      "name": "E5 selected Face 15665 actual daily trajectory agrees with browser worker",
+      "detail": {
+        "values": 366,
+        "exactlyEqual": 268,
+        "maximumAbsoluteDifference": 3.3306690738754696e-16
+      }
+    },
+    {
+      "name": "E5 selected Face 2750 actual daily trajectory agrees with browser worker",
+      "detail": {
+        "values": 366,
+        "exactlyEqual": 258,
+        "maximumAbsoluteDifference": 2.7755575615628914e-16
+      }
+    },
+    {
+      "name": "E5 selected Face 15238 actual daily trajectory agrees with browser worker",
+      "detail": {
+        "values": 366,
+        "exactlyEqual": 289,
+        "maximumAbsoluteDifference": 2.220446049250313e-16
+      }
+    },
+    {
+      "name": "E5 selected Face 9693 actual daily trajectory agrees with browser worker",
+      "detail": {
+        "values": 366,
+        "exactlyEqual": 285,
+        "maximumAbsoluteDifference": 2.220446049250313e-16
+      }
+    },
+    {
+      "name": "E5 selected Face 13450 actual daily trajectory agrees with browser worker",
+      "detail": {
+        "values": 366,
+        "exactlyEqual": 263,
+        "maximumAbsoluteDifference": 2.220446049250313e-16
+      }
+    },
+    {
+      "name": "E5 max-daily-rain antecedent map agrees with original browser daily-map reconstruction",
+      "detail": {
+        "date": "2024-03-22",
+        "values": 29468,
+        "exactlyEqual": 23782,
+        "maximumAbsoluteDifference": 3.885780586188048e-16
+      }
+    },
+    {
+      "name": "E5 max-daily-rain endState map agrees with original browser daily-map reconstruction",
+      "detail": {
+        "date": "2024-03-23",
+        "values": 29468,
+        "exactlyEqual": 27428,
+        "maximumAbsoluteDifference": 3.3306690738754696e-16
+      }
+    },
+    {
+      "name": "E5 max-daily-rain post7 map agrees with original browser daily-map reconstruction",
+      "detail": {
+        "date": "2024-03-30",
+        "values": 29468,
+        "exactlyEqual": 22991,
+        "maximumAbsoluteDifference": 4.440892098500626e-16
+      }
+    },
+    {
+      "name": "E5 max-three-day-rain antecedent map agrees with original browser daily-map reconstruction",
+      "detail": {
+        "date": "2024-03-20",
+        "values": 29468,
+        "exactlyEqual": 23773,
+        "maximumAbsoluteDifference": 4.440892098500626e-16
+      }
+    },
+    {
+      "name": "E5 max-three-day-rain endState map agrees with original browser daily-map reconstruction",
+      "detail": {
+        "date": "2024-03-23",
+        "values": 29468,
+        "exactlyEqual": 27428,
+        "maximumAbsoluteDifference": 3.3306690738754696e-16
+      }
+    },
+    {
+      "name": "E5 max-three-day-rain post7 map agrees with original browser daily-map reconstruction",
+      "detail": {
+        "date": "2024-03-30",
+        "values": 29468,
+        "exactlyEqual": 22991,
+        "maximumAbsoluteDifference": 4.440892098500626e-16
+      }
+    },
+    {
+      "name": "E5 longest-rainy-run antecedent map agrees with original browser daily-map reconstruction",
+      "detail": {
+        "date": "2024-07-10",
+        "values": 29468,
+        "exactlyEqual": 20840,
+        "maximumAbsoluteDifference": 2.7755575615628914e-16
+      }
+    },
+    {
+      "name": "E5 longest-rainy-run endState map agrees with original browser daily-map reconstruction",
+      "detail": {
+        "date": "2024-07-18",
+        "values": 29468,
+        "exactlyEqual": 21621,
+        "maximumAbsoluteDifference": 2.220446049250313e-16
+      }
+    },
+    {
+      "name": "E5 longest-rainy-run post7 map agrees with original browser daily-map reconstruction",
+      "detail": {
+        "date": "2024-07-25",
+        "values": 29468,
+        "exactlyEqual": 23441,
+        "maximumAbsoluteDifference": 2.498001805406602e-16
+      }
+    },
+    {
+      "name": "E5 longest-dry-run antecedent map agrees with original browser daily-map reconstruction",
+      "detail": {
+        "date": "2024-10-14",
+        "values": 29468,
+        "exactlyEqual": 25023,
+        "maximumAbsoluteDifference": 1.8735013540549517e-16
+      }
+    },
+    {
+      "name": "E5 longest-dry-run endState map agrees with original browser daily-map reconstruction",
+      "detail": {
+        "date": "2024-11-10",
+        "values": 29468,
+        "exactlyEqual": 26468,
+        "maximumAbsoluteDifference": 9.302454639925628e-17
+      }
+    },
+    {
+      "name": "E5 longest-dry-run post7 map agrees with original browser daily-map reconstruction",
+      "detail": {
+        "date": "2024-11-17",
+        "values": 29468,
+        "exactlyEqual": 25105,
+        "maximumAbsoluteDifference": 1.8041124150158794e-16
+      }
+    }
+  ],
+  "errors": [],
+  "precision": "Full original-face Float64 arrays and actual daily histories;1e-12 absolute tolerance, actual maximum discrepancy and exact-equal counts reported.",
+  "browser": "159.0.8154.58",
+  "passed": true,
+  "finishedUtc": "2026-12-10T16:27:31.970Z"
+}

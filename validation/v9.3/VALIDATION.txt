@@ -1,0 +1,206 @@
+V9.3 — FINAL RESEARCH PLATFORM CONSOLIDATION AND PUBLICATION
+Validation and preservation report · 2026-12-10 · America/New_York
+Repository: https://github.com/cqz623/avery-climate-memory
+Branch: feature/v9-3-final-research-publication
+Baseline: b2e123fb7c304b10b96fc7951e32d4ca862b93a4 (merged V9.2 PR #13)
+
+1. EXECUTED OUTCOME AND SCOPE
+All 274 preserved Node checks and 744 preserved browser records passed. A separate
+82 actual-pixel checks passed; they are NOT included in the 744 browser total.
+All 27 publication-map recaptures passed. New checks passed: 23 Node (12 preservation/
+builder + 11 documentation) and 162 browser (121 integration + 37 resources/downloads
++ 4 paired loading/memory checks). Machine totals: validation-summary.json,
+node-validation-summary.json and browser-validation-summary.json.
+This stage consolidates the existing research platform and its presentation. It does
+not introduce new research experiments, scientific results, models, observations,
+synthetic observations, sensors, calibration or inversion. Existing artificial browser
+fixtures are test-only inputs/exports under validation, not research or observation data.
+
+2. PREREQUISITES VERIFIED BEFORE PRODUCT CHANGES
+Merged PR #13 and latest main were verified. The deployed V9.2 pages and checked runtime,
+data, figure and package assets matched the merged baseline. Native Chrome 159.0.8154.58
+on Apple M3/Metal at DPR 2 showed a complete centered scene, no quarter-viewport defect,
+390px independent sidebar and timeline inside the left viewer. Example measured CSS
+viewer 1050×1000; canvas attributes, drawing buffer and GL viewport 2100×2000; scissor off.
+Desktop and mobile baseline screenshots of all three existing sections were retained.
+Evidence: deployed-prerequisite.json and deployed-v9.2-*.png.
+
+3. IMPLEMENTED PRESENTATION CONSOLIDATION
+Simulation remains the main entry. Existing Simulation, Methodology and Research Findings
+share project identity, navigation, author credit, limitations and organized resources.
+The complete thirteen methodology chapters and twelve findings sections remain available.
+The overview reuses existing verified assertions and two existing charts; it produces no
+new numerical finding or scientific figure. E4 explicitly separates mean face-level
+sensitivity range from a building-wide climate-change effect size.
+Six published experiment links retain the original scientific control handlers and now
+show their source experiment, shared parameters, normalization and initialization, with
+a return link to the relevant findings. Manual edits clearly identify exploratory settings.
+Published multi-year definitions and results are not replaced by a single-year simulator
+view. Imported fixed six-experiment monitoring scores remain separate from dynamic runs.
+
+4. COMPLETE SCIENTIFIC AND HISTORICAL PRESERVATION
+The read-only audit compares all 1,293 baseline Git blobs: 1,288 are byte-identical.
+Only five baseline paths differ: index.html, methodology.html, findings.html and the two
+explicit historical-contract test migrations described below. The audit allowlist is
+limited to those five paths. Every original CSS/JS file and generator remains exact.
+All six original inline blocks (vendors, geometry, climate, worker and application) remain
+byte-identical. Original spatial JSON SHA256:
+c6579a0e9a38ee9a709a7eec04e297066eca7f8faaf43822afe1d3fd00a9f7ad
+All 29,468 original face IDs, triangle ownership, supplied centers, registration, ground
+fixes, surrounding geometry, seven original sites, six CMIP6 experiments, frozen profiles,
+scientific engines, normalization, warm-up, recurrence, parameters and priority algorithms
+are unchanged. Original sequential area sum is 46502.70309410289 ft², as supplied; this is
+not an independent geometric survey.
+All existing research result files, 439 findings assertions, protocol seals, 44 scientific
+figure objects (17 charts + 27 maps, exact SVG/PNG assets), 46 optional full-face bundles,
+methodology registries, seven unresolved-source records, historical validation, ZIPs and
+manifests remain byte-identical. No new asset was added under protected scientific roots.
+The experiment matrix remains SHA256:
+19717eddf3137d5381a6f2767afcdd873cf467ea63528d25fc579313dc681e86
+Evidence: preservation.json and tests/publication-preservation.test.cjs.
+
+5. ORIGINAL NODE REGRESSIONS — 274/274
+166 existing scientific checks: temporal8, scenario11, ensemble12, parameter13, dynamic16,
+site-selection44, historical42, weather-preprocess16, weather-source4.
+7 foundation checks include all fourteen original worker modes.
+22 V9.1 checks: fifteen registry/methodology + seven artifact/package contracts.
+79 V9.2 checks: nineteen legacy experiments + twenty-two events/monitoring + nine findings
++ twenty-nine publication integrity contracts.
+Tests exercise current preserved algorithms and canonical fixtures; existing V9.2 executed
+results and their sealed protocols are reused and checked. The 516-call research batch and
+its independent repeat were not re-executed as a new V9.3 research experiment.
+All original scientific test source and tolerance logic are unchanged. Exact suite counts,
+source/log hashes and logs are recorded in node-validation-summary.json.
+
+6. TWO EXPLICIT HISTORICAL CONTRACT MIGRATIONS
+Published V9.1/V9.2 ZIPs and manifests remain immutable while current page presentation
+changes. Two existing test files were adapted to state this distinction explicitly:
+- tests/methodology-package.test.cjs: exact archived member/manifest checks remain; archived
+  HTML/package generators run only inside an isolated temporary extraction. They never
+  overwrite the current site or published archives. Live static formula evidence and
+  repository-subpath links are still tested.
+- tests/research-publication.test.cjs: only changed findings.html and the migrated contract
+  source itself use exact archived bytes for the V9.2 manifest contract. Every other
+  current source, result, figure and bundle is checked directly. Historical map-source
+  SHA is checked against the exact baseline Git index, not a newly styled page.
+All ZIP member lists, sizes and hashes remain strictly checked. No numerical tolerance was
+widened. The original test sources are retained verbatim in baseline Git b2e123fb and
+validation/v9.3/baseline-contract-tests/. The same 274 original check count is preserved.
+Separate V9.3 live UI/source/pixel tests check the current presentation and rendering.
+Evidence: test-contract-migration.json.
+
+7. GRASSHOPPER REFERENCE — UNCHANGED
+Configuration: ACCESS-CM2 / ssp585 / 2046-10-03 / Seasonal V2.1 / wetting0.15 /
+drying0.20 / threshold0.40.
+Quantity                         Supplied reference      Actual
+Area-weighted daily mean         0.276188                0.27618768755676704
+Face-average daily mean          0.258360                0.2583598808967082
+Minimum                          0                       0
+Maximum                          0.466406                0.46640557050704956
+Face23308                        0.344047                0.3440472483634949
+Face3359                         0.344929                0.3449285924434662
+Face21876                        0                       0
+Face28342                        0                       0
+Imported priority weighted mean  37.511798               37.51179757032604
+All nine values match at the supplied precision and exactly equal the preserved V9.2
+regression values. Maximum absolute residual from the displayed targets is
+4.2967396041149186e-7, below half a six-decimal display unit. No formula was adjusted.
+Evidence: grasshopper-reference.json and temporal-scientific-results.json.
+
+8. PRESERVED BROWSER RECORDS — 744/744, EXCLUDING PIXEL CHECKS
+495 original functional/numerical/benchmark records; 64 methodology-interface records;
+3 methodology actual downloads; 118 research numerical/aggregate/events/monitoring records;
+11 existing research configuration records; 50 findings records; 3 research actual downloads.
+The 495 include four native site-selection and seven native historical-weather benchmark
+records, executed after correctness batches. All original browser test sources are exact.
+Playback, leap dates, scrubbing, parameter changes, original display modes, layers, orbit,
+zoom, pan, original-face/site picking, histories, comparison, sensitivity, monitoring,
+configuration links and repository-subpath automatic spatial loading remain operational.
+Evidence: browser-validation-summary.json and referenced individual suite reports.
+
+9. ACTUAL RENDERING AND SCIENTIFIC COLOR PRESERVATION
+82 separate rendering/pixel records passed, including native Metal and fallback raster,
+DPR1/1.25/1.5/2, real Chrome100/125/150/200% zoom, resize/DPR transitions, controlled viewport
+and scissor drift, full drawing-buffer coverage and actual screenshot quadrants. Assertions
+use raster pixels as well as measured dimensions; they do not rely solely on DOM or
+projected geometry. Sidebar widths and independent scrolling remain preserved.
+All 27 fresh validation-only map captures use the current original viewer/paint pipeline,
+protected executed vectors, one unchanged camera and native full buffers. All 864 actual
+face-color samples pass. Across 96,390,000 map pixels, zero pixels changed against the
+preserved source rasters. The default scene comparison independently covers 3,570,000
+pixels with zero changed pixels. Original 44 scientific figures/manifests were not replaced.
+Evidence: rendering/measurements.json, maps/rendering-measurements.json,
+publication-map-preservation.json and simulation-preserved-actual-pixels.json.
+
+10. NEW INTEGRATION, ACCESSIBILITY AND RESOURCE CHECKS
+121 integration records cover all three sections, publication identity/current navigation,
+source/return links, published versus exploratory state and completed original worker runs,
+responsive layout, keyboard focus/navigation, Enter/Space file-label activation, native
+control names, one primary heading, alternative text, reduced-motion navigation, sampled
+text contrast, unfiltered scientific colors and runtime errors.
+Tested viewports include1440×1000,1280×800,1024×768,800×900,390×844; DPR1/2 and actual Chrome
+zoom100/125/150/200% are covered across preserved/new suites. This is not a complete WCAG
+or assistive-technology certification.
+37 resource records passed:31 local catalog resources returned exact bytes/SHA under the
+repository subpath; six actual format downloads (TXT/ZIP/JSON/CSV/SVG/PNG) matched files.
+The original actual downloads remain included separately in the 744 preserved total.
+Evidence: publication-browser-results.json and publication-download-results.json.
+
+11. PAIRED LOADING AND MEMORY OBSERVATIONS — 4/4
+Three local fresh-context paired loads per page used the same native Chrome/M3 environment
+and immutable baseline adapters. Current median readiness-plus500ms wall observations:
+Simulation864ms, Methodology565ms, Findings569ms. Main-V8 median bytes respectively:
+12,422,304 / 1,153,804 / 1,152,452. Nine same-tab collected navigation cycles were bounded.
+All47 Findings image elements remain lazy; two near-page reused charts loaded initially.
+Both Methodology images remain lazy. No ZIP/CSV/full-face bundle auto-load was introduced.
+These are single-device smoke observations, not a causal speedup claim or universal limit.
+Main-V8 excludes worker/GPU memory; nine cycles do not prove absence of every possible leak.
+Baseline request interception also makes resource-byte accounting not directly comparable.
+Evidence: publication-performance-results.json; deployed network baseline observations are
+separately retained in baseline-performance-accessibility.json.
+
+12. SCREENSHOT EVIDENCE
+Before: deployed-v9.2-simulation-desktop-dpr2.png and corresponding methodology/findings
+-desktop-dpr2.png and -mobile-dpr2.png files; deployed-v9.2-baseline-dpr2.png.
+After: publication-simulation-desktop-dpr{1,2}.png; corresponding methodology/findings
+-desktop-dpr{1,2}.png and all three -mobile-dpr{1,2}.png files.
+Overview: publication-research-overview-dpr2.png.
+Published/exploratory completed runs: publication-published-computed-dpr2.png and
+publication-exploratory-computed-dpr2.png (expanded source assumptions; worker complete).
+Actual zoom: publication-simulation-actual-zoom200.png and corresponding methodology/
+findings files; preserved suite screenshots additionally cover100/125/150/200%.
+Scientific scene: simulation-preserved-dpr2.png; rendering/after-stock-dpr2.png and
+rendering/after-coverage-dpr2.png. Fresh maps reside in maps/. Browser reports list all paths.
+
+13. REPRODUCIBILITY, PRIVACY AND STATIC HOSTING
+The optional new tools/publication/build.cjs reads immutable archive HTML and baseline Git
+index; its repeat produces the three pages, overview and configurations byte-identically
+while all protected files remain exact. The committed site requires no build step, backend
+or API key. Historical generators are tested only in isolated archived trees.
+README, release notes, inventory, readiness statements and download catalog provide source
+pointers, commands, file formats/sizes and large-download labels without duplicating the
+original datasets or bundles. Privacy/licensing audit snapshots identify their exact file
+scope and six frozen presentation hashes. Existing historical environment traces are
+explicitly disclosed and retained to preserve archives; no new license grant is inferred.
+New diagnostic executable/cache prefixes are bounded-redacted without hiding error classes.
+Images were not OCR-scanned. Final review should read the privacy snapshot's scope/limits.
+
+14. LIMITATIONS AND REVIEW STATUS
+All seven original provenance gaps remain unresolved: original GH/Python export records,
+directional WDR derivation, solar/EPW/coefficient construction, recurrence/constants,
+material calibration, exact CMIP6 export processing and imported-priority derivation.
+The indicator is dimensionless and physically uncalibrated; it is not measured masonry
+moisture, validated deterioration probability or independent field evidence. Own-experiment
+normalization, interannual variability, formulation differences and finite model agreement
+retain all original interpretation limits. Conservation/monitoring proposals remain
+conditional on future site/material/access/heritage assessment.
+SafariDriver was attempted but remote automation is disabled; no Safari page pass is
+claimed. Installed WebKit crashes with buserror10/exit138 before a page opens; no WebKit
+rendering pass is claimed and no browser preference was changed.
+Existing changed files: three HTML pages and the two documented contract tests.
+New files: README, publication CSS/JS/config binding, publication metadata/TXT resources,
+optional publication tools, five V9.3 test files and validation evidence. No scientific
+engine, source spatial/climate data, result, registry, figure, old ZIP or old validation changed.
+This is a review candidate. No automatic merge, release, production deployment or Pages
+setting change is authorized or performed. Scientific and publication readiness remain
+conditional on review; computational validation does not establish physical validation.

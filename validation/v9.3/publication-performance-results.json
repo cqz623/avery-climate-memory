@@ -1,0 +1,1722 @@
+{
+  "startedUtc": "2026-12-10T16:50:04.159Z",
+  "baselineRevision": "b2e123fb7c304b10b96fc7951e32d4ca862b93a4",
+  "scope": "Three local paired fresh-context initial-load samples per page; fixed native Chrome on Apple M3. Main V8 heap excludes GPU and worker heaps. Wall times include 500 ms observation after readiness. Network/deployed baseline figures are separately reported and are not a causal performance comparison.",
+  "samples": [
+    {
+      "repeat": 0,
+      "file": "index.html",
+      "revision": "baseline",
+      "wallMs": 943,
+      "navigation": [
+        {
+          "domContentLoaded": 337,
+          "load": 345.89999997615814,
+          "transferSize": 7937166,
+          "encodedBodySize": 7936866,
+          "decodedBodySize": 7936866
+        }
+      ],
+      "resources": [
+        {
+          "path": "/avery-climate-memory/site-selection.css",
+          "initiator": "link",
+          "duration": 5.399999976158142,
+          "transferSize": 2029,
+          "encodedBodySize": 1729
+        },
+        {
+          "path": "/avery-climate-memory/observed-weather.css",
+          "initiator": "link",
+          "duration": 5.199999928474426,
+          "transferSize": 1544,
+          "encodedBodySize": 1244
+        },
+        {
+          "path": "/avery-climate-memory/site-selection.js",
+          "initiator": "script",
+          "duration": 11.399999976158142,
+          "transferSize": 55036,
+          "encodedBodySize": 54736
+        },
+        {
+          "path": "/avery-climate-memory/site-selection-ui.js",
+          "initiator": "script",
+          "duration": 3.399999976158142,
+          "transferSize": 59563,
+          "encodedBodySize": 59263
+        },
+        {
+          "path": "/avery-climate-memory/findings-config.js",
+          "initiator": "script",
+          "duration": 1.7000000476837158,
+          "transferSize": 3734,
+          "encodedBodySize": 3434
+        },
+        {
+          "path": "/avery-climate-memory/observed-weather.js",
+          "initiator": "script",
+          "duration": 3.200000047683716,
+          "transferSize": 55934,
+          "encodedBodySize": 55634
+        },
+        {
+          "path": "/avery-climate-memory/observed-weather-ui.js",
+          "initiator": "script",
+          "duration": 3.799999952316284,
+          "transferSize": 62847,
+          "encodedBodySize": 62547
+        },
+        {
+          "path": "/avery-climate-memory/avery_spatial_data.json",
+          "initiator": "fetch",
+          "duration": 35.10000002384186,
+          "transferSize": 13536645,
+          "encodedBodySize": 13536345
+        },
+        {
+          "path": "/favicon.ico",
+          "initiator": "other",
+          "duration": 7.399999976158142,
+          "transferSize": 0,
+          "encodedBodySize": 0
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 168.19999992847443,
+          "duration": 164
+        }
+      ],
+      "figures": {
+        "count": 0,
+        "lazy": 0,
+        "loaded": 0
+      },
+      "document": [
+        1440,
+        1000
+      ],
+      "workers": [
+        "blob-worker"
+      ],
+      "mainV8": {
+        "Documents": 2,
+        "Nodes": 4041,
+        "LayoutDuration": 0,
+        "ScriptDuration": 0,
+        "TaskDuration": 2.4e-05,
+        "JSHeapUsedSize": 12282332,
+        "JSHeapTotalSize": 38912000
+      }
+    },
+    {
+      "repeat": 0,
+      "file": "index.html",
+      "revision": "current",
+      "wallMs": 864,
+      "navigation": [
+        {
+          "domContentLoaded": 254.30000007152557,
+          "load": 264,
+          "transferSize": 7944977,
+          "encodedBodySize": 7944677,
+          "decodedBodySize": 7944677
+        }
+      ],
+      "resources": [
+        {
+          "path": "/avery-climate-memory/site-selection.css",
+          "initiator": "link",
+          "duration": 7.100000023841858,
+          "transferSize": 2029,
+          "encodedBodySize": 1729
+        },
+        {
+          "path": "/avery-climate-memory/observed-weather.css",
+          "initiator": "link",
+          "duration": 7.799999952316284,
+          "transferSize": 1544,
+          "encodedBodySize": 1244
+        },
+        {
+          "path": "/avery-climate-memory/publication.css",
+          "initiator": "link",
+          "duration": 8.799999952316284,
+          "transferSize": 5669,
+          "encodedBodySize": 5369
+        },
+        {
+          "path": "/avery-climate-memory/site-selection.js",
+          "initiator": "script",
+          "duration": 1.2000000476837158,
+          "transferSize": 55036,
+          "encodedBodySize": 54736
+        },
+        {
+          "path": "/avery-climate-memory/site-selection-ui.js",
+          "initiator": "script",
+          "duration": 1.8000000715255737,
+          "transferSize": 59563,
+          "encodedBodySize": 59263
+        },
+        {
+          "path": "/avery-climate-memory/findings-config.js",
+          "initiator": "script",
+          "duration": 2.700000047683716,
+          "transferSize": 3734,
+          "encodedBodySize": 3434
+        },
+        {
+          "path": "/avery-climate-memory/observed-weather.js",
+          "initiator": "script",
+          "duration": 2.299999952316284,
+          "transferSize": 55934,
+          "encodedBodySize": 55634
+        },
+        {
+          "path": "/avery-climate-memory/observed-weather-ui.js",
+          "initiator": "script",
+          "duration": 2.700000047683716,
+          "transferSize": 62847,
+          "encodedBodySize": 62547
+        },
+        {
+          "path": "/avery-climate-memory/publication.js",
+          "initiator": "script",
+          "duration": 3.700000047683716,
+          "transferSize": 940,
+          "encodedBodySize": 640
+        },
+        {
+          "path": "/avery-climate-memory/publication-config.js",
+          "initiator": "script",
+          "duration": 3.799999952316284,
+          "transferSize": 5424,
+          "encodedBodySize": 5124
+        },
+        {
+          "path": "/avery-climate-memory/avery_spatial_data.json",
+          "initiator": "fetch",
+          "duration": 30.09999990463257,
+          "transferSize": 13536645,
+          "encodedBodySize": 13536345
+        },
+        {
+          "path": "/favicon.ico",
+          "initiator": "other",
+          "duration": 3.0999999046325684,
+          "transferSize": 760,
+          "encodedBodySize": 460
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 87.5,
+          "duration": 161
+        }
+      ],
+      "figures": {
+        "count": 0,
+        "lazy": 0,
+        "loaded": 0
+      },
+      "document": [
+        1440,
+        1000
+      ],
+      "workers": [
+        "blob-worker"
+      ],
+      "mainV8": {
+        "Documents": 2,
+        "Nodes": 4297,
+        "LayoutDuration": 0,
+        "ScriptDuration": 0,
+        "TaskDuration": 3.8e-05,
+        "JSHeapUsedSize": 12422304,
+        "JSHeapTotalSize": 36814848
+      }
+    },
+    {
+      "repeat": 0,
+      "file": "methodology.html",
+      "revision": "baseline",
+      "wallMs": 577,
+      "navigation": [
+        {
+          "domContentLoaded": 66.89999997615814,
+          "load": 67.19999992847443,
+          "transferSize": 177136,
+          "encodedBodySize": 176836,
+          "decodedBodySize": 176836
+        }
+      ],
+      "resources": [
+        {
+          "path": "/avery-climate-memory/methodology.css",
+          "initiator": "link",
+          "duration": 8.300000071525574,
+          "transferSize": 8102,
+          "encodedBodySize": 7802
+        },
+        {
+          "path": "/avery-climate-memory/methodology.js",
+          "initiator": "script",
+          "duration": 9.700000047683716,
+          "transferSize": 1689,
+          "encodedBodySize": 1389
+        }
+      ],
+      "longTasks": [],
+      "figures": {
+        "count": 2,
+        "lazy": 2,
+        "loaded": 0
+      },
+      "document": [
+        1440,
+        16488
+      ],
+      "workers": [],
+      "mainV8": {
+        "Documents": 4,
+        "Nodes": 5684,
+        "LayoutDuration": 0,
+        "ScriptDuration": 0,
+        "TaskDuration": 1.1e-05,
+        "JSHeapUsedSize": 1152308,
+        "JSHeapTotalSize": 2097152
+      }
+    },
+    {
+      "repeat": 0,
+      "file": "methodology.html",
+      "revision": "current",
+      "wallMs": 565,
+      "navigation": [
+        {
+          "domContentLoaded": 48.60000002384186,
+          "load": 51.200000047683716,
+          "transferSize": 186186,
+          "encodedBodySize": 185886,
+          "decodedBodySize": 185886
+        }
+      ],
+      "resources": [
+        {
+          "path": "/avery-climate-memory/methodology.css",
+          "initiator": "link",
+          "duration": 5.600000023841858,
+          "transferSize": 8102,
+          "encodedBodySize": 7802
+        },
+        {
+          "path": "/avery-climate-memory/publication.css",
+          "initiator": "link",
+          "duration": 5.699999928474426,
+          "transferSize": 5669,
+          "encodedBodySize": 5369
+        },
+        {
+          "path": "/avery-climate-memory/methodology.js",
+          "initiator": "script",
+          "duration": 5.899999976158142,
+          "transferSize": 1689,
+          "encodedBodySize": 1389
+        },
+        {
+          "path": "/avery-climate-memory/publication.js",
+          "initiator": "script",
+          "duration": 5.800000071525574,
+          "transferSize": 940,
+          "encodedBodySize": 640
+        }
+      ],
+      "longTasks": [],
+      "figures": {
+        "count": 2,
+        "lazy": 2,
+        "loaded": 0
+      },
+      "document": [
+        1440,
+        17502
+      ],
+      "workers": [],
+      "mainV8": {
+        "Documents": 4,
+        "Nodes": 5997,
+        "LayoutDuration": 0,
+        "ScriptDuration": 0,
+        "TaskDuration": 4.1e-05,
+        "JSHeapUsedSize": 1153804,
+        "JSHeapTotalSize": 2097152
+      }
+    },
+    {
+      "repeat": 0,
+      "file": "findings.html",
+      "revision": "baseline",
+      "wallMs": 569,
+      "navigation": [
+        {
+          "domContentLoaded": 53.799999952316284,
+          "load": 53.89999997615814,
+          "transferSize": 101542,
+          "encodedBodySize": 101242,
+          "decodedBodySize": 101242
+        }
+      ],
+      "resources": [
+        {
+          "path": "/avery-climate-memory/methodology.css",
+          "initiator": "link",
+          "duration": 4,
+          "transferSize": 8102,
+          "encodedBodySize": 7802
+        },
+        {
+          "path": "/avery-climate-memory/findings.css",
+          "initiator": "link",
+          "duration": 6.600000023841858,
+          "transferSize": 2784,
+          "encodedBodySize": 2484
+        },
+        {
+          "path": "/avery-climate-memory/findings.js",
+          "initiator": "script",
+          "duration": 7.200000047683716,
+          "transferSize": 1320,
+          "encodedBodySize": 1020
+        }
+      ],
+      "longTasks": [],
+      "figures": {
+        "count": 45,
+        "lazy": 45,
+        "loaded": 0
+      },
+      "document": [
+        1440,
+        29122
+      ],
+      "workers": [],
+      "mainV8": {
+        "Documents": 4,
+        "Nodes": 2888,
+        "LayoutDuration": 0,
+        "ScriptDuration": 0,
+        "TaskDuration": 2.3e-05,
+        "JSHeapUsedSize": 1150860,
+        "JSHeapTotalSize": 2097152
+      }
+    },
+    {
+      "repeat": 0,
+      "file": "findings.html",
+      "revision": "current",
+      "wallMs": 560,
+      "navigation": [
+        {
+          "domContentLoaded": 45.299999952316284,
+          "load": 45.39999997615814,
+          "transferSize": 116367,
+          "encodedBodySize": 116067,
+          "decodedBodySize": 116067
+        }
+      ],
+      "resources": [
+        {
+          "path": "/avery-climate-memory/methodology.css",
+          "initiator": "link",
+          "duration": 5.699999928474426,
+          "transferSize": 8102,
+          "encodedBodySize": 7802
+        },
+        {
+          "path": "/avery-climate-memory/findings.css",
+          "initiator": "link",
+          "duration": 7.100000023841858,
+          "transferSize": 2784,
+          "encodedBodySize": 2484
+        },
+        {
+          "path": "/avery-climate-memory/publication.css",
+          "initiator": "link",
+          "duration": 6,
+          "transferSize": 5669,
+          "encodedBodySize": 5369
+        },
+        {
+          "path": "/avery-climate-memory/findings.js",
+          "initiator": "script",
+          "duration": 6.599999904632568,
+          "transferSize": 1320,
+          "encodedBodySize": 1020
+        },
+        {
+          "path": "/avery-climate-memory/publication.js",
+          "initiator": "script",
+          "duration": 7.5,
+          "transferSize": 940,
+          "encodedBodySize": 640
+        },
+        {
+          "path": "/avery-climate-memory/research/figures/E1-annual-trajectory.svg",
+          "initiator": "img",
+          "duration": 2.600000023841858,
+          "transferSize": 40799,
+          "encodedBodySize": 40499
+        },
+        {
+          "path": "/avery-climate-memory/research/figures/E6-budget-comparison.svg",
+          "initiator": "img",
+          "duration": 2.799999952316284,
+          "transferSize": 28587,
+          "encodedBodySize": 28287
+        }
+      ],
+      "longTasks": [],
+      "figures": {
+        "count": 47,
+        "lazy": 47,
+        "loaded": 2
+      },
+      "document": [
+        1440,
+        31104
+      ],
+      "workers": [],
+      "mainV8": {
+        "Documents": 8,
+        "Nodes": 5592,
+        "LayoutDuration": 0,
+        "ScriptDuration": 0,
+        "TaskDuration": 3.4e-05,
+        "JSHeapUsedSize": 1152452,
+        "JSHeapTotalSize": 2097152
+      }
+    },
+    {
+      "repeat": 1,
+      "file": "index.html",
+      "revision": "baseline",
+      "wallMs": 978,
+      "navigation": [
+        {
+          "domContentLoaded": 358.7999999523163,
+          "load": 374.10000002384186,
+          "transferSize": 7937166,
+          "encodedBodySize": 7936866,
+          "decodedBodySize": 7936866
+        }
+      ],
+      "resources": [
+        {
+          "path": "/avery-climate-memory/site-selection.css",
+          "initiator": "link",
+          "duration": 2.100000023841858,
+          "transferSize": 2029,
+          "encodedBodySize": 1729
+        },
+        {
+          "path": "/avery-climate-memory/observed-weather.css",
+          "initiator": "link",
+          "duration": 3.700000047683716,
+          "transferSize": 1544,
+          "encodedBodySize": 1244
+        },
+        {
+          "path": "/avery-climate-memory/site-selection.js",
+          "initiator": "script",
+          "duration": 11.899999976158142,
+          "transferSize": 55036,
+          "encodedBodySize": 54736
+        },
+        {
+          "path": "/avery-climate-memory/observed-weather.js",
+          "initiator": "script",
+          "duration": 2.899999976158142,
+          "transferSize": 55934,
+          "encodedBodySize": 55634
+        },
+        {
+          "path": "/avery-climate-memory/site-selection-ui.js",
+          "initiator": "script",
+          "duration": 2.5,
+          "transferSize": 59563,
+          "encodedBodySize": 59263
+        },
+        {
+          "path": "/avery-climate-memory/observed-weather-ui.js",
+          "initiator": "script",
+          "duration": 3.1999999284744263,
+          "transferSize": 62847,
+          "encodedBodySize": 62547
+        },
+        {
+          "path": "/avery-climate-memory/findings-config.js",
+          "initiator": "script",
+          "duration": 1.6999999284744263,
+          "transferSize": 3734,
+          "encodedBodySize": 3434
+        },
+        {
+          "path": "/avery-climate-memory/avery_spatial_data.json",
+          "initiator": "fetch",
+          "duration": 52.699999928474426,
+          "transferSize": 13536645,
+          "encodedBodySize": 13536345
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 154,
+          "duration": 194
+        }
+      ],
+      "figures": {
+        "count": 0,
+        "lazy": 0,
+        "loaded": 0
+      },
+      "document": [
+        1440,
+        1000
+      ],
+      "workers": [
+        "blob-worker"
+      ],
+      "mainV8": {
+        "Documents": 2,
+        "Nodes": 4041,
+        "LayoutDuration": 0,
+        "ScriptDuration": 0,
+        "TaskDuration": 1.1e-05,
+        "JSHeapUsedSize": 12276704,
+        "JSHeapTotalSize": 38125568
+      }
+    },
+    {
+      "repeat": 1,
+      "file": "index.html",
+      "revision": "current",
+      "wallMs": 842,
+      "navigation": [
+        {
+          "domContentLoaded": 251.60000002384186,
+          "load": 260.3000000715256,
+          "transferSize": 7944977,
+          "encodedBodySize": 7944677,
+          "decodedBodySize": 7944677
+        }
+      ],
+      "resources": [
+        {
+          "path": "/avery-climate-memory/site-selection.css",
+          "initiator": "link",
+          "duration": 5.900000095367432,
+          "transferSize": 2029,
+          "encodedBodySize": 1729
+        },
+        {
+          "path": "/avery-climate-memory/observed-weather.css",
+          "initiator": "link",
+          "duration": 4.899999976158142,
+          "transferSize": 1544,
+          "encodedBodySize": 1244
+        },
+        {
+          "path": "/avery-climate-memory/publication.css",
+          "initiator": "link",
+          "duration": 6.100000023841858,
+          "transferSize": 5669,
+          "encodedBodySize": 5369
+        },
+        {
+          "path": "/avery-climate-memory/site-selection.js",
+          "initiator": "script",
+          "duration": 1.4000000953674316,
+          "transferSize": 55036,
+          "encodedBodySize": 54736
+        },
+        {
+          "path": "/avery-climate-memory/observed-weather.js",
+          "initiator": "script",
+          "duration": 2.3000000715255737,
+          "transferSize": 55934,
+          "encodedBodySize": 55634
+        },
+        {
+          "path": "/avery-climate-memory/observed-weather-ui.js",
+          "initiator": "script",
+          "duration": 2.8000000715255737,
+          "transferSize": 62847,
+          "encodedBodySize": 62547
+        },
+        {
+          "path": "/avery-climate-memory/site-selection-ui.js",
+          "initiator": "script",
+          "duration": 3.100000023841858,
+          "transferSize": 59563,
+          "encodedBodySize": 59263
+        },
+        {
+          "path": "/avery-climate-memory/publication.js",
+          "initiator": "script",
+          "duration": 3.399999976158142,
+          "transferSize": 940,
+          "encodedBodySize": 640
+        },
+        {
+          "path": "/avery-climate-memory/findings-config.js",
+          "initiator": "script",
+          "duration": 4.399999976158142,
+          "transferSize": 3734,
+          "encodedBodySize": 3434
+        },
+        {
+          "path": "/avery-climate-memory/publication-config.js",
+          "initiator": "script",
+          "duration": 4.600000023841858,
+          "transferSize": 5424,
+          "encodedBodySize": 5124
+        },
+        {
+          "path": "/avery-climate-memory/avery_spatial_data.json",
+          "initiator": "fetch",
+          "duration": 27.700000047683716,
+          "transferSize": 13536645,
+          "encodedBodySize": 13536345
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 90.20000004768372,
+          "duration": 156
+        }
+      ],
+      "figures": {
+        "count": 0,
+        "lazy": 0,
+        "loaded": 0
+      },
+      "document": [
+        1440,
+        1000
+      ],
+      "workers": [
+        "blob-worker"
+      ],
+      "mainV8": {
+        "Documents": 2,
+        "Nodes": 4297,
+        "LayoutDuration": 0,
+        "ScriptDuration": 0,
+        "TaskDuration": 1.4e-05,
+        "JSHeapUsedSize": 12378080,
+        "JSHeapTotalSize": 38125568
+      }
+    },
+    {
+      "repeat": 1,
+      "file": "methodology.html",
+      "revision": "baseline",
+      "wallMs": 536,
+      "navigation": [
+        {
+          "domContentLoaded": 20.100000023841858,
+          "load": 33,
+          "transferSize": 177136,
+          "encodedBodySize": 176836,
+          "decodedBodySize": 176836
+        }
+      ],
+      "resources": [
+        {
+          "path": "/avery-climate-memory/methodology.css",
+          "initiator": "link",
+          "duration": 9.799999952316284,
+          "transferSize": 8102,
+          "encodedBodySize": 7802
+        },
+        {
+          "path": "/avery-climate-memory/methodology.js",
+          "initiator": "script",
+          "duration": 9.899999976158142,
+          "transferSize": 1689,
+          "encodedBodySize": 1389
+        }
+      ],
+      "longTasks": [],
+      "figures": {
+        "count": 2,
+        "lazy": 2,
+        "loaded": 0
+      },
+      "document": [
+        1440,
+        16488
+      ],
+      "workers": [],
+      "mainV8": {
+        "Documents": 4,
+        "Nodes": 5684,
+        "LayoutDuration": 0,
+        "ScriptDuration": 0,
+        "TaskDuration": 3.3e-05,
+        "JSHeapUsedSize": 1152308,
+        "JSHeapTotalSize": 2097152
+      }
+    },
+    {
+      "repeat": 1,
+      "file": "methodology.html",
+      "revision": "current",
+      "wallMs": 567,
+      "navigation": [
+        {
+          "domContentLoaded": 53.89999997615814,
+          "load": 56,
+          "transferSize": 186186,
+          "encodedBodySize": 185886,
+          "decodedBodySize": 185886
+        }
+      ],
+      "resources": [
+        {
+          "path": "/avery-climate-memory/methodology.css",
+          "initiator": "link",
+          "duration": 6.300000071525574,
+          "transferSize": 8102,
+          "encodedBodySize": 7802
+        },
+        {
+          "path": "/avery-climate-memory/publication.css",
+          "initiator": "link",
+          "duration": 5.700000047683716,
+          "transferSize": 5669,
+          "encodedBodySize": 5369
+        },
+        {
+          "path": "/avery-climate-memory/methodology.js",
+          "initiator": "script",
+          "duration": 6,
+          "transferSize": 1689,
+          "encodedBodySize": 1389
+        },
+        {
+          "path": "/avery-climate-memory/publication.js",
+          "initiator": "script",
+          "duration": 6.299999952316284,
+          "transferSize": 940,
+          "encodedBodySize": 640
+        }
+      ],
+      "longTasks": [],
+      "figures": {
+        "count": 2,
+        "lazy": 2,
+        "loaded": 0
+      },
+      "document": [
+        1440,
+        17502
+      ],
+      "workers": [],
+      "mainV8": {
+        "Documents": 4,
+        "Nodes": 5997,
+        "LayoutDuration": 0,
+        "ScriptDuration": 0,
+        "TaskDuration": 3.6e-05,
+        "JSHeapUsedSize": 1153804,
+        "JSHeapTotalSize": 2097152
+      }
+    },
+    {
+      "repeat": 1,
+      "file": "findings.html",
+      "revision": "baseline",
+      "wallMs": 574,
+      "navigation": [
+        {
+          "domContentLoaded": 57.800000071525574,
+          "load": 58,
+          "transferSize": 101542,
+          "encodedBodySize": 101242,
+          "decodedBodySize": 101242
+        }
+      ],
+      "resources": [
+        {
+          "path": "/avery-climate-memory/methodology.css",
+          "initiator": "link",
+          "duration": 10.600000023841858,
+          "transferSize": 8102,
+          "encodedBodySize": 7802
+        },
+        {
+          "path": "/avery-climate-memory/findings.css",
+          "initiator": "link",
+          "duration": 13.399999976158142,
+          "transferSize": 2784,
+          "encodedBodySize": 2484
+        },
+        {
+          "path": "/avery-climate-memory/findings.js",
+          "initiator": "script",
+          "duration": 13.899999976158142,
+          "transferSize": 1320,
+          "encodedBodySize": 1020
+        }
+      ],
+      "longTasks": [],
+      "figures": {
+        "count": 45,
+        "lazy": 45,
+        "loaded": 0
+      },
+      "document": [
+        1440,
+        29122
+      ],
+      "workers": [],
+      "mainV8": {
+        "Documents": 4,
+        "Nodes": 2888,
+        "LayoutDuration": 0,
+        "ScriptDuration": 0,
+        "TaskDuration": 3.1e-05,
+        "JSHeapUsedSize": 1150860,
+        "JSHeapTotalSize": 2097152
+      }
+    },
+    {
+      "repeat": 1,
+      "file": "findings.html",
+      "revision": "current",
+      "wallMs": 569,
+      "navigation": [
+        {
+          "domContentLoaded": 46.299999952316284,
+          "load": 46.5,
+          "transferSize": 116367,
+          "encodedBodySize": 116067,
+          "decodedBodySize": 116067
+        }
+      ],
+      "resources": [
+        {
+          "path": "/avery-climate-memory/methodology.css",
+          "initiator": "link",
+          "duration": 4.799999952316284,
+          "transferSize": 8102,
+          "encodedBodySize": 7802
+        },
+        {
+          "path": "/avery-climate-memory/findings.css",
+          "initiator": "link",
+          "duration": 9.699999928474426,
+          "transferSize": 2784,
+          "encodedBodySize": 2484
+        },
+        {
+          "path": "/avery-climate-memory/publication.css",
+          "initiator": "link",
+          "duration": 10.900000095367432,
+          "transferSize": 5669,
+          "encodedBodySize": 5369
+        },
+        {
+          "path": "/avery-climate-memory/findings.js",
+          "initiator": "script",
+          "duration": 13.200000047683716,
+          "transferSize": 1320,
+          "encodedBodySize": 1020
+        },
+        {
+          "path": "/avery-climate-memory/publication.js",
+          "initiator": "script",
+          "duration": 12.600000023841858,
+          "transferSize": 940,
+          "encodedBodySize": 640
+        },
+        {
+          "path": "/avery-climate-memory/research/figures/E1-annual-trajectory.svg",
+          "initiator": "img",
+          "duration": 1.5,
+          "transferSize": 40799,
+          "encodedBodySize": 40499
+        },
+        {
+          "path": "/avery-climate-memory/research/figures/E6-budget-comparison.svg",
+          "initiator": "img",
+          "duration": 1.1999999284744263,
+          "transferSize": 28587,
+          "encodedBodySize": 28287
+        }
+      ],
+      "longTasks": [],
+      "figures": {
+        "count": 47,
+        "lazy": 47,
+        "loaded": 2
+      },
+      "document": [
+        1440,
+        31104
+      ],
+      "workers": [],
+      "mainV8": {
+        "Documents": 8,
+        "Nodes": 5592,
+        "LayoutDuration": 0,
+        "ScriptDuration": 0,
+        "TaskDuration": 4e-05,
+        "JSHeapUsedSize": 1152452,
+        "JSHeapTotalSize": 2097152
+      }
+    },
+    {
+      "repeat": 2,
+      "file": "index.html",
+      "revision": "baseline",
+      "wallMs": 1063,
+      "navigation": [
+        {
+          "domContentLoaded": 451.2000000476837,
+          "load": 465.8000000715256,
+          "transferSize": 7937166,
+          "encodedBodySize": 7936866,
+          "decodedBodySize": 7936866
+        }
+      ],
+      "resources": [
+        {
+          "path": "/avery-climate-memory/site-selection.css",
+          "initiator": "link",
+          "duration": 16.399999976158142,
+          "transferSize": 2029,
+          "encodedBodySize": 1729
+        },
+        {
+          "path": "/avery-climate-memory/observed-weather.css",
+          "initiator": "link",
+          "duration": 15.399999976158142,
+          "transferSize": 1544,
+          "encodedBodySize": 1244
+        },
+        {
+          "path": "/avery-climate-memory/site-selection.js",
+          "initiator": "script",
+          "duration": 6.700000047683716,
+          "transferSize": 55036,
+          "encodedBodySize": 54736
+        },
+        {
+          "path": "/avery-climate-memory/site-selection-ui.js",
+          "initiator": "script",
+          "duration": 8.399999976158142,
+          "transferSize": 59563,
+          "encodedBodySize": 59263
+        },
+        {
+          "path": "/avery-climate-memory/observed-weather.js",
+          "initiator": "script",
+          "duration": 9.899999976158142,
+          "transferSize": 55934,
+          "encodedBodySize": 55634
+        },
+        {
+          "path": "/avery-climate-memory/findings-config.js",
+          "initiator": "script",
+          "duration": 5.799999952316284,
+          "transferSize": 3734,
+          "encodedBodySize": 3434
+        },
+        {
+          "path": "/avery-climate-memory/observed-weather-ui.js",
+          "initiator": "script",
+          "duration": 31.299999952316284,
+          "transferSize": 62847,
+          "encodedBodySize": 62547
+        },
+        {
+          "path": "/avery-climate-memory/avery_spatial_data.json",
+          "initiator": "fetch",
+          "duration": 39.299999952316284,
+          "transferSize": 13536645,
+          "encodedBodySize": 13536345
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 220.60000002384186,
+          "duration": 225
+        }
+      ],
+      "figures": {
+        "count": 0,
+        "lazy": 0,
+        "loaded": 0
+      },
+      "document": [
+        1440,
+        1000
+      ],
+      "workers": [
+        "blob-worker"
+      ],
+      "mainV8": {
+        "Documents": 2,
+        "Nodes": 4047,
+        "LayoutDuration": 0,
+        "ScriptDuration": 0,
+        "TaskDuration": 3.9e-05,
+        "JSHeapUsedSize": 12306796,
+        "JSHeapTotalSize": 38387712
+      }
+    },
+    {
+      "repeat": 2,
+      "file": "index.html",
+      "revision": "current",
+      "wallMs": 1177,
+      "navigation": [
+        {
+          "domContentLoaded": 321.60000002384186,
+          "load": 336.7999999523163,
+          "transferSize": 7944977,
+          "encodedBodySize": 7944677,
+          "decodedBodySize": 7944677
+        }
+      ],
+      "resources": [
+        {
+          "path": "/avery-climate-memory/site-selection.css",
+          "initiator": "link",
+          "duration": 9.400000095367432,
+          "transferSize": 2029,
+          "encodedBodySize": 1729
+        },
+        {
+          "path": "/avery-climate-memory/observed-weather.css",
+          "initiator": "link",
+          "duration": 10.300000071525574,
+          "transferSize": 1544,
+          "encodedBodySize": 1244
+        },
+        {
+          "path": "/avery-climate-memory/publication.css",
+          "initiator": "link",
+          "duration": 10.5,
+          "transferSize": 5669,
+          "encodedBodySize": 5369
+        },
+        {
+          "path": "/avery-climate-memory/site-selection.js",
+          "initiator": "script",
+          "duration": 2.200000047683716,
+          "transferSize": 55036,
+          "encodedBodySize": 54736
+        },
+        {
+          "path": "/avery-climate-memory/site-selection-ui.js",
+          "initiator": "script",
+          "duration": 2.399999976158142,
+          "transferSize": 59563,
+          "encodedBodySize": 59263
+        },
+        {
+          "path": "/avery-climate-memory/observed-weather.js",
+          "initiator": "script",
+          "duration": 3.5999999046325684,
+          "transferSize": 55934,
+          "encodedBodySize": 55634
+        },
+        {
+          "path": "/avery-climate-memory/findings-config.js",
+          "initiator": "script",
+          "duration": 3,
+          "transferSize": 3734,
+          "encodedBodySize": 3434
+        },
+        {
+          "path": "/avery-climate-memory/publication.js",
+          "initiator": "script",
+          "duration": 3.3000000715255737,
+          "transferSize": 940,
+          "encodedBodySize": 640
+        },
+        {
+          "path": "/avery-climate-memory/publication-config.js",
+          "initiator": "script",
+          "duration": 3.3000000715255737,
+          "transferSize": 5424,
+          "encodedBodySize": 5124
+        },
+        {
+          "path": "/avery-climate-memory/observed-weather-ui.js",
+          "initiator": "script",
+          "duration": 3,
+          "transferSize": 62847,
+          "encodedBodySize": 62547
+        },
+        {
+          "path": "/avery-climate-memory/avery_spatial_data.json",
+          "initiator": "fetch",
+          "duration": 53.40000009536743,
+          "transferSize": 13536645,
+          "encodedBodySize": 13536345
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 96.10000002384186,
+          "duration": 220
+        },
+        {
+          "start": 400.7000000476837,
+          "duration": 107
+        }
+      ],
+      "figures": {
+        "count": 0,
+        "lazy": 0,
+        "loaded": 0
+      },
+      "document": [
+        1440,
+        1000
+      ],
+      "workers": [
+        "blob-worker"
+      ],
+      "mainV8": {
+        "Documents": 2,
+        "Nodes": 4297,
+        "LayoutDuration": 0,
+        "ScriptDuration": 0,
+        "TaskDuration": 3.4e-05,
+        "JSHeapUsedSize": 12585996,
+        "JSHeapTotalSize": 46252032
+      }
+    },
+    {
+      "repeat": 2,
+      "file": "methodology.html",
+      "revision": "baseline",
+      "wallMs": 578,
+      "navigation": [
+        {
+          "domContentLoaded": 61.5,
+          "load": 63.39999997615814,
+          "transferSize": 177136,
+          "encodedBodySize": 176836,
+          "decodedBodySize": 176836
+        }
+      ],
+      "resources": [
+        {
+          "path": "/avery-climate-memory/methodology.css",
+          "initiator": "link",
+          "duration": 9.100000023841858,
+          "transferSize": 8102,
+          "encodedBodySize": 7802
+        },
+        {
+          "path": "/avery-climate-memory/methodology.js",
+          "initiator": "script",
+          "duration": 10.299999952316284,
+          "transferSize": 1689,
+          "encodedBodySize": 1389
+        }
+      ],
+      "longTasks": [],
+      "figures": {
+        "count": 2,
+        "lazy": 2,
+        "loaded": 0
+      },
+      "document": [
+        1440,
+        16488
+      ],
+      "workers": [],
+      "mainV8": {
+        "Documents": 4,
+        "Nodes": 5697,
+        "LayoutDuration": 0,
+        "ScriptDuration": 0,
+        "TaskDuration": 6e-05,
+        "JSHeapUsedSize": 1152308,
+        "JSHeapTotalSize": 2097152
+      }
+    },
+    {
+      "repeat": 2,
+      "file": "methodology.html",
+      "revision": "current",
+      "wallMs": 561,
+      "navigation": [
+        {
+          "domContentLoaded": 47.300000071525574,
+          "load": 49.300000071525574,
+          "transferSize": 186186,
+          "encodedBodySize": 185886,
+          "decodedBodySize": 185886
+        }
+      ],
+      "resources": [
+        {
+          "path": "/avery-climate-memory/methodology.css",
+          "initiator": "link",
+          "duration": 4.700000047683716,
+          "transferSize": 8102,
+          "encodedBodySize": 7802
+        },
+        {
+          "path": "/avery-climate-memory/publication.css",
+          "initiator": "link",
+          "duration": 4.699999928474426,
+          "transferSize": 5669,
+          "encodedBodySize": 5369
+        },
+        {
+          "path": "/avery-climate-memory/methodology.js",
+          "initiator": "script",
+          "duration": 6,
+          "transferSize": 1689,
+          "encodedBodySize": 1389
+        },
+        {
+          "path": "/avery-climate-memory/publication.js",
+          "initiator": "script",
+          "duration": 6.099999904632568,
+          "transferSize": 940,
+          "encodedBodySize": 640
+        }
+      ],
+      "longTasks": [],
+      "figures": {
+        "count": 2,
+        "lazy": 2,
+        "loaded": 0
+      },
+      "document": [
+        1440,
+        17502
+      ],
+      "workers": [],
+      "mainV8": {
+        "Documents": 4,
+        "Nodes": 5997,
+        "LayoutDuration": 0,
+        "ScriptDuration": 0,
+        "TaskDuration": 4e-05,
+        "JSHeapUsedSize": 1153804,
+        "JSHeapTotalSize": 2097152
+      }
+    },
+    {
+      "repeat": 2,
+      "file": "findings.html",
+      "revision": "baseline",
+      "wallMs": 553,
+      "navigation": [
+        {
+          "domContentLoaded": 42.39999997615814,
+          "load": 42.5,
+          "transferSize": 101542,
+          "encodedBodySize": 101242,
+          "decodedBodySize": 101242
+        }
+      ],
+      "resources": [
+        {
+          "path": "/avery-climate-memory/methodology.css",
+          "initiator": "link",
+          "duration": 8.100000023841858,
+          "transferSize": 8102,
+          "encodedBodySize": 7802
+        },
+        {
+          "path": "/avery-climate-memory/findings.css",
+          "initiator": "link",
+          "duration": 9.299999952316284,
+          "transferSize": 2784,
+          "encodedBodySize": 2484
+        },
+        {
+          "path": "/avery-climate-memory/findings.js",
+          "initiator": "script",
+          "duration": 9.600000023841858,
+          "transferSize": 1320,
+          "encodedBodySize": 1020
+        }
+      ],
+      "longTasks": [],
+      "figures": {
+        "count": 45,
+        "lazy": 45,
+        "loaded": 0
+      },
+      "document": [
+        1440,
+        29122
+      ],
+      "workers": [],
+      "mainV8": {
+        "Documents": 4,
+        "Nodes": 2888,
+        "LayoutDuration": 0,
+        "ScriptDuration": 0,
+        "TaskDuration": 2.9e-05,
+        "JSHeapUsedSize": 1150860,
+        "JSHeapTotalSize": 2097152
+      }
+    },
+    {
+      "repeat": 2,
+      "file": "findings.html",
+      "revision": "current",
+      "wallMs": 585,
+      "navigation": [
+        {
+          "domContentLoaded": 71.39999997615814,
+          "load": 71.59999990463257,
+          "transferSize": 116367,
+          "encodedBodySize": 116067,
+          "decodedBodySize": 116067
+        }
+      ],
+      "resources": [
+        {
+          "path": "/avery-climate-memory/methodology.css",
+          "initiator": "link",
+          "duration": 16.199999928474426,
+          "transferSize": 8102,
+          "encodedBodySize": 7802
+        },
+        {
+          "path": "/avery-climate-memory/findings.css",
+          "initiator": "link",
+          "duration": 16.600000023841858,
+          "transferSize": 2784,
+          "encodedBodySize": 2484
+        },
+        {
+          "path": "/avery-climate-memory/publication.css",
+          "initiator": "link",
+          "duration": 17.100000023841858,
+          "transferSize": 5669,
+          "encodedBodySize": 5369
+        },
+        {
+          "path": "/avery-climate-memory/findings.js",
+          "initiator": "script",
+          "duration": 28.5,
+          "transferSize": 1320,
+          "encodedBodySize": 1020
+        },
+        {
+          "path": "/avery-climate-memory/publication.js",
+          "initiator": "script",
+          "duration": 29.5,
+          "transferSize": 940,
+          "encodedBodySize": 640
+        },
+        {
+          "path": "/avery-climate-memory/research/figures/E1-annual-trajectory.svg",
+          "initiator": "img",
+          "duration": 1.4000000953674316,
+          "transferSize": 40799,
+          "encodedBodySize": 40499
+        },
+        {
+          "path": "/avery-climate-memory/research/figures/E6-budget-comparison.svg",
+          "initiator": "img",
+          "duration": 2.200000047683716,
+          "transferSize": 28587,
+          "encodedBodySize": 28287
+        }
+      ],
+      "longTasks": [],
+      "figures": {
+        "count": 47,
+        "lazy": 47,
+        "loaded": 2
+      },
+      "document": [
+        1440,
+        31104
+      ],
+      "workers": [],
+      "mainV8": {
+        "Documents": 8,
+        "Nodes": 5604,
+        "LayoutDuration": 0,
+        "ScriptDuration": 0,
+        "TaskDuration": 8e-06,
+        "JSHeapUsedSize": 1152452,
+        "JSHeapTotalSize": 2097152
+      }
+    }
+  ],
+  "records": [
+    {
+      "name": "Paired initial loading and main-V8 snapshots preserve lazy scientific assets: index.html",
+      "detail": {
+        "file": "index.html",
+        "baseline": {
+          "medianWallMs": 978,
+          "medianMainV8Bytes": 12282332,
+          "medianTransferredResourceBytes": 13777332,
+          "workers": [
+            1,
+            1,
+            1
+          ],
+          "figureCounts": [
+            {
+              "count": 0,
+              "lazy": 0,
+              "loaded": 0
+            },
+            {
+              "count": 0,
+              "lazy": 0,
+              "loaded": 0
+            },
+            {
+              "count": 0,
+              "lazy": 0,
+              "loaded": 0
+            }
+          ]
+        },
+        "current": {
+          "medianWallMs": 864,
+          "medianMainV8Bytes": 12422304,
+          "medianTransferredResourceBytes": 13789365,
+          "workers": [
+            1,
+            1,
+            1
+          ],
+          "figureCounts": [
+            {
+              "count": 0,
+              "lazy": 0,
+              "loaded": 0
+            },
+            {
+              "count": 0,
+              "lazy": 0,
+              "loaded": 0
+            },
+            {
+              "count": 0,
+              "lazy": 0,
+              "loaded": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Paired initial loading and main-V8 snapshots preserve lazy scientific assets: methodology.html",
+      "detail": {
+        "file": "methodology.html",
+        "baseline": {
+          "medianWallMs": 577,
+          "medianMainV8Bytes": 1152308,
+          "medianTransferredResourceBytes": 9791,
+          "workers": [
+            0,
+            0,
+            0
+          ],
+          "figureCounts": [
+            {
+              "count": 2,
+              "lazy": 2,
+              "loaded": 0
+            },
+            {
+              "count": 2,
+              "lazy": 2,
+              "loaded": 0
+            },
+            {
+              "count": 2,
+              "lazy": 2,
+              "loaded": 0
+            }
+          ]
+        },
+        "current": {
+          "medianWallMs": 565,
+          "medianMainV8Bytes": 1153804,
+          "medianTransferredResourceBytes": 16400,
+          "workers": [
+            0,
+            0,
+            0
+          ],
+          "figureCounts": [
+            {
+              "count": 2,
+              "lazy": 2,
+              "loaded": 0
+            },
+            {
+              "count": 2,
+              "lazy": 2,
+              "loaded": 0
+            },
+            {
+              "count": 2,
+              "lazy": 2,
+              "loaded": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Paired initial loading and main-V8 snapshots preserve lazy scientific assets: findings.html",
+      "detail": {
+        "file": "findings.html",
+        "baseline": {
+          "medianWallMs": 569,
+          "medianMainV8Bytes": 1150860,
+          "medianTransferredResourceBytes": 12206,
+          "workers": [
+            0,
+            0,
+            0
+          ],
+          "figureCounts": [
+            {
+              "count": 45,
+              "lazy": 45,
+              "loaded": 0
+            },
+            {
+              "count": 45,
+              "lazy": 45,
+              "loaded": 0
+            },
+            {
+              "count": 45,
+              "lazy": 45,
+              "loaded": 0
+            }
+          ]
+        },
+        "current": {
+          "medianWallMs": 569,
+          "medianMainV8Bytes": 1152452,
+          "medianTransferredResourceBytes": 88201,
+          "workers": [
+            0,
+            0,
+            0
+          ],
+          "figureCounts": [
+            {
+              "count": 47,
+              "lazy": 47,
+              "loaded": 2
+            },
+            {
+              "count": 47,
+              "lazy": 47,
+              "loaded": 2
+            },
+            {
+              "count": 47,
+              "lazy": 47,
+              "loaded": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Nine same-tab navigations have bounded collected main-V8 heap",
+      "detail": [
+        {
+          "cycle": 0,
+          "file": "index.html",
+          "mainV8Bytes": 9845212,
+          "nodes": 4291
+        },
+        {
+          "cycle": 1,
+          "file": "methodology.html",
+          "mainV8Bytes": 982340,
+          "nodes": 5976
+        },
+        {
+          "cycle": 2,
+          "file": "findings.html",
+          "mainV8Bytes": 982216,
+          "nodes": 5576
+        },
+        {
+          "cycle": 3,
+          "file": "index.html",
+          "mainV8Bytes": 9838728,
+          "nodes": 4291
+        },
+        {
+          "cycle": 4,
+          "file": "methodology.html",
+          "mainV8Bytes": 982492,
+          "nodes": 5976
+        },
+        {
+          "cycle": 5,
+          "file": "findings.html",
+          "mainV8Bytes": 982368,
+          "nodes": 5576
+        },
+        {
+          "cycle": 6,
+          "file": "index.html",
+          "mainV8Bytes": 9846604,
+          "nodes": 4291
+        },
+        {
+          "cycle": 7,
+          "file": "methodology.html",
+          "mainV8Bytes": 983132,
+          "nodes": 5976
+        },
+        {
+          "cycle": 8,
+          "file": "findings.html",
+          "mainV8Bytes": 983008,
+          "nodes": 5576
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "browser": "159.0.8154.58",
+  "passed": true,
+  "finishedUtc": "2026-12-10T16:50:26.053Z",
+  "sourceHashes": {
+    "index.html": "a33753bc857a50ed63ef7ef188281f695c6509e0aa33729969333399d28f2f73",
+    "methodology.html": "a55ca3321a0607519529eca5c4adbb45b792d66ecffc0bc174a6caa772931b62",
+    "findings.html": "dc1622fb584e184f5c7aa3ff3bb1566faaf46dec39ac9c994f504527f216c812",
+    "publication.css": "046fb4f9f935e16c0f448d7937654646a7486fb30b9b7a2b2c93101cca317ed3",
+    "publication.js": "11a261229e1077f026fe130ecec78a9f2d80d3ea933b9a8ecc1088d3de9b96e6",
+    "publication/resources.json": "7a5d04ce6e2984b6eb5d3b2cb92e6c40286b9e3f7c76089c7ebc9f7359e104e8"
+  },
+  "baselineServing": "Original baseline HTML and style/controller adapters are fulfilled from the immutable merged Git snapshot at the same local URL. Transfer accounting for intercepted responses differs from current ordinary HTTP responses, so resource byte totals are diagnostic and are not an improvement comparison."
+}

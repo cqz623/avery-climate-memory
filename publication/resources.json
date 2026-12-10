@@ -1,0 +1,2295 @@
+{
+  "schemaVersion": "avery-publication-resources/1.0",
+  "version": "V9.3",
+  "baselineCommit": "b2e123fb7c304b10b96fc7951e32d4ca862b93a4",
+  "project": {
+    "title": "Avery Hall Climate Memory",
+    "subtitle": "Climate-driven modeling of masonry moisture response and conservation priorities",
+    "author": "Qizhen Chen",
+    "affiliation": "Columbia GSAPP",
+    "type": "Academic computational research project",
+    "website": "https://cqz623.github.io/avery-climate-memory/",
+    "repository": "https://github.com/cqz623/avery-climate-memory"
+  },
+  "policy": "Links and metadata only. Existing scientific documents, registries, results and packages are preserved; large assets are not copied.",
+  "groups": [
+    {
+      "id": "methodology",
+      "title": "Methodology",
+      "resources": [
+        {
+          "id": "methodology-document",
+          "title": "Methodology document",
+          "path": "methodology/methodology.txt",
+          "format": "TXT",
+          "bytes": 129373,
+          "sizeLabel": "126.3 KiB",
+          "sha256": "46206c584d7026fffdc6a8603197f70cff8c55803c43639d41dde2d578904090",
+          "largeDownload": false,
+          "download": true,
+          "note": "Complete scientific explanations, including expandable details."
+        },
+        {
+          "id": "methodology-package",
+          "title": "Methodology traceability package",
+          "path": "methodology/avery-v9.1-traceability.zip",
+          "format": "ZIP",
+          "bytes": 2894607,
+          "sizeLabel": "2.76 MiB",
+          "sha256": "f8c2fb967205233e07796181047f2c926f137f118a293db63e19e11ca9671f80",
+          "largeDownload": false,
+          "download": true,
+          "note": "Preserved V9.1 archival package; scientific provenance and limitations remain unchanged."
+        },
+        {
+          "id": "formula-registry",
+          "title": "Exact formula registry",
+          "path": "methodology/formulas.json",
+          "format": "JSON",
+          "bytes": 59561,
+          "sizeLabel": "58.2 KiB",
+          "sha256": "904e4dc0c034ac5f893ca9ab7373e903d68fafe069ee8d833e2eb2955b1d915c",
+          "largeDownload": false,
+          "download": true,
+          "note": ""
+        },
+        {
+          "id": "parameter-registry",
+          "title": "Parameter definitions and units",
+          "path": "methodology/parameters.json",
+          "format": "JSON",
+          "bytes": 11339,
+          "sizeLabel": "11.1 KiB",
+          "sha256": "10144b6f759fdb4b2a2353e8ecf70c6c77b32e5d8ab28490f9da26385f4c7d55",
+          "largeDownload": false,
+          "download": true,
+          "note": ""
+        },
+        {
+          "id": "data-registry",
+          "title": "Data sources and processing",
+          "path": "methodology/data-sources.json",
+          "format": "JSON",
+          "bytes": 40272,
+          "sizeLabel": "39.3 KiB",
+          "sha256": "96c6aedd8f4078f5099b6dea1be7a8d06735347ef441eb2d2b10db8746d031fd",
+          "largeDownload": false,
+          "download": true,
+          "note": ""
+        },
+        {
+          "id": "verified-references",
+          "title": "Verified references",
+          "path": "methodology/references.json",
+          "format": "JSON",
+          "bytes": 15254,
+          "sizeLabel": "14.9 KiB",
+          "sha256": "437503fdc29094c163d7e0a9062945d356f82504ef6f54dd7593daaf2f8447c8",
+          "largeDownload": false,
+          "download": true,
+          "note": ""
+        },
+        {
+          "id": "implementation-map",
+          "title": "Pinned implementation anchors",
+          "path": "methodology/implementation-map.json",
+          "format": "JSON",
+          "bytes": 28973,
+          "sizeLabel": "28.3 KiB",
+          "sha256": "67e7103ecf751b5e0df75b9083c624e008d9ee8bf70c0f9da05dbe21a82fa7c5",
+          "largeDownload": false,
+          "download": true,
+          "note": ""
+        },
+        {
+          "id": "unresolved-sources",
+          "title": "Seven unresolved provenance issues",
+          "path": "methodology/unresolved-sources.json",
+          "format": "JSON",
+          "bytes": 6233,
+          "sizeLabel": "6.1 KiB",
+          "sha256": "7a88c816781a7785918f90aab1c425ba1f42c4a4865330da6ed658c814802e52",
+          "largeDownload": false,
+          "download": true,
+          "note": "Original scientific-source gaps remain open."
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "title": "Research",
+      "resources": [
+        {
+          "id": "research-report",
+          "title": "Completed E1–E6 research report",
+          "path": "research/report.txt",
+          "format": "TXT",
+          "bytes": 29593,
+          "sizeLabel": "28.9 KiB",
+          "sha256": "a87035e558a51f8e83b1796c9cf434bf26cdca500367d2b0753d48f3ed2249fa",
+          "largeDownload": false,
+          "download": true,
+          "note": "Direct results, interpretation and conditional conservation implications are separated."
+        },
+        {
+          "id": "experiment-matrix",
+          "title": "Sealed experiment matrix",
+          "path": "research/experiment-matrix.json",
+          "format": "JSON",
+          "bytes": 1660,
+          "sizeLabel": "1.6 KiB",
+          "sha256": "19717eddf3137d5381a6f2767afcdd873cf467ea63528d25fc579313dc681e86",
+          "largeDownload": false,
+          "download": true,
+          "note": ""
+        },
+        {
+          "id": "experiment-legacy",
+          "title": "E1–E4 experiment configurations",
+          "path": "research/config/legacy-experiments.json",
+          "format": "JSON",
+          "bytes": 46813,
+          "sizeLabel": "45.7 KiB",
+          "sha256": "0b2b3bc8ccb35929e8c6da55300238ff6a3c04d4fca7d3b01d584a55e6194484",
+          "largeDownload": false,
+          "download": true,
+          "note": ""
+        },
+        {
+          "id": "experiment-events-monitoring",
+          "title": "E5–E6 experiment configurations",
+          "path": "research/config/events-monitoring-experiments.json",
+          "format": "JSON",
+          "bytes": 659198,
+          "sizeLabel": "643.7 KiB",
+          "sha256": "e9fc01401f4b152b8ad2cd5c62dd59a6c6f6ed8049bf1537da273c8970acd73a",
+          "largeDownload": false,
+          "download": true,
+          "note": ""
+        },
+        {
+          "id": "research-package",
+          "title": "Core research reproducibility package",
+          "path": "research/avery-v9.2-research.zip",
+          "format": "ZIP",
+          "bytes": 39261174,
+          "sizeLabel": "37.44 MiB",
+          "sha256": "c5f6892d079b2cf164f094c0e3a9387e808adf6cf7cd20191f209d2bac1aa7a8",
+          "largeDownload": true,
+          "download": true,
+          "note": "Large download. Full legacy face-vector bundles remain separate to avoid duplication."
+        },
+        {
+          "id": "reproduction",
+          "title": "Reproduction instructions",
+          "path": "research/reproduction.txt",
+          "format": "TXT",
+          "bytes": 4915,
+          "sizeLabel": "4.8 KiB",
+          "sha256": "3b7c106806aa06e21c940dc3da9b4656f097bd1ed6e55ef4b668d62c63fe507f",
+          "largeDownload": false,
+          "download": true,
+          "note": "Optional batch/figure commands; no build is needed to use the static website."
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Data and statistical summaries",
+      "resources": [
+        {
+          "id": "legacy-summary",
+          "title": "E1–E4 quantitative results",
+          "path": "research/results/legacy/summary.json",
+          "format": "JSON",
+          "bytes": 2703157,
+          "sizeLabel": "2.58 MiB",
+          "sha256": "b6a5da0a6d543b61f914bc835c8c24507a2a0db30143c44ff081207d370fb53e",
+          "largeDownload": false,
+          "download": true,
+          "note": ""
+        },
+        {
+          "id": "canonical-face-results",
+          "title": "Canonical 29,468-face results",
+          "path": "research/results/legacy/E1-ACCESS-CM2-ssp585-seasonal-faces.csv",
+          "format": "CSV",
+          "bytes": 3774455,
+          "sizeLabel": "3.60 MiB",
+          "sha256": "6f37a848972cbdf90d9b8db4625e551247dbbdb1bafd409c98a2d87d4e7b3cfd",
+          "largeDownload": false,
+          "download": true,
+          "note": "ACCESS-CM2 / SSP5-8.5 / Seasonal; original Face ID and face area retained."
+        },
+        {
+          "id": "annual-building-series",
+          "title": "Annual building-level series",
+          "path": "research/results/legacy/annual-building-series.csv",
+          "format": "CSV",
+          "bytes": 30847,
+          "sizeLabel": "30.1 KiB",
+          "sha256": "1ffad1372c12e817da27943cdab9d734fb8d2745be697e7bdca372acd4fa04d1",
+          "largeDownload": false,
+          "download": true,
+          "note": ""
+        },
+        {
+          "id": "event-summary",
+          "title": "Historical event results",
+          "path": "research/results/events/e5-summary.json",
+          "format": "JSON",
+          "bytes": 243661,
+          "sizeLabel": "238.0 KiB",
+          "sha256": "79fb52113c3e574d38058b2c16b04534cdd8f43de8a25a1fc1676f7b0ed7aa15",
+          "largeDownload": false,
+          "download": true,
+          "note": ""
+        },
+        {
+          "id": "event-forcing-history",
+          "title": "Historical forcing and modeled building history",
+          "path": "research/results/events/weather-building-history.csv",
+          "format": "CSV",
+          "bytes": 208567,
+          "sizeLabel": "203.7 KiB",
+          "sha256": "3a2b129758a1f6f8a4f7f5508574bfce5f3a580a4f45588d0e1b0453d904a8cb",
+          "largeDownload": false,
+          "download": true,
+          "note": "NASA POWER gridded estimates; not measured masonry response."
+        },
+        {
+          "id": "monitoring-summary",
+          "title": "All monitoring strategy results",
+          "path": "research/results/monitoring/e6-summary.json",
+          "format": "JSON",
+          "bytes": 2478693,
+          "sizeLabel": "2.36 MiB",
+          "sha256": "75f85eab47c3649e0b968c926cb6208888b6adb11c383e451294b94c5ca8a815",
+          "largeDownload": false,
+          "download": true,
+          "note": ""
+        },
+        {
+          "id": "monitoring-table",
+          "title": "Monitoring strategy table",
+          "path": "research/results/monitoring/strategy-summary.csv",
+          "format": "CSV",
+          "bytes": 33056,
+          "sizeLabel": "32.3 KiB",
+          "sha256": "76a559d75706dc260a3b13d7443a8d3bd6485b37273b1bd6cd5f0b26e10fd2bf",
+          "largeDownload": false,
+          "download": true,
+          "note": ""
+        },
+        {
+          "id": "representative-histories",
+          "title": "Representative-face daily histories",
+          "path": "research/results/tables/representative-face-histories.csv.gz",
+          "format": "CSV.gz",
+          "bytes": 1500151,
+          "sizeLabel": "1.43 MiB",
+          "sha256": "2bcda895942bb8c74b45e2f9e7ccca5aa88f627ad3bdb7fbf9f2646c8e2549ff",
+          "largeDownload": false,
+          "download": true,
+          "note": ""
+        },
+        {
+          "id": "artifact-manifest",
+          "title": "Complete V9.2 output manifest",
+          "path": "research/artifact-manifest.json",
+          "format": "JSON",
+          "bytes": 66646,
+          "sizeLabel": "65.1 KiB",
+          "sha256": "5b6016d2451094110fb30bfc18af7c09346eccb128c2b44330dfeb75aefbf72e",
+          "largeDownload": false,
+          "download": true,
+          "note": "Includes separately downloadable full-face result paths and checksums."
+        }
+      ]
+    },
+    {
+      "id": "figures",
+      "title": "Publication figures",
+      "resources": [
+        {
+          "id": "chart-manifest",
+          "title": "All 17 statistical plot records",
+          "path": "research/figures/chart-manifest.json",
+          "format": "JSON",
+          "bytes": 315219,
+          "sizeLabel": "307.8 KiB",
+          "sha256": "8fccb1a028babf4efb7cecfe85048537cefa967e7514c2426d77935d21417732",
+          "largeDownload": false,
+          "download": true,
+          "note": "SVG and high-resolution PNG paths, plotted values, source pointers and hashes."
+        },
+        {
+          "id": "map-manifest",
+          "title": "All 27 spatial map records",
+          "path": "research/figures/maps/publication-manifest.json",
+          "format": "JSON",
+          "bytes": 45025,
+          "sizeLabel": "44.0 KiB",
+          "sha256": "801a7100d6895a28fd757ac375cec7ac1b6aff6dc858b623ebf9aa80e806158d",
+          "largeDownload": false,
+          "download": true,
+          "note": "Original-viewer captures, fixed scales, contexts and hashes."
+        },
+        {
+          "id": "model-figure-svg",
+          "title": "Model comparison figure",
+          "path": "research/figures/E2-model-change.svg",
+          "format": "SVG",
+          "bytes": 18155,
+          "sizeLabel": "17.7 KiB",
+          "sha256": "aa6fbc151c5c3456ca6f76fd6db250fe949b9ff99ac1537e821d6e1976cef95a",
+          "largeDownload": false,
+          "download": true,
+          "note": ""
+        },
+        {
+          "id": "event-figure-png",
+          "title": "Historical event response figure",
+          "path": "research/figures/E5-event-trajectories.png",
+          "format": "PNG",
+          "bytes": 238892,
+          "sizeLabel": "233.3 KiB",
+          "sha256": "589a1d78f7ae46c1b0471838cebe17f4d8445a7c3e7d20cb6857294a964e1627",
+          "largeDownload": false,
+          "download": true,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "validation",
+      "title": "Validation and verification",
+      "resources": [
+        {
+          "id": "methodology-validation",
+          "title": "V9.1 methodology validation",
+          "path": "validation/v9.1/VALIDATION.txt",
+          "format": "TXT",
+          "bytes": 13915,
+          "sizeLabel": "13.6 KiB",
+          "sha256": "34954fa7c10e8dd1e88a6e65d93a3cd2635868bddebe2137a42d68f0cf486ec3",
+          "largeDownload": false,
+          "download": true,
+          "note": ""
+        },
+        {
+          "id": "research-validation",
+          "title": "V9.2 experiment/publication validation",
+          "path": "validation/v9.2/VALIDATION.txt",
+          "format": "TXT",
+          "bytes": 16455,
+          "sizeLabel": "16.1 KiB",
+          "sha256": "ab8c9aefdb7426cbc38e26aa258d841fe21f6efb494a2f46aac314ed5cf29c30",
+          "largeDownload": false,
+          "download": true,
+          "note": ""
+        },
+        {
+          "id": "research-checks",
+          "title": "V9.2 machine-readable check summary",
+          "path": "validation/v9.2/all-checks-summary.json",
+          "format": "JSON",
+          "bytes": 2695,
+          "sizeLabel": "2.6 KiB",
+          "sha256": "f7783eaa49f195c9ba0575718df86054e9eb887ff3492b22bb8598b9c848a037",
+          "largeDownload": false,
+          "download": true,
+          "note": ""
+        },
+        {
+          "id": "original-source-audit",
+          "title": "Original research-source audit",
+          "path": "methodology/source-audit.txt",
+          "format": "TXT",
+          "bytes": 8874,
+          "sizeLabel": "8.7 KiB",
+          "sha256": "e648713cdb70fcec870688bcdf3c77896fbff4aca5f1d5a941d37596bdafd229",
+          "largeDownload": false,
+          "download": true,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "repository",
+      "title": "Repository",
+      "resources": [
+        {
+          "id": "repository",
+          "title": "Original research repository",
+          "url": "https://github.com/cqz623/avery-climate-memory",
+          "format": "Website",
+          "bytes": null,
+          "sha256": null,
+          "largeDownload": false,
+          "download": false,
+          "note": ""
+        },
+        {
+          "id": "live-simulation",
+          "title": "Published simulation entry",
+          "url": "https://cqz623.github.io/avery-climate-memory/",
+          "format": "Website",
+          "bytes": null,
+          "sha256": null,
+          "largeDownload": false,
+          "download": false,
+          "note": "The final V9.3 candidate remains subject to review and deployment verification."
+        }
+      ]
+    }
+  ],
+  "collections": {
+    "faceVectors": {
+      "count": 46,
+      "totalBytes": 87815093,
+      "sizeLabel": "83.75 MiB",
+      "items": [
+        {
+          "id": "E1-ACCESS-CM2-ssp245-0",
+          "title": "E1-ACCESS-CM2-ssp245-0",
+          "path": "research/results/legacy/vectors/E1-ACCESS-CM2-ssp245-0.json.gz",
+          "format": "JSON.gz",
+          "bytes": 2709089,
+          "sizeLabel": "2.58 MiB",
+          "sha256": "d646a4bf48f8b715297df9af6209b949be2260066b956ecb0733ab7e79fc4097",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E1-ACCESS-CM2-ssp245-1",
+          "title": "E1-ACCESS-CM2-ssp245-1",
+          "path": "research/results/legacy/vectors/E1-ACCESS-CM2-ssp245-1.json.gz",
+          "format": "JSON.gz",
+          "bytes": 2841287,
+          "sizeLabel": "2.71 MiB",
+          "sha256": "52c7ecc500433290f95e8e240cc15c0fe1c83ff6d2ebbd80623a565602a0b4f1",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E1-ACCESS-CM2-ssp585-0",
+          "title": "E1-ACCESS-CM2-ssp585-0",
+          "path": "research/results/legacy/vectors/E1-ACCESS-CM2-ssp585-0.json.gz",
+          "format": "JSON.gz",
+          "bytes": 2707361,
+          "sizeLabel": "2.58 MiB",
+          "sha256": "603f5fd8fad581e22952d203ae0deb11c95f1a8d50ba37e7b22747718f6fc24c",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E1-ACCESS-CM2-ssp585-1",
+          "title": "E1-ACCESS-CM2-ssp585-1",
+          "path": "research/results/legacy/vectors/E1-ACCESS-CM2-ssp585-1.json.gz",
+          "format": "JSON.gz",
+          "bytes": 2838121,
+          "sizeLabel": "2.71 MiB",
+          "sha256": "26da908685fb69abf26ac8dd40c7f89499aa520cdb1a1126251021daab87df61",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E1-MRI-ESM2-0-ssp245-0",
+          "title": "E1-MRI-ESM2-0-ssp245-0",
+          "path": "research/results/legacy/vectors/E1-MRI-ESM2-0-ssp245-0.json.gz",
+          "format": "JSON.gz",
+          "bytes": 2695489,
+          "sizeLabel": "2.57 MiB",
+          "sha256": "c1f9848684a0be976c285237638d571248a91367951b00ac294029063cd3726b",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E1-MRI-ESM2-0-ssp245-1",
+          "title": "E1-MRI-ESM2-0-ssp245-1",
+          "path": "research/results/legacy/vectors/E1-MRI-ESM2-0-ssp245-1.json.gz",
+          "format": "JSON.gz",
+          "bytes": 2820243,
+          "sizeLabel": "2.69 MiB",
+          "sha256": "70b0c1efb193732a68357c29762ab60f53168a8a7fe95d4131b6d3fdbe1ebff2",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E1-MRI-ESM2-0-ssp585-0",
+          "title": "E1-MRI-ESM2-0-ssp585-0",
+          "path": "research/results/legacy/vectors/E1-MRI-ESM2-0-ssp585-0.json.gz",
+          "format": "JSON.gz",
+          "bytes": 2687411,
+          "sizeLabel": "2.56 MiB",
+          "sha256": "41742a9d1dd2736221a3faea6a9896be7163602f1e7a2443b4fd5ff06d3f5331",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E1-MRI-ESM2-0-ssp585-1",
+          "title": "E1-MRI-ESM2-0-ssp585-1",
+          "path": "research/results/legacy/vectors/E1-MRI-ESM2-0-ssp585-1.json.gz",
+          "format": "JSON.gz",
+          "bytes": 2809130,
+          "sizeLabel": "2.68 MiB",
+          "sha256": "bd4153c77612126774d676e558fb1e409facdbe522223ce1e80596aa727a577c",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E1-MIROC6-ssp245-0",
+          "title": "E1-MIROC6-ssp245-0",
+          "path": "research/results/legacy/vectors/E1-MIROC6-ssp245-0.json.gz",
+          "format": "JSON.gz",
+          "bytes": 2652974,
+          "sizeLabel": "2.53 MiB",
+          "sha256": "b58133061605a1ad599d819c5bc5888936b1e12103a9e421b066f6fe9c691e4a",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E1-MIROC6-ssp245-1",
+          "title": "E1-MIROC6-ssp245-1",
+          "path": "research/results/legacy/vectors/E1-MIROC6-ssp245-1.json.gz",
+          "format": "JSON.gz",
+          "bytes": 2771145,
+          "sizeLabel": "2.64 MiB",
+          "sha256": "9bc87eb6a2fb8c551afcecab6b3bb751ba06189da73bfcaea96dd581ded6cd4c",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E1-MIROC6-ssp585-0",
+          "title": "E1-MIROC6-ssp585-0",
+          "path": "research/results/legacy/vectors/E1-MIROC6-ssp585-0.json.gz",
+          "format": "JSON.gz",
+          "bytes": 2683553,
+          "sizeLabel": "2.56 MiB",
+          "sha256": "c1fb40f70d60b46163f06b40d574afc0dec29031a1880ba9cad6ffb2b5351f86",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E1-MIROC6-ssp585-1",
+          "title": "E1-MIROC6-ssp585-1",
+          "path": "research/results/legacy/vectors/E1-MIROC6-ssp585-1.json.gz",
+          "format": "JSON.gz",
+          "bytes": 2787881,
+          "sizeLabel": "2.66 MiB",
+          "sha256": "c4c604e9d6b9effabfe1e9e91704d5f54076750299f99321f2a0f30d2139cfc4",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E2-ssp245-0",
+          "title": "E2-ssp245-0",
+          "path": "research/results/legacy/vectors/E2-ssp245-0.json.gz",
+          "format": "JSON.gz",
+          "bytes": 2988057,
+          "sizeLabel": "2.85 MiB",
+          "sha256": "6eb619f4c41829aa2039213504272acbfd67e37420fe19aa90330d2a5949622d",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E2-ssp245-1",
+          "title": "E2-ssp245-1",
+          "path": "research/results/legacy/vectors/E2-ssp245-1.json.gz",
+          "format": "JSON.gz",
+          "bytes": 3237750,
+          "sizeLabel": "3.09 MiB",
+          "sha256": "e17506df61a5df62a8ba001fab7ef1ea3ef8ab8478c2fe06332039a010318c72",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E2-ssp585-0",
+          "title": "E2-ssp585-0",
+          "path": "research/results/legacy/vectors/E2-ssp585-0.json.gz",
+          "format": "JSON.gz",
+          "bytes": 3009488,
+          "sizeLabel": "2.87 MiB",
+          "sha256": "b28bb9c610d5448858189797f190fb44dde3630440d9d9a8e9d894aba3418d03",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E2-ssp585-1",
+          "title": "E2-ssp585-1",
+          "path": "research/results/legacy/vectors/E2-ssp585-1.json.gz",
+          "format": "JSON.gz",
+          "bytes": 3235641,
+          "sizeLabel": "3.09 MiB",
+          "sha256": "c58ede17b71a310a584982e4020667737e3eae006ad83c3144a4e84c33ae675b",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E3-ACCESS-CM2-ssp245",
+          "title": "E3-ACCESS-CM2-ssp245",
+          "path": "research/results/legacy/vectors/E3-ACCESS-CM2-ssp245.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1441329,
+          "sizeLabel": "1.37 MiB",
+          "sha256": "cf99ecdfae757771101cbb8c56bd84d3d1c893a5b2e1c9baae8da6d63870212b",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E3-ACCESS-CM2-ssp585",
+          "title": "E3-ACCESS-CM2-ssp585",
+          "path": "research/results/legacy/vectors/E3-ACCESS-CM2-ssp585.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1431783,
+          "sizeLabel": "1.37 MiB",
+          "sha256": "dcde2da5210955c7d289ab0cf4e915a8eaec5bfc20078a6f50496c4ec752f652",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E3-MRI-ESM2-0-ssp245",
+          "title": "E3-MRI-ESM2-0-ssp245",
+          "path": "research/results/legacy/vectors/E3-MRI-ESM2-0-ssp245.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1427606,
+          "sizeLabel": "1.36 MiB",
+          "sha256": "028c5cd9772cdc31caf14bd86526cf62d28e06910ae7eee31b52f28e2c87a87e",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E3-MRI-ESM2-0-ssp585",
+          "title": "E3-MRI-ESM2-0-ssp585",
+          "path": "research/results/legacy/vectors/E3-MRI-ESM2-0-ssp585.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1428596,
+          "sizeLabel": "1.36 MiB",
+          "sha256": "e5e755de4c54b4a1503cac77b9fc9fbf0b489f64be31e35dff7326dea4036bd6",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E3-MIROC6-ssp245",
+          "title": "E3-MIROC6-ssp245",
+          "path": "research/results/legacy/vectors/E3-MIROC6-ssp245.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1404287,
+          "sizeLabel": "1.34 MiB",
+          "sha256": "1da55e8c7a302de9a225c364f9a8e95af60654fcc8f609ef2a9955b6261f3801",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E3-MIROC6-ssp585",
+          "title": "E3-MIROC6-ssp585",
+          "path": "research/results/legacy/vectors/E3-MIROC6-ssp585.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1412552,
+          "sizeLabel": "1.35 MiB",
+          "sha256": "71cc75e39c613afe50db086d10f447e099bc90dc9e46480c4c06fa61127163ca",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E4-ACCESS-CM2-ssp245-0-2026",
+          "title": "E4-ACCESS-CM2-ssp245-0-2026",
+          "path": "research/results/legacy/vectors/E4-ACCESS-CM2-ssp245-0-2026.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1412099,
+          "sizeLabel": "1.35 MiB",
+          "sha256": "389b14b8a4be2c926e118d04bd12f97b7bb4bd40ee6c156c5bc7c2b21a6994cd",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E4-ACCESS-CM2-ssp245-0-2046",
+          "title": "E4-ACCESS-CM2-ssp245-0-2046",
+          "path": "research/results/legacy/vectors/E4-ACCESS-CM2-ssp245-0-2046.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1397065,
+          "sizeLabel": "1.33 MiB",
+          "sha256": "26984fc06b695359fa1f15141cb92715a7e39da7b7903e3c8a1560495cada701",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E4-ACCESS-CM2-ssp245-1-2026",
+          "title": "E4-ACCESS-CM2-ssp245-1-2026",
+          "path": "research/results/legacy/vectors/E4-ACCESS-CM2-ssp245-1-2026.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1442554,
+          "sizeLabel": "1.38 MiB",
+          "sha256": "38c46ffcfd823f1b56c906fc8fab13ca93303cc4d9533a54bcd4a9d8c609d19e",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E4-ACCESS-CM2-ssp245-1-2046",
+          "title": "E4-ACCESS-CM2-ssp245-1-2046",
+          "path": "research/results/legacy/vectors/E4-ACCESS-CM2-ssp245-1-2046.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1425341,
+          "sizeLabel": "1.36 MiB",
+          "sha256": "db0cfcd28187fbb5255741bfc147dec1fd39c39f7508c63bb6dab4596be54e26",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E4-ACCESS-CM2-ssp585-0-2026",
+          "title": "E4-ACCESS-CM2-ssp585-0-2026",
+          "path": "research/results/legacy/vectors/E4-ACCESS-CM2-ssp585-0-2026.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1422694,
+          "sizeLabel": "1.36 MiB",
+          "sha256": "ba17ecb0a3ad07bd5c92b3fcaffadbcb80d69388f6f6276652ca0ccf5672655d",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E4-ACCESS-CM2-ssp585-0-2046",
+          "title": "E4-ACCESS-CM2-ssp585-0-2046",
+          "path": "research/results/legacy/vectors/E4-ACCESS-CM2-ssp585-0-2046.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1383701,
+          "sizeLabel": "1.32 MiB",
+          "sha256": "aa66a847b666a2c004da51a273ca86c94d0f714ddfeba34befb33775ad936fba",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E4-ACCESS-CM2-ssp585-1-2026",
+          "title": "E4-ACCESS-CM2-ssp585-1-2026",
+          "path": "research/results/legacy/vectors/E4-ACCESS-CM2-ssp585-1-2026.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1450671,
+          "sizeLabel": "1.38 MiB",
+          "sha256": "9d2889155eca671b1f23f67488f1f459c5f72d7b3d659e04c9a60fa210d84fb8",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E4-ACCESS-CM2-ssp585-1-2046",
+          "title": "E4-ACCESS-CM2-ssp585-1-2046",
+          "path": "research/results/legacy/vectors/E4-ACCESS-CM2-ssp585-1-2046.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1416443,
+          "sizeLabel": "1.35 MiB",
+          "sha256": "b8b7e5a3a2f9dccae8d8811bc257257592a30c50bd79eaca1a9313632439102a",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E4-MRI-ESM2-0-ssp245-0-2026",
+          "title": "E4-MRI-ESM2-0-ssp245-0-2026",
+          "path": "research/results/legacy/vectors/E4-MRI-ESM2-0-ssp245-0-2026.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1391033,
+          "sizeLabel": "1.33 MiB",
+          "sha256": "1c5a887a1a8a2beb5b26db1366cd1ad3f3cc59a0fd7480c322b83a46ef0fdb96",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E4-MRI-ESM2-0-ssp245-0-2046",
+          "title": "E4-MRI-ESM2-0-ssp245-0-2046",
+          "path": "research/results/legacy/vectors/E4-MRI-ESM2-0-ssp245-0-2046.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1401589,
+          "sizeLabel": "1.34 MiB",
+          "sha256": "0e0a8c10b4b1da1e1df6dc780b3ba981a5b204c00eb44b6574c2546957fd9d35",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E4-MRI-ESM2-0-ssp245-1-2026",
+          "title": "E4-MRI-ESM2-0-ssp245-1-2026",
+          "path": "research/results/legacy/vectors/E4-MRI-ESM2-0-ssp245-1-2026.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1421871,
+          "sizeLabel": "1.36 MiB",
+          "sha256": "c3e215dc46666f23b2ca431554353b48b6380f48febf425e496abb16a1f31d5d",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E4-MRI-ESM2-0-ssp245-1-2046",
+          "title": "E4-MRI-ESM2-0-ssp245-1-2046",
+          "path": "research/results/legacy/vectors/E4-MRI-ESM2-0-ssp245-1-2046.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1434341,
+          "sizeLabel": "1.37 MiB",
+          "sha256": "cd50cccec3cd71c287cc6ae32fcb8d1deeb36f4501598b8bfb8263d3e544991d",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E4-MRI-ESM2-0-ssp585-0-2026",
+          "title": "E4-MRI-ESM2-0-ssp585-0-2026",
+          "path": "research/results/legacy/vectors/E4-MRI-ESM2-0-ssp585-0-2026.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1396537,
+          "sizeLabel": "1.33 MiB",
+          "sha256": "bec32a245f1ba788b0382e7a144143865d6e93ee227e2719dc15aca1d83d8443",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E4-MRI-ESM2-0-ssp585-0-2046",
+          "title": "E4-MRI-ESM2-0-ssp585-0-2046",
+          "path": "research/results/legacy/vectors/E4-MRI-ESM2-0-ssp585-0-2046.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1371676,
+          "sizeLabel": "1.31 MiB",
+          "sha256": "a63ef46b5fae6521aef0da59a1831c71812274b96e1a8e6cbc61e3e09cea59e1",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E4-MRI-ESM2-0-ssp585-1-2026",
+          "title": "E4-MRI-ESM2-0-ssp585-1-2026",
+          "path": "research/results/legacy/vectors/E4-MRI-ESM2-0-ssp585-1-2026.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1425852,
+          "sizeLabel": "1.36 MiB",
+          "sha256": "b7188eab43486b15142478312a2b223017173c9655ba4c83baf51f08168efc03",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E4-MRI-ESM2-0-ssp585-1-2046",
+          "title": "E4-MRI-ESM2-0-ssp585-1-2046",
+          "path": "research/results/legacy/vectors/E4-MRI-ESM2-0-ssp585-1-2046.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1398841,
+          "sizeLabel": "1.33 MiB",
+          "sha256": "c9c46554244c49a1cc4d6575ac1d5e301b7396894b6fe34f8aaeaf34b1fa6b87",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E4-MIROC6-ssp245-0-2026",
+          "title": "E4-MIROC6-ssp245-0-2026",
+          "path": "research/results/legacy/vectors/E4-MIROC6-ssp245-0-2026.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1381080,
+          "sizeLabel": "1.32 MiB",
+          "sha256": "807bb8b4cd05b6304e6e670361ab2b53696cd6ef7ab4987d4e3ef9d5594ff090",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E4-MIROC6-ssp245-0-2046",
+          "title": "E4-MIROC6-ssp245-0-2046",
+          "path": "research/results/legacy/vectors/E4-MIROC6-ssp245-0-2046.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1386030,
+          "sizeLabel": "1.32 MiB",
+          "sha256": "1eddf197e84f0b262dfc4d182f8123f8a43ae7302d1470df6398fa5d1e98c892",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E4-MIROC6-ssp245-1-2026",
+          "title": "E4-MIROC6-ssp245-1-2026",
+          "path": "research/results/legacy/vectors/E4-MIROC6-ssp245-1-2026.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1405289,
+          "sizeLabel": "1.34 MiB",
+          "sha256": "bde7a5b14cd9a6f2237628f0b490f4c4e4e78627ca2d2afe9d70a90e3622e551",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E4-MIROC6-ssp245-1-2046",
+          "title": "E4-MIROC6-ssp245-1-2046",
+          "path": "research/results/legacy/vectors/E4-MIROC6-ssp245-1-2046.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1410643,
+          "sizeLabel": "1.35 MiB",
+          "sha256": "793bc83ffa4fd497ecef56e399547b87dc3d2094d35879759e4f7de7020a0e39",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E4-MIROC6-ssp585-0-2026",
+          "title": "E4-MIROC6-ssp585-0-2026",
+          "path": "research/results/legacy/vectors/E4-MIROC6-ssp585-0-2026.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1387274,
+          "sizeLabel": "1.32 MiB",
+          "sha256": "b676e2571e20202e75857141def26ea6aa455e967a94bfefdd4f6ce13c9ceb4c",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E4-MIROC6-ssp585-0-2046",
+          "title": "E4-MIROC6-ssp585-0-2046",
+          "path": "research/results/legacy/vectors/E4-MIROC6-ssp585-0-2046.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1396061,
+          "sizeLabel": "1.33 MiB",
+          "sha256": "b8dbede6b9a184ffcaf6cf91d56427fc5ebb392c53e60e82b527c99006d74822",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E4-MIROC6-ssp585-1-2026",
+          "title": "E4-MIROC6-ssp585-1-2026",
+          "path": "research/results/legacy/vectors/E4-MIROC6-ssp585-1-2026.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1411959,
+          "sizeLabel": "1.35 MiB",
+          "sha256": "9a8bfed11064295e46c772d0effbf49aa617f2dd95173f288f0c69969ea9db87",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        },
+        {
+          "id": "E4-MIROC6-ssp585-1-2046",
+          "title": "E4-MIROC6-ssp585-1-2046",
+          "path": "research/results/legacy/vectors/E4-MIROC6-ssp585-1-2046.json.gz",
+          "format": "JSON.gz",
+          "bytes": 1423676,
+          "sizeLabel": "1.36 MiB",
+          "sha256": "b4d97ed6044ef93e529cbc0abdde92381bc0876919d540827e73d0d88d848916",
+          "largeDownload": false,
+          "download": true,
+          "note": "Lossless Float64 payload; original face indexing."
+        }
+      ]
+    },
+    "figures": {
+      "count": 44,
+      "chartCount": 17,
+      "mapCount": 27,
+      "formats": [
+        "SVG",
+        "PNG"
+      ],
+      "items": [
+        {
+          "id": "E1-annual-trajectory",
+          "title": "E1 | Annual realizations and matched ten-year windows",
+          "svg": {
+            "id": "E1-annual-trajectory-svg",
+            "title": "E1 | Annual realizations and matched ten-year windows",
+            "path": "research/figures/E1-annual-trajectory.svg",
+            "format": "SVG",
+            "bytes": 40499,
+            "sizeLabel": "39.5 KiB",
+            "sha256": "70baefedc5821d02fe9db02211ddb864fa1852219dda60b6e7d48065df08c2f0",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E1-annual-trajectory-png",
+            "title": "E1 | Annual realizations and matched ten-year windows",
+            "path": "research/figures/E1-annual-trajectory.png",
+            "format": "PNG",
+            "bytes": 236914,
+            "sizeLabel": "231.4 KiB",
+            "sha256": "99b535336f27a2e47ec80fcfc3a8657b522f2ef1f32eb63d545f1047c57c8358",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E1-primary-metrics",
+          "title": "E1 | Five original-area weighted period metrics",
+          "svg": {
+            "id": "E1-primary-metrics-svg",
+            "title": "E1 | Five original-area weighted period metrics",
+            "path": "research/figures/E1-primary-metrics.svg",
+            "format": "SVG",
+            "bytes": 37487,
+            "sizeLabel": "36.6 KiB",
+            "sha256": "c3632fe041559306c0114c5546fda722cc38084d35ed0b4ca171831494836eb8",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E1-primary-metrics-png",
+            "title": "E1 | Five original-area weighted period metrics",
+            "path": "research/figures/E1-primary-metrics.png",
+            "format": "PNG",
+            "bytes": 162067,
+            "sizeLabel": "158.3 KiB",
+            "sha256": "ec828f5d4dfdef2e8a2cff9ec11b6aa32e1aa7e9fe6d152ed8ef71349729fed4",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E1-area-distribution",
+          "title": "E1 | Distribution of face-level period changes",
+          "svg": {
+            "id": "E1-area-distribution-svg",
+            "title": "E1 | Distribution of face-level period changes",
+            "path": "research/figures/E1-area-distribution.svg",
+            "format": "SVG",
+            "bytes": 25031,
+            "sizeLabel": "24.4 KiB",
+            "sha256": "947f12a0e8eea0c6569ac8e8be125069aaf5e9ae5da2c27bed20f1f02d2d608b",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E1-area-distribution-png",
+            "title": "E1 | Distribution of face-level period changes",
+            "path": "research/figures/E1-area-distribution.png",
+            "format": "PNG",
+            "bytes": 97962,
+            "sizeLabel": "95.7 KiB",
+            "sha256": "922cdd836032916a4c2d3dd21d7707880e472d9d75aaaefc646a61be1a7caedd",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E1-daily-transition",
+          "title": "E1 | Single-date wet / dry transition",
+          "svg": {
+            "id": "E1-daily-transition-svg",
+            "title": "E1 | Single-date wet / dry transition",
+            "path": "research/figures/E1-daily-transition.svg",
+            "format": "SVG",
+            "bytes": 11221,
+            "sizeLabel": "11.0 KiB",
+            "sha256": "2356a1b6f7744389f0ea52354b9c61ba0460a19d12f666e579e67e4021fef2d7",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E1-daily-transition-png",
+            "title": "E1 | Single-date wet / dry transition",
+            "path": "research/figures/E1-daily-transition.png",
+            "format": "PNG",
+            "bytes": 101441,
+            "sizeLabel": "99.1 KiB",
+            "sha256": "f61d471d0e32408479bd626955f892256b210d7a6bd437f8c7e0658148b8b1d6",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E1-orientation-change",
+          "title": "E1 | Orientation-group differences in period response",
+          "svg": {
+            "id": "E1-orientation-change-svg",
+            "title": "E1 | Orientation-group differences in period response",
+            "path": "research/figures/E1-orientation-change.svg",
+            "format": "SVG",
+            "bytes": 23125,
+            "sizeLabel": "22.6 KiB",
+            "sha256": "df8f107fcb74291dc5559eca1b71cf5587138edc29b453ba8f75b8009bdf63f3",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E1-orientation-change-png",
+            "title": "E1 | Orientation-group differences in period response",
+            "path": "research/figures/E1-orientation-change.png",
+            "format": "PNG",
+            "bytes": 98629,
+            "sizeLabel": "96.3 KiB",
+            "sha256": "ac5511224da3cdb4a5a20d4f305490b930c9cd62e4540082675d20a61ce131d2",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E2-model-change",
+          "title": "E2 | Model changes remain separated by scenario",
+          "svg": {
+            "id": "E2-model-change-svg",
+            "title": "E2 | Model changes remain separated by scenario",
+            "path": "research/figures/E2-model-change.svg",
+            "format": "SVG",
+            "bytes": 18155,
+            "sizeLabel": "17.7 KiB",
+            "sha256": "aa6fbc151c5c3456ca6f76fd6db250fe949b9ff99ac1537e821d6e1976cef95a",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E2-model-change-png",
+            "title": "E2 | Model changes remain separated by scenario",
+            "path": "research/figures/E2-model-change.png",
+            "format": "PNG",
+            "bytes": 106031,
+            "sizeLabel": "103.5 KiB",
+            "sha256": "16edd4e33410dbe58e375986df723657604c26c6990f0dacffffe5b7267dbf40",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E2-direction-agreement",
+          "title": "E2 | Spatial directional agreement of three models",
+          "svg": {
+            "id": "E2-direction-agreement-svg",
+            "title": "E2 | Spatial directional agreement of three models",
+            "path": "research/figures/E2-direction-agreement.svg",
+            "format": "SVG",
+            "bytes": 9755,
+            "sizeLabel": "9.5 KiB",
+            "sha256": "14a49b1b0f3c30cfc51e68d5ad6a521e65071bc51ae4c6f137b4f1fccd20aa76",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E2-direction-agreement-png",
+            "title": "E2 | Spatial directional agreement of three models",
+            "path": "research/figures/E2-direction-agreement.png",
+            "format": "PNG",
+            "bytes": 78875,
+            "sizeLabel": "77.0 KiB",
+            "sha256": "93f7f9ed3826c76a34c5e2ffdf8f1d8394faab719b6e2640d3ea875b7bee275c",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E3-building-history",
+          "title": "E3 | Identical forcing, different solar transfer",
+          "svg": {
+            "id": "E3-building-history-svg",
+            "title": "E3 | Identical forcing, different solar transfer",
+            "path": "research/figures/E3-building-history.svg",
+            "format": "SVG",
+            "bytes": 26608,
+            "sizeLabel": "26.0 KiB",
+            "sha256": "b6603ba39e74ba01b4d6305266e7d5473cb809aeaad6c898ea92a88913b220d4",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E3-building-history-png",
+            "title": "E3 | Identical forcing, different solar transfer",
+            "path": "research/figures/E3-building-history.png",
+            "format": "PNG",
+            "bytes": 169026,
+            "sizeLabel": "165.1 KiB",
+            "sha256": "6d7b908ecb0663d5c21b56465d1ea5d6c4f77f7a8cf316e4c64b6d6e9a5855ac",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E3-representative-histories",
+          "title": "E3 | Representatives selected before response interpretation",
+          "svg": {
+            "id": "E3-representative-histories-svg",
+            "title": "E3 | Representatives selected before response interpretation",
+            "path": "research/figures/E3-representative-histories.svg",
+            "format": "SVG",
+            "bytes": 128665,
+            "sizeLabel": "125.6 KiB",
+            "sha256": "baa2b57367ea788c532da9090e52d8d48e0cec0ce388a5e52a50c31a30cd7dd7",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E3-representative-histories-png",
+            "title": "E3 | Representatives selected before response interpretation",
+            "path": "research/figures/E3-representative-histories.png",
+            "format": "PNG",
+            "bytes": 464573,
+            "sizeLabel": "453.7 KiB",
+            "sha256": "088886ab288882e8af21e86f985f40af41a89b54357eef4ba41ce2c86689ddaa",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E3-seasonal-statistics",
+          "title": "E3 | Seasonal means from actual daily trajectories",
+          "svg": {
+            "id": "E3-seasonal-statistics-svg",
+            "title": "E3 | Seasonal means from actual daily trajectories",
+            "path": "research/figures/E3-seasonal-statistics.svg",
+            "format": "SVG",
+            "bytes": 10255,
+            "sizeLabel": "10.0 KiB",
+            "sha256": "ed5893612ec5fb430bfd2baf958cb3dfd066ba4c0e8240b4268939fc4718ef4a",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E3-seasonal-statistics-png",
+            "title": "E3 | Seasonal means from actual daily trajectories",
+            "path": "research/figures/E3-seasonal-statistics.png",
+            "format": "PNG",
+            "bytes": 72026,
+            "sizeLabel": "70.3 KiB",
+            "sha256": "b6dec4fc015106fd1879b4a6332795ba55dfc30fdbfff339d86b54d50efff913",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E4-factorial-response",
+          "title": "E4 | Existing nine-cell parameter response",
+          "svg": {
+            "id": "E4-factorial-response-svg",
+            "title": "E4 | Existing nine-cell parameter response",
+            "path": "research/figures/E4-factorial-response.svg",
+            "format": "SVG",
+            "bytes": 23711,
+            "sizeLabel": "23.2 KiB",
+            "sha256": "c35325f15d45bb99e93b1da0fe1ce77f55d138267b5c463011a1c46f3e3b4525",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E4-factorial-response-png",
+            "title": "E4 | Existing nine-cell parameter response",
+            "path": "research/figures/E4-factorial-response.png",
+            "format": "PNG",
+            "bytes": 139768,
+            "sizeLabel": "136.5 KiB",
+            "sha256": "531a2f73da8d523e0254c6ae00aa516f867c9c31dc82f2f02ae835493e0bbb2b",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E4-ranking-robustness",
+          "title": "E4 | Stability of the nominal highest 10% area",
+          "svg": {
+            "id": "E4-ranking-robustness-svg",
+            "title": "E4 | Stability of the nominal highest 10% area",
+            "path": "research/figures/E4-ranking-robustness.svg",
+            "format": "SVG",
+            "bytes": 28521,
+            "sizeLabel": "27.9 KiB",
+            "sha256": "cdd4714e117dfe9f9ff8e7cbad187265287e04c3d504c0bf9fd6392716f021d1",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E4-ranking-robustness-png",
+            "title": "E4 | Stability of the nominal highest 10% area",
+            "path": "research/figures/E4-ranking-robustness.png",
+            "format": "PNG",
+            "bytes": 152660,
+            "sizeLabel": "149.1 KiB",
+            "sha256": "d53ea14aa9706964701c58bb0237ac536b75e6ea1413862510e2185205941ac9",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E5-event-trajectories",
+          "title": "E5 | Modeled response to forcing-selected historical events",
+          "svg": {
+            "id": "E5-event-trajectories-svg",
+            "title": "E5 | Modeled response to forcing-selected historical events",
+            "path": "research/figures/E5-event-trajectories.svg",
+            "format": "SVG",
+            "bytes": 70504,
+            "sizeLabel": "68.9 KiB",
+            "sha256": "3acd58739e869f3fa9d12b2f658efe5cafc1cb12f96e9ffafc3489d71bcbe205",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E5-event-trajectories-png",
+            "title": "E5 | Modeled response to forcing-selected historical events",
+            "path": "research/figures/E5-event-trajectories.png",
+            "format": "PNG",
+            "bytes": 238892,
+            "sizeLabel": "233.3 KiB",
+            "sha256": "589a1d78f7ae46c1b0471838cebe17f4d8445a7c3e7d20cb6857294a964e1627",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E5-reference-sensitivity",
+          "title": "E5 | Explicit reference-profile sensitivity",
+          "svg": {
+            "id": "E5-reference-sensitivity-svg",
+            "title": "E5 | Explicit reference-profile sensitivity",
+            "path": "research/figures/E5-reference-sensitivity.svg",
+            "format": "SVG",
+            "bytes": 43144,
+            "sizeLabel": "42.1 KiB",
+            "sha256": "2f159c4a508f98a1616d53895ac9fbfd877377de8cd40c55ddabcc80e91ca0d8",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E5-reference-sensitivity-png",
+            "title": "E5 | Explicit reference-profile sensitivity",
+            "path": "research/figures/E5-reference-sensitivity.png",
+            "format": "PNG",
+            "bytes": 198116,
+            "sizeLabel": "193.5 KiB",
+            "sha256": "ee2d27be25f78dc91b303965f4d3b1dfcd65e16e4ed05e3e77d1b071cadd9727",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E6-budget-comparison",
+          "title": "E6 | Same budgets and hard spatial constraints",
+          "svg": {
+            "id": "E6-budget-comparison-svg",
+            "title": "E6 | Same budgets and hard spatial constraints",
+            "path": "research/figures/E6-budget-comparison.svg",
+            "format": "SVG",
+            "bytes": 28287,
+            "sizeLabel": "27.6 KiB",
+            "sha256": "f16bd56b9e23b4f39e62ff116dded569898c2c0b9c8ec37843ff60f87cbe8b84",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E6-budget-comparison-png",
+            "title": "E6 | Same budgets and hard spatial constraints",
+            "path": "research/figures/E6-budget-comparison.png",
+            "format": "PNG",
+            "bytes": 172415,
+            "sizeLabel": "168.4 KiB",
+            "sha256": "55c0e4dbe6fb2b5f5fd579782a4afcf14e4735c22ea333032b881a61c7e2588e",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E6-strategy-overlap",
+          "title": "E6 | Overlap of selected analysis-face IDs",
+          "svg": {
+            "id": "E6-strategy-overlap-svg",
+            "title": "E6 | Overlap of selected analysis-face IDs",
+            "path": "research/figures/E6-strategy-overlap.svg",
+            "format": "SVG",
+            "bytes": 15087,
+            "sizeLabel": "14.7 KiB",
+            "sha256": "49d8aa4b2d60eea0ead43096deb0c376ec90d339c14edf8104ac14c76bc079b9",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E6-strategy-overlap-png",
+            "title": "E6 | Overlap of selected analysis-face IDs",
+            "path": "research/figures/E6-strategy-overlap.png",
+            "format": "PNG",
+            "bytes": 94377,
+            "sizeLabel": "92.2 KiB",
+            "sha256": "93a9badaed0d853f97130eac6bd90cac1142fea126baa607830b62e9af441d1d",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E6-configuration-stability",
+          "title": "E6 | Change one source factor at a time",
+          "svg": {
+            "id": "E6-configuration-stability-svg",
+            "title": "E6 | Change one source factor at a time",
+            "path": "research/figures/E6-configuration-stability.svg",
+            "format": "SVG",
+            "bytes": 35443,
+            "sizeLabel": "34.6 KiB",
+            "sha256": "e11d2d805756cc0ef2622b3e4aed78e60df105f03e6a989968bf0bcca7fd84e8",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E6-configuration-stability-png",
+            "title": "E6 | Change one source factor at a time",
+            "path": "research/figures/E6-configuration-stability.png",
+            "format": "PNG",
+            "bytes": 147727,
+            "sizeLabel": "144.3 KiB",
+            "sha256": "65e4e37d49a4868d33a0382bda96213e4a891fa3e185dbad406febe0c68b0535",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E1-reference",
+          "title": "E1 | Reference-period wetness persistence",
+          "svg": {
+            "id": "E1-reference-svg",
+            "title": "E1 | Reference-period wetness persistence",
+            "path": "research/figures/maps/E1-reference-figure.svg",
+            "format": "SVG",
+            "bytes": 106687,
+            "sizeLabel": "104.2 KiB",
+            "sha256": "4c3382cd7eb44d61888e73b8685d2b80ac3175a41ec64fec0494a306bbafe98a",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E1-reference-png",
+            "title": "E1 | Reference-period wetness persistence",
+            "path": "research/figures/maps/E1-reference-figure.png",
+            "format": "PNG",
+            "bytes": 387346,
+            "sizeLabel": "378.3 KiB",
+            "sha256": "74928c9b8920af848e97d3fde78cd6c84b0891e4c5c75cff5ec8c287f3865d27",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E1-future",
+          "title": "E1 | Future-period wetness persistence",
+          "svg": {
+            "id": "E1-future-svg",
+            "title": "E1 | Future-period wetness persistence",
+            "path": "research/figures/maps/E1-future-figure.svg",
+            "format": "SVG",
+            "bytes": 106202,
+            "sizeLabel": "103.7 KiB",
+            "sha256": "2ffe90c268189fd632c8a7d781056c1d736fd937f826660d4f5298509db7a72a",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E1-future-png",
+            "title": "E1 | Future-period wetness persistence",
+            "path": "research/figures/maps/E1-future-figure.png",
+            "format": "PNG",
+            "bytes": 385110,
+            "sizeLabel": "376.1 KiB",
+            "sha256": "ad94e62c582120ad1ea628bd22fb6fd8938c381502b1549df5f56cebfd19425f",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E1-difference",
+          "title": "E1 | Persistence change",
+          "svg": {
+            "id": "E1-difference-svg",
+            "title": "E1 | Persistence change",
+            "path": "research/figures/maps/E1-difference-figure.svg",
+            "format": "SVG",
+            "bytes": 100461,
+            "sizeLabel": "98.1 KiB",
+            "sha256": "72d8ace2fea1958b07d04423073a6a4e0de1cf6f228811b07358d7e56d168af0",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E1-difference-png",
+            "title": "E1 | Persistence change",
+            "path": "research/figures/maps/E1-difference-figure.png",
+            "format": "PNG",
+            "bytes": 371158,
+            "sizeLabel": "362.5 KiB",
+            "sha256": "083e9d4b62aebe12440efa8c9aa81c2d3f9f7e98a95fa1c42e085fb1bb72dc10",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E1-mean-difference",
+          "title": "E1 | Mean-index change",
+          "svg": {
+            "id": "E1-mean-difference-svg",
+            "title": "E1 | Mean-index change",
+            "path": "research/figures/maps/E1-mean-difference-figure.svg",
+            "format": "SVG",
+            "bytes": 101795,
+            "sizeLabel": "99.4 KiB",
+            "sha256": "e74a6d6ed0f10fd0a58c3471e21f7c1c0d7e3117a24ce687eaefbc9db4ffe996",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E1-mean-difference-png",
+            "title": "E1 | Mean-index change",
+            "path": "research/figures/maps/E1-mean-difference-figure.png",
+            "format": "PNG",
+            "bytes": 380835,
+            "sizeLabel": "371.9 KiB",
+            "sha256": "1cc988eb4429e39804c22adbf6f785f45b16c1aefddecb2c841d9f0d05458ea8",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E2-ACCESS-CM2-ssp245",
+          "title": "E2 | ACCESS-CM2 / ssp245 change",
+          "svg": {
+            "id": "E2-ACCESS-CM2-ssp245-svg",
+            "title": "E2 | ACCESS-CM2 / ssp245 change",
+            "path": "research/figures/maps/E2-ACCESS-CM2-ssp245-figure.svg",
+            "format": "SVG",
+            "bytes": 102806,
+            "sizeLabel": "100.4 KiB",
+            "sha256": "da034d8c936c0b85c200501d598d3e2d135b9ddc005793f866387a4f994d2b87",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E2-ACCESS-CM2-ssp245-png",
+            "title": "E2 | ACCESS-CM2 / ssp245 change",
+            "path": "research/figures/maps/E2-ACCESS-CM2-ssp245-figure.png",
+            "format": "PNG",
+            "bytes": 379946,
+            "sizeLabel": "371.0 KiB",
+            "sha256": "cda1eff0fd9296f4f4c565aef5190827d96b52d73f4d82127ffd80fbe8936e0d",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E2-MRI-ESM2-0-ssp245",
+          "title": "E2 | MRI-ESM2-0 / ssp245 change",
+          "svg": {
+            "id": "E2-MRI-ESM2-0-ssp245-svg",
+            "title": "E2 | MRI-ESM2-0 / ssp245 change",
+            "path": "research/figures/maps/E2-MRI-ESM2-0-ssp245-figure.svg",
+            "format": "SVG",
+            "bytes": 100875,
+            "sizeLabel": "98.5 KiB",
+            "sha256": "b24e9df1e07a85e1f35f2f14de7a693cee2d6c9fa375cd467af8b1da0e54a8d2",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E2-MRI-ESM2-0-ssp245-png",
+            "title": "E2 | MRI-ESM2-0 / ssp245 change",
+            "path": "research/figures/maps/E2-MRI-ESM2-0-ssp245-figure.png",
+            "format": "PNG",
+            "bytes": 373803,
+            "sizeLabel": "365.0 KiB",
+            "sha256": "06c19d41dbaa0135cf7565b1a50a8f8a1e79de1de4619960d196bdf1863feff5",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E2-MRI-ESM2-0-ssp585",
+          "title": "E2 | MRI-ESM2-0 / ssp585 change",
+          "svg": {
+            "id": "E2-MRI-ESM2-0-ssp585-svg",
+            "title": "E2 | MRI-ESM2-0 / ssp585 change",
+            "path": "research/figures/maps/E2-MRI-ESM2-0-ssp585-figure.svg",
+            "format": "SVG",
+            "bytes": 100312,
+            "sizeLabel": "98.0 KiB",
+            "sha256": "df560386294d73e1febf09b3d40a954c868a656d76283c30cc78d4a8f148933e",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E2-MRI-ESM2-0-ssp585-png",
+            "title": "E2 | MRI-ESM2-0 / ssp585 change",
+            "path": "research/figures/maps/E2-MRI-ESM2-0-ssp585-figure.png",
+            "format": "PNG",
+            "bytes": 374510,
+            "sizeLabel": "365.7 KiB",
+            "sha256": "3865906dfbf2f81ba931128cf8a1b1a6e2ffe600223faec3d97c2a82688f3578",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E2-MIROC6-ssp245",
+          "title": "E2 | MIROC6 / ssp245 change",
+          "svg": {
+            "id": "E2-MIROC6-ssp245-svg",
+            "title": "E2 | MIROC6 / ssp245 change",
+            "path": "research/figures/maps/E2-MIROC6-ssp245-figure.svg",
+            "format": "SVG",
+            "bytes": 99920,
+            "sizeLabel": "97.6 KiB",
+            "sha256": "448ca868d4dc74b22dae7dfee1d646ce619c1aae8286340f3fd254dc07c1d6e1",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E2-MIROC6-ssp245-png",
+            "title": "E2 | MIROC6 / ssp245 change",
+            "path": "research/figures/maps/E2-MIROC6-ssp245-figure.png",
+            "format": "PNG",
+            "bytes": 372253,
+            "sizeLabel": "363.5 KiB",
+            "sha256": "0c83f716c7bf54876ab49bc0c4da238e6cee361f6c22937715c3fdd29c1f5af9",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E2-MIROC6-ssp585",
+          "title": "E2 | MIROC6 / ssp585 change",
+          "svg": {
+            "id": "E2-MIROC6-ssp585-svg",
+            "title": "E2 | MIROC6 / ssp585 change",
+            "path": "research/figures/maps/E2-MIROC6-ssp585-figure.svg",
+            "format": "SVG",
+            "bytes": 99985,
+            "sizeLabel": "97.6 KiB",
+            "sha256": "f2a9bb4a355b52c37a7619d6968b7d26d69ba5de46ed4712279be52d8733d65c",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E2-MIROC6-ssp585-png",
+            "title": "E2 | MIROC6 / ssp585 change",
+            "path": "research/figures/maps/E2-MIROC6-ssp585-figure.png",
+            "format": "PNG",
+            "bytes": 371645,
+            "sizeLabel": "362.9 KiB",
+            "sha256": "d2ea0c341418ccad1b59f4282f79f588730519994871aedbb00e7a10583410b9",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E2-ensemble-ssp245",
+          "title": "E2 | ssp245 ensemble change",
+          "svg": {
+            "id": "E2-ensemble-ssp245-svg",
+            "title": "E2 | ssp245 ensemble change",
+            "path": "research/figures/maps/E2-ensemble-ssp245-figure.svg",
+            "format": "SVG",
+            "bytes": 100071,
+            "sizeLabel": "97.7 KiB",
+            "sha256": "8054fec609c9dab99776fdf2dcf7c8378c55db973a471838ab24f4a73f3de38d",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E2-ensemble-ssp245-png",
+            "title": "E2 | ssp245 ensemble change",
+            "path": "research/figures/maps/E2-ensemble-ssp245-figure.png",
+            "format": "PNG",
+            "bytes": 373815,
+            "sizeLabel": "365.1 KiB",
+            "sha256": "b8098b46fc9c24cc059394132c1e45f370b15abd05ce8f2aaf6ef282ea104d85",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E2-agreement-ssp245",
+          "title": "E2 | ssp245 directional count balance",
+          "svg": {
+            "id": "E2-agreement-ssp245-svg",
+            "title": "E2 | ssp245 directional count balance",
+            "path": "research/figures/maps/E2-agreement-ssp245-figure.svg",
+            "format": "SVG",
+            "bytes": 107253,
+            "sizeLabel": "104.7 KiB",
+            "sha256": "e5fce7ff06765c059d7a9ca16b282fd1495fc71534b5d4ca865c80cb6190e3c2",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E2-agreement-ssp245-png",
+            "title": "E2 | ssp245 directional count balance",
+            "path": "research/figures/maps/E2-agreement-ssp245-figure.png",
+            "format": "PNG",
+            "bytes": 390423,
+            "sizeLabel": "381.3 KiB",
+            "sha256": "d75d4ad391b7edacb3678d2e4b2e2d6556d7b2b56f3b08950e511e04c332562d",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E2-spread-ssp245",
+          "title": "E2 | ssp245 inter-model spread",
+          "svg": {
+            "id": "E2-spread-ssp245-svg",
+            "title": "E2 | ssp245 inter-model spread",
+            "path": "research/figures/maps/E2-spread-ssp245-figure.svg",
+            "format": "SVG",
+            "bytes": 116067,
+            "sizeLabel": "113.3 KiB",
+            "sha256": "ecd2d361235bf159baaaecce47d2d2640e9bfbcd0c3019db532eb6df7eb5c2a6",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E2-spread-ssp245-png",
+            "title": "E2 | ssp245 inter-model spread",
+            "path": "research/figures/maps/E2-spread-ssp245-figure.png",
+            "format": "PNG",
+            "bytes": 417340,
+            "sizeLabel": "407.6 KiB",
+            "sha256": "1a676a5d5e1d166964a5f910d22906fdf1713e8736ddade432d3ea427e1c6966",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E2-ensemble-ssp585",
+          "title": "E2 | ssp585 ensemble change",
+          "svg": {
+            "id": "E2-ensemble-ssp585-svg",
+            "title": "E2 | ssp585 ensemble change",
+            "path": "research/figures/maps/E2-ensemble-ssp585-figure.svg",
+            "format": "SVG",
+            "bytes": 99174,
+            "sizeLabel": "96.8 KiB",
+            "sha256": "d14333b51ba9e6a57a515ad556f87d489dd57da7f88323da41f4cbbdd2749e7f",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E2-ensemble-ssp585-png",
+            "title": "E2 | ssp585 ensemble change",
+            "path": "research/figures/maps/E2-ensemble-ssp585-figure.png",
+            "format": "PNG",
+            "bytes": 373693,
+            "sizeLabel": "364.9 KiB",
+            "sha256": "a65a206281f72c1fe91256baaf3be43d086068ee53c879a62ccc1b24d7d22ceb",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E2-agreement-ssp585",
+          "title": "E2 | ssp585 directional count balance",
+          "svg": {
+            "id": "E2-agreement-ssp585-svg",
+            "title": "E2 | ssp585 directional count balance",
+            "path": "research/figures/maps/E2-agreement-ssp585-figure.svg",
+            "format": "SVG",
+            "bytes": 113465,
+            "sizeLabel": "110.8 KiB",
+            "sha256": "0ab38f8246f1bbca79d8b0ba5a65f3236331345178163f4a7d9bf41516a3db6f",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E2-agreement-ssp585-png",
+            "title": "E2 | ssp585 directional count balance",
+            "path": "research/figures/maps/E2-agreement-ssp585-figure.png",
+            "format": "PNG",
+            "bytes": 403973,
+            "sizeLabel": "394.5 KiB",
+            "sha256": "89a7c6737aef1bb04c3d3c7b949439d92d34066c7a3d0546f11cf66638733bf9",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E2-spread-ssp585",
+          "title": "E2 | ssp585 inter-model spread",
+          "svg": {
+            "id": "E2-spread-ssp585-svg",
+            "title": "E2 | ssp585 inter-model spread",
+            "path": "research/figures/maps/E2-spread-ssp585-figure.svg",
+            "format": "SVG",
+            "bytes": 106493,
+            "sizeLabel": "104.0 KiB",
+            "sha256": "ff7324d0f761850332690dca2f01a4d338841e9f66cf93fed998affba7794424",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E2-spread-ssp585-png",
+            "title": "E2 | ssp585 inter-model spread",
+            "path": "research/figures/maps/E2-spread-ssp585-figure.png",
+            "format": "PNG",
+            "bytes": 397653,
+            "sizeLabel": "388.3 KiB",
+            "sha256": "161a14d49bd3f577a8096e10b595e6036df963a91acf703bfa53bd285e7d3f25",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E3-transfer-difference",
+          "title": "E3 | Seasonal minus annual persistence",
+          "svg": {
+            "id": "E3-transfer-difference-svg",
+            "title": "E3 | Seasonal minus annual persistence",
+            "path": "research/figures/maps/E3-transfer-difference-figure.svg",
+            "format": "SVG",
+            "bytes": 99364,
+            "sizeLabel": "97.0 KiB",
+            "sha256": "b3b7ca468b54c157b51fe9a7926afcbbfafaebfeb26d6b70de1aa45318bf6117",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E3-transfer-difference-png",
+            "title": "E3 | Seasonal minus annual persistence",
+            "path": "research/figures/maps/E3-transfer-difference-figure.png",
+            "format": "PNG",
+            "bytes": 371796,
+            "sizeLabel": "363.1 KiB",
+            "sha256": "da8c7817a3b0764d5f77e18d3661870039bbb17b740a85a893bc762cf1c871b5",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E4-alpha-response",
+          "title": "E4 | Wetting-parameter response",
+          "svg": {
+            "id": "E4-alpha-response-svg",
+            "title": "E4 | Wetting-parameter response",
+            "path": "research/figures/maps/E4-alpha-response-figure.svg",
+            "format": "SVG",
+            "bytes": 104550,
+            "sizeLabel": "102.1 KiB",
+            "sha256": "22608a2ee0da5022146c7c390324be59aed54c128d644622a848e71ac8ca6c22",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E4-alpha-response-png",
+            "title": "E4 | Wetting-parameter response",
+            "path": "research/figures/maps/E4-alpha-response-figure.png",
+            "format": "PNG",
+            "bytes": 384716,
+            "sizeLabel": "375.7 KiB",
+            "sha256": "2b9d5965c93fc28d7736a9d80580a966737b2ac9add38611e49069eb0392c435",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E4-beta-response",
+          "title": "E4 | Drying-parameter response",
+          "svg": {
+            "id": "E4-beta-response-svg",
+            "title": "E4 | Drying-parameter response",
+            "path": "research/figures/maps/E4-beta-response-figure.svg",
+            "format": "SVG",
+            "bytes": 103563,
+            "sizeLabel": "101.1 KiB",
+            "sha256": "c9989a0dee22abb443a8926536334d3675b14b7c571b01654f0afa99bb7fdbd9",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E4-beta-response-png",
+            "title": "E4 | Drying-parameter response",
+            "path": "research/figures/maps/E4-beta-response-figure.png",
+            "format": "PNG",
+            "bytes": 380689,
+            "sizeLabel": "371.8 KiB",
+            "sha256": "c67023ed800051203138f9626d3e86f6ce23d31992eefeabe379e8ae543d1238",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E4-factorial-range",
+          "title": "E4 | Nine-cell persistence range",
+          "svg": {
+            "id": "E4-factorial-range-svg",
+            "title": "E4 | Nine-cell persistence range",
+            "path": "research/figures/maps/E4-factorial-range-figure.svg",
+            "format": "SVG",
+            "bytes": 113097,
+            "sizeLabel": "110.4 KiB",
+            "sha256": "e6a444cbfabafe12a809e34c7a65d6080eb9e20a0897f7e6bab5b4c5eca730be",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E4-factorial-range-png",
+            "title": "E4 | Nine-cell persistence range",
+            "path": "research/figures/maps/E4-factorial-range-figure.png",
+            "format": "PNG",
+            "bytes": 402317,
+            "sizeLabel": "392.9 KiB",
+            "sha256": "3934d039b46de62a96e5f7470415cf567ce96491edf19da3681a4d7678f3ab67",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E5-max-daily-rain",
+          "title": "E5 | max daily rain mean response",
+          "svg": {
+            "id": "E5-max-daily-rain-svg",
+            "title": "E5 | max daily rain mean response",
+            "path": "research/figures/maps/E5-max-daily-rain-figure.svg",
+            "format": "SVG",
+            "bytes": 111195,
+            "sizeLabel": "108.6 KiB",
+            "sha256": "64d5ee4b312af374b96dc3be592bb8e8f57fbe529e38bc20415fba8f2ad4dfc6",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E5-max-daily-rain-png",
+            "title": "E5 | max daily rain mean response",
+            "path": "research/figures/maps/E5-max-daily-rain-figure.png",
+            "format": "PNG",
+            "bytes": 399601,
+            "sizeLabel": "390.2 KiB",
+            "sha256": "0b813df170584bdd009f79488afc9471af930cabcdd2fd8544300bf5f83522ee",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E5-max-three-day-rain",
+          "title": "E5 | max three day rain mean response",
+          "svg": {
+            "id": "E5-max-three-day-rain-svg",
+            "title": "E5 | max three day rain mean response",
+            "path": "research/figures/maps/E5-max-three-day-rain-figure.svg",
+            "format": "SVG",
+            "bytes": 106939,
+            "sizeLabel": "104.4 KiB",
+            "sha256": "c8754806843f3524cc858bee69c20fc17b09b7f8976800d4dea01cad15d87277",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E5-max-three-day-rain-png",
+            "title": "E5 | max three day rain mean response",
+            "path": "research/figures/maps/E5-max-three-day-rain-figure.png",
+            "format": "PNG",
+            "bytes": 396212,
+            "sizeLabel": "386.9 KiB",
+            "sha256": "1c360be323cb9098f6353f9f67fcd257e0d6ab4fb90ba08871b03382cb3e8e30",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E5-longest-rainy-run",
+          "title": "E5 | longest rainy run mean response",
+          "svg": {
+            "id": "E5-longest-rainy-run-svg",
+            "title": "E5 | longest rainy run mean response",
+            "path": "research/figures/maps/E5-longest-rainy-run-figure.svg",
+            "format": "SVG",
+            "bytes": 99626,
+            "sizeLabel": "97.3 KiB",
+            "sha256": "d5333096996c8fdc81b04901019c73ed7a2f3b600ba1529e9313dde0bdd83a70",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E5-longest-rainy-run-png",
+            "title": "E5 | longest rainy run mean response",
+            "path": "research/figures/maps/E5-longest-rainy-run-figure.png",
+            "format": "PNG",
+            "bytes": 375758,
+            "sizeLabel": "367.0 KiB",
+            "sha256": "e427dbb56c6b94d4dd4d3d95e5f167dc6d55409db66db01f7b74bf1da890c441",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E5-longest-dry-run",
+          "title": "E5 | longest dry run mean response",
+          "svg": {
+            "id": "E5-longest-dry-run-svg",
+            "title": "E5 | longest dry run mean response",
+            "path": "research/figures/maps/E5-longest-dry-run-figure.svg",
+            "format": "SVG",
+            "bytes": 94561,
+            "sizeLabel": "92.3 KiB",
+            "sha256": "9305542ea8aed1c903d3f37197e43d6a357ccf11ba53b5dd4bb3acc836ada426",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E5-longest-dry-run-png",
+            "title": "E5 | longest dry run mean response",
+            "path": "research/figures/maps/E5-longest-dry-run-figure.png",
+            "format": "PNG",
+            "bytes": 361427,
+            "sizeLabel": "353.0 KiB",
+            "sha256": "d7ee8b97f7940d578ca2ffd10b8ce8b8118d8895d78fdf7a4d567a61827f9e04",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E6-method-A",
+          "title": "E6 | Method A / six selected faces",
+          "svg": {
+            "id": "E6-method-A-svg",
+            "title": "E6 | Method A / six selected faces",
+            "path": "research/figures/maps/E6-method-A-figure.svg",
+            "format": "SVG",
+            "bytes": 117408,
+            "sizeLabel": "114.7 KiB",
+            "sha256": "5efc2c5416a22694ab44c33b5703c9719123722c04bc6de561bbff53862e1c69",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E6-method-A-png",
+            "title": "E6 | Method A / six selected faces",
+            "path": "research/figures/maps/E6-method-A-figure.png",
+            "format": "PNG",
+            "bytes": 436996,
+            "sizeLabel": "426.8 KiB",
+            "sha256": "a6ca0c690419f792e8a4153be72acca493d852bd3d52f9f61528b0ae42a0b6c3",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E6-method-B",
+          "title": "E6 | Method B / six selected faces",
+          "svg": {
+            "id": "E6-method-B-svg",
+            "title": "E6 | Method B / six selected faces",
+            "path": "research/figures/maps/E6-method-B-figure.svg",
+            "format": "SVG",
+            "bytes": 117248,
+            "sizeLabel": "114.5 KiB",
+            "sha256": "84eec2f420f695ff24a84fd32a5b1edadd36f481df546a2fdaa2d7dc0662ec14",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E6-method-B-png",
+            "title": "E6 | Method B / six selected faces",
+            "path": "research/figures/maps/E6-method-B-figure.png",
+            "format": "PNG",
+            "bytes": 436489,
+            "sizeLabel": "426.3 KiB",
+            "sha256": "4981f13862a11f44a023ee8b5f3eabefa1ab471a4672cb582aa18167f6f5875a",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E6-method-C",
+          "title": "E6 | Method C / six selected faces",
+          "svg": {
+            "id": "E6-method-C-svg",
+            "title": "E6 | Method C / six selected faces",
+            "path": "research/figures/maps/E6-method-C-figure.svg",
+            "format": "SVG",
+            "bytes": 117024,
+            "sizeLabel": "114.3 KiB",
+            "sha256": "81f5af374f63cd29e3c00590d0872715bd1dac23d28d35fbc44872e96a26210d",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E6-method-C-png",
+            "title": "E6 | Method C / six selected faces",
+            "path": "research/figures/maps/E6-method-C-figure.png",
+            "format": "PNG",
+            "bytes": 436308,
+            "sizeLabel": "426.1 KiB",
+            "sha256": "fadbf4e27ca7f983861d5a0ccc3d8dc747c8a79abbf783f8caa1f78c9283124b",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        },
+        {
+          "id": "E6-method-D",
+          "title": "E6 | Method D / six selected faces",
+          "svg": {
+            "id": "E6-method-D-svg",
+            "title": "E6 | Method D / six selected faces",
+            "path": "research/figures/maps/E6-method-D-figure.svg",
+            "format": "SVG",
+            "bytes": 117271,
+            "sizeLabel": "114.5 KiB",
+            "sha256": "b411c5cdbbfcaa476d06c35874f59d9959fd87158e0bdc78aa8b066139d640a6",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "png": {
+            "id": "E6-method-D-png",
+            "title": "E6 | Method D / six selected faces",
+            "path": "research/figures/maps/E6-method-D-figure.png",
+            "format": "PNG",
+            "bytes": 436709,
+            "sizeLabel": "426.5 KiB",
+            "sha256": "814196d987d23d3ed8365eecdef34882dfd98c1d3dbe47226013f3151a109b96",
+            "largeDownload": false,
+            "download": true,
+            "note": ""
+          },
+          "source": "preserved V9.2 experiment output"
+        }
+      ]
+    }
+  }
+}

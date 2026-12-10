@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "avery-grasshopper-regression/1.0",
+  "version": "V9.3",
+  "executedUtc": "2026-12-10T16:36:31.797730+00:00",
+  "configuration": {
+    "model": "ACCESS-CM2",
+    "scenario": "ssp585",
+    "date": "2046-10-03",
+    "solarTransfer": "Seasonal V2.1",
+    "wettingRate": 0.15,
+    "dryingRate": 0.2,
+    "wetnessThreshold": 0.4
+  },
+  "sourceTest": "tests/temporal-comparison.test.cjs",
+  "executionLog": "validation/v9.3/temporal-scientific-tests.log",
+  "faceCount": 29468,
+  "originalAreaFt2": 46502.70309410289,
+  "values": [
+    {
+      "quantity": "weighted",
+      "suppliedSixDecimalReference": 0.276188,
+      "actual": 0.27618768755676704,
+      "actualMinusReference": -3.1244323295265275e-07,
+      "matchesAtSuppliedPrecision": true,
+      "exactlyMatchesV92": true
+    },
+    {
+      "quantity": "faceMean",
+      "suppliedSixDecimalReference": 0.25836,
+      "actual": 0.2583598808967082,
+      "actualMinusReference": -1.1910329178466128e-07,
+      "matchesAtSuppliedPrecision": true,
+      "exactlyMatchesV92": true
+    },
+    {
+      "quantity": "minimum",
+      "suppliedSixDecimalReference": 0,
+      "actual": 0,
+      "actualMinusReference": 0,
+      "matchesAtSuppliedPrecision": true,
+      "exactlyMatchesV92": true
+    },
+    {
+      "quantity": "maximum",
+      "suppliedSixDecimalReference": 0.466406,
+      "actual": 0.46640557050704956,
+      "actualMinusReference": -4.294929504267131e-07,
+      "matchesAtSuppliedPrecision": true,
+      "exactlyMatchesV92": true
+    },
+    {
+      "quantity": "face23308",
+      "suppliedSixDecimalReference": 0.344047,
+      "actual": 0.3440472483634949,
+      "actualMinusReference": 2.483634948813318e-07,
+      "matchesAtSuppliedPrecision": true,
+      "exactlyMatchesV92": true
+    },
+    {
+      "quantity": "face3359",
+      "suppliedSixDecimalReference": 0.344929,
+      "actual": 0.3449285924434662,
+      "actualMinusReference": -4.075565337990916e-07,
+      "matchesAtSuppliedPrecision": true,
+      "exactlyMatchesV92": true
+    },
+    {
+      "quantity": "face21876",
+      "suppliedSixDecimalReference": 0,
+      "actual": 0,
+      "actualMinusReference": 0,
+      "matchesAtSuppliedPrecision": true,
+      "exactlyMatchesV92": true
+    },
+    {
+      "quantity": "face28342",
+      "suppliedSixDecimalReference": 0,
+      "actual": 0,
+      "actualMinusReference": 0,
+      "matchesAtSuppliedPrecision": true,
+      "exactlyMatchesV92": true
+    },
+    {
+      "quantity": "priority",
+      "suppliedSixDecimalReference": 37.511798,
+      "actual": 37.51179757032604,
+      "actualMinusReference": -4.2967396041149186e-07,
+      "matchesAtSuppliedPrecision": true,
+      "exactlyMatchesV92": true
+    }
+  ],
+  "passed": true,
+  "interpretation": "All residuals are below half of the supplied six-decimal display unit, and all actual values exactly match the preserved V9.2 regression report. No scientific formulas or precision tolerances were changed. Imported priority remains a fixed six-experiment score, independent of dynamic simulations."
+}

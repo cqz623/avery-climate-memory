@@ -1,0 +1,218 @@
+{
+  "schemaVersion": "avery-publication-configurations/1.0",
+  "version": "V9.3",
+  "sourceRevision": "b2e123fb7c304b10b96fc7951e32d4ca862b93a4",
+  "policy": "Presentation bindings only. Read-only published definitions; manual settings are exploratory. Original simulation handlers are authoritative.",
+  "configurations": [
+    {
+      "id": "E1-reference",
+      "experimentId": "E1-ACCESS-CM2-ssp585-1",
+      "group": "E1",
+      "returnPath": "findings.html#E1",
+      "fields": {
+        "model": "ACCESS-CM2",
+        "scenario": "ssp585",
+        "year": "2026",
+        "solar": "1",
+        "metric": "2",
+        "alpha": "0.15",
+        "beta": "0.20",
+        "threshold": "0.40",
+        "day": "276"
+      },
+      "sourceResult": {
+        "path": "research/results/legacy/summary.json",
+        "pointer": "/E1/cases/3"
+      },
+      "normalization": {
+        "referenceStart": "2021-01-01",
+        "referenceEnd": "2031-12-31",
+        "referenceDays": 4017,
+        "rainWind": 21.060709784664127,
+        "solar": 4.586674652578249,
+        "vpd": 0.3925190124865323,
+        "scope": "fixed independently for each original model/scenario; never recomputed from analysis years"
+      },
+      "initialization": {
+        "initialIndex": 0,
+        "warmup": "complete preceding calendar year; target-year metrics exclude warm-up"
+      },
+      "interpretation": "Existing single-year controls for a published experiment arm; the published multi-year experiment definitions and results are unchanged."
+    },
+    {
+      "id": "E1-comparison",
+      "experimentId": "E1-ACCESS-CM2-ssp585-1",
+      "group": "E1",
+      "returnPath": "findings.html#E1",
+      "fields": {
+        "model": "ACCESS-CM2",
+        "scenario": "ssp585",
+        "year": "2046",
+        "solar": "1",
+        "metric": "2",
+        "alpha": "0.15",
+        "beta": "0.20",
+        "threshold": "0.40",
+        "day": "276"
+      },
+      "sourceResult": {
+        "path": "research/results/legacy/summary.json",
+        "pointer": "/E1/cases/3"
+      },
+      "normalization": {
+        "referenceStart": "2021-01-01",
+        "referenceEnd": "2031-12-31",
+        "referenceDays": 4017,
+        "rainWind": 21.060709784664127,
+        "solar": 4.586674652578249,
+        "vpd": 0.3925190124865323,
+        "scope": "fixed independently for each original model/scenario; never recomputed from analysis years"
+      },
+      "initialization": {
+        "initialIndex": 0,
+        "warmup": "complete preceding calendar year; target-year metrics exclude warm-up"
+      },
+      "interpretation": "Existing single-year controls for a published experiment arm; the published multi-year experiment definitions and results are unchanged."
+    },
+    {
+      "id": "E3-annual",
+      "experimentId": "E3-ACCESS-CM2-ssp585",
+      "group": "E3",
+      "returnPath": "findings.html#E3",
+      "fields": {
+        "model": "ACCESS-CM2",
+        "scenario": "ssp585",
+        "year": "2046",
+        "solar": "0",
+        "metric": "2",
+        "alpha": "0.15",
+        "beta": "0.20",
+        "threshold": "0.40",
+        "day": "276"
+      },
+      "sourceResult": {
+        "path": "research/results/legacy/summary.json",
+        "pointer": "/E3/cases/1"
+      },
+      "normalization": {
+        "referenceStart": "2021-01-01",
+        "referenceEnd": "2031-12-31",
+        "referenceDays": 4017,
+        "rainWind": 21.060709784664127,
+        "solar": 4.586674652578249,
+        "vpd": 0.3925190124865323,
+        "scope": "fixed independently for each original model/scenario; never recomputed from analysis years"
+      },
+      "initialization": {
+        "initialIndex": 0,
+        "warmup": "complete preceding calendar year; target-year metrics exclude warm-up"
+      },
+      "interpretation": "Existing single-year controls for a published experiment arm; the published multi-year experiment definitions and results are unchanged."
+    },
+    {
+      "id": "E3-seasonal",
+      "experimentId": "E3-ACCESS-CM2-ssp585",
+      "group": "E3",
+      "returnPath": "findings.html#E3",
+      "fields": {
+        "model": "ACCESS-CM2",
+        "scenario": "ssp585",
+        "year": "2046",
+        "solar": "1",
+        "metric": "2",
+        "alpha": "0.15",
+        "beta": "0.20",
+        "threshold": "0.40",
+        "day": "276"
+      },
+      "sourceResult": {
+        "path": "research/results/legacy/summary.json",
+        "pointer": "/E3/cases/1"
+      },
+      "normalization": {
+        "referenceStart": "2021-01-01",
+        "referenceEnd": "2031-12-31",
+        "referenceDays": 4017,
+        "rainWind": 21.060709784664127,
+        "solar": 4.586674652578249,
+        "vpd": 0.3925190124865323,
+        "scope": "fixed independently for each original model/scenario; never recomputed from analysis years"
+      },
+      "initialization": {
+        "initialIndex": 0,
+        "warmup": "complete preceding calendar year; target-year metrics exclude warm-up"
+      },
+      "interpretation": "Existing single-year controls for a published experiment arm; the published multi-year experiment definitions and results are unchanged."
+    },
+    {
+      "id": "E4-wetting-upper",
+      "experimentId": "E4-ACCESS-CM2-ssp585-1-2046",
+      "group": "E4",
+      "returnPath": "findings.html#E4",
+      "fields": {
+        "model": "ACCESS-CM2",
+        "scenario": "ssp585",
+        "year": "2046",
+        "solar": "1",
+        "metric": "2",
+        "alpha": "0.20",
+        "beta": "0.20",
+        "threshold": "0.40",
+        "day": "276"
+      },
+      "sourceResult": {
+        "path": "research/results/legacy/summary.json",
+        "pointer": "/E4/cases/7"
+      },
+      "normalization": {
+        "referenceStart": "2021-01-01",
+        "referenceEnd": "2031-12-31",
+        "referenceDays": 4017,
+        "rainWind": 21.060709784664127,
+        "solar": 4.586674652578249,
+        "vpd": 0.3925190124865323,
+        "scope": "fixed independently for each original model/scenario; never recomputed from analysis years"
+      },
+      "initialization": {
+        "initialIndex": 0,
+        "warmup": "complete preceding calendar year; target-year metrics exclude warm-up"
+      },
+      "interpretation": "Existing single-year controls for a published experiment arm; the published multi-year experiment definitions and results are unchanged."
+    },
+    {
+      "id": "E4-drying-upper",
+      "experimentId": "E4-ACCESS-CM2-ssp585-1-2046",
+      "group": "E4",
+      "returnPath": "findings.html#E4",
+      "fields": {
+        "model": "ACCESS-CM2",
+        "scenario": "ssp585",
+        "year": "2046",
+        "solar": "1",
+        "metric": "2",
+        "alpha": "0.15",
+        "beta": "0.25",
+        "threshold": "0.40",
+        "day": "276"
+      },
+      "sourceResult": {
+        "path": "research/results/legacy/summary.json",
+        "pointer": "/E4/cases/7"
+      },
+      "normalization": {
+        "referenceStart": "2021-01-01",
+        "referenceEnd": "2031-12-31",
+        "referenceDays": 4017,
+        "rainWind": 21.060709784664127,
+        "solar": 4.586674652578249,
+        "vpd": 0.3925190124865323,
+        "scope": "fixed independently for each original model/scenario; never recomputed from analysis years"
+      },
+      "initialization": {
+        "initialIndex": 0,
+        "warmup": "complete preceding calendar year; target-year metrics exclude warm-up"
+      },
+      "interpretation": "Existing single-year controls for a published experiment arm; the published multi-year experiment definitions and results are unchanged."
+    }
+  ]
+}
