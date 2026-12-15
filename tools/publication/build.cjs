@@ -67,10 +67,37 @@ let index=cp.execFileSync('git',['show',BASE+':index.html'],{cwd:ROOT,encoding:'
 index=index.replace('<title>Avery Hall | Climate Memory</title>',`<title>${title} | Simulation</title>`);
 index=index.replace('</head>','<link rel="stylesheet" href="publication.css"></head>');
 index=index.replace('<body><div class="wrap">','<body><a class="publication-skip" href="#simulationControls">Skip to simulation controls</a><div class="wrap">');
-index=index.replace('</main><aside>','</main><aside class="publication-sidebar" id="simulationControls" tabindex="-1">');
+index=index.replace('</main><aside>','</main><aside class="publication-sidebar control-first-sidebar" id="simulationControls" tabindex="-1">');
 const start=index.indexOf('<p class="eyebrow">Tropicalizing Avery Hall · GSAPP</p>');const end=index.indexOf('<div id="status"',start);if(start<0||end<0)throw Error('Original simulator identity not found');
-const intro=`${navigation('simulation')}<p class="eyebrow">Academic computational research · V9.3</p><h1 aria-label="${title}">Avery Hall<br>Climate Memory</h1><p class="publication-subtitle">${subtitle}</p><p class="publication-credit">Qizhen Chen · Columbia GSAPP</p><p class="lede publication-description">${description}</p>${limitation}<p class="publication-crossrefs"><a href="methodology.html#climate-memory" target="_blank" rel="noopener">Model &amp; initialization ↗</a><a href="findings.html#researchOverview" target="_blank" rel="noopener">Research overview ↗</a></p><p id="researchConfigNote" class="note" hidden></p><div id="publicationConfigStatus" class="publication-context" hidden><p id="publicationConfigMessage" role="status" aria-live="polite"></p><p>Source experiment: <span id="publicationExperimentId"></span></p><details><summary>Published settings &amp; fixed assumptions</summary><p id="publicationConfigParameters"></p><p id="publicationConfigAssumptions"></p></details><a id="publicationReturn" href="findings.html">Return to corresponding research findings ↗</a></div>\n`;
+const intro=`<header class="simulation-heading"><h1>${title}</h1>${navigation('simulation')}</header><p id="researchConfigNote" class="note" hidden></p><div id="publicationConfigStatus" class="publication-context" hidden><p id="publicationConfigMessage" role="status" aria-live="polite"></p><p>Source experiment: <span id="publicationExperimentId"></span></p><details><summary>Published settings &amp; fixed assumptions</summary><p id="publicationConfigParameters"></p><p id="publicationConfigAssumptions"></p></details><a id="publicationReturn" href="findings.html">Return to corresponding research findings ↗</a></div>\n`;
 index=index.slice(0,start)+intro+index.slice(end);
+// Presentation order only. Original control IDs, defaults and event handlers stay intact.
+// Keep the direct 02/03/04/06/07 heading anchors used by the historical-weather adapter.
+const upload=index.match(/<div class="actions" style="margin-top:8px"><label class="filelabel" for="file"[\s\S]*?<\/div>/);
+if(!upload)throw Error('Original optional spatial import not found');
+index=index.replace(upload[0],'');
+index=index.replace('Reference geometry · Load the Grasshopper spatial export to activate analysis.','Loading built-in spatial data · six climate datasets are included.');
+const viewStart=index.indexOf('<h2>01 / View</h2>'),viewEnd=index.indexOf('<h2>02 / Visualization</h2>');
+const view=index.slice(viewStart+'<h2>01 / View</h2>'.length,viewEnd),viewActions=view.match(/<div class="actions">[\s\S]*?<\/div>/);
+if(!viewActions)throw Error('Original camera buttons not found');
+index=index.slice(0,viewStart)+'<h2>01 / View</h2>'+viewActions[0]+'<details id="viewOptions"><summary>Layers &amp; navigation</summary>'+view.replace(viewActions[0],'')+'</details>\n'+index.slice(viewEnd);
+const legendStart=index.indexOf('<p id="fixedNote"'),legendEnd=index.indexOf('<h2>03 / Climate & time</h2>',legendStart);
+if(legendStart<0||legendEnd<0)throw Error('Original display legend not found');
+const displayLegend=index.slice(legendStart,legendEnd);
+index=index.slice(0,legendStart)+index.slice(legendEnd);
+index=index.replace('<details><summary>Simulation parameters</summary>','<details id="simulationParameters" open><summary>Simulation parameters</summary>');
+const parameterNote=index.match(/<p>Fixed priority and six-experiment maps use[^<]*<\/p>/);
+if(!parameterNote)throw Error('Original fixed-parameter disclosure not found');
+index=index.replace('<details id="simulationParameters" open><summary>Simulation parameters</summary>','<details id="simulationParameters" open><summary>Simulation parameters</summary><div class="simulation-parameter-grid">').replace(parameterNote[0],'</div>');
+index=index.replace('<details id="temporalPanel">',displayLegend+'<p class="note control-caveat">Modeled, physically uncalibrated index · <a href="methodology.html#limitations" target="_blank" rel="noopener">limitations ↗</a></p>\n<details id="temporalPanel">');
+const dataStart=index.indexOf('<h2>07 / Data</h2>'),dataEnd=index.indexOf('<details><summary>Method & limitations</summary>',dataStart);
+if(dataStart<0||dataEnd<0)throw Error('Original data documentation not found');
+const spatialNotes=index.slice(dataStart+'<h2>07 / Data</h2>'.length,dataEnd).replace(/<p class="note" style="margin-top:9px">[\s\S]*?<\/p>/,'<p class="note">The building spatial JSON and six CMIP6 datasets load automatically. Replace the spatial JSON only for a custom study or a loading fallback.</p>');
+const advanced=`<details id="advancedDataControls"><summary>Advanced · custom data &amp; historical weather</summary><p class="note">Optional research inputs. No uploads are needed to use the built-in building and climate simulations.</p><details id="customSpatialData"><summary>Replace spatial JSON · optional</summary>${spatialNotes}${upload[0]}</details></details>`;
+const about=`<details id="projectAbout"><summary>About this research project</summary><p class="eyebrow">Academic computational research · V9.3</p><p class="publication-subtitle">${subtitle}</p><p class="publication-credit">Qizhen Chen · Columbia GSAPP</p><p class="publication-description">${description}</p>${limitation}${parameterNote[0]}<p class="publication-crossrefs"><a href="methodology.html#climate-memory" target="_blank" rel="noopener">Model &amp; initialization ↗</a><a href="findings.html#researchOverview" target="_blank" rel="noopener">Research overview ↗</a></p></details>`;
+// This host precedes 07, outside the adapter's legacy/footnote hiding ranges.
+index=index.slice(0,dataStart)+advanced+'<h2>07 / Project &amp; methods</h2>'+about+index.slice(dataEnd);
+for(const heading of ['01 / View','02 / Visualization','03 / Climate & time'])index=index.replace('<h2>'+heading+'</h2>','<h2 class="control-anchor">'+heading+'</h2>');
 index=index.replace('</aside></div>',footer()+'</aside></div>');
 index=index.replace('</body></html>','<script src="publication.js"></script><script src="publication-config.js"></script></body></html>');
 write('index.html',index);

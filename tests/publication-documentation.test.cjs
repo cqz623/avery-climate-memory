@@ -5,6 +5,11 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),cp=require('node:child_process');
 const ROOT=path.resolve(__dirname,'..');
 const BASE='b2e123fb7c304b10b96fc7951e32d4ca862b93a4';
+// The V9.3 privacy report is an immutable, dated snapshot. Authorized later
+// presentation changes are audited separately; its frozen hashes retain their
+// original meaning instead of being rewritten to describe a different UI.
+const V93_SNAPSHOT='7943a73700e87d51904a4f82434d35511f1186d8';
+const LATER_PRESENTATION_FILES=new Set(['index.html','publication.css','publication.js']);
 const read=p=>fs.readFileSync(path.join(ROOT,p));
 const json=p=>JSON.parse(read(p));
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
@@ -83,7 +88,10 @@ test('privacy audit honestly retains historical traces and makes no new licensin
  assert.equal(audit.newCandidateDiagnostics.redactionPerformed,true);assert.equal(audit.newCandidateDiagnostics.originalHistoricalFilesAltered,false);
  assert.equal(audit.newCandidateDiagnostics.files.length,2);
  const candidate=audit.finalCandidateScreening;assert.ok(candidate.scannedTextUnits>=85);assert.deepEqual(candidate.matchCounts,{});assert.deepEqual(candidate.findings,[]);
- for(const [p,expected]of Object.entries(candidate.frozenPresentationSha256))assert.equal(hash(read(p)),expected,p);
+ for(const [p,expected]of Object.entries(candidate.frozenPresentationSha256)){
+  const bytes=LATER_PRESENTATION_FILES.has(p)?cp.execFileSync('git',['show',V93_SNAPSHOT+':'+p],{cwd:ROOT,maxBuffer:20*1024*1024}):read(p);
+  assert.equal(hash(bytes),expected,p);
+ }
  for(const p of audit.newCandidateDiagnostics.files)assert.ok(!read(p).toString().includes('/'+'Users/'),p);
 });
 

@@ -1,0 +1,88 @@
+CONTROL-FIRST SIMULATION SIDEBAR
+Review candidate · 14 December 2026 · America/New_York
+Baseline: merged V9.3 main 7943a73700e87d51904a4f82434d35511f1186d8
+Branch: fix/control-first-sidebar
+
+REQUEST AND RESULT
+The simulator sidebar now opens with the existing interactive controls. The project
+title/navigation and automatic-load status are compact. Camera buttons, display metric,
+climate model/scenario, year/date, solar transfer, wetting/drying/threshold sliders and
+Run come first. Parameter sliders are initially expanded; wetting/drying share a row.
+Layer/navigation details, long project prose, and optional custom-data imports are folded.
+Results, histories, comparison, sensitivity, monitoring and downloads remain available.
+The original building and six climate experiments still load without a user upload.
+No new scientific model, experiment, parameter default, dataset or required build step.
+
+IMPLEMENTATION BOUNDARIES
+Changed product files: index.html, publication.css, publication.js and the optional
+tools/publication/build.cjs presentation generator. Current methodology/findings HTML
+and every original engine/UI adapter remain byte-identical to merged V9.3.
+The original controls retain their IDs and event handlers. The presentation helper moves
+the same historical-weather controls into the closed advanced-data disclosure after
+their original adapter initializes. This host lies outside its legacy/footnote hiding
+ranges; switching into historical mode and back remains usable.
+Direct 01/02/03/04/06/07 heading anchors and their order remain intact. Redundant primary
+section headings remain accessible while visually compact. Original display legend,
+fixed-score explanation, scientific caveats and source descriptions are retained.
+
+EXECUTED NODE CHECKS — 30/30
+7 existing foundation checks: geometry/face/climate identity; all nine supplied rounded
+Grasshopper references; actual cached face histories; leap-year dates; model/scenario/
+solar/parameter recurrence; all fourteen original worker modes; bounded cache behavior.
+11 existing publication-documentation checks passed.
+12 existing publication-preservation checks passed, including deterministic presentation
+regeneration and immutable original scientific resources.
+Logs: foundation-tests.log, documentation-tests.log, publication-preservation-tests.log.
+
+DATED PRIVACY TEST CONTRACT
+The prior V9.3 privacy report is an immutable snapshot. Its frozen hashes for exactly
+index.html/publication.css/publication.js are now checked against the exact merged V9.3
+Git revision, rather than against a deliberately rearranged current interface. All other
+frozen paths remain checked directly. No old audit/report/archive is rewritten and no
+scientific tolerance changes. Current changed/new text is screened separately below.
+This narrowly scoped migration changes tests/publication-documentation.test.cjs only.
+
+TARGETED CHROME CHECKS — 48/48
+Installed Chrome 159.0.8154.58, six CSS viewport sizes at both DPR 1 and 2:
+1448x712, 1440x900, 1280x800, 1024x768, 800x900, 390x844.
+All ten primary controls have measured nonzero boxes within the first desktop/laptop
+viewport: metric/model/scenario/year/day/solar/alpha/beta/threshold/run.
+At 1448x712, their bottom positions include model334.19px, day448.69px,
+wetting/drying605.19px, threshold654.44px and Run699.94px. They fit without sidebar scroll.
+Desktop sidebar widths390/340/300px and independent scrolling remain intact. Mobile
+retains its stacked layout. No horizontal overflow or desktop page scroll was observed.
+The timeline stays inside the viewer; canvas attributes, actual WebGL drawing buffer
+and GL viewport agree, with scissor disabled and a single canvas.
+
+Actual screenshot comparison against the exact baseline at 1448x712:
+DPR 1: 753,296 viewer pixels; 0 changed RGB pixels.
+DPR 2: 3,013,184 viewer pixels; 0 changed RGB pixels.
+Camera is unchanged. Raster-based building extent checks also pass at all twelve sizes.
+Tests exercise original reset/top/elevation, orbit/zoom, layers, model/scenario/solar,
+all three parameter sliders, Grasshopper daily values, original-face picking, monitoring
+site 27916/history, leap-day scrubbing, playback/pause, pause-on-parameter-change,
+history keyboard date control, fixed imported priority, exact-zero identical-year
+comparison, and optional built-in historical-data loading/mode roundtrip.
+All optional file inputs are under closed disclosures; none is required for initial use.
+No runtime page error was recorded. Test-only closure diagnostics are not in shipped HTML.
+Evidence: browser-results.json, tests/control-first-browser.cjs and eight screenshots.
+
+SCIENTIFIC AND HISTORICAL PRESERVATION
+All 1,616 merged V9.3 baseline blobs were checked: 1,611 byte-identical and exactly five
+authorized changes (four presentation/generator files plus the dated test contract).
+All six original inline vendor/geometry/climate/worker/application blocks and original
+inline CSS are byte-identical. Original 149 static IDs, control defaults, 29,468 original
+faces, six climate experiments, registration, spatial JSON, scientific algorithms,
+research results, 44 figures, method registries and old validation/archives are retained.
+Original scientific roots are unchanged:research 215 files,methodology 15,data 15 and
+historical validation 1,272. New evidence is isolated in validation/control-first/.
+Evidence: preservation.json records every baseline digest and final candidate screening.
+
+LIMITS AND DELIVERY
+This is a targeted presentation regression. The complete previous 744-browser/82-pixel/
+27-map V9.3 suite was not rerun for this sidebar-only change; the checks above were run.
+No new Safari/WebKit or actual page-zoom test is claimed. Prior responsive breakpoints,
+renderer logic, scientific precision and data fidelity are unchanged.
+The moisture index remains physically uncalibrated; monitoring scores remain computational.
+No automatic merge, GitHub release or Pages setting change is performed. Live deployment
+requires review/merge and subsequent deployment verification.
