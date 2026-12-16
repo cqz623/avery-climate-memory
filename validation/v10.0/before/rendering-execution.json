@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "avery-v10-existing-baseline/1.0",
+  "baselineCommit": "88fa3ff9e876c3fa76339b12844d4dc0fbfc733a",
+  "phase": "rendering",
+  "startedUtc": "2026-12-16T01:51:07.144Z",
+  "scope": "Unmodified existing tests before V10 product changes; outputs isolated in the new before directory. Failed original presentation contracts are preserved as failures.",
+  "jobs": [
+    {
+      "name": "high-dpi",
+      "testFile": "tests/high-dpi-rendering.cjs",
+      "testSourceSha256": "fa58c4af1800f840cd2077b98156d5dc0e023f52c602f6411e65fdfb83a255e5",
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 252819,
+      "records": 82,
+      "passed": 82,
+      "failed": 0,
+      "report": "rendering/measurements.json",
+      "log": "rendering-high-dpi.log"
+    },
+    {
+      "name": "responsive",
+      "testFile": "tests/responsive-layout.cjs",
+      "testSourceSha256": "23a48359793f43372ac55f7aafbdcdafdff588a46e7e7c6aa76e9d45c7833c55",
+      "status": 1,
+      "signal": null,
+      "elapsedMs": 135447,
+      "passed": null,
+      "failed": null,
+      "report": "responsive/measurements.json",
+      "log": "rendering-responsive.log"
+    }
+  ],
+  "sourceHashes": {
+    "index.html": "9156706d9f7cb94c413c0619bcbb0080f09b31dff3e3dac945b3d875d9eef9d4",
+    "methodology.html": "a55ca3321a0607519529eca5c4adbb45b792d66ecffc0bc174a6caa772931b62",
+    "findings.html": "dc1622fb584e184f5c7aa3ff3bb1566faaf46dec39ac9c994f504527f216c812",
+    "publication.css": "d4e919a9cc67217fb7f001ec1463f96f9e6777f8510676ffe83d0795a0b69473",
+    "publication.js": "d8c86c35b045740b249c5f79c6d726ad8a4ca33f8d85220b2a4d1c929d54d82a",
+    "observed-weather-ui.js": "a1d2cf6ab181e9fe3f204381915ced6f2bf728d575da47317dc6f70f0dc215a2",
+    "site-selection-ui.js": "8964107b485f3a173f3ec96862bf8be3400953b9c96244db95bd7937c2797246"
+  },
+  "finishedUtc": "2026-12-16T01:57:35.448Z",
+  "passed": false,
+  "executedRecords": 82,
+  "failedJobs": [
+    "responsive"
+  ]
+}

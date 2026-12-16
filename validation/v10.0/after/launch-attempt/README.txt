@@ -1,0 +1,1 @@
+Native Chrome could not start inside the default command sandbox (SIGABRT / kill EPERM). No page opened and no browser assertion executed. The complete test batch was restarted under the browser-enabled command permission. These startup attempts are excluded from all check totals.

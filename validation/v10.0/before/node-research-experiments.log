@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: executed results pin the sealed six-group matrix and unchanged authoritative inputs
+ok 1 - executed results pin the sealed six-group matrix and unchanged authoritative inputs
+  ---
+  duration_ms: 0.9095
+  type: 'test'
+  ...
+# Subtest: complete matched design retains six structured experiments, two transfers and 21 years
+ok 2 - complete matched design retains six structured experiments, two transfers and 21 years
+  ---
+  duration_ms: 0.739167
+  type: 'test'
+  ...
+# Subtest: normalization remains each original experiment fixed 4017-day reference, not an analysis-window scale
+ok 3 - normalization remains each original experiment fixed 4017-day reference, not an analysis-window scale
+  ---
+  duration_ms: 1.815333
+  type: 'test'
+  ...
+# Subtest: every lossless face-vector bundle preserves original IDs, precision and finite values
+ok 4 - every lossless face-vector bundle preserves original IDs, precision and finite values
+  ---
+  duration_ms: 2137.962292
+  type: 'test'
+  ...
+# Subtest: E1 original-area means, signed differences, area shares and face counts match raw full-building vectors
+ok 5 - E1 original-area means, signed differences, area shares and face counts match raw full-building vectors
+  ---
+  duration_ms: 951.667291
+  type: 'test'
+  ...
+# Subtest: E1 period means agree with equal-year area-weighted annual series and do not pool unequal day counts
+ok 6 - E1 period means agree with equal-year area-weighted annual series and do not pool unequal day counts
+  ---
+  duration_ms: 3.901708
+  type: 'test'
+  ...
+# Subtest: E1 distributions retain physical areas separately from face counts
+ok 7 - E1 distributions retain physical areas separately from face counts
+  ---
+  duration_ms: 0.509125
+  type: 'test'
+  ...
+# Subtest: matched-date wet/dry transitions preserve threshold and explicitly account for Float32 boundary ambiguity
+ok 8 - matched-date wet/dry transitions preserve threshold and explicitly account for Float32 boundary ambiguity
+  ---
+  duration_ms: 650.113459
+  type: 'test'
+  ...
+# Subtest: E2 groups three models within scenarios and reproduces full-face mean, median, range and sign counts
+ok 9 - E2 groups three models within scenarios and reproduces full-face mean, median, range and sign counts
+  ---
+  duration_ms: 1644.292125
+  type: 'test'
+  ...
+# Subtest: E3 seasonal-minus-annual period maps match the corresponding two E1 transfers exactly
+ok 10 - E3 seasonal-minus-annual period maps match the corresponding two E1 transfers exactly
+  ---
+  duration_ms: 742.226541
+  type: 'test'
+  ...
+# Subtest: representative faces follow preregistered geometry-only selection, including explicit zero-exposure controls
+ok 11 - representative faces follow preregistered geometry-only selection, including explicit zero-exposure controls
+  ---
+  duration_ms: 32.219583
+  type: 'test'
+  ...
+# Subtest: daily histories are actual browser-cache Float32 values with correct leap/date and season accounting
+ok 12 - daily histories are actual browser-cache Float32 values with correct leap/date and season accounting
+  ---
+  duration_ms: 20.448167
+  type: 'test'
+  ...
+# Subtest: E4 baseline and parameter designs preserve the unchanged eleven original runs
+ok 13 - E4 baseline and parameter designs preserve the unchanged eleven original runs
+  ---
+  duration_ms: 653.522833
+  type: 'test'
+  ...
+# Subtest: E4 threshold classifications do not alter mean/peak recurrence states
+ok 14 - E4 threshold classifications do not alter mean/peak recurrence states
+  ---
+  duration_ms: 0.601333
+  type: 'test'
+  ...
+# Subtest: published canonical all-face E4 vectors exactly match a fresh original V7 sensitivity request
+ok 15 - published canonical all-face E4 vectors exactly match a fresh original V7 sensitivity request
+  ---
+  duration_ms: 4846.08775
+  type: 'test'
+  ...
+# Subtest: canonical annual results and selected histories match a fresh original worker call
+ok 16 - canonical annual results and selected histories match a fresh original worker call
+  ---
+  duration_ms: 481.23325
+  type: 'test'
+  ...
+# Subtest: full deterministic rerun preserves all scientific output bytes and semantic summaries
+ok 17 - full deterministic rerun preserves all scientific output bytes and semantic summaries
+  ---
+  duration_ms: 0.686417
+  type: 'test'
+  ...
+# Subtest: exploratory persistent-ranking output is explicitly post hoc and matches unchanged original-area ranking classes
+ok 18 - exploratory persistent-ranking output is explicitly post hoc and matches unchanged original-area ranking classes
+  ---
+  duration_ms: 867.213208
+  type: 'test'
+  ...
+# Subtest: supplementary CSV histories serialize every actual selected-face daily value without rounding
+ok 19 - supplementary CSV histories serialize every actual selected-face daily value without rounding
+  ---
+  duration_ms: 271.169792
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13475.457083

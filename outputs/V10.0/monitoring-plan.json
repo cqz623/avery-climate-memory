@@ -1,0 +1,362 @@
+{
+  "schemaVersion": "avery-v10-monitoring-plan/1.0",
+  "protocolId": "V10-MONITORING-ROBUSTNESS-1",
+  "source": "Reference Research Results",
+  "primaryConfiguration": {
+    "model": "ACCESS-CM2",
+    "scenario": "ssp585",
+    "solarMethod": 1,
+    "solarLabel": "Seasonal V2.1",
+    "alpha": 0.15,
+    "beta": 0.2,
+    "threshold": 0.4,
+    "referenceYears": [
+      2026,
+      2035
+    ],
+    "futureYears": [
+      2037,
+      2046
+    ],
+    "normalization": "Original independently fixed 2021-2031 statistics of each climate experiment",
+    "illustrativeHistoryYears": [
+      2026,
+      2046
+    ]
+  },
+  "scalarEvidenceScope": "Reported persistence and differences use the declared primary climate experiment and pooled periods; parameter range uses that experiment in 2046. Classification stability separately spans all six climate cases and twelve representative-year sensitivity cases.",
+  "selectionMethod": "prospectively declared categorical region representative",
+  "purposeOrder": [
+    "persistent",
+    "validation",
+    "exploratory",
+    "reference"
+  ],
+  "budget": 6,
+  "purposeQuotas": {
+    "persistent": 2,
+    "validation": 2,
+    "exploratory": 1,
+    "reference": 1
+  },
+  "minimumSeparation": 6.372226966498899,
+  "originalDiagonal": 212.40756554996332,
+  "units": "Feet",
+  "candidates": [
+    {
+      "candidateId": "V10-01",
+      "faceId": 14474,
+      "regionId": "R1-13472",
+      "regionIndex": 39,
+      "category": 1,
+      "monitoringPurpose": "Persistent Exposure Monitoring",
+      "coordinates": [
+        66.40963745117188,
+        -71.01419067382812,
+        32.27827453613281
+      ],
+      "coordinateSystem": "Rhino Z-up",
+      "units": "Feet",
+      "orientationGroup": 0,
+      "heightBand": 1,
+      "referencePersistencePercent": 47.015334063526836,
+      "futurePersistencePercent": 44.331872946330776,
+      "persistenceDifferencePP": -2.6834611171960603,
+      "referenceHighSupportCases": 6,
+      "futureHighSupportCases": 6,
+      "testedClimateCases": 6,
+      "classificationStable": true,
+      "classificationInstabilitySources": [],
+      "modelAgreement": {
+        "scenario": "ssp585",
+        "increasing": 0,
+        "decreasing": 3,
+        "numericallyUnchanged": 0
+      },
+      "parameterSensitivityRangePP": 33.42465753424658,
+      "minimumDistanceToEarlierCandidate": null,
+      "regionArea": 2749.873095825942,
+      "selectionRationale": "Persistent Exposure Monitoring; relative high support 6/6 reference and 6/6 future. Membership stable across tested source families; absolute response uncertainty remains separately reported. One representative from connected region R1-13472, using orientation/height representation, region area and distance rules.",
+      "suggestedObservationVariables": [
+        "Surface moisture readings with documented instrument/method and units",
+        "Local air temperature and relative humidity",
+        "Rainfall/exposure context",
+        "Post-rain drying observations"
+      ],
+      "fieldVerificationRequirements": [
+        "Verify exact façade location and material",
+        "Review access, heritage restrictions and installation safety",
+        "Check probe contact, obstructions and representativeness",
+        "Define instrument calibration, timing, units and quality-control protocol"
+      ],
+      "fieldVerified": false,
+      "selectionMethod": "prospectively declared categorical region representative; not a weighted uncertainty index",
+      "custom": false
+    },
+    {
+      "candidateId": "V10-02",
+      "faceId": 14907,
+      "regionId": "R1-14694",
+      "regionIndex": 40,
+      "category": 1,
+      "monitoringPurpose": "Persistent Exposure Monitoring",
+      "coordinates": [
+        49.138661702473954,
+        -54.16181437174479,
+        16.848875681559242
+      ],
+      "coordinateSystem": "Rhino Z-up",
+      "units": "Feet",
+      "orientationGroup": 1,
+      "heightBand": 0,
+      "referencePersistencePercent": 45.399780941949615,
+      "futurePersistencePercent": 42.85323110624316,
+      "persistenceDifferencePP": -2.5465498357064575,
+      "referenceHighSupportCases": 6,
+      "futureHighSupportCases": 6,
+      "testedClimateCases": 6,
+      "classificationStable": true,
+      "classificationInstabilitySources": [],
+      "modelAgreement": {
+        "scenario": "ssp585",
+        "increasing": 0,
+        "decreasing": 3,
+        "numericallyUnchanged": 0
+      },
+      "parameterSensitivityRangePP": 32.32876712328767,
+      "minimumDistanceToEarlierCandidate": 28.641849440157454,
+      "regionArea": 371.6274801854954,
+      "selectionRationale": "Persistent Exposure Monitoring; relative high support 6/6 reference and 6/6 future. Membership stable across tested source families; absolute response uncertainty remains separately reported. One representative from connected region R1-14694, using orientation/height representation, region area and distance rules.",
+      "suggestedObservationVariables": [
+        "Surface moisture readings with documented instrument/method and units",
+        "Local air temperature and relative humidity",
+        "Rainfall/exposure context",
+        "Post-rain drying observations"
+      ],
+      "fieldVerificationRequirements": [
+        "Verify exact façade location and material",
+        "Review access, heritage restrictions and installation safety",
+        "Check probe contact, obstructions and representativeness",
+        "Define instrument calibration, timing, units and quality-control protocol"
+      ],
+      "fieldVerified": false,
+      "selectionMethod": "prospectively declared categorical region representative; not a weighted uncertainty index",
+      "custom": false
+    },
+    {
+      "candidateId": "V10-03",
+      "faceId": 23094,
+      "regionId": "R2-23092",
+      "regionIndex": 739,
+      "category": 2,
+      "monitoringPurpose": "Model Validation Monitoring",
+      "coordinates": [
+        157.06924438476562,
+        29.992908477783203,
+        33.83333206176758
+      ],
+      "coordinateSystem": "Rhino Z-up",
+      "units": "Feet",
+      "orientationGroup": 4,
+      "heightBand": 1,
+      "referencePersistencePercent": 42.278203723986856,
+      "futurePersistencePercent": 40.0328587075575,
+      "persistenceDifferencePP": -2.2453450164293542,
+      "referenceHighSupportCases": 5,
+      "futureHighSupportCases": 6,
+      "testedClimateCases": 6,
+      "classificationStable": false,
+      "classificationInstabilitySources": [
+        "models",
+        "scenarios",
+        "parameters",
+        "temporal",
+        "threshold"
+      ],
+      "modelAgreement": {
+        "scenario": "ssp585",
+        "increasing": 0,
+        "decreasing": 3,
+        "numericallyUnchanged": 0
+      },
+      "parameterSensitivityRangePP": 32.6027397260274,
+      "minimumDistanceToEarlierCandidate": 135.73509720144304,
+      "regionArea": 8.720031081529633,
+      "selectionRationale": "Model Validation Monitoring; relative high support 5/6 reference and 6/6 future. Membership changes under models, scenarios, parameters, temporal, threshold. One representative from connected region R2-23092, using orientation/height representation, region area and distance rules.",
+      "suggestedObservationVariables": [
+        "Surface moisture readings with documented instrument/method and units",
+        "Local air temperature and relative humidity",
+        "Rainfall/exposure context",
+        "Post-rain drying observations"
+      ],
+      "fieldVerificationRequirements": [
+        "Verify exact façade location and material",
+        "Review access, heritage restrictions and installation safety",
+        "Check probe contact, obstructions and representativeness",
+        "Define instrument calibration, timing, units and quality-control protocol"
+      ],
+      "fieldVerified": false,
+      "selectionMethod": "prospectively declared categorical region representative; not a weighted uncertainty index",
+      "custom": false
+    },
+    {
+      "candidateId": "V10-04",
+      "faceId": 14936,
+      "regionId": "R2-14726",
+      "regionIndex": 49,
+      "category": 2,
+      "monitoringPurpose": "Model Validation Monitoring",
+      "coordinates": [
+        46.48324203491211,
+        -58.937042236328125,
+        57.21888732910156
+      ],
+      "coordinateSystem": "Rhino Z-up",
+      "units": "Feet",
+      "orientationGroup": 1,
+      "heightBand": 2,
+      "referencePersistencePercent": 41.86746987951807,
+      "futurePersistencePercent": 39.512595837897045,
+      "persistenceDifferencePP": -2.3548740416210237,
+      "referenceHighSupportCases": 6,
+      "futureHighSupportCases": 6,
+      "testedClimateCases": 6,
+      "classificationStable": false,
+      "classificationInstabilitySources": [
+        "parameters",
+        "temporal",
+        "threshold"
+      ],
+      "modelAgreement": {
+        "scenario": "ssp585",
+        "increasing": 0,
+        "decreasing": 3,
+        "numericallyUnchanged": 0
+      },
+      "parameterSensitivityRangePP": 30.684931506849313,
+      "minimumDistanceToEarlierCandidate": 34.131406580382,
+      "regionArea": 25.768187974002345,
+      "selectionRationale": "Model Validation Monitoring; relative high support 6/6 reference and 6/6 future. Membership changes under parameters, temporal, threshold. One representative from connected region R2-14726, using orientation/height representation, region area and distance rules.",
+      "suggestedObservationVariables": [
+        "Surface moisture readings with documented instrument/method and units",
+        "Local air temperature and relative humidity",
+        "Rainfall/exposure context",
+        "Post-rain drying observations"
+      ],
+      "fieldVerificationRequirements": [
+        "Verify exact façade location and material",
+        "Review access, heritage restrictions and installation safety",
+        "Check probe contact, obstructions and representativeness",
+        "Define instrument calibration, timing, units and quality-control protocol"
+      ],
+      "fieldVerified": false,
+      "selectionMethod": "prospectively declared categorical region representative; not a weighted uncertainty index",
+      "custom": false
+    },
+    {
+      "candidateId": "V10-05",
+      "faceId": 22904,
+      "regionId": "R3-22902",
+      "regionIndex": 709,
+      "category": 3,
+      "monitoringPurpose": "Exploratory Monitoring",
+      "coordinates": [
+        133.8731231689453,
+        -11.720555305480957,
+        33.83333206176758
+      ],
+      "coordinateSystem": "Rhino Z-up",
+      "units": "Feet",
+      "orientationGroup": 4,
+      "heightBand": 1,
+      "referencePersistencePercent": 39.75903614457831,
+      "futurePersistencePercent": 37.34939759036145,
+      "persistenceDifferencePP": -2.409638554216862,
+      "referenceHighSupportCases": 0,
+      "futureHighSupportCases": 0,
+      "testedClimateCases": 6,
+      "classificationStable": false,
+      "classificationInstabilitySources": [
+        "parameters"
+      ],
+      "modelAgreement": {
+        "scenario": "ssp585",
+        "increasing": 0,
+        "decreasing": 3,
+        "numericallyUnchanged": 0
+      },
+      "parameterSensitivityRangePP": 32.602739726027394,
+      "minimumDistanceToEarlierCandidate": 47.729164043137395,
+      "regionArea": 8.720031081529633,
+      "selectionRationale": "Exploratory Monitoring; relative high support 0/6 reference and 0/6 future. Membership changes under parameters. One representative from connected region R3-22902, using orientation/height representation, region area and distance rules.",
+      "suggestedObservationVariables": [
+        "Surface moisture readings with documented instrument/method and units",
+        "Local air temperature and relative humidity",
+        "Rainfall/exposure context",
+        "Post-rain drying observations"
+      ],
+      "fieldVerificationRequirements": [
+        "Verify exact façade location and material",
+        "Review access, heritage restrictions and installation safety",
+        "Check probe contact, obstructions and representativeness",
+        "Define instrument calibration, timing, units and quality-control protocol"
+      ],
+      "fieldVerified": false,
+      "selectionMethod": "prospectively declared categorical region representative; not a weighted uncertainty index",
+      "custom": false
+    },
+    {
+      "candidateId": "V10-06",
+      "faceId": 20119,
+      "regionId": "R4-20098",
+      "regionIndex": 414,
+      "category": 4,
+      "monitoringPurpose": "Reference Monitoring",
+      "coordinates": [
+        81.96493530273438,
+        -80.52236938476562,
+        14.670753479003906
+      ],
+      "coordinateSystem": "Rhino Z-up",
+      "units": "Feet",
+      "orientationGroup": 2,
+      "heightBand": 0,
+      "referencePersistencePercent": 9.748083242059145,
+      "futurePersistencePercent": 9.036144578313253,
+      "persistenceDifferencePP": -0.711938663745892,
+      "referenceHighSupportCases": 0,
+      "futureHighSupportCases": 0,
+      "testedClimateCases": 6,
+      "classificationStable": true,
+      "classificationInstabilitySources": [],
+      "modelAgreement": {
+        "scenario": "ssp585",
+        "increasing": 1,
+        "decreasing": 2,
+        "numericallyUnchanged": 0
+      },
+      "parameterSensitivityRangePP": 17.534246575342465,
+      "minimumDistanceToEarlierCandidate": 25.345562756174658,
+      "regionArea": 208.64576403972492,
+      "selectionRationale": "Reference Monitoring; relative high support 0/6 reference and 0/6 future. Membership stable across tested source families; absolute response uncertainty remains separately reported. One representative from connected region R4-20098, using orientation/height representation, region area and distance rules.",
+      "suggestedObservationVariables": [
+        "Surface moisture readings with documented instrument/method and units",
+        "Local air temperature and relative humidity",
+        "Rainfall/exposure context",
+        "Post-rain drying observations"
+      ],
+      "fieldVerificationRequirements": [
+        "Verify exact façade location and material",
+        "Review access, heritage restrictions and installation safety",
+        "Check probe contact, obstructions and representativeness",
+        "Define instrument calibration, timing, units and quality-control protocol"
+      ],
+      "fieldVerified": false,
+      "selectionMethod": "prospectively declared categorical region representative; not a weighted uncertainty index",
+      "custom": false
+    }
+  ],
+  "unfilledSlots": [],
+  "fieldVerified": false,
+  "limitations": "Computational candidate locations only; no physical accessibility, installation feasibility or deterioration is inferred"
+}

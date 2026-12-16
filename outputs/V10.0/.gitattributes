@@ -1,0 +1,4 @@
+# Preserve exact exported CSV/binary bytes and sealed generated SVG fingerprints.
+*.csv -text whitespace=cr-at-eol
+*.bin binary
+figures/*.svg -whitespace

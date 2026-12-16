@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "avery-v10-statistical-figure-validation/1.0",
+  "protocolId": "V10-MONITORING-ROBUSTNESS-1",
+  "passed": true,
+  "engineReruns": 0,
+  "figureCount": 4,
+  "inputAndOutputHashesVerified": true,
+  "plottedDataIndependentlyMatchedToSummary": true,
+  "historyChecks": [
+    {
+      "year": 2026,
+      "days": 365,
+      "dateSequenceExact": true,
+      "Float32Exact": true,
+      "wetDaysExact": true,
+      "eventsExact": true,
+      "longestExact": true,
+      "segmentCountExact": true,
+      "meanDisplayVsAuthoritativeAbsoluteResidual": 3.911558021929551e-10,
+      "peakDisplayVsAuthoritativeAbsoluteResidual": 3.5406244602853576e-10
+    },
+    {
+      "year": 2046,
+      "days": 365,
+      "dateSequenceExact": true,
+      "Float32Exact": true,
+      "wetDaysExact": true,
+      "eventsExact": true,
+      "longestExact": true,
+      "segmentCountExact": true,
+      "meanDisplayVsAuthoritativeAbsoluteResidual": 2.5742744047541066e-10,
+      "peakDisplayVsAuthoritativeAbsoluteResidual": 1.8408586655027648e-08
+    }
+  ],
+  "findingsLocalLinksChecked": 15,
+  "visualInspection": "All final figures inspected at actual raster pixels; figure4 footer spacing and figure5 legend placement corrected before final inspection.",
+  "figures": [
+    {
+      "figureId": "04-spatial-overlap-comparison",
+      "width": 3600,
+      "height": 2130,
+      "dpi": 300,
+      "nonPaperPixelFraction": 0.23984259259259258,
+      "sourcesAndOutputHashesMatch": true,
+      "exactPlottedDataHashMatches": true,
+      "visuallyInspected": true,
+      "visualResult": "Labels, legends, units, configuration context and limitations visible; no clipping or text overlap in final export"
+    },
+    {
+      "figureId": "05-climate-model-agreement",
+      "width": 3600,
+      "height": 1830,
+      "dpi": 300,
+      "nonPaperPixelFraction": 0.18407999392835458,
+      "sourcesAndOutputHashesMatch": true,
+      "exactPlottedDataHashMatches": true,
+      "visuallyInspected": true,
+      "visualResult": "Labels, legends, units, configuration context and limitations visible; no clipping or text overlap in final export"
+    },
+    {
+      "figureId": "06-parameter-sensitivity-comparison",
+      "width": 3900,
+      "height": 2280,
+      "dpi": 300,
+      "nonPaperPixelFraction": 0.22142341430499327,
+      "sourcesAndOutputHashesMatch": true,
+      "exactPlottedDataHashMatches": true,
+      "visuallyInspected": true,
+      "visualResult": "Labels, legends, units, configuration context and limitations visible; no clipping or text overlap in final export"
+    },
+    {
+      "figureId": "07-representative-local-temporal-response",
+      "width": 3600,
+      "height": 2070,
+      "dpi": 300,
+      "nonPaperPixelFraction": 0.0478016639828234,
+      "sourcesAndOutputHashesMatch": true,
+      "exactPlottedDataHashMatches": true,
+      "visuallyInspected": true,
+      "visualResult": "Labels, legends, units, configuration context and limitations visible; no clipping or text overlap in final export"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+page.selectOption: Timeout 60000ms exceeded.
+Call log:
+[2m  - waiting for locator('#owMode')[22m
+[2m    - locator resolved to <select id="owMode">…</select>[22m
+[2m  - attempting select option action[22m
+[2m    2 × waiting for element to be visible and enabled[22m
+[2m      - element is not visible[22m
+[2m    - retrying select option action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible and enabled[22m
+[2m      - element is not visible[22m
+[2m    - retrying select option action[22m
+[2m      - waiting 100ms[22m
+[2m    119 × waiting for element to be visible and enabled[22m
+[2m        - element is not visible[22m
+[2m      - retrying select option action[22m
+[2m        - waiting 500ms[22m
+
+    at ${CHECKOUT}/tests/observed-weather-benchmark.cjs:391:16 {
+  log: [
+    "  - waiting for locator('#owMode')",
+    '    - locator resolved to <select id="owMode">…</select>',
+    '  - attempting select option action',
+    '    2 × waiting for element to be visible and enabled',
+    '      - element is not visible',
+    '    - retrying select option action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible and enabled',
+    '      - element is not visible',
+    '    - retrying select option action',
+    '      - waiting 100ms',
+    '    119 × waiting for element to be visible and enabled',
+    '        - element is not visible',
+    '      - retrying select option action',
+    '        - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}

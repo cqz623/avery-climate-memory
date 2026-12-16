@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "avery-v10-publication-maps/1.0",
+  "generatorSha256": "d1fb073bb69f4319c1edebb1064e76191e3cb8c81ff393912719aea8c87e2dea",
+  "captureGeneratorSha256": "5407310650219f1997591488b20bab3ca75b965400b029a21d1a928d8851248b",
+  "maps": [
+    {
+      "id": "01-persistence-map",
+      "title": "Where does modeled moisture persist?",
+      "caption": "Future pooled modeled persistence, 2037\u20132046. Continuous values are for the declared ACCESS-CM2 / SSP5-8.5 reference configuration; cross-experiment classification stability is reported separately.",
+      "context": "Primary ACCESS-CM2 / SSP5-8.5 / Seasonal V2.1 / \u03b10.15 \u03b20.20 \u03b80.40; 2026\u20132035 \u2192 2037\u20132046 pooled days; fixed own-experiment 2021\u20132031 normalization",
+      "png": "outputs/V10.0/figures/01-persistence-map.png",
+      "svg": "outputs/V10.0/figures/01-persistence-map.svg",
+      "rawCapture": "outputs/V10.0/figures/raw/01-persistence-map-viewer.png",
+      "rawCaptureSha256": "fca7db09bd1178a174ccf241f79c265bfef5f138076b9ad2474f85739aa993d4",
+      "vectorSha256": "d4542d2f558a54d8c2d63525cd18e0973d2fb2791b01643a20b285272d41922b",
+      "field": "futurePersistencePercent",
+      "scale": {
+        "min": 0,
+        "max": 100,
+        "units": "% of simulated days",
+        "palette": [
+          "#f0ede5",
+          "#becbd0",
+          "#71929d",
+          "#365f72"
+        ]
+      },
+      "actualRange": {
+        "min": 0,
+        "max": 50.191675794085434
+      },
+      "clipping": {
+        "belowAreaPercent": 0,
+        "aboveAreaPercent": 0
+      },
+      "protocolId": "V10-MONITORING-ROBUSTNESS-1",
+      "sha256": {
+        "png": "f9c08ae214c197867f5076a06f6fafc3ee810e0d66d8603908ade8d2ad72e0c0",
+        "svg": "bf36395daf644fa78bf88de82b2cf552ad25019b2a68b09f60b8b2725aaa7647"
+      }
+    },
+    {
+      "id": "02-prediction-uncertainty-map",
+      "title": "Where do climate-model changes disagree?",
+      "caption": "Population standard deviation of pooled persistence changes among three compatible models within SSP5-8.5. This component is not a combined uncertainty score, probability or confidence interval.",
+      "context": "Three compatible models within SSP5-8.5; population SD of pooled persistence changes, not probability",
+      "png": "outputs/V10.0/figures/02-prediction-uncertainty-map.png",
+      "svg": "outputs/V10.0/figures/02-prediction-uncertainty-map.svg",
+      "rawCapture": "outputs/V10.0/figures/raw/02-prediction-uncertainty-map-viewer.png",
+      "rawCaptureSha256": "aed6bc97954afd2884ad303997c92ff016ee88a6b994fd4062526799e581e170",
+      "vectorSha256": "95b5ba30535f3e96b3c8caf2288dc3dfb4f918705313ac8dca15c8199bf6b6d4",
+      "field": "modelSpreadPP",
+      "scale": {
+        "min": 0,
+        "max": 2,
+        "units": "pp",
+        "palette": [
+          "#f0ede5",
+          "#becbd0",
+          "#71929d",
+          "#365f72"
+        ]
+      },
+      "actualRange": {
+        "min": 0,
+        "max": 1.976207366178278
+      },
+      "clipping": {
+        "belowAreaPercent": 0,
+        "aboveAreaPercent": 0
+      },
+      "protocolId": "V10-MONITORING-ROBUSTNESS-1",
+      "sha256": {
+        "png": "fca75eec1e7e909491e791b0a1c4da89fa99e6c3758f41c4e08ae74b36bdb2ba",
+        "svg": "4929ed15d68073c1c6bcb482e44cd9266a373c9be612620c371bc03d12010bd2"
+      }
+    },
+    {
+      "id": "03-evidence-monitoring-map",
+      "title": "Where should we monitor, and why?",
+      "caption": "Monitoring purpose from relative high-class support and five separately tested membership-stability families. Structural zeros, intermediate evidence and unavailable evidence remain separate.",
+      "context": "Classification uses six climate cases and twelve representative sensitivity cases; purposes are conditional research recommendations",
+      "png": "outputs/V10.0/figures/03-evidence-monitoring-map.png",
+      "svg": "outputs/V10.0/figures/03-evidence-monitoring-map.svg",
+      "rawCapture": "outputs/V10.0/figures/raw/03-evidence-monitoring-map-viewer.png",
+      "rawCaptureSha256": "98dd807f4566612be3c5d5f360f4f48990fc6dfad23ec7b528bd17e4cbd2b82a",
+      "vectorSha256": "2126a527a42bfe5cbd9ec93943915f13ff8c792ed5b7c767f49e3a9bc558e5cc",
+      "field": "monitoringCategory",
+      "scale": {
+        "min": 0,
+        "max": 6,
+        "units": "category",
+        "palette": [
+          "#c4c1b8",
+          "#b7784e",
+          "#80608c",
+          "#caa66b",
+          "#648a85",
+          "#e4dfd2",
+          "#aab3b6"
+        ]
+      },
+      "actualRange": {
+        "min": 0,
+        "max": 5
+      },
+      "clipping": {
+        "belowAreaPercent": 0,
+        "aboveAreaPercent": 0
+      },
+      "protocolId": "V10-MONITORING-ROBUSTNESS-1",
+      "sha256": {
+        "png": "f84260077e986fb03efbf673ea79e0c973047eb4600d2e9ede7708abb1108200",
+        "svg": "d28d1380b53efcb492c8614ab40b6b8ccea1ac87ced878e916d7c1eb491853f9"
+      }
+    },
+    {
+      "id": "08-monitoring-selection",
+      "title": "An evidence-based candidate monitoring plan",
+      "caption": "Six computational candidates selected from connected purpose regions under the declared budget, purpose slots, source-coordinate separation and representation rules. Visible markers show the current view; occluded locations are retained in the accompanying list. All require field verification.",
+      "context": "Classification uses six climate cases and twelve representative sensitivity cases; purposes are conditional research recommendations",
+      "png": "outputs/V10.0/figures/08-monitoring-selection.png",
+      "svg": "outputs/V10.0/figures/08-monitoring-selection.svg",
+      "rawCapture": "outputs/V10.0/figures/raw/08-monitoring-selection-viewer.png",
+      "rawCaptureSha256": "f34938299da85d520b7817d05c036a2b382e20f11d5deab921fcf5d1b6c00930",
+      "vectorSha256": "2126a527a42bfe5cbd9ec93943915f13ff8c792ed5b7c767f49e3a9bc558e5cc",
+      "field": "monitoringCategory",
+      "scale": {
+        "min": 0,
+        "max": 6,
+        "units": "category",
+        "palette": [
+          "#c4c1b8",
+          "#b7784e",
+          "#80608c",
+          "#caa66b",
+          "#648a85",
+          "#e4dfd2",
+          "#aab3b6"
+        ]
+      },
+      "actualRange": {
+        "min": 0,
+        "max": 5
+      },
+      "clipping": {
+        "belowAreaPercent": 0,
+        "aboveAreaPercent": 0
+      },
+      "protocolId": "V10-MONITORING-ROBUSTNESS-1",
+      "sha256": {
+        "png": "86b583402b9df291b45d0e19dc58df773521409bb53ece87830bcc9748c6b380",
+        "svg": "7beac3b991962dc730583b86e708cc1689b058078243d9a6b2fe2f00955da957"
+      }
+    }
+  ]
+}

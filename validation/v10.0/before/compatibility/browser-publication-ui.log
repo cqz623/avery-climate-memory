@@ -1,0 +1,21 @@
+PASS DPR1 simulation unified navigation and current section [{"href":"index.html","text":"Simulation","current":"page"},{"href":"methodology.html","text":"Methodology","current":null},{"href":"findings.html","text":"Research Findings","current":null}]
+PASS DPR1 simulation consistent project identity and primary interface ""
+PASS DPR1 simulation reduced-motion navigation {"matched":true,"scroll":"auto"}
+PASS DPR1 simulation primary heading and scientific figure alternative text {"headings":1,"unnamedImages":[]}
+PASS DPR1 simulation visible native controls have accessible names ""
+PASS DPR1 simulation scientific figures and canvas retain unfiltered colors {"elements":1}
+PASS DPR1 simulation organized download resources and declared sizes {"links":36,"formats":["txt","zip","json","csv","svg","png"]}
+PASS DPR1 simulation keyboard reaches primary navigation with a visible focus indicator {"inside":true,"tag":"A","href":"index.html","outlineStyle":"solid","outlineWidth":"2px","outlineColor":"rgb(58, 110, 148)"}
+PASS DPR1 simulation sampled publication text contrast {"samples":30,"minimumRatio":4.589179462466137}
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+2371 !== 1000
+
+    at ${CHECKOUT}/tests/publication-browser.cjs:42:1185 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 2371,
+  expected: 1000,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

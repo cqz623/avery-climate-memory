@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "avery-v10-classification-rules/1.0",
+  "protocolId": "V10-MONITORING-ROBUSTNESS-1",
+  "baselineCommit": "88fa3ff9e876c3fa76339b12844d4dc0fbfc733a",
+  "declaredDate": "2026-12-15",
+  "declaredTimezone": "America/New_York",
+  "status": "Declared before inspecting V10 classification or selection outcomes; not calibrated physical thresholds",
+  "primaryConfiguration": {
+    "model": "ACCESS-CM2",
+    "scenario": "ssp585",
+    "solarMethod": 1,
+    "solarLabel": "Seasonal V2.1",
+    "alpha": 0.15,
+    "beta": 0.2,
+    "threshold": 0.4,
+    "referenceYears": [2026, 2035],
+    "futureYears": [2037, 2046],
+    "normalization": "Original independently fixed 2021-2031 statistics of each climate experiment",
+    "illustrativeHistoryYears": [2026, 2046]
+  },
+  "persistence": {
+    "definition": "100 times total authoritative wet days divided by total valid analysis days",
+    "units": "% of simulated days",
+    "comparisonUnits": "percentage points",
+    "yearBoundary": "Independent original preceding-year warm-up for every analysis year; do not join spells across year boundaries",
+    "missingData": "Reject incomplete or nonfinite required climate inputs; never silently impute"
+  },
+  "ranking": {
+    "primaryUpperAreaPercent": 20,
+    "sensitivityUpperAreaPercents": [10, 20, 30],
+    "method": "Descending original-total-area midrank among positive persistence values, transformed to ascending relative rank; exact zero is a separate rank-zero group",
+    "ties": "Exact ties stay together; midrank equal to a cutoff belongs to the upper class; actual selected area need not equal its nominal target",
+    "interpretation": "Relative computational classification, not a material damage or measured moisture threshold"
+  },
+  "exposureSupport": {
+    "climateExperiments": 6,
+    "structure": "Three models within each of two separate SSPs; frequency across designed cases is not probability or six independent ensemble members",
+    "highMinimumCasesPerPeriod": 5,
+    "lowMaximumCasesPerPeriod": 1,
+    "requireBothPeriods": true,
+    "otherwise": "Intermediate evidence"
+  },
+  "classificationStability": {
+    "definition": "No change in the declared high-versus-other membership within any tested source family; this does not establish stable absolute values or accurate predictions",
+    "components": [
+      {"key": "models", "bit": 1, "unstableWhen": "Within either SSP, the three models do not agree on high-class membership in either period"},
+      {"key": "scenarios", "bit": 2, "unstableWhen": "A model's paired SSPs differ in high-class membership in either period"},
+      {"key": "parameters", "bit": 4, "unstableWhen": "Any representative-year climate case changes high-class membership within the nine alpha-beta cells"},
+      {"key": "temporal", "bit": 8, "unstableWhen": "Any case changes high-class membership between 2026 and its reference period or between 2046 and its future period"},
+      {"key": "threshold", "bit": 16, "unstableWhen": "Any representative-year case changes high-class membership across moisture thresholds 0.30, 0.40 and 0.50"}
+    ],
+    "combination": "Strict logical OR of separately disclosed membership-change flags; no weighted uncertainty score",
+    "directionOfChange": "Reported separately; mixed increase/decrease directions do not by themselves negate consistently high relative persistence"
+  },
+  "directionAgreement": {
+    "numericalTolerancePP": 1e-9,
+    "groups": ["all increasing", "all decreasing", "all numerically unchanged", "mixed directions"],
+    "scope": "Three compatible models within one SSP at a time",
+    "interpretation": "Tolerance handles arithmetic noise, not physical insignificance; agreement is not probability"
+  },
+  "categories": [
+    {"code": 0, "key": "structural", "label": "No modeled wetting mechanism", "rule": "Original WDR is zero or every supported mean response is zero; do not call this a physically dry reference"},
+    {"code": 1, "key": "persistent", "label": "Persistent Exposure Monitoring", "rule": "High support in both periods and stable membership across the tested conditions"},
+    {"code": 2, "key": "validation", "label": "Model Validation Monitoring", "rule": "High support in both periods and at least one disclosed membership-change flag"},
+    {"code": 3, "key": "exploratory", "label": "Exploratory Monitoring", "rule": "Low support in both periods and at least one disclosed membership-change flag"},
+    {"code": 4, "key": "reference", "label": "Reference Monitoring", "rule": "Low support in both periods, stable membership and positive modeled exposure"},
+    {"code": 5, "key": "intermediate", "label": "Intermediate evidence", "rule": "Neither declared high nor low support in both periods; not forced into a monitoring priority"},
+    {"code": 6, "key": "unavailable", "label": "Evidence unavailable", "rule": "Required evidence is missing or invalid; do not manufacture a classification"}
+  ],
+  "regions": {
+    "connectivity": "Exact original coordinate-triplet welding for shared triangle edges; join distinct original faces only when category and original orientation group agree",
+    "geometry": "No coordinate smoothing, tolerance-based geometry movement or mesh replacement",
+    "center": "Original-face-area weighted mean of supplied face centers; not an independent surveyed centroid",
+    "eligibility": "Monitoring-purpose category, positive modeled exposure, at least two connected faces; retain all other regions in exports with reasons"
+  },
+  "selection": {
+    "budget": 6,
+    "purposeQuotas": {"persistent": 2, "validation": 2, "exploratory": 1, "reference": 1},
+    "minimumSeparationFractionOfOriginalDiagonal": 0.03,
+    "distance": "Existing V7.3 source-coordinate 3D Euclidean face-center distance and full original analysis-vertex bounding-box diagonal",
+    "oneCandidatePerRegion": true,
+    "heightBands": "Equal thirds of the original geometry Z extent; not inferred floor numbers",
+    "regionOrdering": "Within each purpose: least represented original orientation group, then least represented height band, then greatest original region area, then smallest stable region ID",
+    "representative": "Eligible face nearest its region area-weighted center that satisfies minimum separation; stable face ID breaks exact distance ties",
+    "shortfall": "Report unfilled purpose slots and violated eligibility/spacing constraints; never relabel or silently relax to fill the plan",
+    "accessibility": "No verified physical accessibility, material, installation or deterioration constraints are supplied; every location requires field verification",
+    "fieldVerified": false
+  }
+}
