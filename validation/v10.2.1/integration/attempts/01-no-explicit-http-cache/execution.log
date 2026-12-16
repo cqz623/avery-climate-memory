@@ -1,0 +1,17 @@
+PASS cold unrouted HTTP annual21
+PASS cold unrouted HTTP tour39
+PASS cold unrouted HTTP monitoring5
+PASS cold unrouted HTTP sensitivity3
+PASS warm unrouted HTTP annual21
+PASS warm unrouted HTTP tour39
+PASS warm unrouted HTTP monitoring5
+PASS warm unrouted HTTP sensitivity3
+AssertionError [ERR_ASSERTION]: Actual HTTP cache reuse must be observed, not assumed
+    at ${CHECKOUT}/tests/v1021-integration.cjs:20:39 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
