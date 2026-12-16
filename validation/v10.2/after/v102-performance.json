@@ -1,0 +1,4443 @@
+{
+  "schemaVersion": "avery-v102-native-performance/1.0",
+  "startedUtc": "2026-12-16T22:50:20.609Z",
+  "sourceIndexSha256": "6b28fd038c14174331634f8e0f98ac20f1c6538ee0c78a7e4cfa8f8260696812",
+  "samples": [
+    {
+      "repeat": 0,
+      "initial": {
+        "firstSceneMs": 338.2000000476837,
+        "firstResearchFrameAt": 576.7000000476837,
+        "readyObserved": 634.7999999523163
+      },
+      "interactions": [
+        {
+          "name": "first-annual-data-frame",
+          "actionToCompletedFrameMs": 81.5,
+          "inputToCompletedFrameMs": null,
+          "researchPanelUpdateMs": 78.70000004768372,
+          "scientific": "annual-2026",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "model": "ACCESS-CM2",
+            "scenario": "ssp585",
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "year": 2026,
+            "days": 365
+          },
+          "renderCount": 18,
+          "field": "v102:annual-2026:absolute"
+        },
+        {
+          "name": "annual-slider-End",
+          "actionToCompletedFrameMs": 176.70000004768372,
+          "inputToCompletedFrameMs": 174.20000004768372,
+          "researchPanelUpdateMs": 23.59999990463257,
+          "scientific": "annual-2046",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "model": "ACCESS-CM2",
+            "scenario": "ssp585",
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "year": 2046,
+            "days": 365
+          },
+          "renderCount": 32,
+          "field": "v102:annual-2046:absolute"
+        },
+        {
+          "name": "climate-model",
+          "actionToCompletedFrameMs": 162.59999990463257,
+          "inputToCompletedFrameMs": 157.90000009536743,
+          "researchPanelUpdateMs": 13.699999809265137,
+          "scientific": "pooled-MRI-ESM2-0-ssp585-future",
+          "configuration": {
+            "key": "MRI-ESM2-0|ssp585",
+            "model": "MRI-ESM2-0",
+            "scenario": "ssp585",
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "period": "future",
+            "start": 2037,
+            "end": 2046,
+            "days": 3652
+          },
+          "renderCount": 689,
+          "field": "v102:pooled-MRI-ESM2-0-ssp585-future:response"
+        },
+        {
+          "name": "scenario",
+          "actionToCompletedFrameMs": 147.39999985694885,
+          "inputToCompletedFrameMs": 144.29999995231628,
+          "researchPanelUpdateMs": 8.200000047683716,
+          "scientific": "pooled-ACCESS-CM2-ssp585-future",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "model": "ACCESS-CM2",
+            "scenario": "ssp585",
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "period": "future",
+            "start": 2037,
+            "end": 2046,
+            "days": 3652
+          },
+          "renderCount": 702,
+          "field": "v102:pooled-ACCESS-CM2-ssp585-future:response"
+        },
+        {
+          "name": "wetting-parameter",
+          "actionToCompletedFrameMs": 160.5,
+          "inputToCompletedFrameMs": 152.90000009536743,
+          "researchPanelUpdateMs": 13.700000047683716,
+          "scientific": "parameter-2046-a015-b020",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "model": "ACCESS-CM2",
+            "scenario": "ssp585",
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "year": 2046,
+            "days": 365
+          },
+          "renderCount": 716,
+          "field": "v102:parameter-2046-a015-b020:response"
+        },
+        {
+          "name": "temporal-sampling",
+          "actionToCompletedFrameMs": 162.89999985694885,
+          "inputToCompletedFrameMs": 148.89999985694885,
+          "researchPanelUpdateMs": 18.5,
+          "scientific": "annual-2027",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "model": "ACCESS-CM2",
+            "scenario": "ssp585",
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "year": 2027,
+            "days": 365
+          },
+          "renderCount": 730,
+          "field": "v102:annual-2027:difference"
+        },
+        {
+          "name": "wetness-threshold",
+          "actionToCompletedFrameMs": 161.5,
+          "inputToCompletedFrameMs": 156,
+          "researchPanelUpdateMs": 10.099999904632568,
+          "scientific": "threshold-2046-t040",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "model": "ACCESS-CM2",
+            "scenario": "ssp585",
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "year": 2046,
+            "days": 365
+          },
+          "renderCount": 744,
+          "field": "v102:threshold-2046-t040:response"
+        },
+        {
+          "name": "monitoring-decision-stage",
+          "actionToCompletedFrameMs": 10.699999809265137,
+          "inputToCompletedFrameMs": 8.799999952316284,
+          "researchPanelUpdateMs": 8.399999856948853,
+          "scientific": "uncertainty",
+          "configuration": {
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "models": [
+              "ACCESS-CM2",
+              "MRI-ESM2-0",
+              "MIROC6"
+            ],
+            "scenarios": [
+              "ssp245",
+              "ssp585"
+            ],
+            "periods": [
+              "2026–2035",
+              "2037–2046"
+            ],
+            "cases": 6,
+            "sensitivityYears": [
+              2026,
+              2046
+            ]
+          },
+          "renderCount": 748,
+          "field": "v102:monitoring:uncertainty:decision"
+        }
+      ],
+      "firstAnnual": {
+        "ready": true,
+        "workspace": "reference",
+        "map": "persistence",
+        "mapField": "v102:annual-2026:absolute",
+        "selectedFace": null,
+        "customPlan": false,
+        "candidates": [
+          14474,
+          14907,
+          23094,
+          14936,
+          22904,
+          20119
+        ],
+        "research": {
+          "mode": "persistence",
+          "persistenceMode": "annual",
+          "persistenceView": "absolute",
+          "source": "models",
+          "modelScenario": "ssp585",
+          "modelPeriod": "future",
+          "scenarioModel": "ACCESS-CM2",
+          "scenarioPeriod": "future",
+          "parameterYear": 2046,
+          "parameterAxis": "wetting",
+          "thresholdYear": 2046,
+          "experimentView": "response",
+          "temporalView": "difference",
+          "monitoringMode": "decision",
+          "classificationChanges": false,
+          "archive": false,
+          "customPlan": false,
+          "selectedFace": null,
+          "pendingMode": null,
+          "player": {
+            "sequenceId": "persistence:annual:absolute:models:response:difference:wetting:ssp585:future:ACCESS-CM2:future:2046:2046:decision:false:individual",
+            "sequenceLabel": "Actual annual evolution · 2026–2046",
+            "direction": "persistence",
+            "type": "temporal",
+            "frameCount": 21,
+            "index": 0,
+            "requestedIndex": 0,
+            "requested": {
+              "sequenceId": "persistence:annual:absolute:models:response:difference:wetting:ssp585:future:ACCESS-CM2:future:2046:2046:decision:false:individual",
+              "direction": "persistence",
+              "type": "temporal",
+              "index": 0,
+              "frameId": "persistence:annual:0:annual-2026",
+              "label": "2026 · actual annual persistence",
+              "sourceId": null,
+              "configuration": {
+                "key": "ACCESS-CM2|ssp585",
+                "model": "ACCESS-CM2",
+                "scenario": "ssp585",
+                "method": 1,
+                "solarLabel": "Seasonal V2.1",
+                "a": 0.15,
+                "b": 0.2,
+                "th": 0.4,
+                "year": 2026,
+                "days": 365
+              },
+              "frame": {
+                "dataId": "annual-2026",
+                "label": "2026 · actual annual persistence",
+                "view": "absolute",
+                "durationMs": 650,
+                "playbackType": "temporal",
+                "configuration": {
+                  "key": "ACCESS-CM2|ssp585",
+                  "model": "ACCESS-CM2",
+                  "scenario": "ssp585",
+                  "method": 1,
+                  "solarLabel": "Seasonal V2.1",
+                  "a": 0.15,
+                  "b": 0.2,
+                  "th": 0.4,
+                  "year": 2026,
+                  "days": 365
+                },
+                "id": "persistence:annual:0:annual-2026"
+              }
+            },
+            "displayed": {
+              "sequenceId": "persistence:annual:absolute:models:response:difference:wetting:ssp585:future:ACCESS-CM2:future:2046:2046:decision:false:individual",
+              "direction": "persistence",
+              "type": "temporal",
+              "index": 0,
+              "frameId": "persistence:annual:0:annual-2026",
+              "label": "2026 · actual annual persistence",
+              "sourceId": null,
+              "configuration": {
+                "key": "ACCESS-CM2|ssp585",
+                "model": "ACCESS-CM2",
+                "scenario": "ssp585",
+                "method": 1,
+                "solarLabel": "Seasonal V2.1",
+                "a": 0.15,
+                "b": 0.2,
+                "th": 0.4,
+                "year": 2026,
+                "days": 365
+              },
+              "frame": {
+                "dataId": "annual-2026",
+                "label": "2026 · actual annual persistence",
+                "view": "absolute",
+                "durationMs": 650,
+                "playbackType": "temporal",
+                "configuration": {
+                  "key": "ACCESS-CM2|ssp585",
+                  "model": "ACCESS-CM2",
+                  "scenario": "ssp585",
+                  "method": 1,
+                  "solarLabel": "Seasonal V2.1",
+                  "a": 0.15,
+                  "b": 0.2,
+                  "th": 0.4,
+                  "year": 2026,
+                  "days": 365
+                },
+                "id": "persistence:annual:0:annual-2026"
+              },
+              "committedAt": 713.5999999046326,
+              "loadToCommitMs": 27.399999856948853,
+              "renderedAt": 716.5999999046326,
+              "loadToRenderMs": 30.399999856948853
+            },
+            "lastCompleted": {
+              "sequenceId": "persistence:annual:absolute:models:response:difference:wetting:ssp585:future:ACCESS-CM2:future:2046:2046:decision:false:individual",
+              "direction": "persistence",
+              "type": "temporal",
+              "index": 0,
+              "frameId": "persistence:annual:0:annual-2026",
+              "label": "2026 · actual annual persistence",
+              "sourceId": null,
+              "configuration": {
+                "key": "ACCESS-CM2|ssp585",
+                "model": "ACCESS-CM2",
+                "scenario": "ssp585",
+                "method": 1,
+                "solarLabel": "Seasonal V2.1",
+                "a": 0.15,
+                "b": 0.2,
+                "th": 0.4,
+                "year": 2026,
+                "days": 365
+              },
+              "frame": {
+                "dataId": "annual-2026",
+                "label": "2026 · actual annual persistence",
+                "view": "absolute",
+                "durationMs": 650,
+                "playbackType": "temporal",
+                "configuration": {
+                  "key": "ACCESS-CM2|ssp585",
+                  "model": "ACCESS-CM2",
+                  "scenario": "ssp585",
+                  "method": 1,
+                  "solarLabel": "Seasonal V2.1",
+                  "a": 0.15,
+                  "b": 0.2,
+                  "th": 0.4,
+                  "year": 2026,
+                  "days": 365
+                },
+                "id": "persistence:annual:0:annual-2026"
+              },
+              "committedAt": 713.5999999046326,
+              "loadToCommitMs": 27.399999856948853,
+              "renderedAt": 716.5999999046326,
+              "loadToRenderMs": 30.399999856948853
+            },
+            "frame": {
+              "dataId": "annual-2026",
+              "label": "2026 · actual annual persistence",
+              "view": "absolute",
+              "durationMs": 650,
+              "playbackType": "temporal",
+              "configuration": {
+                "key": "ACCESS-CM2|ssp585",
+                "model": "ACCESS-CM2",
+                "scenario": "ssp585",
+                "method": 1,
+                "solarLabel": "Seasonal V2.1",
+                "a": 0.15,
+                "b": 0.2,
+                "th": 0.4,
+                "year": 2026,
+                "days": 365
+              },
+              "id": "persistence:annual:0:annual-2026"
+            },
+            "status": "ready",
+            "error": null,
+            "playing": false,
+            "autoplayPending": false,
+            "speed": 1,
+            "loop": false,
+            "hidden": false,
+            "suspended": false,
+            "reducedMotion": false,
+            "tour": null,
+            "cacheEntries": 3,
+            "disposed": false
+          },
+          "requestedFrame": "persistence:annual:0:annual-2026",
+          "displayedFrame": "persistence:annual:0:annual-2026",
+          "scientificFrame": "annual-2026",
+          "displayedConfiguration": {
+            "key": "ACCESS-CM2|ssp585",
+            "model": "ACCESS-CM2",
+            "scenario": "ssp585",
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "year": 2026,
+            "days": 365
+          },
+          "field": "v102:annual-2026:absolute",
+          "scale": {
+            "min": 0,
+            "max": 100,
+            "units": "%",
+            "categorical": false
+          },
+          "selectedValue": null,
+          "panel": {
+            "mode": "persistence",
+            "source": "models",
+            "frameId": "annual-2026",
+            "configuration": {
+              "key": "ACCESS-CM2|ssp585",
+              "model": "ACCESS-CM2",
+              "scenario": "ssp585",
+              "method": 1,
+              "solarLabel": "Seasonal V2.1",
+              "a": 0.15,
+              "b": 0.2,
+              "th": 0.4,
+              "year": 2026,
+              "days": 365
+            },
+            "archive": false,
+            "variant": "annual",
+            "loading": false,
+            "year": 2026,
+            "selected": null,
+            "currentMean": 20.593827982541175,
+            "annualPoints": 21,
+            "temporal": {
+              "referenceMean": 22.079894172294946,
+              "comparisonMean": 20.593827982541175,
+              "signedDifferencePP": -1.4860661897534864,
+              "absoluteDifferencePP": 1.5216527160040405,
+              "increasingAreaPercent": 5.316491421229081,
+              "decreasingAreaPercent": 86.81361667833329,
+              "unchangedAreaPercent": 7.8698919004374694,
+              "minimumDifferencePP": -3.405227385257092,
+              "maximumDifferencePP": 1.7814220768503688,
+              "numericalDirectionTolerancePP": 1e-9,
+              "totalArea": 46502.70309410289,
+              "referenceArea": 9296.135895532572,
+              "comparisonArea": 9344.33541415025,
+              "intersectionArea": 9217.981971031342,
+              "unionArea": 9422.489338651481,
+              "jaccard": 0.9782958239303874,
+              "retainedReferenceFraction": 0.991592859078277,
+              "agreementFraction": 0.9956022477401617,
+              "transitions": {
+                "lowLow": 37080.213755450866,
+                "lowHigh": 126.35344311891566,
+                "highLow": 78.15392450123424,
+                "highHigh": 9217.981971031342
+              },
+              "jaccardPercent": 97.82958239303873,
+              "changedAreaPercent": 0.43977522598268903,
+              "enteringAreaPercent": 0.27171203975654223,
+              "leavingAreaPercent": 0.16806318622614672,
+              "comparatorId": "pooled-ACCESS-CM2-ssp585-reference"
+            },
+            "disposed": false
+          },
+          "data": {
+            "requests": [
+              {
+                "path": "frames/annual-2026.bin.gz",
+                "bytes": 53665,
+                "durationMs": 8.200000047683716
+              },
+              {
+                "path": "frames/pooled-ACCESS-CM2-ssp585-reference.bin.gz",
+                "bytes": 94978,
+                "durationMs": 1.7999999523162842
+              },
+              {
+                "path": "frames/annual-2027.bin.gz",
+                "bytes": 50656,
+                "durationMs": 3.8000001907348633
+              },
+              {
+                "path": "frames/annual-2028.bin.gz",
+                "bytes": 55566,
+                "durationMs": 3.9000000953674316
+              }
+            ],
+            "bytes": 254865,
+            "decodedBytes": 2180644,
+            "downloads": 4,
+            "derivedFrames": 0,
+            "cacheEntries": 4,
+            "preloadFailures": 0,
+            "staleRequests": 0,
+            "cacheIds": [
+              "annual-2027",
+              "annual-2028",
+              "annual-2026",
+              "pooled-ACCESS-CM2-ssp585-reference"
+            ],
+            "pendingIds": []
+          }
+        },
+        "animation": {
+          "transitioning": false,
+          "targetFrame": null,
+          "paintedFrame": "persistence:annual:0:annual-2026",
+          "paintedAt": 716.5999999046326,
+          "renderCount": 21,
+          "candidatesVisible": false,
+          "faceCount": 29468,
+          "field": "v102:annual-2026:absolute",
+          "scale": {
+            "min": 0,
+            "max": 100,
+            "units": "%"
+          },
+          "canvas": {
+            "cssWidth": 1037,
+            "cssHeight": 584,
+            "width": 2074,
+            "height": 1168,
+            "dpr": 2,
+            "drawingBuffer": [
+              2074,
+              1168
+            ],
+            "viewport": [
+              0,
+              0,
+              2074,
+              1168
+            ],
+            "scissorTest": false
+          }
+        },
+        "interaction": {
+          "mode": "monitoring",
+          "blend": 1,
+          "measure": "absolute",
+          "difference": false,
+          "cutoff": 20,
+          "changesOnly": false,
+          "source": "models",
+          "sourceView": "magnitude",
+          "enhanced": false
+        },
+        "temporal": null,
+        "curveFace": null,
+        "referenceDays": null,
+        "comparisonDays": null
+      },
+      "annualPlayback": {
+        "elapsedMs": 10486.100000143051,
+        "frames": [
+          {
+            "id": "persistence:annual:0:annual-2026",
+            "data": "annual-2026",
+            "source": "models",
+            "index": 0,
+            "renderedAt": 1129.2000000476837,
+            "loadToRenderMs": 148.10000014305115
+          },
+          {
+            "id": "persistence:annual:1:annual-2027",
+            "data": "annual-2027",
+            "source": "models",
+            "index": 1,
+            "renderedAt": 1612.5,
+            "loadToRenderMs": 152.40000009536743
+          },
+          {
+            "id": "persistence:annual:2:annual-2028",
+            "data": "annual-2028",
+            "source": "models",
+            "index": 2,
+            "renderedAt": 2112.5,
+            "loadToRenderMs": 173.5
+          },
+          {
+            "id": "persistence:annual:3:annual-2029",
+            "data": "annual-2029",
+            "source": "models",
+            "index": 3,
+            "renderedAt": 2595.7999999523163,
+            "loadToRenderMs": 155.59999990463257
+          },
+          {
+            "id": "persistence:annual:4:annual-2030",
+            "data": "annual-2030",
+            "source": "models",
+            "index": 4,
+            "renderedAt": 3095.7999999523163,
+            "loadToRenderMs": 166
+          },
+          {
+            "id": "persistence:annual:5:annual-2031",
+            "data": "annual-2031",
+            "source": "models",
+            "index": 5,
+            "renderedAt": 3595.7000000476837,
+            "loadToRenderMs": 168.30000019073486
+          },
+          {
+            "id": "persistence:annual:6:annual-2032",
+            "data": "annual-2032",
+            "source": "models",
+            "index": 6,
+            "renderedAt": 4095.7000000476837,
+            "loadToRenderMs": 172.20000004768372
+          },
+          {
+            "id": "persistence:annual:7:annual-2033",
+            "data": "annual-2033",
+            "source": "models",
+            "index": 7,
+            "renderedAt": 4595.700000047684,
+            "loadToRenderMs": 173.30000019073486
+          },
+          {
+            "id": "persistence:annual:8:annual-2034",
+            "data": "annual-2034",
+            "source": "models",
+            "index": 8,
+            "renderedAt": 5094.899999856949,
+            "loadToRenderMs": 165.09999990463257
+          },
+          {
+            "id": "persistence:annual:9:annual-2035",
+            "data": "annual-2035",
+            "source": "models",
+            "index": 9,
+            "renderedAt": 5594.799999952316,
+            "loadToRenderMs": 167.40000009536743
+          },
+          {
+            "id": "persistence:annual:10:annual-2036",
+            "data": "annual-2036",
+            "source": "models",
+            "index": 10,
+            "renderedAt": 6095.700000047684,
+            "loadToRenderMs": 172.5
+          },
+          {
+            "id": "persistence:annual:11:annual-2037",
+            "data": "annual-2037",
+            "source": "models",
+            "index": 11,
+            "renderedAt": 6578.899999856949,
+            "loadToRenderMs": 155.5
+          },
+          {
+            "id": "persistence:annual:12:annual-2038",
+            "data": "annual-2038",
+            "source": "models",
+            "index": 12,
+            "renderedAt": 7078.899999856949,
+            "loadToRenderMs": 171.79999995231628
+          },
+          {
+            "id": "persistence:annual:13:annual-2039",
+            "data": "annual-2039",
+            "source": "models",
+            "index": 13,
+            "renderedAt": 7578.399999856949,
+            "loadToRenderMs": 166.79999995231628
+          },
+          {
+            "id": "persistence:annual:14:annual-2040",
+            "data": "annual-2040",
+            "source": "models",
+            "index": 14,
+            "renderedAt": 8062.200000047684,
+            "loadToRenderMs": 155.90000009536743
+          },
+          {
+            "id": "persistence:annual:15:annual-2041",
+            "data": "annual-2041",
+            "source": "models",
+            "index": 15,
+            "renderedAt": 8562.299999952316,
+            "loadToRenderMs": 173
+          },
+          {
+            "id": "persistence:annual:16:annual-2042",
+            "data": "annual-2042",
+            "source": "models",
+            "index": 16,
+            "renderedAt": 9061.700000047684,
+            "loadToRenderMs": 172.60000014305115
+          },
+          {
+            "id": "persistence:annual:17:annual-2043",
+            "data": "annual-2043",
+            "source": "models",
+            "index": 17,
+            "renderedAt": 9562.200000047684,
+            "loadToRenderMs": 167
+          },
+          {
+            "id": "persistence:annual:18:annual-2044",
+            "data": "annual-2044",
+            "source": "models",
+            "index": 18,
+            "renderedAt": 10061.399999856949,
+            "loadToRenderMs": 169.5
+          },
+          {
+            "id": "persistence:annual:19:annual-2045",
+            "data": "annual-2045",
+            "source": "models",
+            "index": 19,
+            "renderedAt": 10545.5,
+            "loadToRenderMs": 156.60000014305115
+          },
+          {
+            "id": "persistence:annual:20:annual-2046",
+            "data": "annual-2046",
+            "source": "models",
+            "index": 20,
+            "renderedAt": 11045.5,
+            "loadToRenderMs": 172.10000014305115
+          }
+        ]
+      },
+      "memoryAfterOrdinary": {
+        "Documents": 1,
+        "Nodes": 26688,
+        "JSHeapUsedSize": 15708788,
+        "JSHeapTotalSize": 51314688,
+        "geometries": 7,
+        "objects": 9,
+        "faces": 29468
+      },
+      "dataAfterOrdinary": {
+        "requests": [
+          {
+            "path": "frames/annual-2026.bin.gz",
+            "bytes": 53665,
+            "durationMs": 8.200000047683716
+          },
+          {
+            "path": "frames/pooled-ACCESS-CM2-ssp585-reference.bin.gz",
+            "bytes": 94978,
+            "durationMs": 1.7999999523162842
+          },
+          {
+            "path": "frames/annual-2027.bin.gz",
+            "bytes": 50656,
+            "durationMs": 3.8000001907348633
+          },
+          {
+            "path": "frames/annual-2028.bin.gz",
+            "bytes": 55566,
+            "durationMs": 3.9000000953674316
+          },
+          {
+            "path": "frames/annual-2046.bin.gz",
+            "bytes": 50002,
+            "durationMs": 5.799999952316284
+          },
+          {
+            "path": "frames/pooled-ACCESS-CM2-ssp585-future.bin.gz",
+            "bytes": 91576,
+            "durationMs": 1.9000000953674316
+          },
+          {
+            "path": "frames/annual-2029.bin.gz",
+            "bytes": 51927,
+            "durationMs": 4.3999998569488525
+          },
+          {
+            "path": "frames/annual-2030.bin.gz",
+            "bytes": 42238,
+            "durationMs": 3.299999952316284
+          },
+          {
+            "path": "frames/annual-2031.bin.gz",
+            "bytes": 53830,
+            "durationMs": 4.199999809265137
+          },
+          {
+            "path": "frames/annual-2032.bin.gz",
+            "bytes": 49590,
+            "durationMs": 4.1000001430511475
+          },
+          {
+            "path": "frames/annual-2033.bin.gz",
+            "bytes": 51652,
+            "durationMs": 4.5
+          },
+          {
+            "path": "frames/annual-2034.bin.gz",
+            "bytes": 49509,
+            "durationMs": 4.699999809265137
+          },
+          {
+            "path": "frames/annual-2035.bin.gz",
+            "bytes": 49718,
+            "durationMs": 4.700000047683716
+          },
+          {
+            "path": "frames/annual-2036.bin.gz",
+            "bytes": 53258,
+            "durationMs": 4.5
+          },
+          {
+            "path": "frames/annual-2037.bin.gz",
+            "bytes": 51747,
+            "durationMs": 4.3999998569488525
+          },
+          {
+            "path": "frames/pooled-ACCESS-CM2-ssp585-future.bin.gz",
+            "bytes": 91576,
+            "durationMs": 1.9000000953674316
+          },
+          {
+            "path": "frames/annual-2038.bin.gz",
+            "bytes": 48195,
+            "durationMs": 4.5
+          },
+          {
+            "path": "frames/annual-2039.bin.gz",
+            "bytes": 41129,
+            "durationMs": 3.9000000953674316
+          },
+          {
+            "path": "frames/annual-2040.bin.gz",
+            "bytes": 46802,
+            "durationMs": 4.1000001430511475
+          },
+          {
+            "path": "frames/annual-2041.bin.gz",
+            "bytes": 51701,
+            "durationMs": 2.5
+          },
+          {
+            "path": "frames/annual-2042.bin.gz",
+            "bytes": 44795,
+            "durationMs": 2.5
+          },
+          {
+            "path": "frames/annual-2043.bin.gz",
+            "bytes": 51351,
+            "durationMs": 4.700000047683716
+          },
+          {
+            "path": "frames/annual-2044.bin.gz",
+            "bytes": 51518,
+            "durationMs": 4.200000047683716
+          },
+          {
+            "path": "frames/annual-2045.bin.gz",
+            "bytes": 50093,
+            "durationMs": 3.5
+          },
+          {
+            "path": "frames/annual-2046.bin.gz",
+            "bytes": 50002,
+            "durationMs": 4.200000047683716
+          },
+          {
+            "path": "frames/pooled-MIROC6-ssp585-future.bin.gz",
+            "bytes": 88029,
+            "durationMs": 6.700000047683716
+          },
+          {
+            "path": "frames/pooled-MRI-ESM2-0-ssp585-future.bin.gz",
+            "bytes": 89081,
+            "durationMs": 7.299999952316284
+          },
+          {
+            "path": "frames/pooled-ACCESS-CM2-ssp245-future.bin.gz",
+            "bytes": 89976,
+            "durationMs": 13.200000047683716
+          },
+          {
+            "path": "frames/parameter-2046-a010-b020.bin.gz",
+            "bytes": 41568,
+            "durationMs": 11.199999809265137
+          },
+          {
+            "path": "frames/parameter-2046-a020-b020.bin.gz",
+            "bytes": 51026,
+            "durationMs": 5.200000047683716
+          },
+          {
+            "path": "frames/pooled-ACCESS-CM2-ssp585-reference.bin.gz",
+            "bytes": 94978,
+            "durationMs": 9.100000143051147
+          },
+          {
+            "path": "frames/annual-2028.bin.gz",
+            "bytes": 55566,
+            "durationMs": 4.800000190734863
+          },
+          {
+            "path": "frames/annual-2027.bin.gz",
+            "bytes": 50656,
+            "durationMs": 5.199999809265137
+          },
+          {
+            "path": "frames/annual-2029.bin.gz",
+            "bytes": 51927,
+            "durationMs": 4.300000190734863
+          },
+          {
+            "path": "frames/threshold-2046-t030.bin.gz",
+            "bytes": 52543,
+            "durationMs": 13.600000143051147
+          },
+          {
+            "path": "frames/threshold-2046-t050.bin.gz",
+            "bytes": 40169,
+            "durationMs": 4.799999952316284
+          }
+        ],
+        "bytes": 2082593,
+        "decodedBytes": 19743676,
+        "downloads": 36,
+        "derivedFrames": 0,
+        "cacheEntries": 8,
+        "preloadFailures": 0,
+        "staleRequests": 0,
+        "cacheIds": [
+          "annual-2028",
+          "annual-2027",
+          "annual-2029",
+          "annual-2026",
+          "pooled-ACCESS-CM2-ssp585-reference",
+          "threshold-2046-t030",
+          "threshold-2046-t050",
+          "annual-2046"
+        ],
+        "pendingIds": []
+      }
+    },
+    {
+      "repeat": 1,
+      "initial": {
+        "firstSceneMs": 332.10000014305115,
+        "firstResearchFrameAt": 554.9000000953674,
+        "readyObserved": 616.9000000953674
+      },
+      "interactions": [
+        {
+          "name": "first-annual-data-frame",
+          "actionToCompletedFrameMs": 81.60000014305115,
+          "inputToCompletedFrameMs": null,
+          "researchPanelUpdateMs": 79.5,
+          "scientific": "annual-2026",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "model": "ACCESS-CM2",
+            "scenario": "ssp585",
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "year": 2026,
+            "days": 365
+          },
+          "renderCount": 19,
+          "field": "v102:annual-2026:absolute"
+        },
+        {
+          "name": "annual-slider-End",
+          "actionToCompletedFrameMs": 176.89999985694885,
+          "inputToCompletedFrameMs": 174.89999985694885,
+          "researchPanelUpdateMs": 25.299999952316284,
+          "scientific": "annual-2046",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "model": "ACCESS-CM2",
+            "scenario": "ssp585",
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "year": 2046,
+            "days": 365
+          },
+          "renderCount": 33,
+          "field": "v102:annual-2046:absolute"
+        },
+        {
+          "name": "climate-model",
+          "actionToCompletedFrameMs": 162.79999995231628,
+          "inputToCompletedFrameMs": 158.89999985694885,
+          "researchPanelUpdateMs": 11.5,
+          "scientific": "pooled-MRI-ESM2-0-ssp585-future",
+          "configuration": {
+            "key": "MRI-ESM2-0|ssp585",
+            "model": "MRI-ESM2-0",
+            "scenario": "ssp585",
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "period": "future",
+            "start": 2037,
+            "end": 2046,
+            "days": 3652
+          },
+          "renderCount": 687,
+          "field": "v102:pooled-MRI-ESM2-0-ssp585-future:response"
+        },
+        {
+          "name": "scenario",
+          "actionToCompletedFrameMs": 146.90000009536743,
+          "inputToCompletedFrameMs": 144.70000004768372,
+          "researchPanelUpdateMs": 7.200000047683716,
+          "scientific": "pooled-ACCESS-CM2-ssp585-future",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "model": "ACCESS-CM2",
+            "scenario": "ssp585",
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "period": "future",
+            "start": 2037,
+            "end": 2046,
+            "days": 3652
+          },
+          "renderCount": 700,
+          "field": "v102:pooled-ACCESS-CM2-ssp585-future:response"
+        },
+        {
+          "name": "wetting-parameter",
+          "actionToCompletedFrameMs": 161.10000014305115,
+          "inputToCompletedFrameMs": 154.40000009536743,
+          "researchPanelUpdateMs": 12.5,
+          "scientific": "parameter-2046-a015-b020",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "model": "ACCESS-CM2",
+            "scenario": "ssp585",
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "year": 2046,
+            "days": 365
+          },
+          "renderCount": 714,
+          "field": "v102:parameter-2046-a015-b020:response"
+        },
+        {
+          "name": "temporal-sampling",
+          "actionToCompletedFrameMs": 162.20000004768372,
+          "inputToCompletedFrameMs": 158.70000004768372,
+          "researchPanelUpdateMs": 23,
+          "scientific": "annual-2027",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "model": "ACCESS-CM2",
+            "scenario": "ssp585",
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "year": 2027,
+            "days": 365
+          },
+          "renderCount": 728,
+          "field": "v102:annual-2027:difference"
+        },
+        {
+          "name": "wetness-threshold",
+          "actionToCompletedFrameMs": 162,
+          "inputToCompletedFrameMs": 156.20000004768372,
+          "researchPanelUpdateMs": 10.599999904632568,
+          "scientific": "threshold-2046-t040",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "model": "ACCESS-CM2",
+            "scenario": "ssp585",
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "year": 2046,
+            "days": 365
+          },
+          "renderCount": 742,
+          "field": "v102:threshold-2046-t040:response"
+        },
+        {
+          "name": "monitoring-decision-stage",
+          "actionToCompletedFrameMs": 9.700000047683716,
+          "inputToCompletedFrameMs": 7.900000095367432,
+          "researchPanelUpdateMs": 8.399999856948853,
+          "scientific": "uncertainty",
+          "configuration": {
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "models": [
+              "ACCESS-CM2",
+              "MRI-ESM2-0",
+              "MIROC6"
+            ],
+            "scenarios": [
+              "ssp245",
+              "ssp585"
+            ],
+            "periods": [
+              "2026–2035",
+              "2037–2046"
+            ],
+            "cases": 6,
+            "sensitivityYears": [
+              2026,
+              2046
+            ]
+          },
+          "renderCount": 746,
+          "field": "v102:monitoring:uncertainty:decision"
+        }
+      ],
+      "firstAnnual": {
+        "ready": true,
+        "workspace": "reference",
+        "map": "persistence",
+        "mapField": "v102:annual-2026:absolute",
+        "selectedFace": null,
+        "customPlan": false,
+        "candidates": [
+          14474,
+          14907,
+          23094,
+          14936,
+          22904,
+          20119
+        ],
+        "research": {
+          "mode": "persistence",
+          "persistenceMode": "annual",
+          "persistenceView": "absolute",
+          "source": "models",
+          "modelScenario": "ssp585",
+          "modelPeriod": "future",
+          "scenarioModel": "ACCESS-CM2",
+          "scenarioPeriod": "future",
+          "parameterYear": 2046,
+          "parameterAxis": "wetting",
+          "thresholdYear": 2046,
+          "experimentView": "response",
+          "temporalView": "difference",
+          "monitoringMode": "decision",
+          "classificationChanges": false,
+          "archive": false,
+          "customPlan": false,
+          "selectedFace": null,
+          "pendingMode": null,
+          "player": {
+            "sequenceId": "persistence:annual:absolute:models:response:difference:wetting:ssp585:future:ACCESS-CM2:future:2046:2046:decision:false:individual",
+            "sequenceLabel": "Actual annual evolution · 2026–2046",
+            "direction": "persistence",
+            "type": "temporal",
+            "frameCount": 21,
+            "index": 0,
+            "requestedIndex": 0,
+            "requested": {
+              "sequenceId": "persistence:annual:absolute:models:response:difference:wetting:ssp585:future:ACCESS-CM2:future:2046:2046:decision:false:individual",
+              "direction": "persistence",
+              "type": "temporal",
+              "index": 0,
+              "frameId": "persistence:annual:0:annual-2026",
+              "label": "2026 · actual annual persistence",
+              "sourceId": null,
+              "configuration": {
+                "key": "ACCESS-CM2|ssp585",
+                "model": "ACCESS-CM2",
+                "scenario": "ssp585",
+                "method": 1,
+                "solarLabel": "Seasonal V2.1",
+                "a": 0.15,
+                "b": 0.2,
+                "th": 0.4,
+                "year": 2026,
+                "days": 365
+              },
+              "frame": {
+                "dataId": "annual-2026",
+                "label": "2026 · actual annual persistence",
+                "view": "absolute",
+                "durationMs": 650,
+                "playbackType": "temporal",
+                "configuration": {
+                  "key": "ACCESS-CM2|ssp585",
+                  "model": "ACCESS-CM2",
+                  "scenario": "ssp585",
+                  "method": 1,
+                  "solarLabel": "Seasonal V2.1",
+                  "a": 0.15,
+                  "b": 0.2,
+                  "th": 0.4,
+                  "year": 2026,
+                  "days": 365
+                },
+                "id": "persistence:annual:0:annual-2026"
+              }
+            },
+            "displayed": {
+              "sequenceId": "persistence:annual:absolute:models:response:difference:wetting:ssp585:future:ACCESS-CM2:future:2046:2046:decision:false:individual",
+              "direction": "persistence",
+              "type": "temporal",
+              "index": 0,
+              "frameId": "persistence:annual:0:annual-2026",
+              "label": "2026 · actual annual persistence",
+              "sourceId": null,
+              "configuration": {
+                "key": "ACCESS-CM2|ssp585",
+                "model": "ACCESS-CM2",
+                "scenario": "ssp585",
+                "method": 1,
+                "solarLabel": "Seasonal V2.1",
+                "a": 0.15,
+                "b": 0.2,
+                "th": 0.4,
+                "year": 2026,
+                "days": 365
+              },
+              "frame": {
+                "dataId": "annual-2026",
+                "label": "2026 · actual annual persistence",
+                "view": "absolute",
+                "durationMs": 650,
+                "playbackType": "temporal",
+                "configuration": {
+                  "key": "ACCESS-CM2|ssp585",
+                  "model": "ACCESS-CM2",
+                  "scenario": "ssp585",
+                  "method": 1,
+                  "solarLabel": "Seasonal V2.1",
+                  "a": 0.15,
+                  "b": 0.2,
+                  "th": 0.4,
+                  "year": 2026,
+                  "days": 365
+                },
+                "id": "persistence:annual:0:annual-2026"
+              },
+              "committedAt": 696.5,
+              "loadToCommitMs": 31.799999952316284,
+              "renderedAt": 698.8000001907349,
+              "loadToRenderMs": 34.10000014305115
+            },
+            "lastCompleted": {
+              "sequenceId": "persistence:annual:absolute:models:response:difference:wetting:ssp585:future:ACCESS-CM2:future:2046:2046:decision:false:individual",
+              "direction": "persistence",
+              "type": "temporal",
+              "index": 0,
+              "frameId": "persistence:annual:0:annual-2026",
+              "label": "2026 · actual annual persistence",
+              "sourceId": null,
+              "configuration": {
+                "key": "ACCESS-CM2|ssp585",
+                "model": "ACCESS-CM2",
+                "scenario": "ssp585",
+                "method": 1,
+                "solarLabel": "Seasonal V2.1",
+                "a": 0.15,
+                "b": 0.2,
+                "th": 0.4,
+                "year": 2026,
+                "days": 365
+              },
+              "frame": {
+                "dataId": "annual-2026",
+                "label": "2026 · actual annual persistence",
+                "view": "absolute",
+                "durationMs": 650,
+                "playbackType": "temporal",
+                "configuration": {
+                  "key": "ACCESS-CM2|ssp585",
+                  "model": "ACCESS-CM2",
+                  "scenario": "ssp585",
+                  "method": 1,
+                  "solarLabel": "Seasonal V2.1",
+                  "a": 0.15,
+                  "b": 0.2,
+                  "th": 0.4,
+                  "year": 2026,
+                  "days": 365
+                },
+                "id": "persistence:annual:0:annual-2026"
+              },
+              "committedAt": 696.5,
+              "loadToCommitMs": 31.799999952316284,
+              "renderedAt": 698.8000001907349,
+              "loadToRenderMs": 34.10000014305115
+            },
+            "frame": {
+              "dataId": "annual-2026",
+              "label": "2026 · actual annual persistence",
+              "view": "absolute",
+              "durationMs": 650,
+              "playbackType": "temporal",
+              "configuration": {
+                "key": "ACCESS-CM2|ssp585",
+                "model": "ACCESS-CM2",
+                "scenario": "ssp585",
+                "method": 1,
+                "solarLabel": "Seasonal V2.1",
+                "a": 0.15,
+                "b": 0.2,
+                "th": 0.4,
+                "year": 2026,
+                "days": 365
+              },
+              "id": "persistence:annual:0:annual-2026"
+            },
+            "status": "ready",
+            "error": null,
+            "playing": false,
+            "autoplayPending": false,
+            "speed": 1,
+            "loop": false,
+            "hidden": false,
+            "suspended": false,
+            "reducedMotion": false,
+            "tour": null,
+            "cacheEntries": 3,
+            "disposed": false
+          },
+          "requestedFrame": "persistence:annual:0:annual-2026",
+          "displayedFrame": "persistence:annual:0:annual-2026",
+          "scientificFrame": "annual-2026",
+          "displayedConfiguration": {
+            "key": "ACCESS-CM2|ssp585",
+            "model": "ACCESS-CM2",
+            "scenario": "ssp585",
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "year": 2026,
+            "days": 365
+          },
+          "field": "v102:annual-2026:absolute",
+          "scale": {
+            "min": 0,
+            "max": 100,
+            "units": "%",
+            "categorical": false
+          },
+          "selectedValue": null,
+          "panel": {
+            "mode": "persistence",
+            "source": "models",
+            "frameId": "annual-2026",
+            "configuration": {
+              "key": "ACCESS-CM2|ssp585",
+              "model": "ACCESS-CM2",
+              "scenario": "ssp585",
+              "method": 1,
+              "solarLabel": "Seasonal V2.1",
+              "a": 0.15,
+              "b": 0.2,
+              "th": 0.4,
+              "year": 2026,
+              "days": 365
+            },
+            "archive": false,
+            "variant": "annual",
+            "loading": false,
+            "year": 2026,
+            "selected": null,
+            "currentMean": 20.593827982541175,
+            "annualPoints": 21,
+            "temporal": {
+              "referenceMean": 22.079894172294946,
+              "comparisonMean": 20.593827982541175,
+              "signedDifferencePP": -1.4860661897534864,
+              "absoluteDifferencePP": 1.5216527160040405,
+              "increasingAreaPercent": 5.316491421229081,
+              "decreasingAreaPercent": 86.81361667833329,
+              "unchangedAreaPercent": 7.8698919004374694,
+              "minimumDifferencePP": -3.405227385257092,
+              "maximumDifferencePP": 1.7814220768503688,
+              "numericalDirectionTolerancePP": 1e-9,
+              "totalArea": 46502.70309410289,
+              "referenceArea": 9296.135895532572,
+              "comparisonArea": 9344.33541415025,
+              "intersectionArea": 9217.981971031342,
+              "unionArea": 9422.489338651481,
+              "jaccard": 0.9782958239303874,
+              "retainedReferenceFraction": 0.991592859078277,
+              "agreementFraction": 0.9956022477401617,
+              "transitions": {
+                "lowLow": 37080.213755450866,
+                "lowHigh": 126.35344311891566,
+                "highLow": 78.15392450123424,
+                "highHigh": 9217.981971031342
+              },
+              "jaccardPercent": 97.82958239303873,
+              "changedAreaPercent": 0.43977522598268903,
+              "enteringAreaPercent": 0.27171203975654223,
+              "leavingAreaPercent": 0.16806318622614672,
+              "comparatorId": "pooled-ACCESS-CM2-ssp585-reference"
+            },
+            "disposed": false
+          },
+          "data": {
+            "requests": [
+              {
+                "path": "frames/annual-2026.bin.gz",
+                "bytes": 53665,
+                "durationMs": 11.599999904632568
+              },
+              {
+                "path": "frames/pooled-ACCESS-CM2-ssp585-reference.bin.gz",
+                "bytes": 94978,
+                "durationMs": 1.7999999523162842
+              },
+              {
+                "path": "frames/annual-2027.bin.gz",
+                "bytes": 50656,
+                "durationMs": 4.900000095367432
+              },
+              {
+                "path": "frames/annual-2028.bin.gz",
+                "bytes": 55566,
+                "durationMs": 5
+              }
+            ],
+            "bytes": 254865,
+            "decodedBytes": 2180644,
+            "downloads": 4,
+            "derivedFrames": 0,
+            "cacheEntries": 4,
+            "preloadFailures": 0,
+            "staleRequests": 0,
+            "cacheIds": [
+              "annual-2027",
+              "annual-2028",
+              "annual-2026",
+              "pooled-ACCESS-CM2-ssp585-reference"
+            ],
+            "pendingIds": []
+          }
+        },
+        "animation": {
+          "transitioning": false,
+          "targetFrame": null,
+          "paintedFrame": "persistence:annual:0:annual-2026",
+          "paintedAt": 698.8000001907349,
+          "renderCount": 22,
+          "candidatesVisible": false,
+          "faceCount": 29468,
+          "field": "v102:annual-2026:absolute",
+          "scale": {
+            "min": 0,
+            "max": 100,
+            "units": "%"
+          },
+          "canvas": {
+            "cssWidth": 1037,
+            "cssHeight": 584,
+            "width": 2074,
+            "height": 1168,
+            "dpr": 2,
+            "drawingBuffer": [
+              2074,
+              1168
+            ],
+            "viewport": [
+              0,
+              0,
+              2074,
+              1168
+            ],
+            "scissorTest": false
+          }
+        },
+        "interaction": {
+          "mode": "monitoring",
+          "blend": 1,
+          "measure": "absolute",
+          "difference": false,
+          "cutoff": 20,
+          "changesOnly": false,
+          "source": "models",
+          "sourceView": "magnitude",
+          "enhanced": false
+        },
+        "temporal": null,
+        "curveFace": null,
+        "referenceDays": null,
+        "comparisonDays": null
+      },
+      "annualPlayback": {
+        "elapsedMs": 10460.599999904633,
+        "frames": [
+          {
+            "id": "persistence:annual:20:annual-2046",
+            "data": "annual-2046",
+            "source": "models",
+            "index": 20,
+            "renderedAt": 927,
+            "loadToRenderMs": 174.79999995231628
+          },
+          {
+            "id": "persistence:annual:0:annual-2026",
+            "data": "annual-2026",
+            "source": "models",
+            "index": 0,
+            "renderedAt": 1110.9000000953674,
+            "loadToRenderMs": 148.90000009536743
+          },
+          {
+            "id": "persistence:annual:1:annual-2027",
+            "data": "annual-2027",
+            "source": "models",
+            "index": 1,
+            "renderedAt": 1595,
+            "loadToRenderMs": 156.89999985694885
+          },
+          {
+            "id": "persistence:annual:2:annual-2028",
+            "data": "annual-2028",
+            "source": "models",
+            "index": 2,
+            "renderedAt": 2094.300000190735,
+            "loadToRenderMs": 172
+          },
+          {
+            "id": "persistence:annual:3:annual-2029",
+            "data": "annual-2029",
+            "source": "models",
+            "index": 3,
+            "renderedAt": 2593.9000000953674,
+            "loadToRenderMs": 165.09999990463257
+          },
+          {
+            "id": "persistence:annual:4:annual-2030",
+            "data": "annual-2030",
+            "source": "models",
+            "index": 4,
+            "renderedAt": 3094.300000190735,
+            "loadToRenderMs": 170.30000019073486
+          },
+          {
+            "id": "persistence:annual:5:annual-2031",
+            "data": "annual-2031",
+            "source": "models",
+            "index": 5,
+            "renderedAt": 3594.300000190735,
+            "loadToRenderMs": 173.60000014305115
+          },
+          {
+            "id": "persistence:annual:6:annual-2032",
+            "data": "annual-2032",
+            "source": "models",
+            "index": 6,
+            "renderedAt": 4077.2000000476837,
+            "loadToRenderMs": 155.5
+          },
+          {
+            "id": "persistence:annual:7:annual-2033",
+            "data": "annual-2033",
+            "source": "models",
+            "index": 7,
+            "renderedAt": 4577.200000047684,
+            "loadToRenderMs": 165.59999990463257
+          },
+          {
+            "id": "persistence:annual:8:annual-2034",
+            "data": "annual-2034",
+            "source": "models",
+            "index": 8,
+            "renderedAt": 5077.5,
+            "loadToRenderMs": 168.09999990463257
+          },
+          {
+            "id": "persistence:annual:9:annual-2035",
+            "data": "annual-2035",
+            "source": "models",
+            "index": 9,
+            "renderedAt": 5560.900000095367,
+            "loadToRenderMs": 156.09999990463257
+          },
+          {
+            "id": "persistence:annual:10:annual-2036",
+            "data": "annual-2036",
+            "source": "models",
+            "index": 10,
+            "renderedAt": 6060.900000095367,
+            "loadToRenderMs": 172.70000004768372
+          },
+          {
+            "id": "persistence:annual:11:annual-2037",
+            "data": "annual-2037",
+            "source": "models",
+            "index": 11,
+            "renderedAt": 6561.700000047684,
+            "loadToRenderMs": 172.59999990463257
+          },
+          {
+            "id": "persistence:annual:12:annual-2038",
+            "data": "annual-2038",
+            "source": "models",
+            "index": 12,
+            "renderedAt": 7060.700000047684,
+            "loadToRenderMs": 168
+          },
+          {
+            "id": "persistence:annual:13:annual-2039",
+            "data": "annual-2039",
+            "source": "models",
+            "index": 13,
+            "renderedAt": 7560.800000190735,
+            "loadToRenderMs": 171.5
+          },
+          {
+            "id": "persistence:annual:14:annual-2040",
+            "data": "annual-2040",
+            "source": "models",
+            "index": 14,
+            "renderedAt": 8061.100000143051,
+            "loadToRenderMs": 172.79999995231628
+          },
+          {
+            "id": "persistence:annual:15:annual-2041",
+            "data": "annual-2041",
+            "source": "models",
+            "index": 15,
+            "renderedAt": 8560.700000047684,
+            "loadToRenderMs": 171.59999990463257
+          },
+          {
+            "id": "persistence:annual:16:annual-2042",
+            "data": "annual-2042",
+            "source": "models",
+            "index": 16,
+            "renderedAt": 9060.700000047684,
+            "loadToRenderMs": 166.79999995231628
+          },
+          {
+            "id": "persistence:annual:17:annual-2043",
+            "data": "annual-2043",
+            "source": "models",
+            "index": 17,
+            "renderedAt": 9544.100000143051,
+            "loadToRenderMs": 155.20000004768372
+          },
+          {
+            "id": "persistence:annual:18:annual-2044",
+            "data": "annual-2044",
+            "source": "models",
+            "index": 18,
+            "renderedAt": 10044,
+            "loadToRenderMs": 172.39999985694885
+          },
+          {
+            "id": "persistence:annual:19:annual-2045",
+            "data": "annual-2045",
+            "source": "models",
+            "index": 19,
+            "renderedAt": 10527.400000095367,
+            "loadToRenderMs": 155.70000004768372
+          },
+          {
+            "id": "persistence:annual:20:annual-2046",
+            "data": "annual-2046",
+            "source": "models",
+            "index": 20,
+            "renderedAt": 11010.600000143051,
+            "loadToRenderMs": 150.5
+          }
+        ]
+      },
+      "memoryAfterOrdinary": {
+        "Documents": 1,
+        "Nodes": 26688,
+        "JSHeapUsedSize": 15779176,
+        "JSHeapTotalSize": 51576832,
+        "geometries": 7,
+        "objects": 9,
+        "faces": 29468
+      },
+      "dataAfterOrdinary": {
+        "requests": [
+          {
+            "path": "frames/annual-2026.bin.gz",
+            "bytes": 53665,
+            "durationMs": 11.599999904632568
+          },
+          {
+            "path": "frames/pooled-ACCESS-CM2-ssp585-reference.bin.gz",
+            "bytes": 94978,
+            "durationMs": 1.7999999523162842
+          },
+          {
+            "path": "frames/annual-2027.bin.gz",
+            "bytes": 50656,
+            "durationMs": 4.900000095367432
+          },
+          {
+            "path": "frames/annual-2028.bin.gz",
+            "bytes": 55566,
+            "durationMs": 5
+          },
+          {
+            "path": "frames/annual-2046.bin.gz",
+            "bytes": 50002,
+            "durationMs": 8.300000190734863
+          },
+          {
+            "path": "frames/pooled-ACCESS-CM2-ssp585-future.bin.gz",
+            "bytes": 91576,
+            "durationMs": 1.8000001907348633
+          },
+          {
+            "path": "frames/annual-2029.bin.gz",
+            "bytes": 51927,
+            "durationMs": 3.299999952316284
+          },
+          {
+            "path": "frames/annual-2030.bin.gz",
+            "bytes": 42238,
+            "durationMs": 4.199999809265137
+          },
+          {
+            "path": "frames/annual-2031.bin.gz",
+            "bytes": 53830,
+            "durationMs": 4.1000001430511475
+          },
+          {
+            "path": "frames/annual-2032.bin.gz",
+            "bytes": 49590,
+            "durationMs": 3.6999998092651367
+          },
+          {
+            "path": "frames/annual-2033.bin.gz",
+            "bytes": 51652,
+            "durationMs": 4.599999904632568
+          },
+          {
+            "path": "frames/annual-2034.bin.gz",
+            "bytes": 49509,
+            "durationMs": 3.799999952316284
+          },
+          {
+            "path": "frames/annual-2035.bin.gz",
+            "bytes": 49718,
+            "durationMs": 4.599999904632568
+          },
+          {
+            "path": "frames/annual-2036.bin.gz",
+            "bytes": 53258,
+            "durationMs": 4.400000095367432
+          },
+          {
+            "path": "frames/annual-2037.bin.gz",
+            "bytes": 51747,
+            "durationMs": 4.200000047683716
+          },
+          {
+            "path": "frames/pooled-ACCESS-CM2-ssp585-future.bin.gz",
+            "bytes": 91576,
+            "durationMs": 1.8000001907348633
+          },
+          {
+            "path": "frames/annual-2038.bin.gz",
+            "bytes": 48195,
+            "durationMs": 4.5
+          },
+          {
+            "path": "frames/annual-2039.bin.gz",
+            "bytes": 41129,
+            "durationMs": 5.3999998569488525
+          },
+          {
+            "path": "frames/annual-2040.bin.gz",
+            "bytes": 46802,
+            "durationMs": 3.8999998569488525
+          },
+          {
+            "path": "frames/annual-2041.bin.gz",
+            "bytes": 51701,
+            "durationMs": 4.799999952316284
+          },
+          {
+            "path": "frames/annual-2042.bin.gz",
+            "bytes": 44795,
+            "durationMs": 11.700000047683716
+          },
+          {
+            "path": "frames/annual-2043.bin.gz",
+            "bytes": 51351,
+            "durationMs": 4.799999952316284
+          },
+          {
+            "path": "frames/annual-2044.bin.gz",
+            "bytes": 51518,
+            "durationMs": 4.8999998569488525
+          },
+          {
+            "path": "frames/annual-2045.bin.gz",
+            "bytes": 50093,
+            "durationMs": 4
+          },
+          {
+            "path": "frames/annual-2046.bin.gz",
+            "bytes": 50002,
+            "durationMs": 3.799999952316284
+          },
+          {
+            "path": "frames/pooled-MRI-ESM2-0-ssp585-future.bin.gz",
+            "bytes": 89081,
+            "durationMs": 6.099999904632568
+          },
+          {
+            "path": "frames/pooled-MIROC6-ssp585-future.bin.gz",
+            "bytes": 88029,
+            "durationMs": 6.299999952316284
+          },
+          {
+            "path": "frames/pooled-ACCESS-CM2-ssp245-future.bin.gz",
+            "bytes": 89976,
+            "durationMs": 13.200000047683716
+          },
+          {
+            "path": "frames/parameter-2046-a010-b020.bin.gz",
+            "bytes": 41568,
+            "durationMs": 12.399999856948853
+          },
+          {
+            "path": "frames/parameter-2046-a020-b020.bin.gz",
+            "bytes": 51026,
+            "durationMs": 4.900000095367432
+          },
+          {
+            "path": "frames/pooled-ACCESS-CM2-ssp585-reference.bin.gz",
+            "bytes": 94978,
+            "durationMs": 9.700000047683716
+          },
+          {
+            "path": "frames/annual-2027.bin.gz",
+            "bytes": 50656,
+            "durationMs": 5
+          },
+          {
+            "path": "frames/annual-2028.bin.gz",
+            "bytes": 55566,
+            "durationMs": 5.099999904632568
+          },
+          {
+            "path": "frames/annual-2029.bin.gz",
+            "bytes": 51927,
+            "durationMs": 4.299999952316284
+          },
+          {
+            "path": "frames/threshold-2046-t030.bin.gz",
+            "bytes": 52543,
+            "durationMs": 13.5
+          },
+          {
+            "path": "frames/threshold-2046-t050.bin.gz",
+            "bytes": 40169,
+            "durationMs": 4.6000001430511475
+          }
+        ],
+        "bytes": 2082593,
+        "decodedBytes": 19743676,
+        "downloads": 36,
+        "derivedFrames": 0,
+        "cacheEntries": 8,
+        "preloadFailures": 0,
+        "staleRequests": 0,
+        "cacheIds": [
+          "annual-2027",
+          "annual-2028",
+          "annual-2029",
+          "annual-2026",
+          "pooled-ACCESS-CM2-ssp585-reference",
+          "threshold-2046-t030",
+          "threshold-2046-t050",
+          "annual-2046"
+        ],
+        "pendingIds": []
+      }
+    },
+    {
+      "repeat": 2,
+      "initial": {
+        "firstSceneMs": 334.10000014305115,
+        "firstResearchFrameAt": 547,
+        "readyObserved": 606.5
+      },
+      "interactions": [
+        {
+          "name": "first-annual-data-frame",
+          "actionToCompletedFrameMs": 79.60000014305115,
+          "inputToCompletedFrameMs": null,
+          "researchPanelUpdateMs": 77.60000014305115,
+          "scientific": "annual-2026",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "model": "ACCESS-CM2",
+            "scenario": "ssp585",
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "year": 2026,
+            "days": 365
+          },
+          "renderCount": 17,
+          "field": "v102:annual-2026:absolute"
+        },
+        {
+          "name": "annual-slider-End",
+          "actionToCompletedFrameMs": 177.89999985694885,
+          "inputToCompletedFrameMs": 176.20000004768372,
+          "researchPanelUpdateMs": 26.09999990463257,
+          "scientific": "annual-2046",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "model": "ACCESS-CM2",
+            "scenario": "ssp585",
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "year": 2046,
+            "days": 365
+          },
+          "renderCount": 31,
+          "field": "v102:annual-2046:absolute"
+        },
+        {
+          "name": "climate-model",
+          "actionToCompletedFrameMs": 162.5,
+          "inputToCompletedFrameMs": 159.09999990463257,
+          "researchPanelUpdateMs": 11.400000095367432,
+          "scientific": "pooled-MRI-ESM2-0-ssp585-future",
+          "configuration": {
+            "key": "MRI-ESM2-0|ssp585",
+            "model": "MRI-ESM2-0",
+            "scenario": "ssp585",
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "period": "future",
+            "start": 2037,
+            "end": 2046,
+            "days": 3652
+          },
+          "renderCount": 688,
+          "field": "v102:pooled-MRI-ESM2-0-ssp585-future:response"
+        },
+        {
+          "name": "scenario",
+          "actionToCompletedFrameMs": 146.70000004768372,
+          "inputToCompletedFrameMs": 143.90000009536743,
+          "researchPanelUpdateMs": 8.200000047683716,
+          "scientific": "pooled-ACCESS-CM2-ssp585-future",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "model": "ACCESS-CM2",
+            "scenario": "ssp585",
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "period": "future",
+            "start": 2037,
+            "end": 2046,
+            "days": 3652
+          },
+          "renderCount": 701,
+          "field": "v102:pooled-ACCESS-CM2-ssp585-future:response"
+        },
+        {
+          "name": "wetting-parameter",
+          "actionToCompletedFrameMs": 160.69999980926514,
+          "inputToCompletedFrameMs": 153.69999980926514,
+          "researchPanelUpdateMs": 13.299999952316284,
+          "scientific": "parameter-2046-a015-b020",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "model": "ACCESS-CM2",
+            "scenario": "ssp585",
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "year": 2046,
+            "days": 365
+          },
+          "renderCount": 715,
+          "field": "v102:parameter-2046-a015-b020:response"
+        },
+        {
+          "name": "temporal-sampling",
+          "actionToCompletedFrameMs": 162.89999985694885,
+          "inputToCompletedFrameMs": 148.70000004768372,
+          "researchPanelUpdateMs": 18.799999952316284,
+          "scientific": "annual-2027",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "model": "ACCESS-CM2",
+            "scenario": "ssp585",
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "year": 2027,
+            "days": 365
+          },
+          "renderCount": 729,
+          "field": "v102:annual-2027:difference"
+        },
+        {
+          "name": "wetness-threshold",
+          "actionToCompletedFrameMs": 162.29999995231628,
+          "inputToCompletedFrameMs": 156.40000009536743,
+          "researchPanelUpdateMs": 10.699999809265137,
+          "scientific": "threshold-2046-t040",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "model": "ACCESS-CM2",
+            "scenario": "ssp585",
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "year": 2046,
+            "days": 365
+          },
+          "renderCount": 743,
+          "field": "v102:threshold-2046-t040:response"
+        },
+        {
+          "name": "monitoring-decision-stage",
+          "actionToCompletedFrameMs": 9.200000047683716,
+          "inputToCompletedFrameMs": 7.299999952316284,
+          "researchPanelUpdateMs": 8.599999904632568,
+          "scientific": "uncertainty",
+          "configuration": {
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "models": [
+              "ACCESS-CM2",
+              "MRI-ESM2-0",
+              "MIROC6"
+            ],
+            "scenarios": [
+              "ssp245",
+              "ssp585"
+            ],
+            "periods": [
+              "2026–2035",
+              "2037–2046"
+            ],
+            "cases": 6,
+            "sensitivityYears": [
+              2026,
+              2046
+            ]
+          },
+          "renderCount": 747,
+          "field": "v102:monitoring:uncertainty:decision"
+        }
+      ],
+      "firstAnnual": {
+        "ready": true,
+        "workspace": "reference",
+        "map": "persistence",
+        "mapField": "v102:annual-2026:absolute",
+        "selectedFace": null,
+        "customPlan": false,
+        "candidates": [
+          14474,
+          14907,
+          23094,
+          14936,
+          22904,
+          20119
+        ],
+        "research": {
+          "mode": "persistence",
+          "persistenceMode": "annual",
+          "persistenceView": "absolute",
+          "source": "models",
+          "modelScenario": "ssp585",
+          "modelPeriod": "future",
+          "scenarioModel": "ACCESS-CM2",
+          "scenarioPeriod": "future",
+          "parameterYear": 2046,
+          "parameterAxis": "wetting",
+          "thresholdYear": 2046,
+          "experimentView": "response",
+          "temporalView": "difference",
+          "monitoringMode": "decision",
+          "classificationChanges": false,
+          "archive": false,
+          "customPlan": false,
+          "selectedFace": null,
+          "pendingMode": null,
+          "player": {
+            "sequenceId": "persistence:annual:absolute:models:response:difference:wetting:ssp585:future:ACCESS-CM2:future:2046:2046:decision:false:individual",
+            "sequenceLabel": "Actual annual evolution · 2026–2046",
+            "direction": "persistence",
+            "type": "temporal",
+            "frameCount": 21,
+            "index": 0,
+            "requestedIndex": 0,
+            "requested": {
+              "sequenceId": "persistence:annual:absolute:models:response:difference:wetting:ssp585:future:ACCESS-CM2:future:2046:2046:decision:false:individual",
+              "direction": "persistence",
+              "type": "temporal",
+              "index": 0,
+              "frameId": "persistence:annual:0:annual-2026",
+              "label": "2026 · actual annual persistence",
+              "sourceId": null,
+              "configuration": {
+                "key": "ACCESS-CM2|ssp585",
+                "model": "ACCESS-CM2",
+                "scenario": "ssp585",
+                "method": 1,
+                "solarLabel": "Seasonal V2.1",
+                "a": 0.15,
+                "b": 0.2,
+                "th": 0.4,
+                "year": 2026,
+                "days": 365
+              },
+              "frame": {
+                "dataId": "annual-2026",
+                "label": "2026 · actual annual persistence",
+                "view": "absolute",
+                "durationMs": 650,
+                "playbackType": "temporal",
+                "configuration": {
+                  "key": "ACCESS-CM2|ssp585",
+                  "model": "ACCESS-CM2",
+                  "scenario": "ssp585",
+                  "method": 1,
+                  "solarLabel": "Seasonal V2.1",
+                  "a": 0.15,
+                  "b": 0.2,
+                  "th": 0.4,
+                  "year": 2026,
+                  "days": 365
+                },
+                "id": "persistence:annual:0:annual-2026"
+              }
+            },
+            "displayed": {
+              "sequenceId": "persistence:annual:absolute:models:response:difference:wetting:ssp585:future:ACCESS-CM2:future:2046:2046:decision:false:individual",
+              "direction": "persistence",
+              "type": "temporal",
+              "index": 0,
+              "frameId": "persistence:annual:0:annual-2026",
+              "label": "2026 · actual annual persistence",
+              "sourceId": null,
+              "configuration": {
+                "key": "ACCESS-CM2|ssp585",
+                "model": "ACCESS-CM2",
+                "scenario": "ssp585",
+                "method": 1,
+                "solarLabel": "Seasonal V2.1",
+                "a": 0.15,
+                "b": 0.2,
+                "th": 0.4,
+                "year": 2026,
+                "days": 365
+              },
+              "frame": {
+                "dataId": "annual-2026",
+                "label": "2026 · actual annual persistence",
+                "view": "absolute",
+                "durationMs": 650,
+                "playbackType": "temporal",
+                "configuration": {
+                  "key": "ACCESS-CM2|ssp585",
+                  "model": "ACCESS-CM2",
+                  "scenario": "ssp585",
+                  "method": 1,
+                  "solarLabel": "Seasonal V2.1",
+                  "a": 0.15,
+                  "b": 0.2,
+                  "th": 0.4,
+                  "year": 2026,
+                  "days": 365
+                },
+                "id": "persistence:annual:0:annual-2026"
+              },
+              "committedAt": 684.7000000476837,
+              "loadToCommitMs": 28.90000009536743,
+              "renderedAt": 686.9000000953674,
+              "loadToRenderMs": 31.100000143051147
+            },
+            "lastCompleted": {
+              "sequenceId": "persistence:annual:absolute:models:response:difference:wetting:ssp585:future:ACCESS-CM2:future:2046:2046:decision:false:individual",
+              "direction": "persistence",
+              "type": "temporal",
+              "index": 0,
+              "frameId": "persistence:annual:0:annual-2026",
+              "label": "2026 · actual annual persistence",
+              "sourceId": null,
+              "configuration": {
+                "key": "ACCESS-CM2|ssp585",
+                "model": "ACCESS-CM2",
+                "scenario": "ssp585",
+                "method": 1,
+                "solarLabel": "Seasonal V2.1",
+                "a": 0.15,
+                "b": 0.2,
+                "th": 0.4,
+                "year": 2026,
+                "days": 365
+              },
+              "frame": {
+                "dataId": "annual-2026",
+                "label": "2026 · actual annual persistence",
+                "view": "absolute",
+                "durationMs": 650,
+                "playbackType": "temporal",
+                "configuration": {
+                  "key": "ACCESS-CM2|ssp585",
+                  "model": "ACCESS-CM2",
+                  "scenario": "ssp585",
+                  "method": 1,
+                  "solarLabel": "Seasonal V2.1",
+                  "a": 0.15,
+                  "b": 0.2,
+                  "th": 0.4,
+                  "year": 2026,
+                  "days": 365
+                },
+                "id": "persistence:annual:0:annual-2026"
+              },
+              "committedAt": 684.7000000476837,
+              "loadToCommitMs": 28.90000009536743,
+              "renderedAt": 686.9000000953674,
+              "loadToRenderMs": 31.100000143051147
+            },
+            "frame": {
+              "dataId": "annual-2026",
+              "label": "2026 · actual annual persistence",
+              "view": "absolute",
+              "durationMs": 650,
+              "playbackType": "temporal",
+              "configuration": {
+                "key": "ACCESS-CM2|ssp585",
+                "model": "ACCESS-CM2",
+                "scenario": "ssp585",
+                "method": 1,
+                "solarLabel": "Seasonal V2.1",
+                "a": 0.15,
+                "b": 0.2,
+                "th": 0.4,
+                "year": 2026,
+                "days": 365
+              },
+              "id": "persistence:annual:0:annual-2026"
+            },
+            "status": "ready",
+            "error": null,
+            "playing": false,
+            "autoplayPending": false,
+            "speed": 1,
+            "loop": false,
+            "hidden": false,
+            "suspended": false,
+            "reducedMotion": false,
+            "tour": null,
+            "cacheEntries": 3,
+            "disposed": false
+          },
+          "requestedFrame": "persistence:annual:0:annual-2026",
+          "displayedFrame": "persistence:annual:0:annual-2026",
+          "scientificFrame": "annual-2026",
+          "displayedConfiguration": {
+            "key": "ACCESS-CM2|ssp585",
+            "model": "ACCESS-CM2",
+            "scenario": "ssp585",
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "year": 2026,
+            "days": 365
+          },
+          "field": "v102:annual-2026:absolute",
+          "scale": {
+            "min": 0,
+            "max": 100,
+            "units": "%",
+            "categorical": false
+          },
+          "selectedValue": null,
+          "panel": {
+            "mode": "persistence",
+            "source": "models",
+            "frameId": "annual-2026",
+            "configuration": {
+              "key": "ACCESS-CM2|ssp585",
+              "model": "ACCESS-CM2",
+              "scenario": "ssp585",
+              "method": 1,
+              "solarLabel": "Seasonal V2.1",
+              "a": 0.15,
+              "b": 0.2,
+              "th": 0.4,
+              "year": 2026,
+              "days": 365
+            },
+            "archive": false,
+            "variant": "annual",
+            "loading": false,
+            "year": 2026,
+            "selected": null,
+            "currentMean": 20.593827982541175,
+            "annualPoints": 21,
+            "temporal": {
+              "referenceMean": 22.079894172294946,
+              "comparisonMean": 20.593827982541175,
+              "signedDifferencePP": -1.4860661897534864,
+              "absoluteDifferencePP": 1.5216527160040405,
+              "increasingAreaPercent": 5.316491421229081,
+              "decreasingAreaPercent": 86.81361667833329,
+              "unchangedAreaPercent": 7.8698919004374694,
+              "minimumDifferencePP": -3.405227385257092,
+              "maximumDifferencePP": 1.7814220768503688,
+              "numericalDirectionTolerancePP": 1e-9,
+              "totalArea": 46502.70309410289,
+              "referenceArea": 9296.135895532572,
+              "comparisonArea": 9344.33541415025,
+              "intersectionArea": 9217.981971031342,
+              "unionArea": 9422.489338651481,
+              "jaccard": 0.9782958239303874,
+              "retainedReferenceFraction": 0.991592859078277,
+              "agreementFraction": 0.9956022477401617,
+              "transitions": {
+                "lowLow": 37080.213755450866,
+                "lowHigh": 126.35344311891566,
+                "highLow": 78.15392450123424,
+                "highHigh": 9217.981971031342
+              },
+              "jaccardPercent": 97.82958239303873,
+              "changedAreaPercent": 0.43977522598268903,
+              "enteringAreaPercent": 0.27171203975654223,
+              "leavingAreaPercent": 0.16806318622614672,
+              "comparatorId": "pooled-ACCESS-CM2-ssp585-reference"
+            },
+            "disposed": false
+          },
+          "data": {
+            "requests": [
+              {
+                "path": "frames/annual-2026.bin.gz",
+                "bytes": 53665,
+                "durationMs": 11
+              },
+              {
+                "path": "frames/pooled-ACCESS-CM2-ssp585-reference.bin.gz",
+                "bytes": 94978,
+                "durationMs": 2
+              },
+              {
+                "path": "frames/annual-2027.bin.gz",
+                "bytes": 50656,
+                "durationMs": 4.200000047683716
+              },
+              {
+                "path": "frames/annual-2028.bin.gz",
+                "bytes": 55566,
+                "durationMs": 4.200000047683716
+              }
+            ],
+            "bytes": 254865,
+            "decodedBytes": 2180644,
+            "downloads": 4,
+            "derivedFrames": 0,
+            "cacheEntries": 4,
+            "preloadFailures": 0,
+            "staleRequests": 0,
+            "cacheIds": [
+              "annual-2027",
+              "annual-2028",
+              "annual-2026",
+              "pooled-ACCESS-CM2-ssp585-reference"
+            ],
+            "pendingIds": []
+          }
+        },
+        "animation": {
+          "transitioning": false,
+          "targetFrame": null,
+          "paintedFrame": "persistence:annual:0:annual-2026",
+          "paintedAt": 686.9000000953674,
+          "renderCount": 20,
+          "candidatesVisible": false,
+          "faceCount": 29468,
+          "field": "v102:annual-2026:absolute",
+          "scale": {
+            "min": 0,
+            "max": 100,
+            "units": "%"
+          },
+          "canvas": {
+            "cssWidth": 1037,
+            "cssHeight": 584,
+            "width": 2074,
+            "height": 1168,
+            "dpr": 2,
+            "drawingBuffer": [
+              2074,
+              1168
+            ],
+            "viewport": [
+              0,
+              0,
+              2074,
+              1168
+            ],
+            "scissorTest": false
+          }
+        },
+        "interaction": {
+          "mode": "monitoring",
+          "blend": 1,
+          "measure": "absolute",
+          "difference": false,
+          "cutoff": 20,
+          "changesOnly": false,
+          "source": "models",
+          "sourceView": "magnitude",
+          "enhanced": false
+        },
+        "temporal": null,
+        "curveFace": null,
+        "referenceDays": null,
+        "comparisonDays": null
+      },
+      "annualPlayback": {
+        "elapsedMs": 10520.5,
+        "frames": [
+          {
+            "id": "persistence:annual:20:annual-2046",
+            "data": "annual-2046",
+            "source": "models",
+            "index": 20,
+            "renderedAt": 917,
+            "loadToRenderMs": 176
+          },
+          {
+            "id": "persistence:annual:0:annual-2026",
+            "data": "annual-2026",
+            "source": "models",
+            "index": 0,
+            "renderedAt": 1100.9000000953674,
+            "loadToRenderMs": 148.29999995231628
+          },
+          {
+            "id": "persistence:annual:1:annual-2027",
+            "data": "annual-2027",
+            "source": "models",
+            "index": 1,
+            "renderedAt": 1601,
+            "loadToRenderMs": 173.20000004768372
+          },
+          {
+            "id": "persistence:annual:2:annual-2028",
+            "data": "annual-2028",
+            "source": "models",
+            "index": 2,
+            "renderedAt": 2100.9000000953674,
+            "loadToRenderMs": 165.60000014305115
+          },
+          {
+            "id": "persistence:annual:3:annual-2029",
+            "data": "annual-2029",
+            "source": "models",
+            "index": 3,
+            "renderedAt": 2600.9000000953674,
+            "loadToRenderMs": 170.90000009536743
+          },
+          {
+            "id": "persistence:annual:4:annual-2030",
+            "data": "annual-2030",
+            "source": "models",
+            "index": 4,
+            "renderedAt": 3100.7999999523163,
+            "loadToRenderMs": 173.09999990463257
+          },
+          {
+            "id": "persistence:annual:5:annual-2031",
+            "data": "annual-2031",
+            "source": "models",
+            "index": 5,
+            "renderedAt": 3600.7999999523163,
+            "loadToRenderMs": 172.5
+          },
+          {
+            "id": "persistence:annual:6:annual-2032",
+            "data": "annual-2032",
+            "source": "models",
+            "index": 6,
+            "renderedAt": 4100.799999952316,
+            "loadToRenderMs": 165.89999985694885
+          },
+          {
+            "id": "persistence:annual:7:annual-2033",
+            "data": "annual-2033",
+            "source": "models",
+            "index": 7,
+            "renderedAt": 4600.799999952316,
+            "loadToRenderMs": 170
+          },
+          {
+            "id": "persistence:annual:8:annual-2034",
+            "data": "annual-2034",
+            "source": "models",
+            "index": 8,
+            "renderedAt": 5100.700000047684,
+            "loadToRenderMs": 172.40000009536743
+          },
+          {
+            "id": "persistence:annual:9:annual-2035",
+            "data": "annual-2035",
+            "source": "models",
+            "index": 9,
+            "renderedAt": 5600.700000047684,
+            "loadToRenderMs": 172.5
+          },
+          {
+            "id": "persistence:annual:10:annual-2036",
+            "data": "annual-2036",
+            "source": "models",
+            "index": 10,
+            "renderedAt": 6100.900000095367,
+            "loadToRenderMs": 164.79999995231628
+          },
+          {
+            "id": "persistence:annual:11:annual-2037",
+            "data": "annual-2037",
+            "source": "models",
+            "index": 11,
+            "renderedAt": 6584.100000143051,
+            "loadToRenderMs": 153.10000014305115
+          },
+          {
+            "id": "persistence:annual:12:annual-2038",
+            "data": "annual-2038",
+            "source": "models",
+            "index": 12,
+            "renderedAt": 7084,
+            "loadToRenderMs": 173
+          },
+          {
+            "id": "persistence:annual:13:annual-2039",
+            "data": "annual-2039",
+            "source": "models",
+            "index": 13,
+            "renderedAt": 7583.400000095367,
+            "loadToRenderMs": 171.20000004768372
+          },
+          {
+            "id": "persistence:annual:14:annual-2040",
+            "data": "annual-2040",
+            "source": "models",
+            "index": 14,
+            "renderedAt": 8084,
+            "loadToRenderMs": 166
+          },
+          {
+            "id": "persistence:annual:15:annual-2041",
+            "data": "annual-2041",
+            "source": "models",
+            "index": 15,
+            "renderedAt": 8584,
+            "loadToRenderMs": 169
+          },
+          {
+            "id": "persistence:annual:16:annual-2042",
+            "data": "annual-2042",
+            "source": "models",
+            "index": 16,
+            "renderedAt": 9067.400000095367,
+            "loadToRenderMs": 156.40000009536743
+          },
+          {
+            "id": "persistence:annual:17:annual-2043",
+            "data": "annual-2043",
+            "source": "models",
+            "index": 17,
+            "renderedAt": 9567.299999952316,
+            "loadToRenderMs": 172.5
+          },
+          {
+            "id": "persistence:annual:18:annual-2044",
+            "data": "annual-2044",
+            "source": "models",
+            "index": 18,
+            "renderedAt": 10067.200000047684,
+            "loadToRenderMs": 165.5
+          },
+          {
+            "id": "persistence:annual:19:annual-2045",
+            "data": "annual-2045",
+            "source": "models",
+            "index": 19,
+            "renderedAt": 10567.299999952316,
+            "loadToRenderMs": 168.5
+          },
+          {
+            "id": "persistence:annual:20:annual-2046",
+            "data": "annual-2046",
+            "source": "models",
+            "index": 20,
+            "renderedAt": 11067.100000143051,
+            "loadToRenderMs": 171.60000014305115
+          }
+        ]
+      },
+      "memoryAfterOrdinary": {
+        "Documents": 1,
+        "Nodes": 26688,
+        "JSHeapUsedSize": 29603812,
+        "JSHeapTotalSize": 51314688,
+        "geometries": 7,
+        "objects": 9,
+        "faces": 29468
+      },
+      "dataAfterOrdinary": {
+        "requests": [
+          {
+            "path": "frames/annual-2026.bin.gz",
+            "bytes": 53665,
+            "durationMs": 11
+          },
+          {
+            "path": "frames/pooled-ACCESS-CM2-ssp585-reference.bin.gz",
+            "bytes": 94978,
+            "durationMs": 2
+          },
+          {
+            "path": "frames/annual-2027.bin.gz",
+            "bytes": 50656,
+            "durationMs": 4.200000047683716
+          },
+          {
+            "path": "frames/annual-2028.bin.gz",
+            "bytes": 55566,
+            "durationMs": 4.200000047683716
+          },
+          {
+            "path": "frames/annual-2046.bin.gz",
+            "bytes": 50002,
+            "durationMs": 9.600000143051147
+          },
+          {
+            "path": "frames/pooled-ACCESS-CM2-ssp585-future.bin.gz",
+            "bytes": 91576,
+            "durationMs": 1.7000000476837158
+          },
+          {
+            "path": "frames/annual-2029.bin.gz",
+            "bytes": 51927,
+            "durationMs": 3.299999952316284
+          },
+          {
+            "path": "frames/annual-2030.bin.gz",
+            "bytes": 42238,
+            "durationMs": 3.799999952316284
+          },
+          {
+            "path": "frames/annual-2031.bin.gz",
+            "bytes": 53830,
+            "durationMs": 4.599999904632568
+          },
+          {
+            "path": "frames/annual-2032.bin.gz",
+            "bytes": 49590,
+            "durationMs": 4.099999904632568
+          },
+          {
+            "path": "frames/annual-2033.bin.gz",
+            "bytes": 51652,
+            "durationMs": 4.200000047683716
+          },
+          {
+            "path": "frames/annual-2034.bin.gz",
+            "bytes": 49509,
+            "durationMs": 4.5
+          },
+          {
+            "path": "frames/annual-2035.bin.gz",
+            "bytes": 49718,
+            "durationMs": 4.5
+          },
+          {
+            "path": "frames/annual-2036.bin.gz",
+            "bytes": 53258,
+            "durationMs": 4.5
+          },
+          {
+            "path": "frames/annual-2037.bin.gz",
+            "bytes": 51747,
+            "durationMs": 4.700000047683716
+          },
+          {
+            "path": "frames/pooled-ACCESS-CM2-ssp585-future.bin.gz",
+            "bytes": 91576,
+            "durationMs": 2.200000047683716
+          },
+          {
+            "path": "frames/annual-2038.bin.gz",
+            "bytes": 48195,
+            "durationMs": 3.700000047683716
+          },
+          {
+            "path": "frames/annual-2039.bin.gz",
+            "bytes": 41129,
+            "durationMs": 4
+          },
+          {
+            "path": "frames/annual-2040.bin.gz",
+            "bytes": 46802,
+            "durationMs": 4.5
+          },
+          {
+            "path": "frames/annual-2041.bin.gz",
+            "bytes": 51701,
+            "durationMs": 4.599999904632568
+          },
+          {
+            "path": "frames/annual-2042.bin.gz",
+            "bytes": 44795,
+            "durationMs": 4.599999904632568
+          },
+          {
+            "path": "frames/annual-2043.bin.gz",
+            "bytes": 51351,
+            "durationMs": 4.5
+          },
+          {
+            "path": "frames/annual-2044.bin.gz",
+            "bytes": 51518,
+            "durationMs": 4.099999904632568
+          },
+          {
+            "path": "frames/annual-2045.bin.gz",
+            "bytes": 50093,
+            "durationMs": 4.299999952316284
+          },
+          {
+            "path": "frames/annual-2046.bin.gz",
+            "bytes": 50002,
+            "durationMs": 4.099999904632568
+          },
+          {
+            "path": "frames/pooled-MIROC6-ssp585-future.bin.gz",
+            "bytes": 88029,
+            "durationMs": 5.5
+          },
+          {
+            "path": "frames/pooled-MRI-ESM2-0-ssp585-future.bin.gz",
+            "bytes": 89081,
+            "durationMs": 6
+          },
+          {
+            "path": "frames/pooled-ACCESS-CM2-ssp245-future.bin.gz",
+            "bytes": 89976,
+            "durationMs": 13.199999809265137
+          },
+          {
+            "path": "frames/parameter-2046-a010-b020.bin.gz",
+            "bytes": 41568,
+            "durationMs": 12.799999952316284
+          },
+          {
+            "path": "frames/parameter-2046-a020-b020.bin.gz",
+            "bytes": 51026,
+            "durationMs": 4.699999809265137
+          },
+          {
+            "path": "frames/pooled-ACCESS-CM2-ssp585-reference.bin.gz",
+            "bytes": 94978,
+            "durationMs": 9
+          },
+          {
+            "path": "frames/annual-2028.bin.gz",
+            "bytes": 55566,
+            "durationMs": 4.599999904632568
+          },
+          {
+            "path": "frames/annual-2027.bin.gz",
+            "bytes": 50656,
+            "durationMs": 4.900000095367432
+          },
+          {
+            "path": "frames/annual-2029.bin.gz",
+            "bytes": 51927,
+            "durationMs": 4.200000047683716
+          },
+          {
+            "path": "frames/threshold-2046-t030.bin.gz",
+            "bytes": 52543,
+            "durationMs": 12.5
+          },
+          {
+            "path": "frames/threshold-2046-t050.bin.gz",
+            "bytes": 40169,
+            "durationMs": 4.900000095367432
+          }
+        ],
+        "bytes": 2082593,
+        "decodedBytes": 19743676,
+        "downloads": 36,
+        "derivedFrames": 0,
+        "cacheEntries": 8,
+        "preloadFailures": 0,
+        "staleRequests": 0,
+        "cacheIds": [
+          "annual-2028",
+          "annual-2027",
+          "annual-2029",
+          "annual-2026",
+          "pooled-ACCESS-CM2-ssp585-reference",
+          "threshold-2046-t030",
+          "threshold-2046-t050",
+          "annual-2046"
+        ],
+        "pendingIds": []
+      },
+      "tour": {
+        "elapsedMs": 24701.400000095367,
+        "frames": [
+          {
+            "id": "tour:uncertainty:models:0:pooled-ACCESS-CM2-ssp585-future",
+            "data": "pooled-ACCESS-CM2-ssp585-future",
+            "source": "models",
+            "index": 0,
+            "renderedAt": 13117.100000143051,
+            "loadToRenderMs": 147.30000019073486
+          },
+          {
+            "id": "tour:uncertainty:models:1:pooled-MRI-ESM2-0-ssp585-future",
+            "data": "pooled-MRI-ESM2-0-ssp585-future",
+            "source": "models",
+            "index": 1,
+            "renderedAt": 13983.5,
+            "loadToRenderMs": 161.29999995231628
+          },
+          {
+            "id": "tour:uncertainty:models:2:pooled-MIROC6-ssp585-future",
+            "data": "pooled-MIROC6-ssp585-future",
+            "source": "models",
+            "index": 2,
+            "renderedAt": 14850.299999952316,
+            "loadToRenderMs": 163.59999990463257
+          },
+          {
+            "id": "tour:uncertainty:models:3:models-ssp585-future-spread",
+            "data": "models-ssp585-future-spread",
+            "source": "models",
+            "index": 3,
+            "renderedAt": 15569.200000047684,
+            "loadToRenderMs": 17.90000009536743
+          },
+          {
+            "id": "tour:uncertainty:scenarios:4:pooled-ACCESS-CM2-ssp245-future",
+            "data": "pooled-ACCESS-CM2-ssp245-future",
+            "source": "scenarios",
+            "index": 4,
+            "renderedAt": 16289.900000095367,
+            "loadToRenderMs": 18.700000047683716
+          },
+          {
+            "id": "tour:uncertainty:scenarios:5:pooled-ACCESS-CM2-ssp585-future",
+            "data": "pooled-ACCESS-CM2-ssp585-future",
+            "source": "scenarios",
+            "index": 5,
+            "renderedAt": 17149.5,
+            "loadToRenderMs": 157.59999990463257
+          },
+          {
+            "id": "tour:uncertainty:scenarios:6:scenarios-ACCESS-CM2-future-difference",
+            "data": "scenarios-ACCESS-CM2-future-difference",
+            "source": "scenarios",
+            "index": 6,
+            "renderedAt": 17870.900000095367,
+            "loadToRenderMs": 16.299999952316284
+          },
+          {
+            "id": "tour:uncertainty:parameters:7:parameter-2046-a010-b020",
+            "data": "parameter-2046-a010-b020",
+            "source": "parameters",
+            "index": 7,
+            "renderedAt": 18594.60000014305,
+            "loadToRenderMs": 19.90000009536743
+          },
+          {
+            "id": "tour:uncertainty:parameters:8:parameter-2046-a015-b020",
+            "data": "parameter-2046-a015-b020",
+            "source": "parameters",
+            "index": 8,
+            "renderedAt": 19467,
+            "loadToRenderMs": 169.89999985694885
+          },
+          {
+            "id": "tour:uncertainty:parameters:9:parameter-2046-a020-b020",
+            "data": "parameter-2046-a020-b020",
+            "source": "parameters",
+            "index": 9,
+            "renderedAt": 20350.200000047684,
+            "loadToRenderMs": 175.5
+          },
+          {
+            "id": "tour:uncertainty:parameters:10:parameter-2046-a015-b020",
+            "data": "parameter-2046-a015-b020",
+            "source": "parameters",
+            "index": 10,
+            "renderedAt": 21216.799999952316,
+            "loadToRenderMs": 162.59999990463257
+          },
+          {
+            "id": "tour:uncertainty:parameters:11:parameter-2046-a015-b015",
+            "data": "parameter-2046-a015-b015",
+            "source": "parameters",
+            "index": 11,
+            "renderedAt": 22083.400000095367,
+            "loadToRenderMs": 164.40000009536743
+          },
+          {
+            "id": "tour:uncertainty:parameters:12:parameter-2046-a015-b020",
+            "data": "parameter-2046-a015-b020",
+            "source": "parameters",
+            "index": 12,
+            "renderedAt": 22950.10000014305,
+            "loadToRenderMs": 164.80000019073486
+          },
+          {
+            "id": "tour:uncertainty:parameters:13:parameter-2046-a015-b025",
+            "data": "parameter-2046-a015-b025",
+            "source": "parameters",
+            "index": 13,
+            "renderedAt": 23816.60000014305,
+            "loadToRenderMs": 164.30000019073486
+          },
+          {
+            "id": "tour:uncertainty:parameters:14:parameters-2046-range",
+            "data": "parameters-2046-range",
+            "source": "parameters",
+            "index": 14,
+            "renderedAt": 24545.5,
+            "loadToRenderMs": 18.799999952316284
+          },
+          {
+            "id": "tour:uncertainty:temporal:15:annual-2026",
+            "data": "annual-2026",
+            "source": "temporal",
+            "index": 15,
+            "renderedAt": 25266.700000047684,
+            "loadToRenderMs": 19.59999990463257
+          },
+          {
+            "id": "tour:uncertainty:temporal:16:annual-2027",
+            "data": "annual-2027",
+            "source": "temporal",
+            "index": 16,
+            "renderedAt": 25766.60000014305,
+            "loadToRenderMs": 167.90000009536743
+          },
+          {
+            "id": "tour:uncertainty:temporal:17:annual-2028",
+            "data": "annual-2028",
+            "source": "temporal",
+            "index": 17,
+            "renderedAt": 26266.5,
+            "loadToRenderMs": 171.20000004768372
+          },
+          {
+            "id": "tour:uncertainty:temporal:18:annual-2029",
+            "data": "annual-2029",
+            "source": "temporal",
+            "index": 18,
+            "renderedAt": 26749.799999952316,
+            "loadToRenderMs": 155.59999990463257
+          },
+          {
+            "id": "tour:uncertainty:temporal:19:annual-2030",
+            "data": "annual-2030",
+            "source": "temporal",
+            "index": 19,
+            "renderedAt": 27233,
+            "loadToRenderMs": 156.39999985694885
+          },
+          {
+            "id": "tour:uncertainty:temporal:20:annual-2031",
+            "data": "annual-2031",
+            "source": "temporal",
+            "index": 20,
+            "renderedAt": 27732.200000047684,
+            "loadToRenderMs": 165.09999990463257
+          },
+          {
+            "id": "tour:uncertainty:temporal:21:annual-2032",
+            "data": "annual-2032",
+            "source": "temporal",
+            "index": 21,
+            "renderedAt": 28233.200000047684,
+            "loadToRenderMs": 171.09999990463257
+          },
+          {
+            "id": "tour:uncertainty:temporal:22:annual-2033",
+            "data": "annual-2033",
+            "source": "temporal",
+            "index": 22,
+            "renderedAt": 28716.5,
+            "loadToRenderMs": 156.70000004768372
+          },
+          {
+            "id": "tour:uncertainty:temporal:23:annual-2034",
+            "data": "annual-2034",
+            "source": "temporal",
+            "index": 23,
+            "renderedAt": 29199.799999952316,
+            "loadToRenderMs": 155.5
+          },
+          {
+            "id": "tour:uncertainty:temporal:24:annual-2035",
+            "data": "annual-2035",
+            "source": "temporal",
+            "index": 24,
+            "renderedAt": 29699.799999952316,
+            "loadToRenderMs": 166.19999980926514
+          },
+          {
+            "id": "tour:uncertainty:temporal:25:annual-2036",
+            "data": "annual-2036",
+            "source": "temporal",
+            "index": 25,
+            "renderedAt": 30052,
+            "loadToRenderMs": 20.700000047683716
+          },
+          {
+            "id": "tour:uncertainty:temporal:26:annual-2037",
+            "data": "annual-2037",
+            "source": "temporal",
+            "index": 26,
+            "renderedAt": 30395.400000095367,
+            "loadToRenderMs": 12.5
+          },
+          {
+            "id": "tour:uncertainty:temporal:27:annual-2038",
+            "data": "annual-2038",
+            "source": "temporal",
+            "index": 27,
+            "renderedAt": 30882.299999952316,
+            "loadToRenderMs": 160
+          },
+          {
+            "id": "tour:uncertainty:temporal:28:annual-2039",
+            "data": "annual-2039",
+            "source": "temporal",
+            "index": 28,
+            "renderedAt": 31366.400000095367,
+            "loadToRenderMs": 151.60000014305115
+          },
+          {
+            "id": "tour:uncertainty:temporal:29:annual-2040",
+            "data": "annual-2040",
+            "source": "temporal",
+            "index": 29,
+            "renderedAt": 31866.299999952316,
+            "loadToRenderMs": 171.5
+          },
+          {
+            "id": "tour:uncertainty:temporal:30:annual-2041",
+            "data": "annual-2041",
+            "source": "temporal",
+            "index": 30,
+            "renderedAt": 32349.700000047684,
+            "loadToRenderMs": 156.70000004768372
+          },
+          {
+            "id": "tour:uncertainty:temporal:31:annual-2042",
+            "data": "annual-2042",
+            "source": "temporal",
+            "index": 31,
+            "renderedAt": 32832.90000009537,
+            "loadToRenderMs": 155.70000004768372
+          },
+          {
+            "id": "tour:uncertainty:temporal:32:annual-2043",
+            "data": "annual-2043",
+            "source": "temporal",
+            "index": 32,
+            "renderedAt": 33332.90000009537,
+            "loadToRenderMs": 166
+          },
+          {
+            "id": "tour:uncertainty:temporal:33:annual-2044",
+            "data": "annual-2044",
+            "source": "temporal",
+            "index": 33,
+            "renderedAt": 33832.90000009537,
+            "loadToRenderMs": 170.60000014305115
+          },
+          {
+            "id": "tour:uncertainty:temporal:34:annual-2045",
+            "data": "annual-2045",
+            "source": "temporal",
+            "index": 34,
+            "renderedAt": 34316.299999952316,
+            "loadToRenderMs": 156.09999990463257
+          },
+          {
+            "id": "tour:uncertainty:temporal:35:annual-2046",
+            "data": "annual-2046",
+            "source": "temporal",
+            "index": 35,
+            "renderedAt": 34799.5,
+            "loadToRenderMs": 156.20000004768372
+          },
+          {
+            "id": "tour:uncertainty:threshold:36:threshold-2046-t030",
+            "data": "threshold-2046-t030",
+            "source": "threshold",
+            "index": 36,
+            "renderedAt": 35153.10000014305,
+            "loadToRenderMs": 19.5
+          },
+          {
+            "id": "tour:uncertainty:threshold:37:threshold-2046-t040",
+            "data": "threshold-2046-t040",
+            "source": "threshold",
+            "index": 37,
+            "renderedAt": 36016.299999952316,
+            "loadToRenderMs": 161.29999995231628
+          },
+          {
+            "id": "tour:uncertainty:threshold:38:threshold-2046-t050",
+            "data": "threshold-2046-t050",
+            "source": "threshold",
+            "index": 38,
+            "renderedAt": 36882.200000047684,
+            "loadToRenderMs": 163.79999995231628
+          }
+        ],
+        "memory": {
+          "Documents": 1,
+          "Nodes": 8630,
+          "JSHeapUsedSize": 25760608,
+          "JSHeapTotalSize": 49741824,
+          "geometries": 7,
+          "objects": 9,
+          "faces": 29468
+        }
+      },
+      "continuousLoop": {
+        "frames": [
+          {
+            "id": "tour:uncertainty:models:0:pooled-ACCESS-CM2-ssp585-future",
+            "data": "pooled-ACCESS-CM2-ssp585-future",
+            "source": "models",
+            "index": 0,
+            "renderedAt": 37748.700000047684,
+            "loadToRenderMs": 13.200000047683716
+          },
+          {
+            "id": "tour:uncertainty:models:1:pooled-MRI-ESM2-0-ssp585-future",
+            "data": "pooled-MRI-ESM2-0-ssp585-future",
+            "source": "models",
+            "index": 1,
+            "renderedAt": 38599.40000009537,
+            "loadToRenderMs": 150
+          },
+          {
+            "id": "tour:uncertainty:models:2:pooled-MIROC6-ssp585-future",
+            "data": "pooled-MIROC6-ssp585-future",
+            "source": "models",
+            "index": 2,
+            "renderedAt": 39466.10000014305,
+            "loadToRenderMs": 165.90000009536743
+          },
+          {
+            "id": "tour:uncertainty:models:3:models-ssp585-future-spread",
+            "data": "models-ssp585-future-spread",
+            "source": "models",
+            "index": 3,
+            "renderedAt": 40191.799999952316,
+            "loadToRenderMs": 16.5
+          },
+          {
+            "id": "tour:uncertainty:scenarios:4:pooled-ACCESS-CM2-ssp245-future",
+            "data": "pooled-ACCESS-CM2-ssp245-future",
+            "source": "scenarios",
+            "index": 4,
+            "renderedAt": 40912.299999952316,
+            "loadToRenderMs": 18.299999952316284
+          },
+          {
+            "id": "tour:uncertainty:scenarios:5:pooled-ACCESS-CM2-ssp585-future",
+            "data": "pooled-ACCESS-CM2-ssp585-future",
+            "source": "scenarios",
+            "index": 5,
+            "renderedAt": 41782.799999952316,
+            "loadToRenderMs": 167.59999990463257
+          },
+          {
+            "id": "tour:uncertainty:scenarios:6:scenarios-ACCESS-CM2-future-difference",
+            "data": "scenarios-ACCESS-CM2-future-difference",
+            "source": "scenarios",
+            "index": 6,
+            "renderedAt": 42501.10000014305,
+            "loadToRenderMs": 17.100000143051147
+          },
+          {
+            "id": "tour:uncertainty:parameters:7:parameter-2046-a010-b020",
+            "data": "parameter-2046-a010-b020",
+            "source": "parameters",
+            "index": 7,
+            "renderedAt": 43221.90000009537,
+            "loadToRenderMs": 19
+          },
+          {
+            "id": "tour:uncertainty:parameters:8:parameter-2046-a015-b020",
+            "data": "parameter-2046-a015-b020",
+            "source": "parameters",
+            "index": 8,
+            "renderedAt": 44099.200000047684,
+            "loadToRenderMs": 174.20000004768372
+          },
+          {
+            "id": "tour:uncertainty:parameters:9:parameter-2046-a020-b020",
+            "data": "parameter-2046-a020-b020",
+            "source": "parameters",
+            "index": 9,
+            "renderedAt": 44965.799999952316,
+            "loadToRenderMs": 164.59999990463257
+          },
+          {
+            "id": "tour:uncertainty:parameters:10:parameter-2046-a015-b020",
+            "data": "parameter-2046-a015-b020",
+            "source": "parameters",
+            "index": 10,
+            "renderedAt": 45832.10000014305,
+            "loadToRenderMs": 164.10000014305115
+          },
+          {
+            "id": "tour:uncertainty:parameters:11:parameter-2046-a015-b015",
+            "data": "parameter-2046-a015-b015",
+            "source": "parameters",
+            "index": 11,
+            "renderedAt": 46698.200000047684,
+            "loadToRenderMs": 163.79999995231628
+          },
+          {
+            "id": "tour:uncertainty:parameters:12:parameter-2046-a015-b020",
+            "data": "parameter-2046-a015-b020",
+            "source": "parameters",
+            "index": 12,
+            "renderedAt": 47565.700000047684,
+            "loadToRenderMs": 158.90000009536743
+          },
+          {
+            "id": "tour:uncertainty:parameters:13:parameter-2046-a015-b025",
+            "data": "parameter-2046-a015-b025",
+            "source": "parameters",
+            "index": 13,
+            "renderedAt": 48432.299999952316,
+            "loadToRenderMs": 162.19999980926514
+          },
+          {
+            "id": "tour:uncertainty:parameters:14:parameters-2046-range",
+            "data": "parameters-2046-range",
+            "source": "parameters",
+            "index": 14,
+            "renderedAt": 49150.799999952316,
+            "loadToRenderMs": 16.199999809265137
+          },
+          {
+            "id": "tour:uncertainty:temporal:15:annual-2026",
+            "data": "annual-2026",
+            "source": "temporal",
+            "index": 15,
+            "renderedAt": 49870.799999952316,
+            "loadToRenderMs": 16.699999809265137
+          },
+          {
+            "id": "tour:uncertainty:temporal:16:annual-2027",
+            "data": "annual-2027",
+            "source": "temporal",
+            "index": 16,
+            "renderedAt": 50365.700000047684,
+            "loadToRenderMs": 158.29999995231628
+          },
+          {
+            "id": "tour:uncertainty:temporal:17:annual-2028",
+            "data": "annual-2028",
+            "source": "temporal",
+            "index": 17,
+            "renderedAt": 50848,
+            "loadToRenderMs": 155
+          },
+          {
+            "id": "tour:uncertainty:temporal:18:annual-2029",
+            "data": "annual-2029",
+            "source": "temporal",
+            "index": 18,
+            "renderedAt": 51348.90000009537,
+            "loadToRenderMs": 166
+          },
+          {
+            "id": "tour:uncertainty:temporal:19:annual-2030",
+            "data": "annual-2030",
+            "source": "temporal",
+            "index": 19,
+            "renderedAt": 51848.799999952316,
+            "loadToRenderMs": 169.09999990463257
+          },
+          {
+            "id": "tour:uncertainty:temporal:20:annual-2031",
+            "data": "annual-2031",
+            "source": "temporal",
+            "index": 20,
+            "renderedAt": 52332.200000047684,
+            "loadToRenderMs": 156.09999990463257
+          },
+          {
+            "id": "tour:uncertainty:temporal:21:annual-2032",
+            "data": "annual-2032",
+            "source": "temporal",
+            "index": 21,
+            "renderedAt": 52815.40000009537,
+            "loadToRenderMs": 155.59999990463257
+          },
+          {
+            "id": "tour:uncertainty:temporal:22:annual-2033",
+            "data": "annual-2033",
+            "source": "temporal",
+            "index": 22,
+            "renderedAt": 53315.5,
+            "loadToRenderMs": 165
+          },
+          {
+            "id": "tour:uncertainty:temporal:23:annual-2034",
+            "data": "annual-2034",
+            "source": "temporal",
+            "index": 23,
+            "renderedAt": 53815.40000009537,
+            "loadToRenderMs": 168.10000014305115
+          },
+          {
+            "id": "tour:uncertainty:temporal:24:annual-2035",
+            "data": "annual-2035",
+            "source": "temporal",
+            "index": 24,
+            "renderedAt": 54298.700000047684,
+            "loadToRenderMs": 155.40000009536743
+          },
+          {
+            "id": "tour:uncertainty:temporal:25:annual-2036",
+            "data": "annual-2036",
+            "source": "temporal",
+            "index": 25,
+            "renderedAt": 54645.200000047684,
+            "loadToRenderMs": 19.09999990463257
+          },
+          {
+            "id": "tour:uncertainty:temporal:26:annual-2037",
+            "data": "annual-2037",
+            "source": "temporal",
+            "index": 26,
+            "renderedAt": 54992.60000014305,
+            "loadToRenderMs": 18.5
+          },
+          {
+            "id": "tour:uncertainty:temporal:27:annual-2038",
+            "data": "annual-2038",
+            "source": "temporal",
+            "index": 27,
+            "renderedAt": 55482.10000014305,
+            "loadToRenderMs": 154.90000009536743
+          },
+          {
+            "id": "tour:uncertainty:temporal:28:annual-2039",
+            "data": "annual-2039",
+            "source": "temporal",
+            "index": 28,
+            "renderedAt": 55965.40000009537,
+            "loadToRenderMs": 156.29999995231628
+          },
+          {
+            "id": "tour:uncertainty:temporal:29:annual-2040",
+            "data": "annual-2040",
+            "source": "temporal",
+            "index": 29,
+            "renderedAt": 56448.5,
+            "loadToRenderMs": 155.89999985694885
+          },
+          {
+            "id": "tour:uncertainty:temporal:30:annual-2041",
+            "data": "annual-2041",
+            "source": "temporal",
+            "index": 30,
+            "renderedAt": 56948.700000047684,
+            "loadToRenderMs": 166.79999995231628
+          },
+          {
+            "id": "tour:uncertainty:temporal:31:annual-2042",
+            "data": "annual-2042",
+            "source": "temporal",
+            "index": 31,
+            "renderedAt": 57448.10000014305,
+            "loadToRenderMs": 169.10000014305115
+          },
+          {
+            "id": "tour:uncertainty:temporal:32:annual-2043",
+            "data": "annual-2043",
+            "source": "temporal",
+            "index": 32,
+            "renderedAt": 57932,
+            "loadToRenderMs": 156.59999990463257
+          },
+          {
+            "id": "tour:uncertainty:temporal:33:annual-2044",
+            "data": "annual-2044",
+            "source": "temporal",
+            "index": 33,
+            "renderedAt": 58415.200000047684,
+            "loadToRenderMs": 156.90000009536743
+          },
+          {
+            "id": "tour:uncertainty:temporal:34:annual-2045",
+            "data": "annual-2045",
+            "source": "temporal",
+            "index": 34,
+            "renderedAt": 58915.200000047684,
+            "loadToRenderMs": 165.09999990463257
+          },
+          {
+            "id": "tour:uncertainty:temporal:35:annual-2046",
+            "data": "annual-2046",
+            "source": "temporal",
+            "index": 35,
+            "renderedAt": 59415.200000047684,
+            "loadToRenderMs": 168.20000004768372
+          },
+          {
+            "id": "tour:uncertainty:threshold:36:threshold-2046-t030",
+            "data": "threshold-2046-t030",
+            "source": "threshold",
+            "index": 36,
+            "renderedAt": 59761.299999952316,
+            "loadToRenderMs": 19.199999809265137
+          },
+          {
+            "id": "tour:uncertainty:threshold:37:threshold-2046-t040",
+            "data": "threshold-2046-t040",
+            "source": "threshold",
+            "index": 37,
+            "renderedAt": 60631.90000009537,
+            "loadToRenderMs": 168.5
+          },
+          {
+            "id": "tour:uncertainty:threshold:38:threshold-2046-t050",
+            "data": "threshold-2046-t050",
+            "source": "threshold",
+            "index": 38,
+            "renderedAt": 61481.700000047684,
+            "loadToRenderMs": 147.40000009536743
+          },
+          {
+            "id": "tour:uncertainty:models:0:pooled-ACCESS-CM2-ssp585-future",
+            "data": "pooled-ACCESS-CM2-ssp585-future",
+            "source": "models",
+            "index": 0,
+            "renderedAt": 62199.299999952316,
+            "loadToRenderMs": 8.599999904632568
+          },
+          {
+            "id": "tour:uncertainty:models:1:pooled-MRI-ESM2-0-ssp585-future",
+            "data": "pooled-MRI-ESM2-0-ssp585-future",
+            "source": "models",
+            "index": 1,
+            "renderedAt": 63064.5,
+            "loadToRenderMs": 164.20000004768372
+          },
+          {
+            "id": "tour:uncertainty:models:2:pooled-MIROC6-ssp585-future",
+            "data": "pooled-MIROC6-ssp585-future",
+            "source": "models",
+            "index": 2,
+            "renderedAt": 63931.799999952316,
+            "loadToRenderMs": 166.39999985694885
+          }
+        ],
+        "memory": {
+          "Documents": 1,
+          "Nodes": 6152,
+          "JSHeapUsedSize": 18388596,
+          "JSHeapTotalSize": 50003968,
+          "geometries": 7,
+          "objects": 9,
+          "faces": 29468
+        },
+        "data": {
+          "requests": [
+            {
+              "path": "frames/annual-2026.bin.gz",
+              "bytes": 53665,
+              "durationMs": 11
+            },
+            {
+              "path": "frames/pooled-ACCESS-CM2-ssp585-reference.bin.gz",
+              "bytes": 94978,
+              "durationMs": 2
+            },
+            {
+              "path": "frames/annual-2027.bin.gz",
+              "bytes": 50656,
+              "durationMs": 4.200000047683716
+            },
+            {
+              "path": "frames/annual-2028.bin.gz",
+              "bytes": 55566,
+              "durationMs": 4.200000047683716
+            },
+            {
+              "path": "frames/annual-2046.bin.gz",
+              "bytes": 50002,
+              "durationMs": 9.600000143051147
+            },
+            {
+              "path": "frames/pooled-ACCESS-CM2-ssp585-future.bin.gz",
+              "bytes": 91576,
+              "durationMs": 1.7000000476837158
+            },
+            {
+              "path": "frames/annual-2029.bin.gz",
+              "bytes": 51927,
+              "durationMs": 3.299999952316284
+            },
+            {
+              "path": "frames/annual-2030.bin.gz",
+              "bytes": 42238,
+              "durationMs": 3.799999952316284
+            },
+            {
+              "path": "frames/annual-2031.bin.gz",
+              "bytes": 53830,
+              "durationMs": 4.599999904632568
+            },
+            {
+              "path": "frames/annual-2032.bin.gz",
+              "bytes": 49590,
+              "durationMs": 4.099999904632568
+            },
+            {
+              "path": "frames/annual-2033.bin.gz",
+              "bytes": 51652,
+              "durationMs": 4.200000047683716
+            },
+            {
+              "path": "frames/annual-2034.bin.gz",
+              "bytes": 49509,
+              "durationMs": 4.5
+            },
+            {
+              "path": "frames/annual-2035.bin.gz",
+              "bytes": 49718,
+              "durationMs": 4.5
+            },
+            {
+              "path": "frames/annual-2036.bin.gz",
+              "bytes": 53258,
+              "durationMs": 4.5
+            },
+            {
+              "path": "frames/annual-2037.bin.gz",
+              "bytes": 51747,
+              "durationMs": 4.700000047683716
+            },
+            {
+              "path": "frames/pooled-ACCESS-CM2-ssp585-future.bin.gz",
+              "bytes": 91576,
+              "durationMs": 2.200000047683716
+            },
+            {
+              "path": "frames/annual-2038.bin.gz",
+              "bytes": 48195,
+              "durationMs": 3.700000047683716
+            },
+            {
+              "path": "frames/annual-2039.bin.gz",
+              "bytes": 41129,
+              "durationMs": 4
+            },
+            {
+              "path": "frames/annual-2040.bin.gz",
+              "bytes": 46802,
+              "durationMs": 4.5
+            },
+            {
+              "path": "frames/annual-2041.bin.gz",
+              "bytes": 51701,
+              "durationMs": 4.599999904632568
+            },
+            {
+              "path": "frames/annual-2042.bin.gz",
+              "bytes": 44795,
+              "durationMs": 4.599999904632568
+            },
+            {
+              "path": "frames/annual-2043.bin.gz",
+              "bytes": 51351,
+              "durationMs": 4.5
+            },
+            {
+              "path": "frames/annual-2044.bin.gz",
+              "bytes": 51518,
+              "durationMs": 4.099999904632568
+            },
+            {
+              "path": "frames/annual-2045.bin.gz",
+              "bytes": 50093,
+              "durationMs": 4.299999952316284
+            },
+            {
+              "path": "frames/annual-2046.bin.gz",
+              "bytes": 50002,
+              "durationMs": 4.099999904632568
+            },
+            {
+              "path": "frames/pooled-MIROC6-ssp585-future.bin.gz",
+              "bytes": 88029,
+              "durationMs": 5.5
+            },
+            {
+              "path": "frames/pooled-MRI-ESM2-0-ssp585-future.bin.gz",
+              "bytes": 89081,
+              "durationMs": 6
+            },
+            {
+              "path": "frames/pooled-ACCESS-CM2-ssp245-future.bin.gz",
+              "bytes": 89976,
+              "durationMs": 13.199999809265137
+            },
+            {
+              "path": "frames/parameter-2046-a010-b020.bin.gz",
+              "bytes": 41568,
+              "durationMs": 12.799999952316284
+            },
+            {
+              "path": "frames/parameter-2046-a020-b020.bin.gz",
+              "bytes": 51026,
+              "durationMs": 4.699999809265137
+            },
+            {
+              "path": "frames/pooled-ACCESS-CM2-ssp585-reference.bin.gz",
+              "bytes": 94978,
+              "durationMs": 9
+            },
+            {
+              "path": "frames/annual-2028.bin.gz",
+              "bytes": 55566,
+              "durationMs": 4.599999904632568
+            },
+            {
+              "path": "frames/annual-2027.bin.gz",
+              "bytes": 50656,
+              "durationMs": 4.900000095367432
+            },
+            {
+              "path": "frames/annual-2029.bin.gz",
+              "bytes": 51927,
+              "durationMs": 4.200000047683716
+            },
+            {
+              "path": "frames/threshold-2046-t030.bin.gz",
+              "bytes": 52543,
+              "durationMs": 12.5
+            },
+            {
+              "path": "frames/threshold-2046-t050.bin.gz",
+              "bytes": 40169,
+              "durationMs": 4.900000095367432
+            },
+            {
+              "path": "frames/pooled-ACCESS-CM2-ssp585-future.bin.gz",
+              "bytes": 91576,
+              "durationMs": 13.700000047683716
+            },
+            {
+              "path": "frames/pooled-MRI-ESM2-0-ssp585-future.bin.gz",
+              "bytes": 89081,
+              "durationMs": 3.5
+            },
+            {
+              "path": "frames/pooled-MIROC6-ssp585-future.bin.gz",
+              "bytes": 88029,
+              "durationMs": 4.1000001430511475
+            },
+            {
+              "path": "frames/pooled-ACCESS-CM2-ssp245-future.bin.gz",
+              "bytes": 89976,
+              "durationMs": 4.299999952316284
+            },
+            {
+              "path": "frames/parameter-2046-a010-b020.bin.gz",
+              "bytes": 41568,
+              "durationMs": 3.5
+            },
+            {
+              "path": "frames/parameter-2046-a020-b020.bin.gz",
+              "bytes": 51026,
+              "durationMs": 5.6000001430511475
+            },
+            {
+              "path": "frames/parameter-2046-a015-b015.bin.gz",
+              "bytes": 49746,
+              "durationMs": 3
+            },
+            {
+              "path": "frames/parameter-2046-a015-b025.bin.gz",
+              "bytes": 43782,
+              "durationMs": 4.400000095367432
+            },
+            {
+              "path": "frames/parameter-2046-a010-b025.bin.gz",
+              "bytes": 39240,
+              "durationMs": 5.5
+            },
+            {
+              "path": "frames/parameter-2046-a010-b015.bin.gz",
+              "bytes": 47167,
+              "durationMs": 6.1000001430511475
+            },
+            {
+              "path": "frames/parameter-2046-a020-b025.bin.gz",
+              "bytes": 47894,
+              "durationMs": 7.200000047683716
+            },
+            {
+              "path": "frames/parameter-2046-a020-b015.bin.gz",
+              "bytes": 49895,
+              "durationMs": 7.5
+            },
+            {
+              "path": "frames/annual-2026.bin.gz",
+              "bytes": 53665,
+              "durationMs": 3.8999998569488525
+            },
+            {
+              "path": "frames/pooled-ACCESS-CM2-ssp585-reference.bin.gz",
+              "bytes": 94978,
+              "durationMs": 2.200000047683716
+            },
+            {
+              "path": "frames/annual-2027.bin.gz",
+              "bytes": 50656,
+              "durationMs": 5.700000047683716
+            },
+            {
+              "path": "frames/annual-2028.bin.gz",
+              "bytes": 55566,
+              "durationMs": 5.700000047683716
+            },
+            {
+              "path": "frames/annual-2029.bin.gz",
+              "bytes": 51927,
+              "durationMs": 4.799999952316284
+            },
+            {
+              "path": "frames/annual-2030.bin.gz",
+              "bytes": 42238,
+              "durationMs": 4.6000001430511475
+            },
+            {
+              "path": "frames/annual-2031.bin.gz",
+              "bytes": 53830,
+              "durationMs": 3.700000047683716
+            },
+            {
+              "path": "frames/annual-2032.bin.gz",
+              "bytes": 49590,
+              "durationMs": 4
+            },
+            {
+              "path": "frames/annual-2033.bin.gz",
+              "bytes": 51652,
+              "durationMs": 4.3999998569488525
+            },
+            {
+              "path": "frames/annual-2034.bin.gz",
+              "bytes": 49509,
+              "durationMs": 4.200000047683716
+            },
+            {
+              "path": "frames/annual-2035.bin.gz",
+              "bytes": 49718,
+              "durationMs": 3.200000047683716
+            },
+            {
+              "path": "frames/annual-2036.bin.gz",
+              "bytes": 53258,
+              "durationMs": 4.199999809265137
+            },
+            {
+              "path": "frames/annual-2037.bin.gz",
+              "bytes": 51747,
+              "durationMs": 4.200000047683716
+            },
+            {
+              "path": "frames/pooled-ACCESS-CM2-ssp585-future.bin.gz",
+              "bytes": 91576,
+              "durationMs": 1.8999998569488525
+            },
+            {
+              "path": "frames/annual-2038.bin.gz",
+              "bytes": 48195,
+              "durationMs": 6
+            },
+            {
+              "path": "frames/annual-2039.bin.gz",
+              "bytes": 41129,
+              "durationMs": 5.400000095367432
+            },
+            {
+              "path": "frames/annual-2040.bin.gz",
+              "bytes": 46802,
+              "durationMs": 4.5
+            },
+            {
+              "path": "frames/annual-2041.bin.gz",
+              "bytes": 51701,
+              "durationMs": 4.700000047683716
+            },
+            {
+              "path": "frames/annual-2042.bin.gz",
+              "bytes": 44795,
+              "durationMs": 4.6000001430511475
+            },
+            {
+              "path": "frames/annual-2043.bin.gz",
+              "bytes": 51351,
+              "durationMs": 3.9000000953674316
+            },
+            {
+              "path": "frames/annual-2044.bin.gz",
+              "bytes": 51518,
+              "durationMs": 3.299999952316284
+            },
+            {
+              "path": "frames/annual-2045.bin.gz",
+              "bytes": 50093,
+              "durationMs": 4.6000001430511475
+            },
+            {
+              "path": "frames/annual-2046.bin.gz",
+              "bytes": 50002,
+              "durationMs": 5.099999904632568
+            },
+            {
+              "path": "frames/threshold-2046-t030.bin.gz",
+              "bytes": 52543,
+              "durationMs": 3.6999998092651367
+            },
+            {
+              "path": "frames/threshold-2046-t050.bin.gz",
+              "bytes": 40169,
+              "durationMs": 5.099999904632568
+            },
+            {
+              "path": "frames/pooled-MRI-ESM2-0-ssp585-future.bin.gz",
+              "bytes": 89081,
+              "durationMs": 12.5
+            },
+            {
+              "path": "frames/pooled-MIROC6-ssp585-future.bin.gz",
+              "bytes": 88029,
+              "durationMs": 3.200000047683716
+            },
+            {
+              "path": "frames/pooled-ACCESS-CM2-ssp245-future.bin.gz",
+              "bytes": 89976,
+              "durationMs": 4.299999952316284
+            },
+            {
+              "path": "frames/parameter-2046-a010-b020.bin.gz",
+              "bytes": 41568,
+              "durationMs": 5.299999952316284
+            },
+            {
+              "path": "frames/parameter-2046-a020-b020.bin.gz",
+              "bytes": 51026,
+              "durationMs": 6.200000047683716
+            },
+            {
+              "path": "frames/parameter-2046-a015-b015.bin.gz",
+              "bytes": 49746,
+              "durationMs": 3.6999998092651367
+            },
+            {
+              "path": "frames/parameter-2046-a015-b025.bin.gz",
+              "bytes": 43782,
+              "durationMs": 4
+            },
+            {
+              "path": "frames/parameter-2046-a010-b025.bin.gz",
+              "bytes": 39240,
+              "durationMs": 4.900000095367432
+            },
+            {
+              "path": "frames/parameter-2046-a010-b015.bin.gz",
+              "bytes": 47167,
+              "durationMs": 5.6000001430511475
+            },
+            {
+              "path": "frames/parameter-2046-a020-b015.bin.gz",
+              "bytes": 49895,
+              "durationMs": 5.8999998569488525
+            },
+            {
+              "path": "frames/parameter-2046-a020-b025.bin.gz",
+              "bytes": 47894,
+              "durationMs": 9.399999856948853
+            },
+            {
+              "path": "frames/annual-2026.bin.gz",
+              "bytes": 53665,
+              "durationMs": 3.8000001907348633
+            },
+            {
+              "path": "frames/pooled-ACCESS-CM2-ssp585-reference.bin.gz",
+              "bytes": 94978,
+              "durationMs": 2.200000047683716
+            },
+            {
+              "path": "frames/annual-2027.bin.gz",
+              "bytes": 50656,
+              "durationMs": 5.099999904632568
+            },
+            {
+              "path": "frames/annual-2028.bin.gz",
+              "bytes": 55566,
+              "durationMs": 5.700000047683716
+            },
+            {
+              "path": "frames/annual-2029.bin.gz",
+              "bytes": 51927,
+              "durationMs": 4.6000001430511475
+            },
+            {
+              "path": "frames/annual-2030.bin.gz",
+              "bytes": 42238,
+              "durationMs": 3.9000000953674316
+            },
+            {
+              "path": "frames/annual-2031.bin.gz",
+              "bytes": 53830,
+              "durationMs": 3.3999998569488525
+            },
+            {
+              "path": "frames/annual-2032.bin.gz",
+              "bytes": 49590,
+              "durationMs": 4.400000095367432
+            },
+            {
+              "path": "frames/annual-2033.bin.gz",
+              "bytes": 51652,
+              "durationMs": 3.5
+            },
+            {
+              "path": "frames/annual-2034.bin.gz",
+              "bytes": 49509,
+              "durationMs": 3.6000001430511475
+            },
+            {
+              "path": "frames/annual-2035.bin.gz",
+              "bytes": 49718,
+              "durationMs": 3.3000001907348633
+            },
+            {
+              "path": "frames/annual-2036.bin.gz",
+              "bytes": 53258,
+              "durationMs": 4.800000190734863
+            },
+            {
+              "path": "frames/annual-2037.bin.gz",
+              "bytes": 51747,
+              "durationMs": 3.6999998092651367
+            },
+            {
+              "path": "frames/pooled-ACCESS-CM2-ssp585-future.bin.gz",
+              "bytes": 91576,
+              "durationMs": 2.200000047683716
+            },
+            {
+              "path": "frames/annual-2038.bin.gz",
+              "bytes": 48195,
+              "durationMs": 6.799999952316284
+            },
+            {
+              "path": "frames/annual-2039.bin.gz",
+              "bytes": 41129,
+              "durationMs": 3.3999998569488525
+            },
+            {
+              "path": "frames/annual-2040.bin.gz",
+              "bytes": 46802,
+              "durationMs": 4
+            },
+            {
+              "path": "frames/annual-2041.bin.gz",
+              "bytes": 51701,
+              "durationMs": 3.5
+            },
+            {
+              "path": "frames/annual-2042.bin.gz",
+              "bytes": 44795,
+              "durationMs": 5.5
+            },
+            {
+              "path": "frames/annual-2043.bin.gz",
+              "bytes": 51351,
+              "durationMs": 4.799999952316284
+            },
+            {
+              "path": "frames/annual-2044.bin.gz",
+              "bytes": 51518,
+              "durationMs": 4
+            },
+            {
+              "path": "frames/annual-2045.bin.gz",
+              "bytes": 50093,
+              "durationMs": 4.400000095367432
+            },
+            {
+              "path": "frames/annual-2046.bin.gz",
+              "bytes": 50002,
+              "durationMs": 4.299999952316284
+            },
+            {
+              "path": "frames/threshold-2046-t030.bin.gz",
+              "bytes": 52543,
+              "durationMs": 4.099999904632568
+            },
+            {
+              "path": "frames/threshold-2046-t050.bin.gz",
+              "bytes": 40169,
+              "durationMs": 5.6000001430511475
+            },
+            {
+              "path": "frames/pooled-MRI-ESM2-0-ssp585-future.bin.gz",
+              "bytes": 89081,
+              "durationMs": 7.6000001430511475
+            },
+            {
+              "path": "frames/pooled-MIROC6-ssp585-future.bin.gz",
+              "bytes": 88029,
+              "durationMs": 5
+            },
+            {
+              "path": "frames/pooled-ACCESS-CM2-ssp245-future.bin.gz",
+              "bytes": 89976,
+              "durationMs": 4.299999952316284
+            }
+          ],
+          "bytes": 6372479,
+          "decodedBytes": 61470612,
+          "downloads": 112,
+          "derivedFrames": 7,
+          "cacheEntries": 8,
+          "preloadFailures": 0,
+          "staleRequests": 0,
+          "cacheIds": [
+            "threshold-2046-t030",
+            "threshold-2046-t050",
+            "annual-2046",
+            "pooled-ACCESS-CM2-ssp585-future",
+            "pooled-MRI-ESM2-0-ssp585-future",
+            "pooled-MIROC6-ssp585-future",
+            "models-ssp585-future-spread",
+            "pooled-ACCESS-CM2-ssp245-future"
+          ],
+          "pendingIds": []
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Three fresh local1440x900 DPR2 native Chrome contexts for ordinary completed-frame measurements; actual tour/continuous-loop observations use one of those contexts and real timers.",
+    "CPU/DOM/actual-render-return timings do not measure physical screen photon presentation or WAN latency. Input→completed-frame is distinct from label mutation.",
+    "Main V8/DOM counters exclude worker/GPU heaps and unreported external ArrayBuffers; not total browser RSS. No causal optimization claim, especially where V10.1 has no full-building annual/tour equivalent.",
+    "Instrumented navigation is used only for renderer timing. A separate uninstrumented fresh context supplies actual local HTTP transfer sizes."
+  ],
+  "browser": "159.0.8154.107",
+  "transfer": {
+    "scope": "Actual uninstrumented local static HTTP; not assumed production compression or WAN speed.",
+    "navigation": {
+      "transferSize": 7993790,
+      "encodedBodySize": 7993490,
+      "decodedBodySize": 7993490
+    },
+    "resources": [
+      {
+        "url": "/avery-climate-memory/site-selection.css",
+        "transferSize": 2029,
+        "encodedBodySize": 1729,
+        "decodedBodySize": 1729
+      },
+      {
+        "url": "/avery-climate-memory/observed-weather.css",
+        "transferSize": 1544,
+        "encodedBodySize": 1244,
+        "decodedBodySize": 1244
+      },
+      {
+        "url": "/avery-climate-memory/publication.css",
+        "transferSize": 7772,
+        "encodedBodySize": 7472,
+        "decodedBodySize": 7472
+      },
+      {
+        "url": "/avery-climate-memory/explorer.css",
+        "transferSize": 13648,
+        "encodedBodySize": 13348,
+        "decodedBodySize": 13348
+      },
+      {
+        "url": "/avery-climate-memory/explorer-v101.css",
+        "transferSize": 2458,
+        "encodedBodySize": 2158,
+        "decodedBodySize": 2158
+      },
+      {
+        "url": "/avery-climate-memory/explorer-spatial.css",
+        "transferSize": 6860,
+        "encodedBodySize": 6560,
+        "decodedBodySize": 6560
+      },
+      {
+        "url": "/avery-climate-memory/explorer-playback.css",
+        "transferSize": 2775,
+        "encodedBodySize": 2475,
+        "decodedBodySize": 2475
+      },
+      {
+        "url": "/avery-climate-memory/explorer-temporal.css",
+        "transferSize": 4591,
+        "encodedBodySize": 4291,
+        "decodedBodySize": 4291
+      },
+      {
+        "url": "/avery-climate-memory/explorer-research-panel.css",
+        "transferSize": 5534,
+        "encodedBodySize": 5234,
+        "decodedBodySize": 5234
+      },
+      {
+        "url": "/avery-climate-memory/explorer-v102.css",
+        "transferSize": 10744,
+        "encodedBodySize": 10444,
+        "decodedBodySize": 10444
+      },
+      {
+        "url": "/avery-climate-memory/site-selection.js",
+        "transferSize": 55036,
+        "encodedBodySize": 54736,
+        "decodedBodySize": 54736
+      },
+      {
+        "url": "/avery-climate-memory/observed-weather.js",
+        "transferSize": 55934,
+        "encodedBodySize": 55634,
+        "decodedBodySize": 55634
+      },
+      {
+        "url": "/avery-climate-memory/site-selection-ui.js",
+        "transferSize": 59563,
+        "encodedBodySize": 59263,
+        "decodedBodySize": 59263
+      },
+      {
+        "url": "/avery-climate-memory/observed-weather-ui.js",
+        "transferSize": 62847,
+        "encodedBodySize": 62547,
+        "decodedBodySize": 62547
+      },
+      {
+        "url": "/avery-climate-memory/findings-config.js",
+        "transferSize": 3734,
+        "encodedBodySize": 3434,
+        "decodedBodySize": 3434
+      },
+      {
+        "url": "/avery-climate-memory/publication.js",
+        "transferSize": 2239,
+        "encodedBodySize": 1939,
+        "decodedBodySize": 1939
+      },
+      {
+        "url": "/avery-climate-memory/publication-config.js",
+        "transferSize": 5424,
+        "encodedBodySize": 5124,
+        "decodedBodySize": 5124
+      },
+      {
+        "url": "/avery-climate-memory/v101-data.js",
+        "transferSize": 9277,
+        "encodedBodySize": 8977,
+        "decodedBodySize": 8977
+      },
+      {
+        "url": "/avery-climate-memory/explorer-data.js",
+        "transferSize": 6142,
+        "encodedBodySize": 5842,
+        "decodedBodySize": 5842
+      },
+      {
+        "url": "/avery-climate-memory/explorer-forcing.js",
+        "transferSize": 3643,
+        "encodedBodySize": 3343,
+        "decodedBodySize": 3343
+      },
+      {
+        "url": "/avery-climate-memory/explorer-spatial.js",
+        "transferSize": 30565,
+        "encodedBodySize": 30265,
+        "decodedBodySize": 30265
+      },
+      {
+        "url": "/avery-climate-memory/explorer-temporal.js",
+        "transferSize": 33730,
+        "encodedBodySize": 33430,
+        "decodedBodySize": 33430
+      },
+      {
+        "url": "/avery-climate-memory/explorer-playback.js",
+        "transferSize": 18446,
+        "encodedBodySize": 18146,
+        "decodedBodySize": 18146
+      },
+      {
+        "url": "/avery-climate-memory/v102-data.js",
+        "transferSize": 11212,
+        "encodedBodySize": 10912,
+        "decodedBodySize": 10912
+      },
+      {
+        "url": "/avery-climate-memory/explorer-research-panel.js",
+        "transferSize": 38571,
+        "encodedBodySize": 38271,
+        "decodedBodySize": 38271
+      },
+      {
+        "url": "/avery-climate-memory/explorer-research.js",
+        "transferSize": 37863,
+        "encodedBodySize": 37563,
+        "decodedBodySize": 37563
+      },
+      {
+        "url": "/avery-climate-memory/explorer-ui-v102.js",
+        "transferSize": 50115,
+        "encodedBodySize": 49815,
+        "decodedBodySize": 49815
+      },
+      {
+        "url": "/avery-climate-memory/avery_spatial_data.json",
+        "transferSize": 13536645,
+        "encodedBodySize": 13536345,
+        "decodedBodySize": 13536345
+      },
+      {
+        "url": "/avery-climate-memory/outputs/V10.1/interaction-manifest.json",
+        "transferSize": 1050788,
+        "encodedBodySize": 1050488,
+        "decodedBodySize": 1050488
+      },
+      {
+        "url": "/avery-climate-memory/outputs/V10.0/explorer-manifest.json",
+        "transferSize": 528172,
+        "encodedBodySize": 527872,
+        "decodedBodySize": 527872
+      },
+      {
+        "url": "/avery-climate-memory/outputs/V10.1/classification-data.bin",
+        "transferSize": 796040,
+        "encodedBodySize": 795740,
+        "decodedBodySize": 795740
+      },
+      {
+        "url": "/avery-climate-memory/outputs/V10.1/uncertainty-data.bin",
+        "transferSize": 707532,
+        "encodedBodySize": 707232,
+        "decodedBodySize": 707232
+      },
+      {
+        "url": "/favicon.ico",
+        "transferSize": 760,
+        "encodedBodySize": 460,
+        "decodedBodySize": 460
+      },
+      {
+        "url": "/avery-climate-memory/outputs/V10.0/monitoring-regions.json",
+        "transferSize": 1246963,
+        "encodedBodySize": 1246663,
+        "decodedBodySize": 1246663
+      },
+      {
+        "url": "/avery-climate-memory/outputs/V10.0/explorer-map-data.bin",
+        "transferSize": 2652444,
+        "encodedBodySize": 2652144,
+        "decodedBodySize": 2652144
+      },
+      {
+        "url": "/avery-climate-memory/outputs/V10.0/monitoring-plan.json",
+        "transferSize": 15007,
+        "encodedBodySize": 14707,
+        "decodedBodySize": 14707
+      },
+      {
+        "url": "/avery-climate-memory/outputs/V10.2/animation-frame-manifest.json",
+        "transferSize": 297192,
+        "encodedBodySize": 296892,
+        "decodedBodySize": 296892
+      },
+      {
+        "url": "/avery-climate-memory/outputs/V10.2/frames/annual-2026.bin.gz",
+        "transferSize": 53965,
+        "encodedBodySize": 53665,
+        "decodedBodySize": 53665
+      },
+      {
+        "url": "/avery-climate-memory/outputs/V10.2/frames/pooled-ACCESS-CM2-ssp585-reference.bin.gz",
+        "transferSize": 95278,
+        "encodedBodySize": 94978,
+        "decodedBodySize": 94978
+      },
+      {
+        "url": "/avery-climate-memory/outputs/V10.2/frames/annual-2027.bin.gz",
+        "transferSize": 50956,
+        "encodedBodySize": 50656,
+        "decodedBodySize": 50656
+      },
+      {
+        "url": "/avery-climate-memory/outputs/V10.2/frames/annual-2028.bin.gz",
+        "transferSize": 55866,
+        "encodedBodySize": 55566,
+        "decodedBodySize": 55566
+      }
+    ],
+    "animation": {
+      "requests": [
+        {
+          "path": "frames/annual-2026.bin.gz",
+          "bytes": 53665,
+          "durationMs": 52.5
+        },
+        {
+          "path": "frames/pooled-ACCESS-CM2-ssp585-reference.bin.gz",
+          "bytes": 94978,
+          "durationMs": 2.9000000953674316
+        },
+        {
+          "path": "frames/annual-2027.bin.gz",
+          "bytes": 50656,
+          "durationMs": 2.299999952316284
+        },
+        {
+          "path": "frames/annual-2028.bin.gz",
+          "bytes": 55566,
+          "durationMs": 2.5
+        }
+      ],
+      "bytes": 254865,
+      "decodedBytes": 2180644,
+      "downloads": 4,
+      "derivedFrames": 0,
+      "cacheEntries": 4,
+      "preloadFailures": 0,
+      "staleRequests": 0,
+      "cacheIds": [
+        "annual-2027",
+        "annual-2028",
+        "annual-2026",
+        "pooled-ACCESS-CM2-ssp585-reference"
+      ],
+      "pendingIds": []
+    }
+  },
+  "passed": true,
+  "finishedUtc": "2026-12-16T22:51:51.789Z"
+}

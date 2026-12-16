@@ -1,0 +1,260 @@
+{
+  "schemaVersion": "avery-v10.2-complete-validation/1.0",
+  "stage": "after",
+  "startingCommit": "a47bd0fb72cf98d0dae996b74c38b7e42341472d",
+  "startedUtc": "2026-12-16T21:49:14.361Z",
+  "scope": "Complete existing V10.1 suite on actual V10.2 before/after candidate, with isolated V10.2 outputs. Original Node jobs pinned to main-tracked test manifest; new unloaded V10.2 files cannot contaminate BEFORE. No old source, tolerance or archive changed. Nested V10 historical baseline metadata is not this actual startingCommit.",
+  "jobs": [
+    {
+      "name": "node-v102",
+      "args": [
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "tests/v102-data.test.cjs",
+        "tests/v102-playback.test.cjs",
+        "tests/v102-research-maps.test.cjs",
+        "tests/v102-research-panel.test.cjs"
+      ],
+      "startedUtc": "2026-12-16T21:49:14.383Z",
+      "testSources": {
+        "tests/v102-data.test.cjs": "f53cbfbd71f84e3b72b9b7e6dd9475b046defbbff56ceea9313247571170af51",
+        "tests/v102-playback.test.cjs": "4d1a011425d802d198421ce6b51248f78c32118010d7d0a51f8dad9aef89a1bd",
+        "tests/v102-research-maps.test.cjs": "ebe3e53545bcf73d3bc521a6b1cf2d92e2b62f7bbbf6e1bf573b0119260e3910",
+        "tests/v102-research-panel.test.cjs": "c131d25d59ca1f616caa13f6e3f681e31ee986bc552ed184c72e17cff0810c76"
+      },
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 3122
+    },
+    {
+      "name": "rendering",
+      "args": [
+        "tools/v10/run-regressions.cjs",
+        "rendering"
+      ],
+      "startedUtc": "2026-12-16T21:49:17.505Z",
+      "testSources": {
+        "tools/v10/run-regressions.cjs": "3a4e08403e6d227e2997d86080336cea9af67e11615f61c445021940fb5d6eb9"
+      },
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 188083
+    },
+    {
+      "name": "maps",
+      "args": [
+        "tools/v10/run-regressions.cjs",
+        "maps"
+      ],
+      "startedUtc": "2026-12-16T21:52:25.589Z",
+      "testSources": {
+        "tools/v10/run-regressions.cjs": "3a4e08403e6d227e2997d86080336cea9af67e11615f61c445021940fb5d6eb9"
+      },
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 14785
+    },
+    {
+      "name": "explorer",
+      "args": [
+        "tests/v10-explorer-browser.cjs"
+      ],
+      "startedUtc": "2026-12-16T21:52:40.374Z",
+      "testSources": {
+        "tests/v10-explorer-browser.cjs": "4dd64468acb3fd7e736b1cbf25f9376397c18bb75064b5e2d21a67610a431e75"
+      },
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 14615
+    },
+    {
+      "name": "documents",
+      "args": [
+        "tests/v10-documents-browser.cjs"
+      ],
+      "startedUtc": "2026-12-16T21:52:54.990Z",
+      "testSources": {
+        "tests/v10-documents-browser.cjs": "3b58a650c95e9ee7cc33c23e7258b048b8d12099f45554c9be07e39e39d81945"
+      },
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 11766
+    },
+    {
+      "name": "v101",
+      "args": [
+        "tests/v101-browser.cjs"
+      ],
+      "startedUtc": "2026-12-16T21:53:06.756Z",
+      "testSources": {
+        "tests/v101-browser.cjs": "7efa9ba7aca1c2b3bd32709d5c73308f77f7dd2a4b7982d8c38d67b4f87d73d9"
+      },
+      "status": 1,
+      "signal": null,
+      "elapsedMs": 5985
+    },
+    {
+      "name": "temporal",
+      "args": [
+        "tests/v101-temporal-integration.cjs"
+      ],
+      "startedUtc": "2026-12-16T21:53:12.741Z",
+      "testSources": {
+        "tests/v101-temporal-integration.cjs": "694e70a80c742d5b702bb47a7185fccf4ea9675c953d5d71a5a62d4702f489f3"
+      },
+      "status": 1,
+      "signal": null,
+      "elapsedMs": 1557
+    },
+    {
+      "name": "component",
+      "args": [
+        "tests/v101-temporal-browser.cjs"
+      ],
+      "startedUtc": "2026-12-16T21:53:14.298Z",
+      "testSources": {
+        "tests/v101-temporal-browser.cjs": "f08dac37b079bfa858d4877c0994e30bc38f6e64f151654009407e0a5df67b41"
+      },
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 1669
+    },
+    {
+      "name": "v101-rendering",
+      "args": [
+        "tests/v101-rendering.cjs"
+      ],
+      "startedUtc": "2026-12-16T21:53:15.967Z",
+      "testSources": {
+        "tests/v101-rendering.cjs": "f6497d1f75187432fb0b8dbd0441f85c0de40c46139db24e8074e75f0f17bf3b"
+      },
+      "status": 1,
+      "signal": null,
+      "elapsedMs": 3533
+    },
+    {
+      "name": "webkit",
+      "args": [
+        "tests/v101-webkit.cjs"
+      ],
+      "startedUtc": "2026-12-16T21:53:19.500Z",
+      "testSources": {
+        "tests/v101-webkit.cjs": "e8e3d45e6cb637b5fab082a09fd196ebe53054b819bc7c826e80b6af9e208083"
+      },
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 432
+    },
+    {
+      "name": "v102-native",
+      "args": [
+        "tests/v102-browser.cjs"
+      ],
+      "startedUtc": "2026-12-16T21:53:19.932Z",
+      "testSources": {
+        "tests/v102-browser.cjs": "aa12bc1634c73900553097d7b421b3cb40d1f4c7a14606092876416d537c342f"
+      },
+      "status": 1,
+      "signal": null,
+      "elapsedMs": 39161
+    },
+    {
+      "name": "playback-component",
+      "args": [
+        "tests/v102-playback-component.cjs"
+      ],
+      "startedUtc": "2026-12-16T21:53:59.094Z",
+      "testSources": {
+        "tests/v102-playback-component.cjs": "5288a411e3f97cc35ba14c72c11f120df9536a9d9d000ff19a48799176e6b896"
+      },
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 3149
+    },
+    {
+      "name": "panel-component",
+      "args": [
+        "tests/v102-research-panel-component.cjs"
+      ],
+      "startedUtc": "2026-12-16T21:54:02.244Z",
+      "testSources": {
+        "tests/v102-research-panel-component.cjs": "3a4783ac7a5b65ce6441cda663564e6010db1488c62aca8ba3e964672a71a908"
+      },
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 1488
+    },
+    {
+      "name": "auto",
+      "args": [
+        "tools/v102/run-root-test.cjs",
+        "auto"
+      ],
+      "startedUtc": "2026-12-16T21:54:03.733Z",
+      "testSources": {
+        "tools/v102/run-root-test.cjs": "3f6ba96a5b069d42e1f7a6794476f0855f04e8cdc1b76624348d85c9600d4a4c"
+      },
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 47753
+    },
+    {
+      "name": "smoke",
+      "args": [
+        "tools/v102/run-root-test.cjs",
+        "smoke"
+      ],
+      "startedUtc": "2026-12-16T21:54:51.487Z",
+      "testSources": {
+        "tools/v102/run-root-test.cjs": "3f6ba96a5b069d42e1f7a6794476f0855f04e8cdc1b76624348d85c9600d4a4c"
+      },
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 3157
+    },
+    {
+      "name": "benchmark",
+      "args": [
+        "tools/v10/run-regressions.cjs",
+        "benchmark"
+      ],
+      "startedUtc": "2026-12-16T21:54:54.645Z",
+      "testSources": {
+        "tools/v10/run-regressions.cjs": "3a4e08403e6d227e2997d86080336cea9af67e11615f61c445021940fb5d6eb9"
+      },
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 49015
+    }
+  ],
+  "sourceBefore": {
+    "index.html": "bbbebedcb10313378bc9bff49f94e60e787cccb8a790b4516de1edc55ca8c2ac",
+    "explorer-data.js": "ba1089bc034fd60dbff7aca12de32b5d35a075c5cdeece6feac803c81bde9bc5",
+    "explorer-ui.js": "bccfa9276066dd7c1fc14daa4b1d69d24a796f28d6268437bcb44a81b17759ac",
+    "explorer.css": "30086cc2e53a9755b034639a1c0e65da1252bec55babc0620e9c752147725ad3",
+    "tools/v10/explorer-bridge.js": "38825a7bd26acb694bf18fee47dd426c773069e46d106d1b58ecd233860688ae",
+    "outputs/V10.0/explorer-manifest.json": "681eaa449834f31696b04ebcf0d15abe9080c107c170e9b28c5bedd44a0dbb40",
+    "explorer-ui-v101.js": "dc5d57690d99539cae18fa932d0aa97e924d8dc714b1a1a94c6fbcfeb7ed7218",
+    "v101-data.js": "d3748a13cdeb33b8ff21c2e7986b95cf4571b5121f26b60df69d34b9ce58e92f",
+    "explorer-v101.css": "d259d32f2dc6e13e17680c86208bb932b3a98914766a2c055cb643e338ff0cda",
+    "explorer-spatial.js": "6b91826f1384dd355bf154b3aff0c3667878f5546df035f007fb289ed6c0704b",
+    "explorer-spatial.css": "807a1c3647b76b2cb2430315bb6ea451503e0b404f05f59b8f3771557486f218",
+    "explorer-temporal.js": "2788e204e0ef2ae559961d7c8af139138a71ef5c2b8f268551b4f920f24a08f4",
+    "explorer-temporal.css": "3db21a2cb82bce32ae8d1ac025852554fc4221de677e3c9405999cbfd1287c8a",
+    "explorer-forcing.js": "85e204231b4496ae57e81f09eef9de2171ed448c0afa8784c89c43415d4d8f7c",
+    "tools/v101/explorer-bridge.js": "7e0fcd2a8ec7c576f854d508cffbab7895ce4acc58f3179d7c08d4d69094203b",
+    "outputs/V10.1/interaction-manifest.json": "6bc248c9fe7ccb5e87ddc55a60211985ae7e84f3da039d91f1160fb70e2e8ae3",
+    "explorer-ui-v102.js": "6df7f4e8db8105f2a61febd2cf1ef874844165f00e8dad6c3c2a389caaf945a9",
+    "explorer-v102.css": "b5bd2e28e7e2ea7db265fbf10cfcee070ca7e21b159031917fefe554e0534011",
+    "explorer-research.js": "7971adb184ee16ec7eab32147a778c52ff0651242297eaaab5cd9f741c843457",
+    "explorer-playback.js": "54939150a96755e33d436edb30a22f8a054c5e354bd95b069890e71d5cb2bf23",
+    "explorer-playback.css": "5e731aae6f3c80351b0186a8080e3fa38f6f27e7e8a4ea049861a8a9482ec6ee",
+    "explorer-research-panel.js": "801a387f347a86ca81b99802e586a7154855bcbc6e92018d86d69c5cfb8f5515",
+    "explorer-research-panel.css": "2085e93f25ef8076238b7510ce1f9e8418d808be4d54066f991adbb6a250f0d8",
+    "v102-data.js": "c0b0821c2c3811c63be5acfdeed1867a7830b5ea568bf9c9d6620351fc0e8c16",
+    "tools/v102/explorer-bridge.js": "ed2882afdd9a9c8f1ac2b47a894e97fcabd9948261210916f0f056f2fe27c960",
+    "outputs/V10.2/animation-frame-manifest.json": "9e90717ef7e22498c7ac464a45eb91bd88c6c93129373ee74f13b21b11a53638",
+    "outputs/V10.2/research-panel-sources.json": "8992c3327b14de414842011e98f5c9b26d984b4834124aac241fbb885b6f20be"
+  }
+}

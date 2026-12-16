@@ -1,0 +1,38 @@
+{
+  "checks": [
+    {
+      "name": "Archived multi-case magnitude retains its authoritative scope instead of a single model",
+      "passed": true,
+      "configuration": {
+        "archivedScope": "Three compatible models within SSP5-8.5; population SD of pooled persistence changes, not probability",
+        "source": "V10.1 archived map",
+        "field": "modelSpreadPP"
+      },
+      "visibleText": "Three compatible models within SSP5-8.5; population SD of pooled persistence changes, not probability"
+    },
+    {
+      "name": "Archived multi-case direction retains its authoritative scope instead of a single model",
+      "passed": true,
+      "configuration": {
+        "archivedScope": "Three compatible models within SSP5-8.5; future-minus-reference pooled persistence. Tolerance10⁻⁹ pp handles arithmetic noise only.",
+        "source": "V10.1 archived map",
+        "field": "modelDirectionDisplay"
+      },
+      "visibleText": "Three compatible models within SSP5-8.5; future-minus-reference pooled persistence. Tolerance10⁻⁹ pp handles arithmetic noise only."
+    },
+    {
+      "name": "Archived multi-case membership retains its authoritative scope instead of a single model",
+      "passed": true,
+      "configuration": {
+        "archivedScope": "Upper-area top20% rule. Model/scenario flags span the six cases in both pooled windows; parameter/threshold flags span representative2026/2046; Time compares those endpoints with their pools.",
+        "source": "V10.1 archived map",
+        "field": "modelsMembership-top20"
+      },
+      "visibleText": "Upper-area top20% rule. Model/scenario flags span the six cases in both pooled windows; parameter/threshold flags span representative2026/2046; Time compares those endpoints with their pools."
+    }
+  ],
+  "errors": [],
+  "startedUtc": "2026-12-16T22:49:49.751Z",
+  "passed": true,
+  "finishedUtc": "2026-12-16T22:49:51.794Z"
+}

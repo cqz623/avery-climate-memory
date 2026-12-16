@@ -1,0 +1,461 @@
+{
+  "schemaVersion": "avery-v10.1-matched-performance/1.0",
+  "startingCommit": "a47bd0fb72cf98d0dae996b74c38b7e42341472d",
+  "sourceIndexSha256": "6b28fd038c14174331634f8e0f98ac20f1c6538ee0c78a7e4cfa8f8260696812",
+  "startedUtc": "2026-12-16T22:50:05.592Z",
+  "base": "http://127.0.0.1:8782/avery-climate-memory/",
+  "method": {
+    "samplesPerWorkload": 3,
+    "viewport": [
+      1440,
+      900
+    ],
+    "dpr": 2,
+    "fixedFace": 14474,
+    "configuration": {
+      "key": "ACCESS-CM2|ssp585",
+      "comparisonKey": "ACCESS-CM2|ssp585",
+      "method": 1,
+      "a": 0.15,
+      "b": 0.2,
+      "th": 0.4,
+      "metric": "persistence"
+    },
+    "workloads": "Identical bridge selection for original face14474; identical original-worker two-year2026/2046 and same-year2046/2046 history requests in separate fresh contexts. Map-button action to actual render return is measured with the same native buttons. No 240-configuration ensemble is requested.",
+    "limits": "Local CPU/DOM/render-return observations, not WAN latency or physical screen-photon timing. API selection is labeled separately from pointer performance. Main V8 excludes workers, GPU heaps and unreported external ArrayBuffer stores. UI chart workload changes are descriptive and not a matched recurrence comparison; matched scientific API groups are separate."
+  },
+  "ordinary": [
+    {
+      "repeat": 0,
+      "initial": {
+        "firstScene": 341.89999985694885,
+        "firstReferenceMap": 556.7999999523163,
+        "domContentLoaded": 376.2999999523163,
+        "readyObserved": 724.0999999046326
+      },
+      "maps": [
+        {
+          "mode": "persistence",
+          "actionToRenderReturnMs": 56
+        },
+        {
+          "mode": "uncertainty",
+          "actionToRenderReturnMs": 63.5
+        },
+        {
+          "mode": "monitoring",
+          "actionToRenderReturnMs": 63.60000014305115
+        }
+      ],
+      "raster": {
+        "file": "matched-reference-0.png",
+        "pixels": [
+          2074,
+          1170
+        ],
+        "inkPixels": 322329,
+        "sha256": "7b336359820685340ea201b7760ef1482cd34c6c37ca1384b54ef83086ade55d"
+      },
+      "coldSelection": {
+        "apiSelectionToEvidenceMs": 11,
+        "apiSelectionToChartMs": 262.09999990463257,
+        "face": 14474
+      },
+      "cachedSelection": {
+        "apiSelectionToEvidenceMs": 5.5,
+        "apiSelectionToChartMs": 5.5,
+        "face": 14474
+      },
+      "mainV8AfterInteractions": {
+        "Documents": 1,
+        "Nodes": 8809,
+        "JSHeapUsedSize": 16898536,
+        "JSHeapTotalSize": 49479680
+      },
+      "workerCount": 1,
+      "features": {
+        "annualChart": true,
+        "periodSlider": true,
+        "boundarySlider": true
+      },
+      "referenceData": {
+        "bytes": 4122410,
+        "chunkDownloads": 1,
+        "chunkCacheEntries": 1
+      },
+      "newInteractions": {
+        "available": true,
+        "scope": "New-only controls have no baseline equivalent. Input-event to actual render return is separate from actionability overhead; annual DOM and completed original-worker history have separate times.",
+        "periodSlider": [
+          {
+            "id": "v101PeriodBlend",
+            "at": 1584.1999998092651,
+            "field": "persistencePercent-blend-0",
+            "ms": 22
+          },
+          {
+            "id": "v101PeriodBlend",
+            "at": 1647.7999999523163,
+            "field": "persistencePercent-blend-1",
+            "ms": 25.700000047683716
+          }
+        ],
+        "classification": {
+          "id": "v101Cutoff",
+          "at": 1781.7999999523163,
+          "field": "cut10Category",
+          "ms": 25
+        },
+        "uncertainty": [
+          {
+            "source": "models",
+            "actionToRenderReturnMs": 64.29999995231628
+          },
+          {
+            "source": "scenarios",
+            "actionToRenderReturnMs": 63.299999952316284
+          },
+          {
+            "source": "parameters",
+            "actionToRenderReturnMs": 64.40000009536743
+          },
+          {
+            "source": "temporal",
+            "actionToRenderReturnMs": 63.299999952316284
+          },
+          {
+            "source": "threshold",
+            "actionToRenderReturnMs": 64.90000009536743
+          }
+        ],
+        "annualAndDaily": {
+          "id": "v101Year",
+          "at": 2247.399999856949,
+          "year": 2026,
+          "annualAt": 2247.899999856949,
+          "dailyAt": 2499.7999999523163,
+          "annualMs": 0.5,
+          "dailyMs": 252.40000009536743
+        }
+      }
+    },
+    {
+      "repeat": 1,
+      "initial": {
+        "firstScene": 313.80000019073486,
+        "firstReferenceMap": 515.4000000953674,
+        "domContentLoaded": 338.90000009536743,
+        "readyObserved": 685
+      },
+      "maps": [
+        {
+          "mode": "persistence",
+          "actionToRenderReturnMs": 62.299999952316284
+        },
+        {
+          "mode": "uncertainty",
+          "actionToRenderReturnMs": 64.5
+        },
+        {
+          "mode": "monitoring",
+          "actionToRenderReturnMs": 63.799999952316284
+        }
+      ],
+      "raster": {
+        "file": "matched-reference-1.png",
+        "pixels": [
+          2074,
+          1170
+        ],
+        "inkPixels": 322329,
+        "sha256": "7b336359820685340ea201b7760ef1482cd34c6c37ca1384b54ef83086ade55d"
+      },
+      "coldSelection": {
+        "apiSelectionToEvidenceMs": 10.5,
+        "apiSelectionToChartMs": 261.10000014305115,
+        "face": 14474
+      },
+      "cachedSelection": {
+        "apiSelectionToEvidenceMs": 4.099999904632568,
+        "apiSelectionToChartMs": 4.099999904632568,
+        "face": 14474
+      },
+      "mainV8AfterInteractions": {
+        "Documents": 1,
+        "Nodes": 8809,
+        "JSHeapUsedSize": 16819608,
+        "JSHeapTotalSize": 49479680
+      },
+      "workerCount": 1,
+      "features": {
+        "annualChart": true,
+        "periodSlider": true,
+        "boundarySlider": true
+      },
+      "referenceData": {
+        "bytes": 4122410,
+        "chunkDownloads": 1,
+        "chunkCacheEntries": 1
+      },
+      "newInteractions": {
+        "available": true,
+        "scope": "New-only controls have no baseline equivalent. Input-event to actual render return is separate from actionability overhead; annual DOM and completed original-worker history have separate times.",
+        "periodSlider": [
+          {
+            "id": "v101PeriodBlend",
+            "at": 1543.8000001907349,
+            "field": "persistencePercent-blend-0",
+            "ms": 24.09999990463257
+          },
+          {
+            "id": "v101PeriodBlend",
+            "at": 1609,
+            "field": "persistencePercent-blend-1",
+            "ms": 25.600000143051147
+          }
+        ],
+        "classification": {
+          "id": "v101Cutoff",
+          "at": 1742,
+          "field": "cut10Category",
+          "ms": 25.600000143051147
+        },
+        "uncertainty": [
+          {
+            "source": "models",
+            "actionToRenderReturnMs": 65.59999990463257
+          },
+          {
+            "source": "scenarios",
+            "actionToRenderReturnMs": 63.700000047683716
+          },
+          {
+            "source": "parameters",
+            "actionToRenderReturnMs": 64.29999995231628
+          },
+          {
+            "source": "temporal",
+            "actionToRenderReturnMs": 64.70000004768372
+          },
+          {
+            "source": "threshold",
+            "actionToRenderReturnMs": 63.40000009536743
+          }
+        ],
+        "annualAndDaily": {
+          "id": "v101Year",
+          "at": 2208,
+          "year": 2026,
+          "annualAt": 2208.4000000953674,
+          "dailyAt": 2461.800000190735,
+          "annualMs": 0.40000009536743164,
+          "dailyMs": 253.80000019073486
+        }
+      }
+    },
+    {
+      "repeat": 2,
+      "initial": {
+        "firstScene": 311.10000014305115,
+        "firstReferenceMap": 513.4000000953674,
+        "domContentLoaded": 336,
+        "readyObserved": 687.7000000476837
+      },
+      "maps": [
+        {
+          "mode": "persistence",
+          "actionToRenderReturnMs": 64.89999985694885
+        },
+        {
+          "mode": "uncertainty",
+          "actionToRenderReturnMs": 64.29999995231628
+        },
+        {
+          "mode": "monitoring",
+          "actionToRenderReturnMs": 64.20000004768372
+        }
+      ],
+      "raster": {
+        "file": "matched-reference-2.png",
+        "pixels": [
+          2074,
+          1170
+        ],
+        "inkPixels": 322329,
+        "sha256": "7b336359820685340ea201b7760ef1482cd34c6c37ca1384b54ef83086ade55d"
+      },
+      "coldSelection": {
+        "apiSelectionToEvidenceMs": 10,
+        "apiSelectionToChartMs": 261.2999999523163,
+        "face": 14474
+      },
+      "cachedSelection": {
+        "apiSelectionToEvidenceMs": 4.099999904632568,
+        "apiSelectionToChartMs": 4.099999904632568,
+        "face": 14474
+      },
+      "mainV8AfterInteractions": {
+        "Documents": 1,
+        "Nodes": 8809,
+        "JSHeapUsedSize": 16742332,
+        "JSHeapTotalSize": 49479680
+      },
+      "workerCount": 1,
+      "features": {
+        "annualChart": true,
+        "periodSlider": true,
+        "boundarySlider": true
+      },
+      "referenceData": {
+        "bytes": 4122410,
+        "chunkDownloads": 1,
+        "chunkCacheEntries": 1
+      },
+      "newInteractions": {
+        "available": true,
+        "scope": "New-only controls have no baseline equivalent. Input-event to actual render return is separate from actionability overhead; annual DOM and completed original-worker history have separate times.",
+        "periodSlider": [
+          {
+            "id": "v101PeriodBlend",
+            "at": 1496.4000000953674,
+            "field": "persistencePercent-blend-0",
+            "ms": 24
+          },
+          {
+            "id": "v101PeriodBlend",
+            "at": 1559.8000001907349,
+            "field": "persistencePercent-blend-1",
+            "ms": 26.799999952316284
+          }
+        ],
+        "classification": {
+          "id": "v101Cutoff",
+          "at": 1694.4000000953674,
+          "field": "cut10Category",
+          "ms": 26.299999952316284
+        },
+        "uncertainty": [
+          {
+            "source": "models",
+            "actionToRenderReturnMs": 65.79999995231628
+          },
+          {
+            "source": "scenarios",
+            "actionToRenderReturnMs": 61.200000047683716
+          },
+          {
+            "source": "parameters",
+            "actionToRenderReturnMs": 63.60000014305115
+          },
+          {
+            "source": "temporal",
+            "actionToRenderReturnMs": 63
+          },
+          {
+            "source": "threshold",
+            "actionToRenderReturnMs": 64.79999995231628
+          }
+        ],
+        "annualAndDaily": {
+          "id": "v101Year",
+          "at": 2160.800000190735,
+          "year": 2026,
+          "annualAt": 2161.300000190735,
+          "dailyAt": 2413.4000000953674,
+          "annualMs": 0.5,
+          "dailyMs": 252.59999990463257
+        }
+      }
+    }
+  ],
+  "history": [
+    {
+      "repeat": 0,
+      "referenceYear": 2026,
+      "comparisonYear": 2046,
+      "coldMs": 497.30000019073486,
+      "cachedMs": 0,
+      "days": [
+        365,
+        365
+      ],
+      "referenceSha256": "72620c02b01fd625bc26ad7d654084b8907c8d1ba777f7963d6e59da8859108a",
+      "comparisonSha256": "31a3a06f0615c60b5e4682f25040c1654eeb323f693a3b1ffbc507b8669675a3",
+      "workerCount": 1
+    },
+    {
+      "repeat": 1,
+      "referenceYear": 2026,
+      "comparisonYear": 2046,
+      "coldMs": 497.10000014305115,
+      "cachedMs": 0,
+      "days": [
+        365,
+        365
+      ],
+      "referenceSha256": "72620c02b01fd625bc26ad7d654084b8907c8d1ba777f7963d6e59da8859108a",
+      "comparisonSha256": "31a3a06f0615c60b5e4682f25040c1654eeb323f693a3b1ffbc507b8669675a3",
+      "workerCount": 1
+    },
+    {
+      "repeat": 2,
+      "referenceYear": 2026,
+      "comparisonYear": 2046,
+      "coldMs": 509.7999999523163,
+      "cachedMs": 0,
+      "days": [
+        365,
+        365
+      ],
+      "referenceSha256": "72620c02b01fd625bc26ad7d654084b8907c8d1ba777f7963d6e59da8859108a",
+      "comparisonSha256": "31a3a06f0615c60b5e4682f25040c1654eeb323f693a3b1ffbc507b8669675a3",
+      "workerCount": 1
+    },
+    {
+      "repeat": 0,
+      "referenceYear": 2046,
+      "comparisonYear": 2046,
+      "coldMs": 248.10000014305115,
+      "cachedMs": 0.09999990463256836,
+      "days": [
+        365,
+        365
+      ],
+      "referenceSha256": "31a3a06f0615c60b5e4682f25040c1654eeb323f693a3b1ffbc507b8669675a3",
+      "comparisonSha256": "31a3a06f0615c60b5e4682f25040c1654eeb323f693a3b1ffbc507b8669675a3",
+      "workerCount": 1
+    },
+    {
+      "repeat": 1,
+      "referenceYear": 2046,
+      "comparisonYear": 2046,
+      "coldMs": 247.70000004768372,
+      "cachedMs": 0,
+      "days": [
+        365,
+        365
+      ],
+      "referenceSha256": "31a3a06f0615c60b5e4682f25040c1654eeb323f693a3b1ffbc507b8669675a3",
+      "comparisonSha256": "31a3a06f0615c60b5e4682f25040c1654eeb323f693a3b1ffbc507b8669675a3",
+      "workerCount": 1
+    },
+    {
+      "repeat": 2,
+      "referenceYear": 2046,
+      "comparisonYear": 2046,
+      "coldMs": 247.80000019073486,
+      "cachedMs": 0.09999990463256836,
+      "days": [
+        365,
+        365
+      ],
+      "referenceSha256": "31a3a06f0615c60b5e4682f25040c1654eeb323f693a3b1ffbc507b8669675a3",
+      "comparisonSha256": "31a3a06f0615c60b5e4682f25040c1654eeb323f693a3b1ffbc507b8669675a3",
+      "workerCount": 1
+    }
+  ],
+  "errors": [],
+  "browser": "159.0.8154.107",
+  "passed": true,
+  "finishedUtc": "2026-12-16T22:50:20.447Z"
+}

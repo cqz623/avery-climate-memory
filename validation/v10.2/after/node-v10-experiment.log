@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: the declared design seals source data, comparable periods and transparent classification rules
+ok 1 - the declared design seals source data, comparable periods and transparent classification rules
+  ---
+  duration_ms: 1.657708
+  type: 'test'
+  ...
+# Subtest: area ranks use original total area, preserve exact ties and keep raw zero separate
+ok 2 - area ranks use original total area, preserve exact ties and keep raw zero separate
+  ---
+  duration_ms: 0.184667
+  type: 'test'
+  ...
+# Subtest: high-area sensitivity is nested, boundary-inclusive and does not split a large exact tie
+ok 3 - high-area sensitivity is nested, boundary-inclusive and does not split a large exact tie
+  ---
+  duration_ms: 0.08675
+  type: 'test'
+  ...
+# Subtest: weighted rank correlation handles monotonicity, reversal and zero variance
+ok 4 - weighted rank correlation handles monotonicity, reversal and zero variance
+  ---
+  duration_ms: 0.109375
+  type: 'test'
+  ...
+# Subtest: area overlap and transition totals use original area rather than face counts
+ok 5 - area overlap and transition totals use original area rather than face counts
+  ---
+  duration_ms: 0.122042
+  type: 'test'
+  ...
+# Subtest: missing, negative and misaligned ranking or overlap inputs are rejected
+ok 6 - missing, negative and misaligned ranking or overlap inputs are rejected
+  ---
+  duration_ms: 0.095125
+  type: 'test'
+  ...
+# Subtest: initially wet segments are included in duration without inventing an original wetting event
+ok 7 - initially wet segments are included in duration without inventing an original wetting event
+  ---
+  duration_ms: 0.116791
+  type: 'test'
+  ...
+# Subtest: threshold equality qualifies and dry/no-event durations remain unavailable
+ok 8 - threshold equality qualifies and dry/no-event durations remain unavailable
+  ---
+  duration_ms: 0.052917
+  type: 'test'
+  ...
+# Subtest: Float32 boundary ambiguity cannot overwrite authoritative annual persistence decisions
+ok 9 - Float32 boundary ambiguity cannot overwrite authoritative annual persistence decisions
+  ---
+  duration_ms: 0.063208
+  type: 'test'
+  ...
+# Subtest: pooled-day persistence retains Gregorian leap weighting separately from equal-year means
+ok 10 - pooled-day persistence retains Gregorian leap weighting separately from equal-year means
+  ---
+  duration_ms: 0.416
+  type: 'test'
+  ...
+# Subtest: period wet-segment durations pool actual segments and never join annual boundaries
+ok 11 - period wet-segment durations pool actual segments and never join annual boundaries
+  ---
+  duration_ms: 0.143209
+  type: 'test'
+  ...
+# Subtest: incomplete Gregorian annual or period coverage is rejected
+ok 12 - incomplete Gregorian annual or period coverage is rejected
+  ---
+  duration_ms: 0.103042
+  type: 'test'
+  ...
+# Subtest: executed raw results retain declared source identity and complete case coverage
+ok 13 - executed raw results retain declared source identity and complete case coverage
+  ---
+  duration_ms: 0.184875
+  type: 'test'
+  ...
+# Subtest: all original face IDs retain finite day-pooled persistence and actual temporal summaries
+ok 14 - all original face IDs retain finite day-pooled persistence and actual temporal summaries
+  ---
+  duration_ms: 59.880292
+  type: 'test'
+  ...
+# Subtest: stored original-area period ranks and scenario-specific normalizations reproduce directly
+ok 15 - stored original-area period ranks and scenario-specific normalizations reproduce directly
+  ---
+  duration_ms: 86.2265
+  type: 'test'
+  ...
+# Subtest: new endpoint simulations match every archived matched-year metric without changing old outputs
+ok 16 - new endpoint simulations match every archived matched-year metric without changing old outputs
+  ---
+  duration_ms: 260.249417
+  type: 'test'
+  ...
+# Subtest: actual factorial extrema, controlled effects and threshold classifications remain coherent
+ok 17 - actual factorial extrema, controlled effects and threshold classifications remain coherent
+  ---
+  duration_ms: 18.197417
+  type: 'test'
+  ...
+# Subtest: parameter and threshold membership masks preserve baseline alignment and nested ranking cutoffs
+ok 18 - parameter and threshold membership masks preserve baseline alignment and nested ranking cutoffs
+  ---
+  duration_ms: 38.733458
+  type: 'test'
+  ...
+# Subtest: engine reproduction records all-face archive checks, Grasshopper precision and declared calls
+ok 19 - engine reproduction records all-face archive checks, Grasshopper precision and declared calls
+  ---
+  duration_ms: 8.348584
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1409.594541

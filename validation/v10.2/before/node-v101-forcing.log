@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: the diagnostic climate normalizer body is exactly the unchanged original worker function
+ok 1 - the diagnostic climate normalizer body is exactly the unchanged original worker function
+  ---
+  duration_ms: 9.139667
+  type: 'test'
+  ...
+# Subtest: all applied daily exponents exactly reproduce original ACCESS-CM2 normalization and exposure terms
+ok 2 - all applied daily exponents exactly reproduce original ACCESS-CM2 normalization and exposure terms
+  ---
+  duration_ms: 1.762291
+  type: 'test'
+  ...
+# Subtest: Annual V1 and Seasonal V2.1 diagnostics keep the original distinct solar-transfer definitions
+ok 3 - Annual V1 and Seasonal V2.1 diagnostics keep the original distinct solar-transfer definitions
+  ---
+  duration_ms: 0.445625
+  type: 'test'
+  ...
+# Subtest: leap-year2036 retains366 actual forcing records without altering either pooled window
+ok 4 - leap-year2036 retains366 actual forcing records without altering either pooled window
+  ---
+  duration_ms: 1.134292
+  type: 'test'
+  ...
+# Subtest: wetting-zero source faces retain zero wetting while modeled drying terms remain available
+ok 5 - wetting-zero source faces retain zero wetting while modeled drying terms remain available
+  ---
+  duration_ms: 0.350083
+  type: 'test'
+  ...
+# Subtest: forcing and raw climate units are explicit and remain separate from modeled index and causal attributions
+ok 6 - forcing and raw climate units are explicit and remain separate from modeled index and causal attributions
+  ---
+  duration_ms: 0.2445
+  type: 'test'
+  ...
+# Subtest: diagnostic terms replay the next actual Float32 cached state within its own rounding bound
+ok 7 - diagnostic terms replay the next actual Float32 cached state within its own rounding bound
+  ---
+  duration_ms: 14.866959
+  type: 'test'
+  ...
+# Subtest: invalid original face IDs, unsupported years, methods and nonfinite coefficients fail explicitly
+ok 8 - invalid original face IDs, unsupported years, methods and nonfinite coefficients fail explicitly
+  ---
+  duration_ms: 2.049958
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 136.23325

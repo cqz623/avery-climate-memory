@@ -1,0 +1,3 @@
+'use strict';
+// Read-only output-path adaptation for root's actual integrated smoke/auto tests.
+const fs=require('node:fs'),path=require('node:path'),Module=require('node:module');const name=process.argv[2];if(!['auto','smoke'].includes(name))throw Error('Use auto or smoke');const file=path.resolve(__dirname,'../../tests/v102-'+(name==='auto'?'auto-browser':'smoke')+'.cjs');let source=fs.readFileSync(file,'utf8');source=source.replace(/OUT=path\.join\(ROOT,'validation\/v10\.2\/(?:auto|integration)'\)/,"OUT=path.resolve(process.env.V102_ROOT_TEST_OUTPUT||path.join(ROOT,'validation/v10.2/after/"+name+"'))");const run=new Module(file,module);run.filename=file;run.paths=Module._nodeModulePaths(path.dirname(file));run._compile(source,file);

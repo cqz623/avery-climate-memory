@@ -1,0 +1,1710 @@
+{
+  "startedUtc": "2026-12-16T17:39:19.812Z",
+  "base": "http://127.0.0.1:8782/avery-climate-memory/",
+  "checks": [
+    {
+      "name": "Explorer skip link focuses the contextual evidence panel",
+      "passed": true
+    },
+    {
+      "name": "Automatic reference monitoring map, unique DOM and no ensemble / face-history initialization",
+      "passed": true,
+      "loader": {
+        "requests": [
+          {
+            "path": "monitoring-plan.json",
+            "phase": "plan",
+            "bytes": 14707,
+            "durationMs": 2.200000047683716
+          },
+          {
+            "path": "monitoring-regions.json",
+            "phase": "regions",
+            "bytes": 1246663,
+            "durationMs": 6.1000001430511475
+          },
+          {
+            "path": "explorer-map-data.bin",
+            "phase": "maps",
+            "bytes": 2652144,
+            "durationMs": 11.099999904632568
+          }
+        ],
+        "bytes": 3913514,
+        "chunkDownloads": 0,
+        "chunkCacheEntries": 0
+      },
+      "referenceReadyMs": 577.233458
+    },
+    {
+      "name": "desktop-1440-dpr1-monitoring actual rendering",
+      "passed": true,
+      "measurements": {
+        "loaded": true,
+        "workspace": "reference",
+        "inputSource": "bundled",
+        "selectedFace": -1,
+        "referenceDisplay": {
+          "id": "monitoring:cut20Category",
+          "label": "Monitoring purpose · upper-area top20%",
+          "min": 0,
+          "max": 6,
+          "units": "category",
+          "categorical": true,
+          "context": "Archived Reference Results · nominal upper-area top20% boundary; exact frozen V10 rules, six cases and twelve representative sensitivity cases. No candidate relocation.",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "year": 2046,
+            "day": 276,
+            "method": 1,
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "mode": "v10Reference"
+          }
+        },
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "v10Reference"
+        },
+        "advancedSettings": null,
+        "faceCount": 29468,
+        "meshId": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+        "camera": {
+          "position": [
+            147.25495325685378,
+            -210.25546319181106,
+            242.78727406133078
+          ],
+          "target": [
+            0.049999237060546875,
+            -0.02500152587890625,
+            42.27500152463698
+          ]
+        },
+        "viewer": {
+          "css": [
+            1008,
+            808
+          ],
+          "buffer": [
+            1008,
+            808
+          ],
+          "viewport": [
+            0,
+            0,
+            1008,
+            808
+          ],
+          "scissor": false
+        },
+        "history": {
+          "inFlight": false,
+          "queued": false,
+          "faceCacheEntries": 0,
+          "workerFailed": false
+        },
+        "memory": {
+          "geometries": 7,
+          "textures": 0,
+          "sceneObjects": 9
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1,
+        "canvas": {
+          "x": 0,
+          "y": 91.5625,
+          "width": 1008,
+          "height": 808
+        },
+        "aside": {
+          "x": 1008,
+          "y": 91.5625,
+          "width": 432,
+          "height": 808.4375
+        },
+        "main": {
+          "x": 0,
+          "y": 91.5625,
+          "width": 1008,
+          "height": 808.4375
+        },
+        "scroll": [
+          1440,
+          900
+        ]
+      },
+      "actualPixels": {
+        "dimensions": [
+          1008,
+          809
+        ],
+        "inkPixels": 79779,
+        "bounds": [
+          27,
+          236,
+          980,
+          787
+        ],
+        "centroid": [
+          0.5068245074637735,
+          0.5682102556148195
+        ],
+        "span": [
+          0.9464285714285714,
+          0.6823238566131026
+        ]
+      }
+    },
+    {
+      "name": "Primary map tabs support roving arrow / Home / End keyboard navigation",
+      "passed": true
+    },
+    {
+      "name": "Three executed reference maps preserve the same camera",
+      "passed": true
+    },
+    {
+      "name": "Native canvas picking updates original-face evidence",
+      "passed": true,
+      "selectedFace": 314
+    },
+    {
+      "name": "Five evidence layers and two complete actual-worker daily curves",
+      "passed": true,
+      "faceId": 14474,
+      "days": [
+        365,
+        365
+      ],
+      "chartPrecision": "Original Float32 history; SVG coordinates rounded to0.001 user units"
+    },
+    {
+      "name": "Overview followed by selecting the same candidate reopens its evidence",
+      "passed": true
+    },
+    {
+      "name": "Map switches retain the selected original face and actual history",
+      "passed": true
+    },
+    {
+      "name": "Rapid selections are last-wins without stale chart replacement",
+      "passed": true
+    },
+    {
+      "name": "Manual remove/add, six-location constraints and contextual JSON/CSV exports preserve the reference plan",
+      "passed": true
+    },
+    {
+      "name": "Custom edits reject an over-budget seventh location",
+      "passed": true
+    },
+    {
+      "name": "Custom edits reject duplicate connected-region representation",
+      "passed": true
+    },
+    {
+      "name": "Custom edits reject source-coordinate spacing violations",
+      "passed": true,
+      "faceId": 30
+    },
+    {
+      "name": "Repeated map switches do not accumulate geometry or textures",
+      "passed": true,
+      "before": {
+        "geometries": 7,
+        "textures": 0,
+        "sceneObjects": 11
+      },
+      "after": {
+        "geometries": 8,
+        "textures": 0,
+        "sceneObjects": 11
+      }
+    },
+    {
+      "name": "Advanced controls, playback placement, native folds and return-to-reference keep archived research separate",
+      "passed": true
+    },
+    {
+      "name": "Returning from compatible custom spatial inputs restores verified original coefficients and one viewer",
+      "passed": true
+    },
+    {
+      "name": "desktop-1280-dpr1 actual rendering",
+      "passed": true,
+      "measurements": {
+        "loaded": true,
+        "workspace": "reference",
+        "inputSource": "bundled",
+        "selectedFace": -1,
+        "referenceDisplay": {
+          "id": "monitoring:cut20Category",
+          "label": "Monitoring purpose · upper-area top20%",
+          "min": 0,
+          "max": 6,
+          "units": "category",
+          "categorical": true,
+          "context": "Archived Reference Results · nominal upper-area top20% boundary; exact frozen V10 rules, six cases and twelve representative sensitivity cases. No candidate relocation.",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "year": 2046,
+            "day": 276,
+            "method": 1,
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "mode": "v10Reference"
+          }
+        },
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "v10Reference"
+        },
+        "advancedSettings": {
+          "metric": "priority",
+          "model": "ACCESS-CM2",
+          "scenario": "ssp585",
+          "year": "2046",
+          "day": "276",
+          "solar": "1",
+          "alpha": "0.17",
+          "beta": "0.2",
+          "threshold": "0.4"
+        },
+        "faceCount": 29468,
+        "meshId": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+        "camera": {
+          "position": [
+            153.4512809030011,
+            -219.10473616877758,
+            251.22747735465128
+          ],
+          "target": [
+            0.049999237060546875,
+            -0.02500152587890625,
+            42.27500152463698
+          ]
+        },
+        "viewer": {
+          "css": [
+            896,
+            708
+          ],
+          "buffer": [
+            896,
+            708
+          ],
+          "viewport": [
+            0,
+            0,
+            896,
+            708
+          ],
+          "scissor": false
+        },
+        "history": {
+          "inFlight": false,
+          "queued": false,
+          "faceCacheEntries": 0,
+          "workerFailed": false
+        },
+        "memory": {
+          "geometries": 8,
+          "textures": 0,
+          "sceneObjects": 10
+        },
+        "viewport": [
+          1280,
+          800
+        ],
+        "dpr": 1,
+        "canvas": {
+          "x": 0,
+          "y": 91.5625,
+          "width": 896,
+          "height": 708
+        },
+        "aside": {
+          "x": 896,
+          "y": 91.5625,
+          "width": 384,
+          "height": 708.4375
+        },
+        "main": {
+          "x": 0,
+          "y": 91.5625,
+          "width": 896,
+          "height": 708.4375
+        },
+        "scroll": [
+          1280,
+          800
+        ]
+      },
+      "actualPixels": {
+        "dimensions": [
+          896,
+          709
+        ],
+        "inkPixels": 62449,
+        "bounds": [
+          27,
+          203,
+          868,
+          687
+        ],
+        "centroid": [
+          0.49152563849243835,
+          0.575333359186117
+        ],
+        "span": [
+          0.9397321428571429,
+          0.6840620592383639
+        ]
+      }
+    },
+    {
+      "name": "desktop-1024-dpr1 actual rendering",
+      "passed": true,
+      "measurements": {
+        "loaded": true,
+        "workspace": "reference",
+        "inputSource": "bundled",
+        "selectedFace": -1,
+        "referenceDisplay": {
+          "id": "monitoring:cut20Category",
+          "label": "Monitoring purpose · upper-area top20%",
+          "min": 0,
+          "max": 6,
+          "units": "category",
+          "categorical": true,
+          "context": "Archived Reference Results · nominal upper-area top20% boundary; exact frozen V10 rules, six cases and twelve representative sensitivity cases. No candidate relocation.",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "year": 2046,
+            "day": 276,
+            "method": 1,
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "mode": "v10Reference"
+          }
+        },
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "v10Reference"
+        },
+        "advancedSettings": {
+          "metric": "priority",
+          "model": "ACCESS-CM2",
+          "scenario": "ssp585",
+          "year": "2046",
+          "day": "276",
+          "solar": "1",
+          "alpha": "0.17",
+          "beta": "0.2",
+          "threshold": "0.4"
+        },
+        "faceCount": 29468,
+        "meshId": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+        "camera": {
+          "position": [
+            166.74256620310504,
+            -238.0866587771622,
+            269.3319347637349
+          ],
+          "target": [
+            0.049999237060546875,
+            -0.02500152587890625,
+            42.27500152463698
+          ]
+        },
+        "viewer": {
+          "css": [
+            724,
+            686
+          ],
+          "buffer": [
+            724,
+            686
+          ],
+          "viewport": [
+            0,
+            0,
+            724,
+            686
+          ],
+          "scissor": false
+        },
+        "history": {
+          "inFlight": false,
+          "queued": false,
+          "faceCacheEntries": 0,
+          "workerFailed": false
+        },
+        "memory": {
+          "geometries": 8,
+          "textures": 0,
+          "sceneObjects": 10
+        },
+        "viewport": [
+          1024,
+          768
+        ],
+        "dpr": 1,
+        "canvas": {
+          "x": 0,
+          "y": 81.796875,
+          "width": 724,
+          "height": 686
+        },
+        "aside": {
+          "x": 724,
+          "y": 81.796875,
+          "width": 300,
+          "height": 686.203125
+        },
+        "main": {
+          "x": 0,
+          "y": 81.796875,
+          "width": 724,
+          "height": 686.203125
+        },
+        "scroll": [
+          1024,
+          768
+        ]
+      },
+      "actualPixels": {
+        "dimensions": [
+          724,
+          687
+        ],
+        "inkPixels": 52024,
+        "bounds": [
+          27,
+          194,
+          696,
+          665
+        ],
+        "centroid": [
+          0.49090713975615163,
+          0.569278013215712
+        ],
+        "span": [
+          0.925414364640884,
+          0.6870451237263464
+        ]
+      }
+    },
+    {
+      "name": "desktop-768-dpr1 actual rendering",
+      "passed": true,
+      "measurements": {
+        "loaded": true,
+        "workspace": "reference",
+        "inputSource": "bundled",
+        "selectedFace": -1,
+        "referenceDisplay": {
+          "id": "monitoring:cut20Category",
+          "label": "Monitoring purpose · upper-area top20%",
+          "min": 0,
+          "max": 6,
+          "units": "category",
+          "categorical": true,
+          "context": "Archived Reference Results · nominal upper-area top20% boundary; exact frozen V10 rules, six cases and twelve representative sensitivity cases. No candidate relocation.",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "year": 2046,
+            "day": 276,
+            "method": 1,
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "mode": "v10Reference"
+          }
+        },
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "v10Reference"
+        },
+        "advancedSettings": {
+          "metric": "priority",
+          "model": "ACCESS-CM2",
+          "scenario": "ssp585",
+          "year": "2046",
+          "day": "276",
+          "solar": "1",
+          "alpha": "0.17",
+          "beta": "0.2",
+          "threshold": "0.4"
+        },
+        "faceCount": 29468,
+        "meshId": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+        "camera": {
+          "position": [
+            295.79862078477254,
+            -422.3978058859725,
+            445.12304832442635
+          ],
+          "target": [
+            0.049999237060546875,
+            -0.02500152587890625,
+            42.27500152463698
+          ]
+        },
+        "viewer": {
+          "css": [
+            468,
+            804
+          ],
+          "buffer": [
+            468,
+            804
+          ],
+          "viewport": [
+            0,
+            0,
+            468,
+            804
+          ],
+          "scissor": false
+        },
+        "history": {
+          "inFlight": false,
+          "queued": false,
+          "faceCacheEntries": 0,
+          "workerFailed": false
+        },
+        "memory": {
+          "geometries": 8,
+          "textures": 0,
+          "sceneObjects": 10
+        },
+        "viewport": [
+          768,
+          900
+        ],
+        "dpr": 1,
+        "canvas": {
+          "x": 0,
+          "y": 96.484375,
+          "width": 468,
+          "height": 804
+        },
+        "aside": {
+          "x": 468,
+          "y": 96.484375,
+          "width": 300,
+          "height": 803.515625
+        },
+        "main": {
+          "x": 0,
+          "y": 96.484375,
+          "width": 468,
+          "height": 803.515625
+        },
+        "scroll": [
+          768,
+          900
+        ]
+      },
+      "actualPixels": {
+        "dimensions": [
+          468,
+          804
+        ],
+        "inkPixels": 28597,
+        "bounds": [
+          17,
+          252,
+          450,
+          783
+        ],
+        "centroid": [
+          0.47743338088479187,
+          0.567814710063349
+        ],
+        "span": [
+          0.9273504273504274,
+          0.6616915422885572
+        ]
+      }
+    },
+    {
+      "name": "mobile-390-dpr1 actual rendering",
+      "passed": true,
+      "measurements": {
+        "loaded": true,
+        "workspace": "reference",
+        "inputSource": "bundled",
+        "selectedFace": -1,
+        "referenceDisplay": {
+          "id": "monitoring:cut20Category",
+          "label": "Monitoring purpose · upper-area top20%",
+          "min": 0,
+          "max": 6,
+          "units": "category",
+          "categorical": true,
+          "context": "Archived Reference Results · nominal upper-area top20% boundary; exact frozen V10 rules, six cases and twelve representative sensitivity cases. No candidate relocation.",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "year": 2046,
+            "day": 276,
+            "method": 1,
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "mode": "v10Reference"
+          }
+        },
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "v10Reference"
+        },
+        "advancedSettings": {
+          "metric": "priority",
+          "model": "ACCESS-CM2",
+          "scenario": "ssp585",
+          "year": "2046",
+          "day": "276",
+          "solar": "1",
+          "alpha": "0.17",
+          "beta": "0.2",
+          "threshold": "0.4"
+        },
+        "faceCount": 29468,
+        "meshId": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+        "camera": {
+          "position": [
+            261.8788247236346,
+            -373.9553167521594,
+            398.919879161482
+          ],
+          "target": [
+            0.049999237060546875,
+            -0.02500152587890625,
+            42.27500152463698
+          ]
+        },
+        "viewer": {
+          "css": [
+            390,
+            591
+          ],
+          "buffer": [
+            390,
+            591
+          ],
+          "viewport": [
+            0,
+            0,
+            390,
+            591
+          ],
+          "scissor": false
+        },
+        "history": {
+          "inFlight": false,
+          "queued": false,
+          "faceCacheEntries": 0,
+          "workerFailed": false
+        },
+        "memory": {
+          "geometries": 8,
+          "textures": 0,
+          "sceneObjects": 10
+        },
+        "viewport": [
+          390,
+          844
+        ],
+        "dpr": 1,
+        "canvas": {
+          "x": 0,
+          "y": 130.296875,
+          "width": 390,
+          "height": 591
+        },
+        "aside": {
+          "x": 0,
+          "y": 721.09375,
+          "width": 390,
+          "height": 958.375
+        },
+        "main": {
+          "x": 0,
+          "y": 130.296875,
+          "width": 390,
+          "height": 590.796875
+        },
+        "scroll": [
+          390,
+          1679
+        ]
+      },
+      "actualPixels": {
+        "dimensions": [
+          390,
+          592
+        ],
+        "inkPixels": 20964,
+        "bounds": [
+          13,
+          167,
+          376,
+          574
+        ],
+        "centroid": [
+          0.474540482096292,
+          0.5712021767044664
+        ],
+        "span": [
+          0.9333333333333333,
+          0.6891891891891891
+        ]
+      }
+    },
+    {
+      "name": "desktop-1440-dpr2-monitoring actual rendering",
+      "passed": true,
+      "measurements": {
+        "loaded": true,
+        "workspace": "reference",
+        "inputSource": "bundled",
+        "selectedFace": -1,
+        "referenceDisplay": {
+          "id": "monitoring:cut20Category",
+          "label": "Monitoring purpose · upper-area top20%",
+          "min": 0,
+          "max": 6,
+          "units": "category",
+          "categorical": true,
+          "context": "Archived Reference Results · nominal upper-area top20% boundary; exact frozen V10 rules, six cases and twelve representative sensitivity cases. No candidate relocation.",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "year": 2046,
+            "day": 276,
+            "method": 1,
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "mode": "v10Reference"
+          }
+        },
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "v10Reference"
+        },
+        "advancedSettings": null,
+        "faceCount": 29468,
+        "meshId": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+        "camera": {
+          "position": [
+            147.25495325685412,
+            -210.25546319181157,
+            242.78727406133123
+          ],
+          "target": [
+            0.049999237060546875,
+            -0.02500152587890625,
+            42.27500152463698
+          ]
+        },
+        "viewer": {
+          "css": [
+            1008,
+            808
+          ],
+          "buffer": [
+            2016,
+            1616
+          ],
+          "viewport": [
+            0,
+            0,
+            2016,
+            1616
+          ],
+          "scissor": false
+        },
+        "history": {
+          "inFlight": false,
+          "queued": false,
+          "faceCacheEntries": 0,
+          "workerFailed": false
+        },
+        "memory": {
+          "geometries": 7,
+          "textures": 0,
+          "sceneObjects": 9
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 2,
+        "canvas": {
+          "x": 0,
+          "y": 91.5625,
+          "width": 1008,
+          "height": 808
+        },
+        "aside": {
+          "x": 1008,
+          "y": 91.5625,
+          "width": 432,
+          "height": 808.4375
+        },
+        "main": {
+          "x": 0,
+          "y": 91.5625,
+          "width": 1008,
+          "height": 808.4375
+        },
+        "scroll": [
+          1440,
+          900
+        ]
+      },
+      "actualPixels": {
+        "dimensions": [
+          2016,
+          1617
+        ],
+        "inkPixels": 288656,
+        "bounds": [
+          54,
+          472,
+          1961,
+          1574
+        ],
+        "centroid": [
+          0.505595841809947,
+          0.5690154258336256
+        ],
+        "span": [
+          0.9464285714285714,
+          0.6821273964131107
+        ]
+      }
+    },
+    {
+      "name": "desktop-1280-dpr2-selected actual rendering",
+      "passed": true,
+      "measurements": {
+        "loaded": true,
+        "workspace": "reference",
+        "inputSource": "bundled",
+        "selectedFace": 14474,
+        "referenceDisplay": {
+          "id": "monitoring:cut20Category",
+          "label": "Monitoring purpose · upper-area top20%",
+          "min": 0,
+          "max": 6,
+          "units": "category",
+          "categorical": true,
+          "context": "Archived Reference Results · nominal upper-area top20% boundary; exact frozen V10 rules, six cases and twelve representative sensitivity cases. No candidate relocation.",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "year": 2046,
+            "day": 276,
+            "method": 1,
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "mode": "v10Reference"
+          }
+        },
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "v10Reference"
+        },
+        "advancedSettings": null,
+        "faceCount": 29468,
+        "meshId": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+        "camera": {
+          "position": [
+            153.45128090300102,
+            -219.10473616877798,
+            251.22747735465128
+          ],
+          "target": [
+            0.049999237060546875,
+            -0.02500152587890625,
+            42.27500152463698
+          ]
+        },
+        "viewer": {
+          "css": [
+            896,
+            708
+          ],
+          "buffer": [
+            1792,
+            1416
+          ],
+          "viewport": [
+            0,
+            0,
+            1792,
+            1416
+          ],
+          "scissor": false
+        },
+        "history": {
+          "inFlight": false,
+          "queued": false,
+          "faceCacheEntries": 1,
+          "workerFailed": false
+        },
+        "memory": {
+          "geometries": 8,
+          "textures": 0,
+          "sceneObjects": 11
+        },
+        "viewport": [
+          1280,
+          800
+        ],
+        "dpr": 2,
+        "canvas": {
+          "x": 0,
+          "y": 91.5625,
+          "width": 896,
+          "height": 708
+        },
+        "aside": {
+          "x": 896,
+          "y": 91.5625,
+          "width": 384,
+          "height": 708.4375
+        },
+        "main": {
+          "x": 0,
+          "y": 91.5625,
+          "width": 896,
+          "height": 708.4375
+        },
+        "scroll": [
+          1280,
+          800
+        ]
+      },
+      "actualPixels": {
+        "dimensions": [
+          1792,
+          1417
+        ],
+        "inkPixels": 211458,
+        "bounds": [
+          54,
+          421,
+          1737,
+          1374
+        ],
+        "centroid": [
+          0.4989769582747266,
+          0.5700215527516778
+        ],
+        "span": [
+          0.9397321428571429,
+          0.6732533521524348
+        ]
+      }
+    },
+    {
+      "name": "Simulated worker error settles both in-flight and queued history promises",
+      "passed": true,
+      "simulation": "Test constructor holds compareHistory requests, then dispatches a synthetic worker ErrorEvent; this is not an observed native worker crash."
+    },
+    {
+      "name": "Reference return reinitializes the failed worker from verified original inputs",
+      "passed": true
+    },
+    {
+      "name": "Simulated queued latest-face worker failure replaces the chart requesting message with the actual error",
+      "passed": true
+    },
+    {
+      "name": "Simulated persisted pageshow reloads the static viewer and reference workspace",
+      "passed": true,
+      "simulation": "Synthetic PageTransitionEvent tests the BFCache recovery handler. Actual browser BFCache admission was not forced."
+    },
+    {
+      "name": "explorer-actual-chrome-zoom100 actual rendering",
+      "passed": true,
+      "measurements": {
+        "loaded": true,
+        "workspace": "reference",
+        "inputSource": "bundled",
+        "selectedFace": -1,
+        "referenceDisplay": {
+          "id": "monitoring:cut20Category",
+          "label": "Monitoring purpose · upper-area top20%",
+          "min": 0,
+          "max": 6,
+          "units": "category",
+          "categorical": true,
+          "context": "Archived Reference Results · nominal upper-area top20% boundary; exact frozen V10 rules, six cases and twelve representative sensitivity cases. No candidate relocation.",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "year": 2046,
+            "day": 276,
+            "method": 1,
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "mode": "v10Reference"
+          }
+        },
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "v10Reference"
+        },
+        "advancedSettings": null,
+        "faceCount": 29468,
+        "meshId": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+        "camera": {
+          "position": [
+            147.25495325685404,
+            -210.2554631918114,
+            242.78727406133112
+          ],
+          "target": [
+            0.049999237060546875,
+            -0.02500152587890625,
+            42.27500152463698
+          ]
+        },
+        "viewer": {
+          "css": [
+            1008,
+            808
+          ],
+          "buffer": [
+            1008,
+            808
+          ],
+          "viewport": [
+            0,
+            0,
+            1008,
+            808
+          ],
+          "scissor": false
+        },
+        "history": {
+          "inFlight": false,
+          "queued": false,
+          "faceCacheEntries": 0,
+          "workerFailed": false
+        },
+        "memory": {
+          "geometries": 7,
+          "textures": 0,
+          "sceneObjects": 9
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1,
+        "canvas": {
+          "x": 0,
+          "y": 91.5625,
+          "width": 1008,
+          "height": 808
+        },
+        "aside": {
+          "x": 1008,
+          "y": 91.5625,
+          "width": 432,
+          "height": 808.4375
+        },
+        "main": {
+          "x": 0,
+          "y": 91.5625,
+          "width": 1008,
+          "height": 808.4375
+        },
+        "scroll": [
+          1440,
+          900
+        ]
+      },
+      "actualPixels": {
+        "dimensions": [
+          1008,
+          809
+        ],
+        "inkPixels": 79779,
+        "bounds": [
+          27,
+          236,
+          980,
+          787
+        ],
+        "centroid": [
+          0.5068245074637735,
+          0.5682102556148195
+        ],
+        "span": [
+          0.9464285714285714,
+          0.6823238566131026
+        ]
+      }
+    },
+    {
+      "name": "explorer-actual-chrome-zoom125 actual rendering",
+      "passed": true,
+      "measurements": {
+        "loaded": true,
+        "workspace": "reference",
+        "inputSource": "bundled",
+        "selectedFace": -1,
+        "referenceDisplay": {
+          "id": "monitoring:cut20Category",
+          "label": "Monitoring purpose · upper-area top20%",
+          "min": 0,
+          "max": 6,
+          "units": "category",
+          "categorical": true,
+          "context": "Archived Reference Results · nominal upper-area top20% boundary; exact frozen V10 rules, six cases and twelve representative sensitivity cases. No candidate relocation.",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "year": 2046,
+            "day": 276,
+            "method": 1,
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "mode": "v10Reference"
+          }
+        },
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "v10Reference"
+        },
+        "advancedSettings": null,
+        "faceCount": 29468,
+        "meshId": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+        "camera": {
+          "position": [
+            160.3046588520268,
+            -228.89237422612885,
+            260.56266852578
+          ],
+          "target": [
+            0.049999237060546875,
+            -0.02500152587890625,
+            42.27500152463698
+          ]
+        },
+        "viewer": {
+          "css": [
+            806,
+            629
+          ],
+          "buffer": [
+            1007,
+            786
+          ],
+          "viewport": [
+            0,
+            0,
+            1007,
+            786
+          ],
+          "scissor": false
+        },
+        "history": {
+          "inFlight": false,
+          "queued": false,
+          "faceCacheEntries": 0,
+          "workerFailed": false
+        },
+        "memory": {
+          "geometries": 7,
+          "textures": 0,
+          "sceneObjects": 9
+        },
+        "viewport": [
+          1152,
+          720
+        ],
+        "dpr": 1.25,
+        "canvas": {
+          "x": 0,
+          "y": 91.375,
+          "width": 806,
+          "height": 629
+        },
+        "aside": {
+          "x": 806.4000244140625,
+          "y": 91.375,
+          "width": 345.6000061035156,
+          "height": 628.625
+        },
+        "main": {
+          "x": 0,
+          "y": 91.375,
+          "width": 806.4000244140625,
+          "height": 628.625
+        },
+        "scroll": [
+          1152,
+          720
+        ]
+      },
+      "actualPixels": {
+        "dimensions": [
+          1008,
+          786
+        ],
+        "inkPixels": 72987,
+        "bounds": [
+          33,
+          237,
+          973,
+          759
+        ],
+        "centroid": [
+          0.4869945039136128,
+          0.5738615447952999
+        ],
+        "span": [
+          0.933531746031746,
+          0.6653944020356234
+        ]
+      }
+    },
+    {
+      "name": "explorer-actual-chrome-zoom150 actual rendering",
+      "passed": true,
+      "measurements": {
+        "loaded": true,
+        "workspace": "reference",
+        "inputSource": "bundled",
+        "selectedFace": -1,
+        "referenceDisplay": {
+          "id": "monitoring:cut20Category",
+          "label": "Monitoring purpose · upper-area top20%",
+          "min": 0,
+          "max": 6,
+          "units": "category",
+          "categorical": true,
+          "context": "Archived Reference Results · nominal upper-area top20% boundary; exact frozen V10 rules, six cases and twelve representative sensitivity cases. No candidate relocation.",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "year": 2046,
+            "day": 276,
+            "method": 1,
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "mode": "v10Reference"
+          }
+        },
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "v10Reference"
+        },
+        "advancedSettings": null,
+        "faceCount": 29468,
+        "meshId": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+        "camera": {
+          "position": [
+            175.2453752441384,
+            -250.229928560822,
+            280.9138653795601
+          ],
+          "target": [
+            0.049999237060546875,
+            -0.02500152587890625,
+            42.27500152463698
+          ]
+        },
+        "viewer": {
+          "css": [
+            660,
+            519
+          ],
+          "buffer": [
+            990,
+            778
+          ],
+          "viewport": [
+            0,
+            0,
+            990,
+            778
+          ],
+          "scissor": false
+        },
+        "history": {
+          "inFlight": false,
+          "queued": false,
+          "faceCacheEntries": 0,
+          "workerFailed": false
+        },
+        "memory": {
+          "geometries": 7,
+          "textures": 0,
+          "sceneObjects": 9
+        },
+        "viewport": [
+          960,
+          600
+        ],
+        "dpr": 1.5,
+        "canvas": {
+          "x": 0,
+          "y": 81.47917175292969,
+          "width": 660,
+          "height": 519
+        },
+        "aside": {
+          "x": 660,
+          "y": 81.47917175292969,
+          "width": 300,
+          "height": 518.5208740234375
+        },
+        "main": {
+          "x": 0,
+          "y": 81.47917175292969,
+          "width": 660,
+          "height": 518.5208740234375
+        },
+        "scroll": [
+          960,
+          600
+        ]
+      },
+      "actualPixels": {
+        "dimensions": [
+          990,
+          778
+        ],
+        "inkPixels": 64449,
+        "bounds": [
+          25,
+          219,
+          964,
+          747
+        ],
+        "centroid": [
+          0.4775663350443409,
+          0.5752505288951097
+        ],
+        "span": [
+          0.9494949494949495,
+          0.6799485861182519
+        ]
+      }
+    },
+    {
+      "name": "explorer-actual-chrome-zoom200 actual rendering",
+      "passed": true,
+      "measurements": {
+        "loaded": true,
+        "workspace": "reference",
+        "inputSource": "bundled",
+        "selectedFace": -1,
+        "referenceDisplay": {
+          "id": "monitoring:cut20Category",
+          "label": "Monitoring purpose · upper-area top20%",
+          "min": 0,
+          "max": 6,
+          "units": "category",
+          "categorical": true,
+          "context": "Archived Reference Results · nominal upper-area top20% boundary; exact frozen V10 rules, six cases and twelve representative sensitivity cases. No candidate relocation.",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "year": 2046,
+            "day": 276,
+            "method": 1,
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "mode": "v10Reference"
+          }
+        },
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "v10Reference"
+        },
+        "advancedSettings": null,
+        "faceCount": 29468,
+        "meshId": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+        "camera": {
+          "position": [
+            183.1834130339859,
+            -261.5666214078362,
+            291.7265041750617
+          ],
+          "target": [
+            0.049999237060546875,
+            -0.02500152587890625,
+            42.27500152463698
+          ]
+        },
+        "viewer": {
+          "css": [
+            720,
+            480
+          ],
+          "buffer": [
+            1440,
+            960
+          ],
+          "viewport": [
+            0,
+            0,
+            1440,
+            960
+          ],
+          "scissor": false
+        },
+        "history": {
+          "inFlight": false,
+          "queued": false,
+          "faceCacheEntries": 0,
+          "workerFailed": false
+        },
+        "memory": {
+          "geometries": 7,
+          "textures": 0,
+          "sceneObjects": 9
+        },
+        "viewport": [
+          720,
+          450
+        ],
+        "dpr": 2,
+        "canvas": {
+          "x": 0,
+          "y": 0.3203125,
+          "width": 720,
+          "height": 480
+        },
+        "aside": {
+          "x": 0,
+          "y": 480.3203125,
+          "width": 720,
+          "height": 911.3828125
+        },
+        "main": {
+          "x": 0,
+          "y": 0.3203125,
+          "width": 720,
+          "height": 480
+        },
+        "scroll": [
+          720,
+          1521
+        ]
+      },
+      "actualPixels": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "inkPixels": 87254,
+        "bounds": [
+          26,
+          304,
+          1413,
+          890
+        ],
+        "centroid": [
+          0.4791243731583143,
+          0.6159082805500161
+        ],
+        "span": [
+          0.9638888888888889,
+          0.6522222222222223
+        ]
+      }
+    },
+    {
+      "name": "Actual Chrome settings page zoom preserves Explore rendered pixels and effective-viewport responsive layout",
+      "passed": true,
+      "settings": [
+        100,
+        125,
+        150,
+        200
+      ],
+      "method": "chrome://settings/appearance #zoomLevel; not CSS zoom or DevTools page-scale emulation"
+    },
+    {
+      "name": "Direct Advanced workspace query remains available",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    {
+      "id": "desktop-1440-dpr1-monitoring",
+      "file": "validation/v10.2/before/explorer/desktop-1440-dpr1-monitoring.png",
+      "sha256": "af7aa8435686ec5577852c32aad9ea8fd934b87971c8f7848279dbae7125744c"
+    },
+    {
+      "id": "desktop-map-persistence",
+      "file": "validation/v10.2/before/explorer/desktop-map-persistence.png",
+      "sha256": "6325656fe09567445a8ce82f1e468a565165e7c1a78cc57238c6e9c77d2b0437"
+    },
+    {
+      "id": "desktop-map-uncertainty",
+      "file": "validation/v10.2/before/explorer/desktop-map-uncertainty.png",
+      "sha256": "bf614b08cdcda479f4083d65a027a60d6a813bcb2a23ec22ae60eac405d23446"
+    },
+    {
+      "id": "desktop-map-monitoring",
+      "file": "validation/v10.2/before/explorer/desktop-map-monitoring.png",
+      "sha256": "7e202c6b498724c5789b39dc6805f12541d1457b88bd4453d2069adc148bee94"
+    },
+    {
+      "id": "selected-face-evidence",
+      "file": "validation/v10.2/before/explorer/selected-face-evidence.png",
+      "sha256": "ba07dd571a09e609779090328484a5fa50f3c345b5efe1e868bc41e374be0c86"
+    },
+    {
+      "id": "advanced-existing-controls",
+      "file": "validation/v10.2/before/explorer/advanced-existing-controls.png",
+      "sha256": "1ea77511fe452d21fcfb269a561a23609ac22d895bd21aef96d4afc71afa3815"
+    },
+    {
+      "id": "desktop-1280-dpr1",
+      "file": "validation/v10.2/before/explorer/desktop-1280-dpr1.png",
+      "sha256": "ce3c56f725a233e9c54a4954cd7bbc47c1e5950cd1d51bae7258a1c7ffbbd858"
+    },
+    {
+      "id": "desktop-1024-dpr1",
+      "file": "validation/v10.2/before/explorer/desktop-1024-dpr1.png",
+      "sha256": "182ecb9babf9cb3594fb4b2cb1f55efc024e3bf44ba9956d4130780801acfe86"
+    },
+    {
+      "id": "desktop-768-dpr1",
+      "file": "validation/v10.2/before/explorer/desktop-768-dpr1.png",
+      "sha256": "6ab4ce12276dbbc1b804bb7d3d2ee9c7649670fdc31e0a7af35bcb0ee9b2a911"
+    },
+    {
+      "id": "mobile-390-dpr1",
+      "file": "validation/v10.2/before/explorer/mobile-390-dpr1.png",
+      "sha256": "e1308e9a5008915399bf0f84d96f760272d991f53ad22be0ff822c9a31a0b241"
+    },
+    {
+      "id": "desktop-1440-dpr2-monitoring",
+      "file": "validation/v10.2/before/explorer/desktop-1440-dpr2-monitoring.png",
+      "sha256": "24a8a2533f8acec859abacfdb7246ec7d40f0a31b2912de0198c3f13e7352f13"
+    },
+    {
+      "id": "selected-face-dpr2",
+      "file": "validation/v10.2/before/explorer/selected-face-dpr2.png",
+      "sha256": "51b4490f94d1a87da17cd161a7baeb1014302c5932e475e205a97d7bbb2cf7f0"
+    },
+    {
+      "id": "desktop-1280-dpr2-selected",
+      "file": "validation/v10.2/before/explorer/desktop-1280-dpr2-selected.png",
+      "sha256": "915cfb9a53f32cb6c8ddde91c2c2669a0eb08139406059f47bc089880238f4c2"
+    },
+    {
+      "id": "explorer-actual-chrome-zoom100",
+      "file": "validation/v10.2/before/explorer/explorer-actual-chrome-zoom100.png",
+      "sha256": "f8360562c95f51faff5e9b0f98dad6a3ab51ae1895234c564708b222e6e1ae35"
+    },
+    {
+      "id": "explorer-actual-chrome-zoom125",
+      "file": "validation/v10.2/before/explorer/explorer-actual-chrome-zoom125.png",
+      "sha256": "16556b8503a5d61bf4d1acfc4978f3d537b0f31da25027a1670a1fad7034a19a"
+    },
+    {
+      "id": "explorer-actual-chrome-zoom150",
+      "file": "validation/v10.2/before/explorer/explorer-actual-chrome-zoom150.png",
+      "sha256": "094f9086797fa7a1513700b2239856993aceffd7484774c8d24b97211bd5be2b"
+    },
+    {
+      "id": "explorer-actual-chrome-zoom200",
+      "file": "validation/v10.2/before/explorer/explorer-actual-chrome-zoom200.png",
+      "sha256": "eebf159c1e2c49fec2661ecdc0031c78de6e6f4830801df89b1201cc607bedb6"
+    }
+  ],
+  "limitations": [],
+  "pageErrors": [],
+  "browser": "159.0.8154.107",
+  "referenceReadyMs": 577.233458,
+  "passed": true,
+  "finishedUtc": "2026-12-16T17:39:33.157Z"
+}

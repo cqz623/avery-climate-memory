@@ -1,0 +1,412 @@
+TAP version 13
+# Subtest: V10.2 preserves exact scientific source fingerprints, original29468 IDs and all old output provenance
+ok 1 - V10.2 preserves exact scientific source fingerprints, original29468 IDs and all old output provenance
+  ---
+  duration_ms: 12.370875
+  type: 'test'
+  ...
+# Subtest: all21 actual annual persistence arrays, exactdays and fullface wet counts are lossless transposes of V10.1
+ok 2 - all21 actual annual persistence arrays, exactdays and fullface wet counts are lossless transposes of V10.1
+  ---
+  duration_ms: 210.706708
+  type: 'test'
+  ...
+# Subtest: all53 response arrays use exact frozen area ranks including ties, originaltotalarea and zero separation
+ok 3 - all53 response arrays use exact frozen area ranks including ties, originaltotalarea and zero separation
+  ---
+  duration_ms: 244.071709
+  type: 'test'
+  ...
+# Subtest: all12 pooled response maps and ranks match frozen V10 full-face sources and source building means exactly
+ok 4 - all12 pooled response maps and ranks match frozen V10 full-face sources and source building means exactly
+  ---
+  duration_ms: 30.51325
+  type: 'test'
+  ...
+# Subtest: every annual delta, temporal upper20 overlap and membership statistic uses actual2026 and matchingpool;2036 has none
+ok 5 - every annual delta, temporal upper20 overlap and membership statistic uses actual2026 and matchingpool;2036 has none
+  ---
+  duration_ms: 87.874208
+  type: 'test'
+  ...
+# Subtest: all9parameter cells at bothendpoints reproduce frozen extrema, onefactor effects, membershipbits and archivedmeans exactly
+ok 6 - all9parameter cells at bothendpoints reproduce frozen extrema, onefactor effects, membershipbits and archivedmeans exactly
+  ---
+  duration_ms: 102.191
+  type: 'test'
+  ...
+# Subtest: threeactualthreshold maps and originalabove-threshold counts retain representativeyearscope and frozenmembership
+ok 7 - threeactualthreshold maps and originalabove-threshold counts retain representativeyearscope and frozenmembership
+  ---
+  duration_ms: 27.545583
+  type: 'test'
+  ...
+# Subtest: researchpanel facts resolve exactsource JSONpointers including documentedfindings and unchanged6pointreferenceplan
+ok 8 - researchpanel facts resolve exactsource JSONpointers including documentedfindings and unchanged6pointreferenceplan
+  ---
+  duration_ms: 12.592083
+  type: 'test'
+  ...
+# Subtest: repositorysubpath lazyloader downloads onlyrequestedframes, verifiesgzip+raw hashes, aliases sharedata, andcomparatorsareexact
+ok 9 - repositorysubpath lazyloader downloads onlyrequestedframes, verifiesgzip+raw hashes, aliases sharedata, andcomparatorsareexact
+  ---
+  duration_ms: 48.657208
+  type: 'test'
+  ...
+# Subtest: summaryframes calculate everymodelspread/direction, pairedscenariodifference andmembership withouta composite score
+ok 10 - summaryframes calculate everymodelspread/direction, pairedscenariodifference andmembership withouta composite score
+  ---
+  duration_ms: 226.451083
+  type: 'test'
+  ...
+# Subtest: sharedfetches deduplicate,8frameLRU isbounded,preload islimitedto2, andlatestrequest rejects staleconsumerwithoutpoisoningcache
+ok 11 - sharedfetches deduplicate,8frameLRU isbounded,preload islimitedto2, andlatestrequest rejects staleconsumerwithoutpoisoningcache
+  ---
+  duration_ms: 121.075083
+  type: 'test'
+  ...
+# Subtest: losslessrawfallback workswithoutDecompressionStream andtampered/missingcompressedframes failclosed
+ok 12 - losslessrawfallback workswithoutDecompressionStream andtampered/missingcompressedframes failclosed
+  ---
+  duration_ms: 14.126917
+  type: 'test'
+  ...
+# Subtest: manifest rejectsfakeannualcoverage,2036poolinclusion,facecount drift andincompleteoriginalcolumns
+ok 13 - manifest rejectsfakeannualcoverage,2036poolinclusion,facecount drift andincompleteoriginalcolumns
+  ---
+  duration_ms: 5.748583
+  type: 'test'
+  ...
+# Subtest: only explicit unique discrete frames and three narrative types are accepted
+ok 14 - only explicit unique discrete frames and three narrative types are accepted
+  ---
+  duration_ms: 1.117167
+  type: 'test'
+  ...
+# Subtest: first valid frame precedes one autoplay cycle; last frame stops and revisiting the direction stays paused
+ok 15 - first valid frame precedes one autoplay cycle; last frame stops and revisiting the direction stays paused
+  ---
+  duration_ms: 0.905125
+  type: 'test'
+  ...
+# Subtest: pause before the first asynchronous frame prevents delayed autoplay
+ok 16 - pause before the first asynchronous frame prevents delayed autoplay
+  ---
+  duration_ms: 0.162
+  type: 'test'
+  ...
+# Subtest: rapid asynchronous scrubbing is latest-wins and requested configuration never replaces displayed metadata early
+ok 17 - rapid asynchronous scrubbing is latest-wins and requested configuration never replaces displayed metadata early
+  ---
+  duration_ms: 0.616334
+  type: 'test'
+  ...
+# Subtest: next-frame timer waits for completed render promise and stale render completions cannot advance a replacement sequence
+ok 18 - next-frame timer waits for completed render promise and stale render completions cannot advance a replacement sequence
+  ---
+  duration_ms: 0.215625
+  type: 'test'
+  ...
+# Subtest: speed changes account for elapsed visible dwell and hiding suspends rather than skipping wall-clock frames
+ok 19 - speed changes account for elapsed visible dwell and hiding suspends rather than skipping wall-clock frames
+  ---
+  duration_ms: 0.702417
+  type: 'test'
+  ...
+# Subtest: loop, manual previous/next, restart, speed and final-frame replay have real effects
+ok 20 - loop, manual previous/next, restart, speed and final-frame replay have real effects
+  ---
+  duration_ms: 0.327209
+  type: 'test'
+  ...
+# Subtest: a complete uncertainty tour executes every internal configuration in source order, then stops
+ok 21 - a complete uncertainty tour executes every internal configuration in source order, then stops
+  ---
+  duration_ms: 0.59675
+  type: 'test'
+  ...
+# Subtest: manual tour scrubbing pauses/exits; explicit resume restores saved tour cursor and restart returns to first configuration
+ok 22 - manual tour scrubbing pauses/exits; explicit resume restores saved tour cursor and restart returns to first configuration
+  ---
+  duration_ms: 0.174
+  type: 'test'
+  ...
+# Subtest: manual seek callback can atomically hand off from global tour to source-local experiment without stale override
+ok 23 - manual seek callback can atomically hand off from global tour to source-local experiment without stale override
+  ---
+  duration_ms: 0.150708
+  type: 'test'
+  ...
+# Subtest: reduced motion suppresses automatic entry/tour, keeps manual playback and pauses on preference change
+ok 24 - reduced motion suppresses automatic entry/tour, keeps manual playback and pauses on preference change
+  ---
+  duration_ms: 0.121333
+  type: 'test'
+  ...
+# Subtest: upcoming frames preload/cache without commit; refresh preserves current configuration, speed, loop and playing intent
+ok 25 - upcoming frames preload/cache without commit; refresh preserves current configuration, speed, loop and playing intent
+  ---
+  duration_ms: 0.153083
+  type: 'test'
+  ...
+# Subtest: failed frame retains last displayed configuration, stops, and explicit Play retries actual data
+ok 26 - failed frame retains last displayed configuration, stops, and explicit Play retries actual data
+  ---
+  duration_ms: 0.106917
+  type: 'test'
+  ...
+# Subtest: new sequences and destroy abort cached loads and reject every stale commit without accumulating timers
+ok 27 - new sequences and destroy abort cached loads and reject every stale commit without accumulating timers
+  ---
+  duration_ms: 0.094667
+  type: 'test'
+  ...
+# Subtest: explicit tour exit stops future source advancement; first-entry tour autoplay is not repeated
+ok 28 - explicit tour exit stops future source advancement; first-entry tour autoplay is not repeated
+  ---
+  duration_ms: 0.0735
+  type: 'test'
+  ...
+# Subtest: mixed-source tour identifies actual chronological frames individually and requires a real loaded payload
+ok 29 - mixed-source tour identifies actual chronological frames individually and requires a real loaded payload
+  ---
+  duration_ms: 0.116458
+  type: 'test'
+  ...
+# Subtest: cancelPending invalidates held loads and consumer signals without a late commit or false frame error
+ok 30 - cancelPending invalidates held loads and consumer signals without a late commit or false frame error
+  ---
+  duration_ms: 0.10175
+  type: 'test'
+  ...
+# Subtest: cancelPending never promotes a committed but unfinished render to completed/ready
+ok 31 - cancelPending never promotes a committed but unfinished render to completed/ready
+  ---
+  duration_ms: 0.08525
+  type: 'test'
+  ...
+# Subtest: all21 annual absolute/rank/change views recolor every original face with exact values and fixed domains
+ok 32 - all21 annual absolute/rank/change views recolor every original face with exact values and fixed domains
+  ---
+  duration_ms: 362.305084
+  type: 'test'
+  ...
+# Subtest: pooled absolute/rank/change preserve actual reference/future maps and never claim an annual undefined year
+ok 33 - pooled absolute/rank/change preserve actual reference/future maps and never claim an annual undefined year
+  ---
+  duration_ms: 10.18425
+  type: 'test'
+  ...
+# Subtest: all20 timepool comparisons and membership maps are exact;2036 explicitly shows actual P with no comparator
+ok 34 - all20 timepool comparisons and membership maps are exact;2036 explicitly shows actual P with no comparator
+  ---
+  duration_ms: 147.71025
+  type: 'test'
+  ...
+# Subtest: all three models under both SSPs and periods retain authoritative identities and identical remaining conditions
+ok 35 - all three models under both SSPs and periods retain authoritative identities and identical remaining conditions
+  ---
+  duration_ms: 58.807416
+  type: 'test'
+  ...
+# Subtest: model spreads/membership are distinct and direction remaps exact scientific−1/0/1/2 to palette0/1/2/3
+ok 36 - model spreads/membership are distinct and direction remaps exact scientific−1/0/1/2 to palette0/1/2/3
+  ---
+  duration_ms: 93.786166
+  type: 'test'
+  ...
+# Subtest: pairedscenario responses/differences for allmodels and periods use SSP585 minus SSP245 with exact units
+ok 37 - pairedscenario responses/differences for allmodels and periods use SSP585 minus SSP245 with exact units
+  ---
+  duration_ms: 88.973542
+  type: 'test'
+  ...
+# Subtest: all9 matrixcells at bothendpoints retain primary scope; onefactor axes hold the other coefficient and render actual differences
+ok 38 - all9 matrixcells at bothendpoints retain primary scope; onefactor axes hold the other coefficient and render actual differences
+  ---
+  duration_ms: 190.892666
+  type: 'test'
+  ...
+# Subtest: all3 thresholds at bothendpoints use actual archive scopes and nominalmembership without modifying dailyresponse assumptions
+ok 39 - all3 thresholds at bothendpoints use actual archive scopes and nominalmembership without modifying dailyresponse assumptions
+  ---
+  duration_ms: 70.501417
+  type: 'test'
+  ...
+# Subtest: complete39steptour has unique episodeIDs, declared order, realparameterreference restoration and discrete scientific identities
+ok 40 - complete39steptour has unique episodeIDs, declared order, realparameterreference restoration and discrete scientific identities
+  ---
+  duration_ms: 0.393334
+  type: 'test'
+  ...
+# Subtest: Monitoringfive documentedstages use originalsupport, binarymembershipflags, categories, regionIDs andeligibilitynominalpalette
+ok 41 - Monitoringfive documentedstages use originalsupport, binarymembershipflags, categories, regionIDs andeligibilitynominalpalette
+  ---
+  duration_ms: 19.178125
+  type: 'test'
+  ...
+# Subtest: actual10/20/30 sensitivity maps preserve scientific categories and use display7 only forunchangedareas
+ok 42 - actual10/20/30 sensitivity maps preserve scientific categories and use display7 only forunchangedareas
+  ---
+  duration_ms: 11.38025
+  type: 'test'
+  ...
+# Subtest: summary scientificconfiguration is the actual source intersection; internalrendereradapter is explicitlyseparate
+ok 43 - summary scientificconfiguration is the actual source intersection; internalrendereradapter is explicitlyseparate
+  ---
+  duration_ms: 97.551875
+  type: 'test'
+  ...
+# Subtest: mapping never changes anysourcearray orreferencecandidate/region entity
+ok 44 - mapping never changes anysourcearray orreferencecandidate/region entity
+  ---
+  duration_ms: 11.473
+  type: 'test'
+  ...
+# Subtest: mode and source overview are meaningful without selecting a face or fabricating a valid frame
+ok 45 - mode and source overview are meaningful without selecting a face or fabricating a valid frame
+  ---
+  duration_ms: 0.842375
+  type: 'test'
+  ...
+# Subtest: tour episode IDs never replace actual scientific descriptor identity or metadata
+ok 46 - tour episode IDs never replace actual scientific descriptor identity or metadata
+  ---
+  duration_ms: 0.085917
+  type: 'test'
+  ...
+# Subtest: actual source configuration selects only compatible model/scenario rows and one-factor parameter axis
+ok 47 - actual source configuration selects only compatible model/scenario rows and one-factor parameter axis
+  ---
+  duration_ms: 0.126166
+  type: 'test'
+  ...
+# Subtest: nine-cell matrix stays β rows and α columns at exact executed configurations
+ok 48 - nine-cell matrix stays β rows and α columns at exact executed configurations
+  ---
+  duration_ms: 0.093542
+  type: 'test'
+  ...
+# Subtest: 2036 temporal comparison remains explicitly missing rather than zero or silently pooled
+ok 49 - 2036 temporal comparison remains explicitly missing rather than zero or silently pooled
+  ---
+  duration_ms: 0.090084
+  type: 'test'
+  ...
+# Subtest: actual annual axis includes pooled lines and labels a local percentage domain without changing values
+ok 50 - actual annual axis includes pooled lines and labels a local percentage domain without changing values
+  ---
+  duration_ms: 0.135
+  type: 'test'
+  ...
+# Subtest: annual and temporal interpretations use actual data and do not turn an individual year into a trend
+ok 51 - annual and temporal interpretations use actual data and do not turn an individual year into a trend
+  ---
+  duration_ms: 24.179667
+  type: 'test'
+  ...
+# Subtest: selected-face values use actual displayed vector and categorical legend, never original response by accident
+ok 52 - selected-face values use actual displayed vector and categorical legend, never original response by accident
+  ---
+  duration_ms: 0.092
+  type: 'test'
+  ...
+# Subtest: archived pp/rank maps retain authoritative map context and are never described as annual persistence
+ok 53 - archived pp/rank maps retain authoritative map context and are never described as annual persistence
+  ---
+  duration_ms: 0.085583
+  type: 'test'
+  ...
+# Subtest: categorical disagreement has area rows but never an ordinal-code mean
+ok 54 - categorical disagreement has area rows but never an ordinal-code mean
+  ---
+  duration_ms: 0.111458
+  type: 'test'
+  ...
+# Subtest: summary held configuration omits the varied identity/parameter and direction summary spans both periods
+ok 55 - summary held configuration omits the varied identity/parameter and direction summary spans both periods
+  ---
+  duration_ms: 0.380417
+  type: 'test'
+  ...
+# Subtest: verified source facts preserve exact archived values and reference candidate IDs
+ok 56 - verified source facts preserve exact archived values and reference candidate IDs
+  ---
+  duration_ms: 0.063583
+  type: 'test'
+  ...
+# Subtest: original region index never collides with a monitoring-purpose legend code
+ok 57 - original region index never collides with a monitoring-purpose legend code
+  ---
+  duration_ms: 0.059
+  type: 'test'
+  ...
+# Subtest: direction disagreement uses raw scientific codes or declared sourceValue mapping, never display indices
+ok 58 - direction disagreement uses raw scientific codes or declared sourceValue mapping, never display indices
+  ---
+  duration_ms: 0.081791
+  type: 'test'
+  ...
+# Subtest: pooled variant stays a long-term comparison even if a legacy wrapper supplies a year
+ok 59 - pooled variant stays a long-term comparison even if a legacy wrapper supplies a year
+  ---
+  duration_ms: 0.049292
+  type: 'test'
+  ...
+# Subtest: summary metadata uses the supplied common configuration before any individual source
+ok 60 - summary metadata uses the supplied common configuration before any individual source
+  ---
+  duration_ms: 0.054708
+  type: 'test'
+  ...
+# Subtest: selected day counts come only from actual annual response arrays and explicit valid-day metadata
+ok 61 - selected day counts come only from actual annual response arrays and explicit valid-day metadata
+  ---
+  duration_ms: 0.061583
+  type: 'test'
+  ...
+# Subtest: actual response annotations distinguish positive, negative and zero contrasts against the compatible reference
+ok 62 - actual response annotations distinguish positive, negative and zero contrasts against the compatible reference
+  ---
+  duration_ms: 0.445667
+  type: 'test'
+  ...
+# Subtest: model and scenario response reference selection follows the actual shared SSP/model and pooled period
+ok 63 - model and scenario response reference selection follows the actual shared SSP/model and pooled period
+  ---
+  duration_ms: 0.155125
+  type: 'test'
+  ...
+# Subtest: range and categorical annotations use actual summary quantities without averaging codes or inventing a reference
+ok 64 - range and categorical annotations use actual summary quantities without averaging codes or inventing a reference
+  ---
+  duration_ms: 0.159959
+  type: 'test'
+  ...
+# Subtest: monitoring sensitivity reports real top-two off-diagonal transitions using original total area
+ok 65 - monitoring sensitivity reports real top-two off-diagonal transitions using original total area
+  ---
+  duration_ms: 3.937666
+  type: 'test'
+  ...
+# Subtest: reference classification has exact zero transitions and unavailable original area never becomes fabricated percentages
+ok 66 - reference classification has exact zero transitions and unavailable original area never becomes fabricated percentages
+  ---
+  duration_ms: 0.068667
+  type: 'test'
+  ...
+# Subtest: archive captions preserve multi-model source scope and ignore synthetic single-model PRIMARY metadata
+ok 67 - archive captions preserve multi-model source scope and ignore synthetic single-model PRIMARY metadata
+  ---
+  duration_ms: 0.051375
+  type: 'test'
+  ...
+1..67
+# tests 67
+# suites 0
+# pass 67
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3249.301541

@@ -1,0 +1,907 @@
+{
+  "schemaVersion": "avery-v102-actual-chrome-zoom/1.0",
+  "startedUtc": "2026-12-16T22:46:58.010Z",
+  "base": "http://127.0.0.1:8782/avery-climate-memory/",
+  "sourceIndexSha256": "6b28fd038c14174331634f8e0f98ac20f1c6538ee0c78a7e4cfa8f8260696812",
+  "expectedScientificSource": {
+    "frameId": "annual-2046",
+    "path": "outputs/V10.2/frames/annual-2046.bin.gz",
+    "sha256": "ecac85e8bdb9107a6f2529a72a2749664d244f1c8847e5fe46f7009b3875b528",
+    "numericPrecision": "Float64 original persistence; every29468 face compared by exact equality"
+  },
+  "checks": [
+    {
+      "name": "Actual Chrome Settings zoom 100% preserves actual pixels, scientific values and responsive layout",
+      "passed": true
+    },
+    {
+      "name": "Actual Chrome Settings zoom 125% preserves actual pixels, scientific values and responsive layout",
+      "passed": true
+    },
+    {
+      "name": "Actual Chrome Settings zoom 150% preserves actual pixels, scientific values and responsive layout",
+      "passed": true
+    },
+    {
+      "name": "Actual Chrome Settings zoom 200% preserves actual pixels, scientific values and responsive layout",
+      "passed": true
+    }
+  ],
+  "cases": [
+    {
+      "zoomPercent": 100,
+      "settingValue": 1,
+      "observedDevicePixelRatio": 1,
+      "baselineDevicePixelRatio": 1,
+      "layout": {
+        "viewport": [
+          1440,
+          900
+        ],
+        "outer": [
+          1440,
+          987
+        ],
+        "devicePixelRatio": 1,
+        "visualViewport": {
+          "width": 1440,
+          "height": 900,
+          "scale": 1
+        },
+        "canvas": {
+          "x": 0,
+          "y": 207.5625,
+          "width": 1037,
+          "height": 584,
+          "right": 1037,
+          "bottom": 791.5625
+        },
+        "host": {
+          "x": 0,
+          "y": 207.5625,
+          "width": 1036.796875,
+          "height": 584.4375,
+          "right": 1036.796875,
+          "bottom": 792
+        },
+        "main": {
+          "x": 0,
+          "y": 91.5625,
+          "width": 1036.796875,
+          "height": 808.4375,
+          "right": 1036.796875,
+          "bottom": 900
+        },
+        "aside": {
+          "x": 1036.796875,
+          "y": 91.5625,
+          "width": 403.1875,
+          "height": 808.4375,
+          "right": 1439.984375,
+          "bottom": 900
+        },
+        "player": {
+          "x": 0,
+          "y": 792,
+          "width": 1036.796875,
+          "height": 108,
+          "right": 1036.796875,
+          "bottom": 900
+        },
+        "sidebarOverflowY": "auto",
+        "sidebarScrollHeight": 884,
+        "sidebarClientHeight": 808,
+        "documentScroll": [
+          1440,
+          900
+        ],
+        "scroll": [
+          0,
+          0
+        ],
+        "canvasCount": 1
+      },
+      "rendering": {
+        "faceCount": 29468,
+        "meshId": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+        "idsSha256": "d7ea843d0d2e1dcfcdc4ccd6a9d22c44d1a40e0c1a581bbcecb0507cc65e6a50",
+        "areasSha256": "4275e2441f6ccbc5df11b35d7a032a69fd51988f5f0f1f615fa073114b838338",
+        "positionsSha256": "b7549679d3d6c9a043861bcdca01deec9ed65f7b7115dade60375e20ce88a9ac",
+        "meshMatrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "referenceMatrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "referenceVisible": true,
+        "analysisVisible": true,
+        "camera": {
+          "position": [
+            127.19830146408705,
+            -181.6115959120511,
+            140.971649176153
+          ],
+          "target": [
+            0.049999237060546875,
+            -0.02500152587890625,
+            42.27500152463698
+          ],
+          "aspect": 1.7756849315068493,
+          "view": {
+            "enabled": true,
+            "fullWidth": 1037,
+            "fullHeight": 584,
+            "offsetX": -9.319990254465404,
+            "offsetY": 72.59949430618856,
+            "width": 1037,
+            "height": 584
+          }
+        },
+        "hostClient": [
+          1037,
+          584
+        ],
+        "canvasCSS": {
+          "width": "1037px",
+          "height": "584px"
+        },
+        "attributes": [
+          1037,
+          584
+        ],
+        "rendererPixelRatio": 1,
+        "drawingBuffer": [
+          1037,
+          584
+        ],
+        "viewport": [
+          0,
+          0,
+          1037,
+          584
+        ],
+        "scissor": [
+          0,
+          0,
+          1037,
+          584
+        ],
+        "scissorTest": false,
+        "geometries": 7,
+        "sceneObjects": 9,
+        "background": "f5f3ee"
+      },
+      "nativeScreenshot": {
+        "file": "validation/v10.2/after/zoom/chrome-settings-zoom-100.png",
+        "sha256": "d9680ae35c4421f5116bed8211a74fce785c038ab20315d1e5f11dcc0107c0e8",
+        "pixels": [
+          1440,
+          900
+        ],
+        "scaleX": 1,
+        "scaleY": 1,
+        "crop": [
+          0,
+          207,
+          1037,
+          792
+        ],
+        "canvasFile": "validation/v10.2/after/zoom/chrome-settings-zoom-100-canvas.png"
+      },
+      "silhouette": {
+        "nativePixels": [
+          1037,
+          585
+        ],
+        "inkPixels": 262636,
+        "guard": 2,
+        "bounds": [
+          144,
+          24,
+          892,
+          560
+        ],
+        "span": [
+          0.7222757955641272,
+          0.9179487179487179
+        ],
+        "centroid": [
+          0.4855576537924245,
+          0.4339286260546103
+        ],
+        "fullNativeFile": "validation/v10.2/after/zoom/chrome-settings-zoom-100-masked-native.png",
+        "architectureFile": "validation/v10.2/after/zoom/chrome-settings-zoom-100-architecture.png"
+      },
+      "exactScientificFaces": 29468
+    },
+    {
+      "zoomPercent": 125,
+      "settingValue": 1.25,
+      "observedDevicePixelRatio": 1.25,
+      "baselineDevicePixelRatio": 1,
+      "layout": {
+        "viewport": [
+          1152,
+          720
+        ],
+        "outer": [
+          1440,
+          987
+        ],
+        "devicePixelRatio": 1.25,
+        "visualViewport": {
+          "width": 1152,
+          "height": 720,
+          "scale": 1
+        },
+        "canvas": {
+          "x": 0,
+          "y": 207.375,
+          "width": 829,
+          "height": 405,
+          "right": 829,
+          "bottom": 612.375
+        },
+        "host": {
+          "x": 0,
+          "y": 207.375,
+          "width": 829.4375,
+          "height": 404.625,
+          "right": 829.4375,
+          "bottom": 612
+        },
+        "main": {
+          "x": 0,
+          "y": 91.375,
+          "width": 829.4375,
+          "height": 628.625,
+          "right": 829.4375,
+          "bottom": 720
+        },
+        "aside": {
+          "x": 829.4375,
+          "y": 91.375,
+          "width": 322.5500183105469,
+          "height": 628.625,
+          "right": 1151.9875183105469,
+          "bottom": 720
+        },
+        "player": {
+          "x": 0,
+          "y": 612,
+          "width": 829.4375,
+          "height": 108,
+          "right": 829.4375,
+          "bottom": 720
+        },
+        "sidebarOverflowY": "auto",
+        "sidebarScrollHeight": 908,
+        "sidebarClientHeight": 629,
+        "documentScroll": [
+          1152,
+          720
+        ],
+        "scroll": [
+          0,
+          0
+        ],
+        "canvasCount": 1
+      },
+      "rendering": {
+        "faceCount": 29468,
+        "meshId": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+        "idsSha256": "d7ea843d0d2e1dcfcdc4ccd6a9d22c44d1a40e0c1a581bbcecb0507cc65e6a50",
+        "areasSha256": "4275e2441f6ccbc5df11b35d7a032a69fd51988f5f0f1f615fa073114b838338",
+        "positionsSha256": "b7549679d3d6c9a043861bcdca01deec9ed65f7b7115dade60375e20ce88a9ac",
+        "meshMatrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "referenceMatrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "referenceVisible": true,
+        "analysisVisible": true,
+        "camera": {
+          "position": [
+            129.33568660618212,
+            -184.6640982423744,
+            142.63075704129997
+          ],
+          "target": [
+            0.049999237060546875,
+            -0.02500152587890625,
+            42.27500152463698
+          ],
+          "aspect": 2.0469135802469136,
+          "view": {
+            "enabled": true,
+            "fullWidth": 829,
+            "fullHeight": 405,
+            "offsetX": -6.235671646315879,
+            "offsetY": 49.07096468647307,
+            "width": 829,
+            "height": 405
+          }
+        },
+        "hostClient": [
+          829,
+          405
+        ],
+        "canvasCSS": {
+          "width": "829px",
+          "height": "405px"
+        },
+        "attributes": [
+          1036,
+          506
+        ],
+        "rendererPixelRatio": 1.25,
+        "drawingBuffer": [
+          1036,
+          506
+        ],
+        "viewport": [
+          0,
+          0,
+          1036,
+          506
+        ],
+        "scissor": [
+          0,
+          0,
+          1036,
+          506
+        ],
+        "scissorTest": false,
+        "geometries": 7,
+        "sceneObjects": 9,
+        "background": "f5f3ee"
+      },
+      "nativeScreenshot": {
+        "file": "validation/v10.2/after/zoom/chrome-settings-zoom-125.png",
+        "sha256": "27f0b1ddce8b05eef8a8532b0e58193e8464601ba2c2414a25bdddb2b882a698",
+        "pixels": [
+          1440,
+          900
+        ],
+        "scaleX": 1.25,
+        "scaleY": 1.25,
+        "crop": [
+          0,
+          259,
+          1037,
+          766
+        ],
+        "canvasFile": "validation/v10.2/after/zoom/chrome-settings-zoom-125-canvas.png"
+      },
+      "silhouette": {
+        "nativePixels": [
+          1037,
+          507
+        ],
+        "inkPixels": 190456,
+        "guard": 3,
+        "bounds": [
+          199,
+          25,
+          836,
+          480
+        ],
+        "span": [
+          0.6152362584378014,
+          0.8994082840236687
+        ],
+        "centroid": [
+          0.4873927251042709,
+          0.4339475221059823
+        ],
+        "fullNativeFile": "validation/v10.2/after/zoom/chrome-settings-zoom-125-masked-native.png",
+        "architectureFile": "validation/v10.2/after/zoom/chrome-settings-zoom-125-architecture.png"
+      },
+      "exactScientificFaces": 29468
+    },
+    {
+      "zoomPercent": 150,
+      "settingValue": 1.5,
+      "observedDevicePixelRatio": 1.5,
+      "baselineDevicePixelRatio": 1,
+      "layout": {
+        "viewport": [
+          960,
+          600
+        ],
+        "outer": [
+          1440,
+          987
+        ],
+        "devicePixelRatio": 1.5,
+        "visualViewport": {
+          "width": 960,
+          "height": 600,
+          "scale": 1
+        },
+        "canvas": {
+          "x": 0,
+          "y": 219.4791717529297,
+          "width": 660,
+          "height": 269,
+          "right": 660,
+          "bottom": 488.4791717529297
+        },
+        "host": {
+          "x": 0,
+          "y": 219.4791717529297,
+          "width": 660,
+          "height": 268.5208435058594,
+          "right": 660,
+          "bottom": 488.00001525878906
+        },
+        "main": {
+          "x": 0,
+          "y": 81.47917175292969,
+          "width": 660,
+          "height": 518.5208740234375,
+          "right": 660,
+          "bottom": 600.0000457763672
+        },
+        "aside": {
+          "x": 660,
+          "y": 81.47917175292969,
+          "width": 300,
+          "height": 518.5208740234375,
+          "right": 960,
+          "bottom": 600.0000457763672
+        },
+        "player": {
+          "x": 0,
+          "y": 488,
+          "width": 660,
+          "height": 112,
+          "right": 660,
+          "bottom": 600
+        },
+        "sidebarOverflowY": "auto",
+        "sidebarScrollHeight": 897,
+        "sidebarClientHeight": 519,
+        "documentScroll": [
+          960,
+          600
+        ],
+        "scroll": [
+          0,
+          0
+        ],
+        "canvasCount": 1
+      },
+      "rendering": {
+        "faceCount": 29468,
+        "meshId": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+        "idsSha256": "d7ea843d0d2e1dcfcdc4ccd6a9d22c44d1a40e0c1a581bbcecb0507cc65e6a50",
+        "areasSha256": "4275e2441f6ccbc5df11b35d7a032a69fd51988f5f0f1f615fa073114b838338",
+        "positionsSha256": "b7549679d3d6c9a043861bcdca01deec9ed65f7b7115dade60375e20ce88a9ac",
+        "meshMatrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "referenceMatrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "referenceVisible": true,
+        "analysisVisible": true,
+        "camera": {
+          "position": [
+            133.06343697657007,
+            -189.98787750347606,
+            145.5243581228312
+          ],
+          "target": [
+            0.049999237060546875,
+            -0.02500152587890625,
+            42.27500152463698
+          ],
+          "aspect": 2.453531598513011,
+          "view": {
+            "enabled": true,
+            "fullWidth": 660,
+            "fullHeight": 269,
+            "offsetX": -3.896174813603378,
+            "offsetY": 31.20623297029894,
+            "width": 660,
+            "height": 269
+          }
+        },
+        "hostClient": [
+          660,
+          269
+        ],
+        "canvasCSS": {
+          "width": "660px",
+          "height": "269px"
+        },
+        "attributes": [
+          990,
+          403
+        ],
+        "rendererPixelRatio": 1.5,
+        "drawingBuffer": [
+          990,
+          403
+        ],
+        "viewport": [
+          0,
+          0,
+          990,
+          403
+        ],
+        "scissor": [
+          0,
+          0,
+          990,
+          403
+        ],
+        "scissorTest": false,
+        "geometries": 7,
+        "sceneObjects": 9,
+        "background": "f5f3ee"
+      },
+      "nativeScreenshot": {
+        "file": "validation/v10.2/after/zoom/chrome-settings-zoom-150.png",
+        "sha256": "60da241b321c6df713abaf40ce6b8629417cff4b20f2cca0546cdea8f8e186af",
+        "pixels": [
+          1440,
+          900
+        ],
+        "scaleX": 1.5,
+        "scaleY": 1.5,
+        "crop": [
+          0,
+          329,
+          990,
+          733
+        ],
+        "canvasFile": "validation/v10.2/after/zoom/chrome-settings-zoom-150-canvas.png"
+      },
+      "silhouette": {
+        "nativePixels": [
+          990,
+          404
+        ],
+        "inkPixels": 114225,
+        "guard": 3,
+        "bounds": [
+          248,
+          26,
+          741,
+          377
+        ],
+        "span": [
+          0.498989898989899,
+          0.8712871287128713
+        ],
+        "centroid": [
+          0.49032083142654387,
+          0.437899187161001
+        ],
+        "fullNativeFile": "validation/v10.2/after/zoom/chrome-settings-zoom-150-masked-native.png",
+        "architectureFile": "validation/v10.2/after/zoom/chrome-settings-zoom-150-architecture.png"
+      },
+      "exactScientificFaces": 29468
+    },
+    {
+      "zoomPercent": 200,
+      "settingValue": 2,
+      "observedDevicePixelRatio": 2,
+      "baselineDevicePixelRatio": 1,
+      "layout": {
+        "viewport": [
+          720,
+          450
+        ],
+        "outer": [
+          1440,
+          987
+        ],
+        "devicePixelRatio": 2,
+        "visualViewport": {
+          "width": 720,
+          "height": 450,
+          "scale": 1
+        },
+        "canvas": {
+          "x": 0,
+          "y": 131.8203125,
+          "width": 720,
+          "height": 302,
+          "right": 720,
+          "bottom": 433.8203125
+        },
+        "host": {
+          "x": 0,
+          "y": 131.8203125,
+          "width": 720,
+          "height": 302,
+          "right": 720,
+          "bottom": 433.8203125
+        },
+        "main": {
+          "x": 0,
+          "y": -13.1796875,
+          "width": 720,
+          "height": 570,
+          "right": 720,
+          "bottom": 556.8203125
+        },
+        "aside": {
+          "x": 0,
+          "y": 556.8203125,
+          "width": 720,
+          "height": 911.6953125,
+          "right": 720,
+          "bottom": 1468.515625
+        },
+        "player": {
+          "x": 0,
+          "y": 433.8203125,
+          "width": 720,
+          "height": 123,
+          "right": 720,
+          "bottom": 556.8203125
+        },
+        "sidebarOverflowY": "visible",
+        "sidebarScrollHeight": 911,
+        "sidebarClientHeight": 911,
+        "documentScroll": [
+          720,
+          1612
+        ],
+        "scroll": [
+          0,
+          143.5
+        ],
+        "canvasCount": 1
+      },
+      "rendering": {
+        "faceCount": 29468,
+        "meshId": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+        "idsSha256": "d7ea843d0d2e1dcfcdc4ccd6a9d22c44d1a40e0c1a581bbcecb0507cc65e6a50",
+        "areasSha256": "4275e2441f6ccbc5df11b35d7a032a69fd51988f5f0f1f615fa073114b838338",
+        "positionsSha256": "b7549679d3d6c9a043861bcdca01deec9ed65f7b7115dade60375e20ce88a9ac",
+        "meshMatrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "referenceMatrix": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "referenceVisible": true,
+        "analysisVisible": true,
+        "camera": {
+          "position": [
+            131.82062832198966,
+            -188.2129628006753,
+            144.55964962314272
+          ],
+          "target": [
+            0.049999237060546875,
+            -0.02500152587890625,
+            42.27500152463698
+          ],
+          "aspect": 2.384105960264901,
+          "view": {
+            "enabled": true,
+            "fullWidth": 720,
+            "fullHeight": 302,
+            "offsetX": -4.463304660909062,
+            "offsetY": 35.53961746166524,
+            "width": 720,
+            "height": 302
+          }
+        },
+        "hostClient": [
+          720,
+          302
+        ],
+        "canvasCSS": {
+          "width": "720px",
+          "height": "302px"
+        },
+        "attributes": [
+          1440,
+          604
+        ],
+        "rendererPixelRatio": 2,
+        "drawingBuffer": [
+          1440,
+          604
+        ],
+        "viewport": [
+          0,
+          0,
+          1440,
+          604
+        ],
+        "scissor": [
+          0,
+          0,
+          1440,
+          604
+        ],
+        "scissorTest": false,
+        "geometries": 7,
+        "sceneObjects": 9,
+        "background": "f5f3ee"
+      },
+      "nativeScreenshot": {
+        "file": "validation/v10.2/after/zoom/chrome-settings-zoom-200.png",
+        "sha256": "26a25db9d103008e717d0c1b88d8e72108809e51717aca58e4cc8609c3c62a3f",
+        "pixels": [
+          1440,
+          900
+        ],
+        "scaleX": 2,
+        "scaleY": 2,
+        "crop": [
+          0,
+          263,
+          1440,
+          868
+        ],
+        "canvasFile": "validation/v10.2/after/zoom/chrome-settings-zoom-200-canvas.png"
+      },
+      "silhouette": {
+        "nativePixels": [
+          1440,
+          605
+        ],
+        "inkPixels": 260900,
+        "guard": 4,
+        "bounds": [
+          347,
+          36,
+          1092,
+          568
+        ],
+        "span": [
+          0.5180555555555556,
+          0.8809917355371901
+        ],
+        "centroid": [
+          0.4900352598909757,
+          0.43810803037166324
+        ],
+        "fullNativeFile": "validation/v10.2/after/zoom/chrome-settings-zoom-200-masked-native.png",
+        "architectureFile": "validation/v10.2/after/zoom/chrome-settings-zoom-200-architecture.png"
+      },
+      "exactScientificFaces": 29468
+    }
+  ],
+  "pageErrors": [],
+  "limitations": [
+    "Actual Chrome Settings default zoom; no CSS zoom, DevTools page-scale or emulated DPR.",
+    "Native screenshots use CDP captureBeyondViewport:false. Canvas cropping uses actual PNG.width / innerWidth for both axes.",
+    "Below768 effective CSS pixels the sidebar is stacked; no claim that it is simultaneously on screen.",
+    "Only original ground/context groups and HTML annotations are hidden for the additional silhouette capture; analysis and reference architecture remain.",
+    "Geometry/IDs/area hashes and scientific values are exact; camera target/bearing permits the existing1e-7 numerical drift only."
+  ],
+  "browser": "159.0.8154.107",
+  "passed": true,
+  "finishedUtc": "2026-12-16T22:47:01.910Z"
+}

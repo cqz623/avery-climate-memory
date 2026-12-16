@@ -1,0 +1,226 @@
+{
+  "schemaVersion": "avery-v102-native-acceptance/1.0",
+  "startedUtc": "2026-12-16T18:07:32.348Z",
+  "sourceIndexSha256": "bbbebedcb10313378bc9bff49f94e60e787cccb8a790b4516de1edc55ca8c2ac",
+  "checks": [
+    {
+      "name": "Native rendering 768 DPR1",
+      "passed": true,
+      "scientificFrame": "annual-2046",
+      "source": "models",
+      "configuration": {
+        "key": "ACCESS-CM2|ssp585",
+        "model": "ACCESS-CM2",
+        "scenario": "ssp585",
+        "method": 1,
+        "solarLabel": "Seasonal V2.1",
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4,
+        "year": 2046,
+        "days": 365
+      },
+      "originalFaces": 29468,
+      "scale": {
+        "min": 0,
+        "max": 100,
+        "units": "%",
+        "categorical": false
+      },
+      "camera": {
+        "position": [
+          230.4341853075763,
+          -329.0477176473902,
+          221.10669993366065
+        ],
+        "target": [
+          0.049999237060546875,
+          -0.02500152587890625,
+          42.27500152463698
+        ]
+      }
+    },
+    {
+      "name": "Actual silhouette/layout 768 DPR1",
+      "passed": true,
+      "nativePixels": [
+        468,
+        555
+      ],
+      "span": [
+        0.8162393162393162,
+        0.47927927927927927
+      ],
+      "centroid": [
+        0.4907102932888935,
+        0.47530311087237326
+      ],
+      "ink": 70038,
+      "layout": {
+        "canvas": {
+          "x": 0,
+          "y": 234.484375,
+          "width": 468,
+          "height": 554,
+          "bottom": 788.484375,
+          "right": 468
+        },
+        "aside": {
+          "x": 468,
+          "y": 96.484375,
+          "width": 300,
+          "height": 803.515625,
+          "bottom": 900,
+          "right": 768
+        },
+        "player": {
+          "x": 0,
+          "y": 788,
+          "width": 468,
+          "height": 112,
+          "bottom": 900,
+          "right": 468
+        },
+        "scroll": [
+          768,
+          900
+        ],
+        "window": [
+          768,
+          900
+        ]
+      },
+      "file": "validation/v10.2/exploratory/narrow-clean/layout-768-dpr1-silhouette.png"
+    },
+    {
+      "name": "Native rendering 390 DPR2",
+      "passed": true,
+      "scientificFrame": "annual-2046",
+      "source": "models",
+      "configuration": {
+        "key": "ACCESS-CM2|ssp585",
+        "model": "ACCESS-CM2",
+        "scenario": "ssp585",
+        "method": 1,
+        "solarLabel": "Seasonal V2.1",
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4,
+        "year": 2046,
+        "days": 365
+      },
+      "originalFaces": 29468,
+      "scale": {
+        "min": 0,
+        "max": 100,
+        "units": "%",
+        "categorical": false
+      },
+      "camera": {
+        "position": [
+          187.37109902636664,
+          -267.547256810717,
+          187.67973174737244
+        ],
+        "target": [
+          0.049999237060546875,
+          -0.02500152587890625,
+          42.27500152463698
+        ]
+      }
+    },
+    {
+      "name": "Actual silhouette/layout 390 DPR2",
+      "passed": true,
+      "nativePixels": [
+        780,
+        748
+      ],
+      "span": [
+        0.8179487179487179,
+        0.5962566844919787
+      ],
+      "centroid": [
+        0.48898614140104846,
+        0.4643019277900036
+      ],
+      "ink": 193465,
+      "layout": {
+        "canvas": {
+          "x": 0,
+          "y": 275.296875,
+          "width": 390,
+          "height": 373,
+          "bottom": 648.296875,
+          "right": 390
+        },
+        "aside": {
+          "x": 0,
+          "y": 771.734375,
+          "width": 390,
+          "height": 887.046875,
+          "bottom": 1658.78125,
+          "right": 390
+        },
+        "player": {
+          "x": 0,
+          "y": 648.734375,
+          "width": 390,
+          "height": 123,
+          "bottom": 771.734375,
+          "right": 390
+        },
+        "scroll": [
+          390,
+          1659
+        ],
+        "window": [
+          390,
+          844
+        ]
+      },
+      "file": "validation/v10.2/exploratory/narrow-clean/layout-390-dpr2-silhouette.png"
+    }
+  ],
+  "screenshots": [
+    {
+      "id": "layout-768-dpr1",
+      "file": "validation/v10.2/exploratory/narrow-clean/layout-768-dpr1.png",
+      "sha256": "50dbf5d7232793d58c04ba8997632d4e6d5a61c69483f95b56aca1ec7641ea20"
+    },
+    {
+      "id": "layout-390-dpr2",
+      "file": "validation/v10.2/exploratory/narrow-clean/layout-390-dpr2.png",
+      "sha256": "e2fd0182513c27c652977191e88d7f9935c6734714f3f0f6bf290cc1f171c92d"
+    }
+  ],
+  "videos": [],
+  "errors": [],
+  "limitations": [
+    "Actual native Chrome, original geometry and exact persisted data; no scientific fixture or timer mock.",
+    "Screenshot palette checks use3 native8-bit channel levels for raster antialiasing only; numerical vectors use exact equality. Camera drift alone allows1e-7 original coordinate units."
+  ],
+  "browser": "159.0.8154.107",
+  "paletteChecks": [
+    {
+      "name": "Native rendering 768 DPR1",
+      "matched": 22,
+      "total": 25,
+      "nativePixels": [
+        468,
+        555
+      ]
+    },
+    {
+      "name": "Native rendering 390 DPR2",
+      "matched": 27,
+      "total": 28,
+      "nativePixels": [
+        780,
+        748
+      ]
+    }
+  ],
+  "passed": true,
+  "finishedUtc": "2026-12-16T18:07:37.953Z"
+}

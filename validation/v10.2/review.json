@@ -1,0 +1,237 @@
+{
+  "schemaVersion": "avery-v102-independent-source-review/1.0",
+  "reviewedUtc": "2026-12-16T22:53:51.207058+00:00",
+  "baselineCommit": "a47bd0fb72cf98d0dae996b74c38b7e42341472d",
+  "status": "FINAL_NO_OPEN_P0_P1_P2",
+  "method": "Read-only scientific and lifecycle source review. No Chrome, new engine execution or broad scientific replay was performed for this review. One explicitly authorized new-player cancellation API and two meaningful unit tests were added in coordination with root. The new preservation audit reads all3405 actual-main/freeze baseline files.",
+  "reviewedProductionFiles": [
+    {
+      "path": "explorer-research.js",
+      "sha256": "405355ad5407a2f81783bd8f99357a6fd9db2d9a7e922b79e9aad947c7977026"
+    },
+    {
+      "path": "v102-data.js",
+      "sha256": "c0b0821c2c3811c63be5acfdeed1867a7830b5ea568bf9c9d6620351fc0e8c16"
+    },
+    {
+      "path": "tools/v102/explorer-bridge.js",
+      "sha256": "d464991aaa67066212143b33cc6c4025b259e03ab48d8b23d3493d429ff3a732"
+    },
+    {
+      "path": "explorer-ui-v102.js",
+      "sha256": "d52f3edc0491b56b27d782addd4b216e4014461fe681e2d83eadc2a2dc382659"
+    },
+    {
+      "path": "explorer-playback.js",
+      "sha256": "54939150a96755e33d436edb30a22f8a054c5e354bd95b069890e71d5cb2bf23"
+    },
+    {
+      "path": "explorer-research-panel.js",
+      "sha256": "f0d5801069d039a790cff744df1a1421cf23b1b04a45236981d79aa27308c303"
+    },
+    {
+      "path": "tools/v102/build-site.cjs",
+      "sha256": "d922c421a73f7e5ee00357b33978aeb006de77db7c7fa8f8e3440d876f6cce2d"
+    }
+  ],
+  "findings": [
+    {
+      "id": "V102-R01",
+      "severity": "P2",
+      "status": "RESOLVED",
+      "file": "explorer-research.js",
+      "line": 160,
+      "issue": "Pausing the player alone does not invalidate a held data load. Entering Advanced before it resolves permits a late research commit and a false showReference frame-error. Initial asynchronous startResearch could also initialize or refit after leaving the reference workspace.",
+      "resolutionInProgress": "New player cancelPending(reason) now invalidates request generations, aborts consumer cache signals, stops clock/autoplay and leaves unfinished renders suspended. Root will call it from suspend(), guard workspace after asynchronous initialization/started awaits, and verify Return Reference readiness.",
+      "newApiFile": "explorer-playback.js",
+      "newApiLine": 72,
+      "unitEvidence": "tests/v102-playback.test.cjs:18/18 passed; includes held-load cancellation and interrupted-render not becoming ready/completed.",
+      "resolvedUtc": "2026-12-16T18:07:15.032092+00:00",
+      "resolutionEvidence": {
+        "method": "Read-only final source inspection plus18 controlled-clock player unit checks; native lifecycle acceptance belongs to separate suite.",
+        "controller": "explorer-research.js suspend calls cancelPending; pending token cannot commit after Advanced.",
+        "mainUI": "explorer-ui-v102.js guards reference/bundled/disposed after data-open and started awaits; startup promise cleared after abort; Return setsReady only after actual reset frame."
+      }
+    },
+    {
+      "id": "V102-R02",
+      "severity": "P3",
+      "status": "ACCEPTED_NONBLOCKING",
+      "file": "explorer-research.js",
+      "issue": "After an explicit custom-plan edit, the scientific stage title and diagram still describe six archived candidates while the working marker overlay may show five. The manual plan is a separate editable overlay.",
+      "assessment": "Not a P2 scientific/scope blocker: editing is explicit; the plan panel immediately labels Custom and shows its current5/6 count, states reference results unchanged, pauses narrative, exports Custom source, and the research panel separately labels its preserved six archived reference locations. No archived candidate is silently replaced or moved.",
+      "optionalFutureClarity": "A compact viewport qualification such as Custom plan overlay; archived stage shown could reduce ambiguity after closing detailed evidence. No runtime change requested during current freeze/full-after validation."
+    },
+    {
+      "id": "V102-R03",
+      "severity": "P2",
+      "status": "RESOLVED",
+      "file": "explorer-research-panel.js",
+      "issue": "The initial four non-temporal uncertainty interpretations were static qualifications, and monitoring sensitivity omitted its actual transition matrix from the overview.",
+      "resolvedUtc": "2026-12-16T21:45:33.558557+00:00",
+      "resolutionEvidence": "Required narrow presentation completed: actual active response/baseline contrasts, actual range summaries and scientific category-code percentages; static caveats remain separately visible. Monitoring sensitivity displays100 minus actual unchangedAreaPercent and the largest two real off-diagonal areaMatrix transitions divided by manifest.originalAreas.total. No new scientific arrays/classification or controls. Pure player+panel suite40/40 passed; native epoch rerun owned by baseline."
+    },
+    {
+      "id": "V102-R04",
+      "severity": "P2",
+      "status": "RESOLVED",
+      "file": "explorer-research.js",
+      "issue": "Archived multi-model/membership displays previously inherited a synthetic single-model PRIMARY configuration despite representing a broader archived scientific scope.",
+      "resolvedUtc": "2026-12-16T22:47:38.820889+00:00",
+      "resolutionEvidence": "showArchived now stores archivedScope from authoritative map.config.context/legendNote with source and field, rather than PRIMARY. Panel heldConfigurationText exits early for archive mode and returns the archived source scope/context verbatim; it never formats synthetic model/key values. New pure regression passes within23/23 panel tests."
+    }
+  ],
+  "blockingP0P1": [],
+  "scopeChecks": [
+    {
+      "scope": "Immutable scientific inputs and previous research",
+      "result": "PASS_FINAL_AUDIT",
+      "evidence": "validation/v10.2/preservation.json FINAL PASS:3405 actual-main/freeze files;3401 byte-identical and exactly README, index, builder and narrow third-addon preservation-test changes. All original outputs, V10.1 annual chunks, six climate datasets, geometry, worker and spatial JSON match baseline bytes."
+    },
+    {
+      "scope": "Original face IDs/areas/registration",
+      "result": "PASS",
+      "evidence": "Original spatial JSON exact;29468 original IDs fully represented; original Float64LE area hash matches V10.2 frame provenance. Original six inline function blocks recover after removing3 current adapters versus2 main adapters."
+    },
+    {
+      "scope": "Scientific comparison scopes and metadata",
+      "result": "REVIEWED",
+      "evidence": "Annual21 frames use real V10.1 data;2036 has366 days and null pooled comparator. Three-model, paired-scenario, representative-year9-cell parameters, temporal annual-versus-pool and threshold scopes stay distinct. Common summary metadata intersects all source configurations; hidden renderer-only first-source configuration is declared separately. All map scales fixed; categorical direction and membership areas never average ordinal codes."
+    },
+    {
+      "scope": "Full uncertainty tour and actual sequence identity",
+      "result": "REVIEWED",
+      "evidence": "Planner preserves3model responses+spread,2scenario responses+difference,3wetting+explicit reference+3drying+range,21actual annual temporal frames,3threshold configurations:39 events. Unique episode IDs are separate from authoritative dataId, and Time frames override playbackType. No interpolation between model/scenario identities or invented optimization trace."
+    },
+    {
+      "scope": "Stales, caches and transitional colors",
+      "result": "REVIEWED",
+      "evidence": "Core request tokens gate both loaded payload commit and post-render completion. Consumer LRU8/preload2 and loader LRU8/pending dedup are bounded. New sequence/source/scrub/archive invalidates old requests. Renderer transition epoch cancels old color interpolation; labels disclose visual-only transitions. Next dwell starts after actual render callback completion. Final stop and explicit loop are distinct."
+    },
+    {
+      "scope": "Scientific local values",
+      "result": "REVIEWED",
+      "evidence": "Current selected value comes from the displayed map vector; remapped category labels use display code plus declared sourceValue. Connected region index resolves original region ID/purpose/eligibility, avoiding category-code collision. Actual annual wetDays plus explicit calendar days are separately labeled underlying annual response; no pooled count recovery is guessed."
+    },
+    {
+      "scope": "Preserved monitoring and exports",
+      "result": "PASS",
+      "evidence": "Original240-execution raw artifact/report, six candidates,1136regions/626eligible, original category rules and precision all unchanged. Original exportedPlan/exportPlan method block is byte-identical in old and new UI entry; custom edits remain explicit and candidate markers follow the narrative/custom plan."
+    },
+    {
+      "scope": "Advanced, reset, face selection and archived compatibility",
+      "result": "REVIEWED_R01_RESOLVED",
+      "evidence": "Selection tokens protect asynchronous V10/V10.1 face lookup. Selection only updates panel; no playback restart. Original detailed daily/brush/threshold/forcing UI retained. Archive mode pauses player, cancels transitions and retains exact original vectors with original labels/units. Return Reference restores verified bundled inputs and resets plan/narrative; the held-load Advanced race is resolved through request invalidation and verified-workspace guards. Explicit visual crossfade reveals the preserved V10.1 controls and pauses scientific playback."
+    },
+    {
+      "scope": "Static hosting and failure behavior",
+      "result": "REVIEWED",
+      "evidence": "Frame URLs resolve relative to document/repository manifest, with SHA+byte checks and gzip/decompression fallback. Loader validates original area provenance and existing-worker identity. Scientific execution is absent from playback. A missing frame retains previous displayed scientific metadata and stops playback; no placeholder result. No backend or API key."
+    },
+    {
+      "scope": "Single-summary control meaning",
+      "result": "REVIEWED",
+      "evidence": "DOM player disables timeline/play/restart/speed/loop when only one computed frame exists and pauses any inherited autoplay/loop intent. Full39-frame tour remains playable; generic pure engine supports singleton fixtures. Existing component test now asserts all7 disabled controls/caption/no ongoing play; no additional native job was run during acceptance isolation."
+    },
+    {
+      "scope": "Data-derived interpretation and monitoring transitions",
+      "result": "PASS_PURE_TESTS_REVIEWED_SOURCE",
+      "evidence": "Compatible reference selection follows actual SSP/model/pool or representative-year experiment descriptors. Positive/negative/zero response annotation cases tested with actual retained scalar statistics. True top10 transitions1\u21924 and1\u21922 use complete original area; reference20 retains its original arithmetic changed-area residual while its actual matrix contains no off-diagonal transitions. Visible caveats remain separate; no physical significance is inferred."
+    },
+    {
+      "scope": "v6 deterministic Reset after real orbit/pan/zoom",
+      "result": "REVIEWED",
+      "evidence": "Inspected the actual unchanged vendored OrbitControls.update body: damping=false applies then zeros sphericalDelta/panOffset and sets scale=1. New bridge temporarily disables damping, drains update, restores the original setting via finally, then applies the deterministic fit. Geometry/registration are unchanged; subsequent controls.update has no residual movement. No native result is inferred from this source inspection."
+    },
+    {
+      "scope": "v5 archived control native event ordering",
+      "result": "REVIEWED",
+      "evidence": "Archive activation now bubbles after original control handlers read input/change/click values and update spatial state. The resulting spatial mode is passed into activation; syncLegacy blocks programmatic activation. Range input and select/checkbox change are scoped; button activation/fingerprint lookup occurs on the original event path. This avoids capture-phase re-render overwriting the original input before it is read. All original V10.1 sources remain immutable."
+    },
+    {
+      "scope": "v7 authoritative legend and v8 archived context",
+      "result": "REVIEWED_R04_RESOLVED",
+      "evidence": "The scientific legend is built from the active map.config label, units, fixed domain, categorical entries and original context. Archived maps preserve those definitions. v8 panel/readonly current-frame metadata now carries that same source context instead of a fabricated ACCESS-CM2/SSP5-8.5 identity. Renderer-only legacy configuration remains separate from scientific source metadata; all original arrays and formulas remain unchanged."
+    }
+  ],
+  "priorFixesVerified": [
+    {
+      "item": "Selected region/category collision",
+      "file": "explorer-research.js",
+      "line": 162,
+      "status": "RESOLVED",
+      "evidence": "Region-stage values now index reference.regions, displaying actual id/purpose/eligibility."
+    },
+    {
+      "item": "Mixed direction raw/display categorical code collision",
+      "file": "explorer-research-panel.js",
+      "line": 30,
+      "status": "RESOLVED",
+      "evidence": "Use actual raw categoryAreas when available, otherwise map display codes through legend sourceValue."
+    },
+    {
+      "item": "Long-term pooled panel mismatch",
+      "file": "explorer-research-panel.js",
+      "line": 81,
+      "status": "RESOLVED",
+      "evidence": "Pooled paired bars primary, annual context secondary with no active annual marker; actual response P and displayed pooled pp difference distinct."
+    }
+  ],
+  "limitations": [
+    "Frozen v8 source hashes are recorded here. New validation-summary/report writers do not modify protected baseline artifacts. No logs or numerical evidence were normalized by this review.",
+    "Browser actual pixels, full native workflows, Safari/WebKit availability and acceptance recordings are owned by the separate native validation suite; this source review does not mark them passed.",
+    "This preservation audit verifies retained execution evidence and bytes, not a fresh run of240 archived configurations or a new climate experiment campaign."
+  ],
+  "openFindings": 0,
+  "sourceEpoch": "v8-final-frozen",
+  "finalizedUtc": "2026-12-16T22:53:51.207058+00:00",
+  "finalized": true,
+  "unresolvedP0P1P2": [],
+  "frozenPresentationAssets": [
+    {
+      "path": "explorer-playback.css",
+      "sha256": "5e731aae6f3c80351b0186a8080e3fa38f6f27e7e8a4ea049861a8a9482ec6ee"
+    },
+    {
+      "path": "explorer-research-panel.css",
+      "sha256": "2085e93f25ef8076238b7510ce1f9e8418d808be4d54066f991adbb6a250f0d8"
+    },
+    {
+      "path": "explorer-v102.css",
+      "sha256": "b5bd2e28e7e2ea7db265fbf10cfcee070ca7e21b159031917fefe554e0534011"
+    },
+    {
+      "path": "outputs/V10.2/animation-frame-manifest.json",
+      "sha256": "9e90717ef7e22498c7ac464a45eb91bd88c6c93129373ee74f13b21b11a53638"
+    },
+    {
+      "path": "outputs/V10.2/research-panel-sources.json",
+      "sha256": "8992c3327b14de414842011e98f5c9b26d984b4834124aac241fbb885b6f20be"
+    }
+  ],
+  "finalPreservationAudit": {
+    "path": "validation/v10.2/preservation.json",
+    "sha256": "4dad99943977aa9c05fd13169475f4b5cf558f6498fcaf6f1a18d94515b90bf7",
+    "passed": true,
+    "finalized": true,
+    "baselineTrackedFiles": 3405,
+    "identicalBaselineFiles": 3401,
+    "intentionalChanges": [
+      "README.md",
+      "index.html",
+      "tests/publication-preservation.test.cjs",
+      "tools/publication/build.cjs"
+    ],
+    "unexpectedChanges": 0,
+    "missingFiles": 0,
+    "freezeMismatches": 0,
+    "originalInlineScripts": 6,
+    "originalInlineScriptsExact": true,
+    "allSixMainInlineScriptsExact": true,
+    "oldBrowserAssertions": 79,
+    "oldBrowserFileExact": true,
+    "oldTestFilesExactExceptThirdAddonLoop": true,
+    "v101AnnualChunks": 58,
+    "v101AnnualYears": 21
+  }
+}

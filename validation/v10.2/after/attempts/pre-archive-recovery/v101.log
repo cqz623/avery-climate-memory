@@ -1,0 +1,14 @@
+PIXELS 01-default-monitoring {"size":[1037,585],"inkPixels":262636,"centroid":[0.4855576537924245,0.4339286260546103],"span":[0.7222757955641272,0.9179487179487179]}
+PASS 01-default-monitoring native pixel/layout and analytical material
+PASS Original geometry is selected by an actual native canvas pointer
+AssertionError [ERR_ASSERTION]: Actual drawn original-face values disagree by 3.696604600219054
+    at nearArray (${CHECKOUT}/tests/v101-browser.cjs:21:209)
+    at workflow1 (${CHECKOUT}/tests/v101-browser.cjs:31:274)
+    at async ${CHECKOUT}/tests/v101-browser.cjs:35:679 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

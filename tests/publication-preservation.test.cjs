@@ -12,9 +12,9 @@ test('V9.3 whole-baseline audit has no unexplained scientific or original-eviden
  for(const f of audit.files.filter(f=>f.protected)){assert.equal(f.status,'identical',f.path);assert.equal(sha(bytes(f.path)),f.baselineSha256,f.path);}
 });
 
-test('every original inline block remains exact after removing the two separately tested presentation adapters',()=>{
+test('every original inline block remains exact after removing the three separately tested presentation adapters',()=>{
  let original=currentIndex();
- for(const file of ['tools/v10/explorer-bridge.js','tools/v101/explorer-bridge.js']){
+ for(const file of ['tools/v10/explorer-bridge.js','tools/v101/explorer-bridge.js','tools/v102/explorer-bridge.js']){
   const addon='\n'+bytes(file).toString()+'\n';assert.equal(original.split(addon).length,2,'exactly one reviewable addon: '+file);original=original.replace(addon,'');
  }
  const all=[...original.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)].filter(m=>!(/\bsrc=/.test(m[1]))).map(m=>m[2]);

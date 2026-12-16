@@ -1,0 +1,330 @@
+{
+  "schemaVersion": "avery-v102-native-acceptance/1.0",
+  "startedUtc": "2026-12-16T18:02:15.321Z",
+  "sourceIndexSha256": "bbbebedcb10313378bc9bff49f94e60e787cccb8a790b4516de1edc55ca8c2ac",
+  "checks": [
+    {
+      "name": "Reduced motion starts paused with actual first frame",
+      "passed": true
+    },
+    {
+      "name": "Native previous/next, keyboard timeline, speed0.5/1/2, restart and pause perform actual actions",
+      "passed": true
+    },
+    {
+      "name": "Rapid native slider and keyboard requests leave only final actual frame",
+      "passed": true,
+      "scientificFrame": "annual-2046",
+      "source": "models",
+      "configuration": {
+        "key": "ACCESS-CM2|ssp585",
+        "model": "ACCESS-CM2",
+        "scenario": "ssp585",
+        "method": 1,
+        "solarLabel": "Seasonal V2.1",
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4,
+        "year": 2046,
+        "days": 365
+      },
+      "originalFaces": 29468,
+      "scale": {
+        "min": 0,
+        "max": 100,
+        "units": "%",
+        "categorical": false
+      },
+      "camera": {
+        "position": [
+          127.19830146408702,
+          -181.6115959120511,
+          140.971649176153
+        ],
+        "target": [
+          0.049999237060546875,
+          -0.02500152587890625,
+          42.27500152463698
+        ]
+      }
+    },
+    {
+      "name": "Actual native original-face picking and selected-frame value",
+      "passed": true,
+      "scientificFrame": "annual-2046",
+      "source": "models",
+      "configuration": {
+        "key": "ACCESS-CM2|ssp585",
+        "model": "ACCESS-CM2",
+        "scenario": "ssp585",
+        "method": 1,
+        "solarLabel": "Seasonal V2.1",
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4,
+        "year": 2046,
+        "days": 365
+      },
+      "originalFaces": 29468,
+      "scale": {
+        "min": 0,
+        "max": 100,
+        "units": "%",
+        "categorical": false
+      },
+      "camera": {
+        "position": [
+          127.19830146408702,
+          -181.6115959120511,
+          140.971649176153
+        ],
+        "target": [
+          0.049999237060546875,
+          -0.02500152587890625,
+          42.27500152463698
+        ]
+      }
+    },
+    {
+      "name": "Selected surface preserved through rank",
+      "passed": true,
+      "scientificFrame": "annual-2046",
+      "source": "models",
+      "configuration": {
+        "key": "ACCESS-CM2|ssp585",
+        "model": "ACCESS-CM2",
+        "scenario": "ssp585",
+        "method": 1,
+        "solarLabel": "Seasonal V2.1",
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4,
+        "year": 2046,
+        "days": 365
+      },
+      "originalFaces": 29468,
+      "scale": {
+        "min": 0,
+        "max": 1,
+        "units": "area-weighted relative rank",
+        "categorical": false
+      },
+      "camera": {
+        "position": [
+          127.19830146408702,
+          -181.6115959120511,
+          140.971649176153
+        ],
+        "target": [
+          0.049999237060546875,
+          -0.02500152587890625,
+          42.27500152463698
+        ]
+      }
+    },
+    {
+      "name": "Selected surface preserved through change",
+      "passed": true,
+      "scientificFrame": "annual-2046",
+      "source": "models",
+      "configuration": {
+        "key": "ACCESS-CM2|ssp585",
+        "model": "ACCESS-CM2",
+        "scenario": "ssp585",
+        "method": 1,
+        "solarLabel": "Seasonal V2.1",
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4,
+        "year": 2046,
+        "days": 365
+      },
+      "originalFaces": 29468,
+      "scale": {
+        "min": -100,
+        "max": 100,
+        "units": "pp",
+        "categorical": false
+      },
+      "camera": {
+        "position": [
+          127.19830146408702,
+          -181.6115959120511,
+          140.971649176153
+        ],
+        "target": [
+          0.049999237060546875,
+          -0.02500152587890625,
+          42.27500152463698
+        ]
+      }
+    },
+    {
+      "name": "Selected surface preserved through absolute",
+      "passed": true,
+      "scientificFrame": "annual-2046",
+      "source": "models",
+      "configuration": {
+        "key": "ACCESS-CM2|ssp585",
+        "model": "ACCESS-CM2",
+        "scenario": "ssp585",
+        "method": 1,
+        "solarLabel": "Seasonal V2.1",
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4,
+        "year": 2046,
+        "days": 365
+      },
+      "originalFaces": 29468,
+      "scale": {
+        "min": 0,
+        "max": 100,
+        "units": "%",
+        "categorical": false
+      },
+      "camera": {
+        "position": [
+          127.19830146408702,
+          -181.6115959120511,
+          140.971649176153
+        ],
+        "target": [
+          0.049999237060546875,
+          -0.02500152587890625,
+          42.27500152463698
+        ]
+      }
+    },
+    {
+      "name": "Original daily history/annual chart/brush evidence remains available as secondary location evidence",
+      "passed": true
+    },
+    {
+      "name": "Five-source keyboard roving navigation is operational",
+      "passed": true
+    },
+    {
+      "name": "Manual experiment selection exits tour without stale override; explicit Resume resumes",
+      "passed": true
+    },
+    {
+      "name": "Original six candidates visible together",
+      "passed": true,
+      "scientificFrame": "candidates",
+      "source": "models",
+      "configuration": {
+        "key": "ACCESS-CM2|ssp585",
+        "model": "ACCESS-CM2",
+        "scenario": "ssp585",
+        "method": 1,
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4,
+        "periods": [
+          "2026–2035",
+          "2037–2046"
+        ],
+        "cases": 6
+      },
+      "originalFaces": 29468,
+      "scale": {
+        "min": 0,
+        "max": 6,
+        "units": "monitoring purpose",
+        "categorical": true
+      },
+      "camera": {
+        "position": [
+          127.19830146408702,
+          -181.6115959120511,
+          140.971649176153
+        ],
+        "target": [
+          0.049999237060546875,
+          -0.02500152587890625,
+          42.27500152463698
+        ]
+      }
+    },
+    {
+      "name": "Repeated decision cycles preserve camera/selection and do not accumulate geometry or scene objects",
+      "passed": true,
+      "geometries": 8,
+      "objects": 11
+    },
+    {
+      "name": "First-entry automatic actual decision playback stops at final frame",
+      "passed": true
+    },
+    {
+      "name": "Selection preserves active playback; real loop wraps and disabling loop restores final stopping",
+      "passed": true
+    },
+    {
+      "name": "Native rendering 1440 DPR1",
+      "passed": true,
+      "scientificFrame": "annual-2046",
+      "source": "models",
+      "configuration": {
+        "key": "ACCESS-CM2|ssp585",
+        "model": "ACCESS-CM2",
+        "scenario": "ssp585",
+        "method": 1,
+        "solarLabel": "Seasonal V2.1",
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4,
+        "year": 2046,
+        "days": 365
+      },
+      "originalFaces": 29468,
+      "scale": {
+        "min": 0,
+        "max": 100,
+        "units": "%",
+        "categorical": false
+      },
+      "camera": {
+        "position": [
+          127.1983014640875,
+          -181.61159591205137,
+          140.97164917615328
+        ],
+        "target": [
+          0.049999237060546875,
+          -0.02500152587890625,
+          42.27500152463698
+        ]
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "id": "layout-1440-dpr1",
+      "file": "validation/v10.2/exploratory/interaction-rendering/layout-1440-dpr1.png",
+      "sha256": "d9680ae35c4421f5116bed8211a74fce785c038ab20315d1e5f11dcc0107c0e8"
+    }
+  ],
+  "videos": [],
+  "errors": [],
+  "limitations": [
+    "Actual native Chrome, original geometry and exact persisted data; no scientific fixture or timer mock.",
+    "Screenshot palette checks use3 native8-bit channel levels for raster antialiasing only; numerical vectors use exact equality. Camera drift alone allows1e-7 original coordinate units."
+  ],
+  "browser": "159.0.8154.107",
+  "paletteChecks": [
+    {
+      "name": "Native rendering 1440 DPR1",
+      "matched": 16,
+      "total": 16,
+      "nativePixels": [
+        1037,
+        585
+      ]
+    }
+  ],
+  "passed": false,
+  "failure": "AssertionError [ERR_ASSERTION]: No cropped architecture\n    at rendering (${CHECKOUT}/tests/v102-browser.cjs:51:1094)\n    at async ${CHECKOUT}/tests/v102-browser.cjs:42:416",
+  "finishedUtc": "2026-12-16T18:03:12.427Z"
+}

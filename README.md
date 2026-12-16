@@ -8,11 +8,27 @@ An academic computational research project by **Qizhen Chen at Columbia GSAPP**.
 
 The platform investigates how climate exposure, annual and seasonal solar transfer, and response assumptions affect a simplified modeled moisture-memory index on Avery Hall. It connects supplied spatial environmental calculations with daily simulation, future-climate comparisons, sensitivity and uncertainty analysis, and computational monitoring recommendations. The index is dimensionless and physically uncalibrated.
 
-V10.1 is a focused interactive extension of the Monitoring Explorer, developed from merged PR #16 (`4c2d418be4e1c9999d91ebd18de61ef77be2c95d`). Completion remains subject to final review and deployment verification. No final GitHub release is published automatically, and the public website remains the last approved deployment until review and deployment are complete.
+V10.2 is an animated research extension developed from merged PR #17 (`a47bd0fb72cf98d0dae996b74c38b7e42341472d`). It is a review candidate; merge and deployment remain separate review steps. Original scientific records, V10.0 experiments, V10.1 supporting results and the full Advanced Simulation remain preserved.
 
-## V10.1 — investigating the evidence
+## V10.2 — play the research
 
-The primary interaction remains selecting an original building face. Contextual controls answer one question at a time:
+Choose one of the existing research directions and play its actual evidence:
+
+- **Persistence:** 21 actual annual frames, 2026–2046, with absolute persistence, original area-weighted relative rank and signed change from2026. The separate long-term comparison retains the two actual pooled periods and explicitly visual-only crossfade.
+- **Uncertainty:** one complete39-step tour through three climate models, two scenario realizations, wetting/drying coefficients, annual sampling and three wet-day thresholds. Each source also has its own discrete experiment slider. Response maps, differences, ranges, direction agreement and membership changes retain separate meanings and units.
+- **Monitoring:** five documented stages explain persistence support, membership instability, classification, original connected regions and the six archived candidate locations. Top10/20/30 classification previews preserve the reference plan.
+
+One reusable player provides pause, stepping, scrubbing, restart, speed and loop. A direction automatically plays once on first entry; reduced-motion preference starts paused. Research overviews and actual charts respond without requiring a face selection. Selecting a location opens secondary exact local values and the preserved V10.1 daily/brush/mechanistic evidence. Advanced Simulation, Research Findings and Methodology retain their existing functionality.
+
+The53 unique response arrays reuse all21 V10.1 primary years,12 retained pooled arrays and four retained threshold arrays, plus16 exact supporting replays for previously unretained parameter cells. No broad new experiment campaign is introduced. All data use original face order and precision; gzip is lossless and a verified raw fallback is included. Playback never reruns the simulation engine per frame.2036 remains outside both original pools.
+
+[Implementation](outputs/V10.2/IMPLEMENTATION_REPORT.md) · [animation design](outputs/V10.2/ANIMATION_DESIGN.md) · [uncertainty experiments](outputs/V10.2/UNCERTAINTY_EXPERIMENTS.md) · [research panels](outputs/V10.2/RESEARCH_PANEL_CONTENT.md) · [data/provenance](outputs/V10.2/DATA_PROVENANCE.md) · [scientific preservation](outputs/V10.2/SCIENTIFIC_PRESERVATION.md) · [validation](outputs/V10.2/VALIDATION.txt) · [performance](outputs/V10.2/PERFORMANCE_REPORT.md) · [actual media](outputs/V10.2/MEDIA.md).
+
+Optional data reproduction: `node tools/v102/build-data.cjs`. Existing exact supporting caches avoid repeating the16 required calls. `node tools/publication/build.cjs` reproduces the static presentation; hosting requires no build tool, backend, API key or database.
+
+## V10.1 — retained selected-location evidence
+
+The preserved detailed evidence system starts from an original building face. Its contextual controls answer one question at a time:
 
 - **Persistence:** compare actual pooled reference/future endpoints, inspect their signed percentage-point difference, or compare original area ranks. Intermediate slider positions are explicitly visual interpolation, not simulated years. The fixed absolute scale remains available alongside a labeled enhanced display with its actual clipped-area percentage.
 - **Monitoring:** use the actual top10/20/30 classification results, inspect genuine area-weighted transitions and candidate stability, then return to the exact top20 reference map and six original points. Previewing a rule does not relocate candidates or overwrite their plan.
@@ -29,7 +45,7 @@ Optional supporting-data reproduction: `node tools/v101/build-data.cjs` writes o
 
 ## Website structure
 
-The existing building viewer remains the direct entry page. The default Monitoring Map answers **Where should we monitor?** Click a building face or candidate point to inspect spatial, temporal, mechanistic, uncertainty and decision evidence. No uploads or parameter entry are required.
+The existing building viewer remains the direct entry page. Default Monitoring playback answers **Where should we monitor?** through the documented evidence-to-candidate stages. Choose a direction and play, then optionally click a building face or candidate for spatial, temporal, mechanistic, uncertainty and decision evidence. No uploads or parameter entry are required.
 
 | Section | Purpose | Direct chapters / resources |
 |---|---|---|

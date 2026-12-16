@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "avery-v101-integrated-temporal-validation/1.0",
+  "startedUtc": "2026-12-16T22:44:14.334Z",
+  "base": "http://127.0.0.1:8782/avery-climate-memory/",
+  "checks": [
+    {
+      "name": "Integrated selection creates the actual temporal controller without manual initialization",
+      "passed": true
+    },
+    {
+      "name": "All21 annual points, separate leap year2036 and explicitly local percentage axis match stored face evidence",
+      "passed": true
+    },
+    {
+      "name": "Integrated daily series and integer metrics match exactly; annual floats match the unchanged original engine tolerance",
+      "passed": true
+    },
+    {
+      "name": "Selected-year leap calendar, daily scrubber, forcing marker and fixed-map scope stay synchronized",
+      "passed": true
+    },
+    {
+      "name": "Actual recurrence inputs and original climate forcing remain separate, synchronized and explicitly unit-labelled",
+      "passed": true
+    },
+    {
+      "name": "Native chart brush and keyboard date interval compute actual clipped-window statistics",
+      "passed": true
+    },
+    {
+      "name": "Actual canvas pixels and camera are unchanged by selected-face date and brush operations",
+      "passed": true,
+      "beforeSha256": "9565cf399ba40149e86bf31915df4fc4a2707a37120f62851614a7c080e08a22",
+      "afterSha256": "9565cf399ba40149e86bf31915df4fc4a2707a37120f62851614a7c080e08a22"
+    },
+    {
+      "name": "Temporal controller and current face/year/day/interval survive all maps, boundary preview and five uncertainty sources",
+      "passed": true
+    },
+    {
+      "name": "Threshold manipulation previews immediately and confirms exact archived representative-year annual persistence",
+      "passed": true
+    },
+    {
+      "name": "Moving outside representative years restores theta0.40 and rejects unsupported threshold-scope requests",
+      "passed": true
+    },
+    {
+      "name": "Rapid annual changes discard obsolete real worker requests and show only the last completed requested year",
+      "passed": true
+    },
+    {
+      "name": "A cached latest-face request supersedes active and queued other-face requests without stale delivery",
+      "passed": true
+    },
+    {
+      "name": "Changing the original face during computation cannot repaint new evidence with an old-face history",
+      "passed": true
+    },
+    {
+      "name": "Temporal operations reuse one original worker and bounded daily cache without any ensemble request",
+      "passed": true,
+      "workerCount": 1,
+      "cacheEntries": 5,
+      "historyRequests": 8
+    },
+    {
+      "name": "Synthetic worker failure settles the selected request and removes obsolete daily evidence",
+      "passed": true,
+      "simulation": "Synthetic native Worker ErrorEvent; not an observed spontaneous crash."
+    },
+    {
+      "name": "Return to Reference restores verified original inputs and a functioning daily-history worker",
+      "passed": true
+    }
+  ],
+  "pageErrors": [],
+  "screenshots": [
+    {
+      "file": "validation/v10.2/after/temporal/integrated-temporal-selected-face.png",
+      "sha256": "ce5a5cb6cdcdb5d8ae9cd2a976711c9620c92d8e59b043b76eb3d42d9e10877f"
+    }
+  ],
+  "limitations": [
+    "Worker-error coverage uses a synthetic ErrorEvent. Held-request tests delay actual original-worker computation without replacing its scientific results.",
+    "Daily interval statistics retain actual Float32 cache precision and the documented ambiguity guard. Integrated annual checks retain the original full-precision operation order."
+  ],
+  "browser": "159.0.8154.107",
+  "passed": true,
+  "maximumAnnualFloatResidual": 1.1102230246251565e-16,
+  "annualFloatTolerance": 1e-12,
+  "exactComparisonScope": "Daily Float32 arrays, day/event/run integer counts and annual persistence use exact equality; annual mean/peak use the unchanged V10.0 annualParityAbsoluteTolerance across native Chrome and Node Math.exp implementations.",
+  "finishedUtc": "2026-12-16T22:44:22.054Z",
+  "sourceHashes": {
+    "index.html": "6b28fd038c14174331634f8e0f98ac20f1c6538ee0c78a7e4cfa8f8260696812",
+    "explorer-temporal.js": "2788e204e0ef2ae559961d7c8af139138a71ef5c2b8f268551b4f920f24a08f4",
+    "explorer-forcing.js": "85e204231b4496ae57e81f09eef9de2171ed448c0afa8784c89c43415d4d8f7c",
+    "explorer-ui-v101.js": "dc5d57690d99539cae18fa932d0aa97e924d8dc714b1a1a94c6fbcfeb7ed7218",
+    "tools/v101/explorer-bridge.js": "7e0fcd2a8ec7c576f854d508cffbab7895ce4acc58f3179d7c08d4d69094203b"
+  }
+}

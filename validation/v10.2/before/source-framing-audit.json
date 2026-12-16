@@ -1,0 +1,223 @@
+{
+  "schemaVersion": "avery-v10.2-before-framing-audit/1.0",
+  "baselineCommit": "a47bd0fb72cf98d0dae996b74c38b7e42341472d",
+  "sourceIndexSha256": "a5c547b0360700000c2603ec606e64ef07ee1f917c6f51f78ae7f5bad674adf3",
+  "sourceInspection": {
+    "cameraStorageInApp": false,
+    "fitUsesDisplayedVertices": true,
+    "cameraFitTargetXLimit": ".80",
+    "defaultOverlayClearancePixels": {
+      "top": 70,
+      "bottom": 112
+    },
+    "smallWidthClearancePixels": {
+      "top": 105,
+      "bottom": 130
+    },
+    "drawingBufferCommit": true,
+    "dprCap": 2,
+    "resizeCallsCurrentViewFit": true
+  },
+  "nativeMeasurements": {
+    "01-default-monitoring": {
+      "css": {
+        "x": 0,
+        "y": 91.5625,
+        "width": 1008,
+        "height": 808
+      },
+      "pixels": {
+        "size": [
+          1008,
+          809
+        ],
+        "inkPixels": 278206,
+        "centroid": [
+          0.4929110889795149,
+          0.43574928474935476
+        ],
+        "span": [
+          0.7708333333333334,
+          0.7416563658838071
+        ]
+      },
+      "camera": {
+        "position": [
+          147.25495325685407,
+          -210.2554631918115,
+          242.78727406133117
+        ],
+        "target": [
+          0.049999237060546875,
+          -0.02500152587890625,
+          42.27500152463698
+        ]
+      },
+      "buffer": [
+        1008,
+        808
+      ]
+    },
+    "12-layout-1440-dpr2": {
+      "css": {
+        "x": 0,
+        "y": 91.5625,
+        "width": 1008,
+        "height": 808
+      },
+      "pixels": {
+        "size": [
+          2016,
+          1618
+        ],
+        "inkPixels": 1113786,
+        "centroid": [
+          0.49312026450736784,
+          0.4360973687988037
+        ],
+        "span": [
+          0.7708333333333334,
+          0.742274412855377
+        ]
+      },
+      "camera": {
+        "position": [
+          147.25495325685412,
+          -210.25546319181157,
+          242.78727406133123
+        ],
+        "target": [
+          0.049999237060546875,
+          -0.02500152587890625,
+          42.27500152463698
+        ]
+      },
+      "buffer": [
+        2016,
+        1616
+      ]
+    },
+    "12-layout-1280-dpr2": {
+      "css": {
+        "x": 0,
+        "y": 91.5625,
+        "width": 896,
+        "height": 708
+      },
+      "pixels": {
+        "size": [
+          1792,
+          1418
+        ],
+        "inkPixels": 787614,
+        "centroid": [
+          0.4937605567200884,
+          0.435161162672874
+        ],
+        "span": [
+          0.7276785714285714,
+          0.7115655853314528
+        ]
+      },
+      "camera": {
+        "position": [
+          153.45128090300108,
+          -219.1047361687774,
+          251.22747735465123
+        ],
+        "target": [
+          0.049999237060546875,
+          -0.02500152587890625,
+          42.27500152463698
+        ]
+      },
+      "buffer": [
+        1792,
+        1416
+      ]
+    },
+    "12-layout-768-dpr1": {
+      "css": {
+        "x": 0,
+        "y": 96.484375,
+        "width": 468,
+        "height": 804
+      },
+      "pixels": {
+        "size": [
+          468,
+          805
+        ],
+        "inkPixels": 68624,
+        "centroid": [
+          0.49594115487243257,
+          0.4714311781257558
+        ],
+        "span": [
+          0.7991452991452992,
+          0.36645962732919257
+        ]
+      },
+      "camera": {
+        "position": [
+          295.7986207847728,
+          -422.39780588597216,
+          445.12304832442635
+        ],
+        "target": [
+          0.049999237060546875,
+          -0.02500152587890625,
+          42.27500152463698
+        ]
+      },
+      "buffer": [
+        468,
+        804
+      ]
+    },
+    "12-layout-390-dpr2": {
+      "css": {
+        "x": 0,
+        "y": 130.296875,
+        "width": 390,
+        "height": 591
+      },
+      "pixels": {
+        "size": [
+          780,
+          1184
+        ],
+        "inkPixels": 189240,
+        "centroid": [
+          0.4958397964326943,
+          0.46325537302124575
+        ],
+        "span": [
+          0.7987179487179488,
+          0.41385135135135137
+        ]
+      },
+      "camera": {
+        "position": [
+          261.87882472363526,
+          -373.95531675215926,
+          398.9198791614818
+        ],
+        "target": [
+          0.049999237060546875,
+          -0.02500152587890625,
+          42.27500152463698
+        ]
+      },
+      "buffer": [
+        780,
+        1182
+      ]
+    }
+  },
+  "scope": "Actual native Chrome screenshots at DPR1/2. Silhouette measurement temporarily hides original ground/context and HTML overlays in a test-only served response; original building and analysis geometry remain unchanged. Default DPR1 model spans77.08% width/74.17% height, centered. Current merged main does not reproduce a quarter-size scene in these tested states. Actual settings zoom and DPR transitions are in explorer/results.json and rendering/measurements.json.",
+  "limitations": [
+    "No actual Safari result. Cached WebKit crashes before page startup;0assertions executed.",
+    "These browser states do not establish which unrecorded persisted viewport/user gesture produced earlier screenshots. No app camera localStorage/sessionStorage persistence was found."
+  ]
+}

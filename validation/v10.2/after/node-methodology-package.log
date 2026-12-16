@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: all declared V9.1 snapshot members match archived size and SHA-256
+ok 1 - all declared V9.1 snapshot members match archived size and SHA-256
+  ---
+  duration_ms: 8.599708
+  type: 'test'
+  ...
+# Subtest: ZIP central entries and uncompressed bytes exactly match package manifest
+ok 2 - ZIP central entries and uncompressed bytes exactly match package manifest
+  ---
+  duration_ms: 51.313292
+  type: 'test'
+  ...
+# Subtest: independent TXT includes every formula, provenance distinction and limitation
+ok 3 - independent TXT includes every formula, provenance distinction and limitation
+  ---
+  duration_ms: 1.922
+  type: 'test'
+  ...
+# Subtest: standalone static HTML retains full registry evidence without JavaScript execution
+ok 4 - standalone static HTML retains full registry evidence without JavaScript execution
+  ---
+  duration_ms: 2.227083
+  type: 'test'
+  ...
+# Subtest: archived generator deterministically reproduces the V9.1 snapshot HTML in isolation
+ok 5 - archived generator deterministically reproduces the V9.1 snapshot HTML in isolation
+  ---
+  duration_ms: 23.629958
+  type: 'test'
+  ...
+# Subtest: archived package regeneration is deterministic and needs no backend or API
+ok 6 - archived package regeneration is deterministic and needs no backend or API
+  ---
+  duration_ms: 172.179209
+  type: 'test'
+  ...
+# Subtest: all shipped local methodology hrefs and images resolve in repository subpath
+ok 7 - all shipped local methodology hrefs and images resolve in repository subpath
+  ---
+  duration_ms: 1.87125
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 391.706417

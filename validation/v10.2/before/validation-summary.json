@@ -1,0 +1,732 @@
+{
+  "schemaVersion": "avery-v10.2-before-summary/1.0",
+  "startingMain": "a47bd0fb72cf98d0dae996b74c38b7e42341472d",
+  "completedUtc": "2026-12-16T17:42:09.467Z",
+  "sourceUnchangedDuringSuite": true,
+  "freezeGuard": {
+    "comparedTrackedFiles": 3405,
+    "unchanged": true,
+    "changed": []
+  },
+  "nodeChecks": 389,
+  "nodeTestFiles": 25,
+  "retainedBrowserChecks": 939,
+  "retainedBenchmarkRecords": 15,
+  "actualPixelChecks": 82,
+  "responsiveCases": 49,
+  "native": {
+    "explorer": {
+      "passed": true,
+      "available": true,
+      "checks": 33,
+      "browser": "159.0.8154.107",
+      "pageErrors": []
+    },
+    "documents": {
+      "passed": true,
+      "available": true,
+      "checks": 32,
+      "browser": "159.0.8154.107",
+      "pageErrors": []
+    },
+    "interaction": {
+      "passed": true,
+      "available": true,
+      "checks": 12,
+      "browser": "159.0.8154.107",
+      "pageErrors": []
+    },
+    "temporal": {
+      "passed": true,
+      "available": true,
+      "checks": 16,
+      "browser": "159.0.8154.107",
+      "pageErrors": []
+    },
+    "component": {
+      "passed": true,
+      "available": true,
+      "checks": 9,
+      "pageErrors": []
+    },
+    "raster": {
+      "passed": true,
+      "available": true,
+      "checks": 26,
+      "browser": "159.0.8154.107",
+      "pageErrors": []
+    },
+    "webkit": {
+      "passed": null,
+      "available": false,
+      "checks": 0,
+      "skipped": "Native cached WebKit crashes during launch with Bus error10 before any page exists; no assertions executed. Safari.app was not tested.",
+      "pageErrors": []
+    }
+  },
+  "mapPixelPreservation": {
+    "passed": true,
+    "maps": [
+      {
+        "id": "E1-reference",
+        "file": "validation/v10.2/before/maps/E1-reference.png",
+        "originalFile": "research/figures/maps/E1-reference.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E1-future",
+        "file": "validation/v10.2/before/maps/E1-future.png",
+        "originalFile": "research/figures/maps/E1-future.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E1-difference",
+        "file": "validation/v10.2/before/maps/E1-difference.png",
+        "originalFile": "research/figures/maps/E1-difference.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E1-mean-difference",
+        "file": "validation/v10.2/before/maps/E1-mean-difference.png",
+        "originalFile": "research/figures/maps/E1-mean-difference.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E2-ACCESS-CM2-ssp245",
+        "file": "validation/v10.2/before/maps/E2-ACCESS-CM2-ssp245.png",
+        "originalFile": "research/figures/maps/E2-ACCESS-CM2-ssp245.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E2-MRI-ESM2-0-ssp245",
+        "file": "validation/v10.2/before/maps/E2-MRI-ESM2-0-ssp245.png",
+        "originalFile": "research/figures/maps/E2-MRI-ESM2-0-ssp245.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E2-MRI-ESM2-0-ssp585",
+        "file": "validation/v10.2/before/maps/E2-MRI-ESM2-0-ssp585.png",
+        "originalFile": "research/figures/maps/E2-MRI-ESM2-0-ssp585.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E2-MIROC6-ssp245",
+        "file": "validation/v10.2/before/maps/E2-MIROC6-ssp245.png",
+        "originalFile": "research/figures/maps/E2-MIROC6-ssp245.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E2-MIROC6-ssp585",
+        "file": "validation/v10.2/before/maps/E2-MIROC6-ssp585.png",
+        "originalFile": "research/figures/maps/E2-MIROC6-ssp585.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E2-ensemble-ssp245",
+        "file": "validation/v10.2/before/maps/E2-ensemble-ssp245.png",
+        "originalFile": "research/figures/maps/E2-ensemble-ssp245.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E2-agreement-ssp245",
+        "file": "validation/v10.2/before/maps/E2-agreement-ssp245.png",
+        "originalFile": "research/figures/maps/E2-agreement-ssp245.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E2-spread-ssp245",
+        "file": "validation/v10.2/before/maps/E2-spread-ssp245.png",
+        "originalFile": "research/figures/maps/E2-spread-ssp245.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E2-ensemble-ssp585",
+        "file": "validation/v10.2/before/maps/E2-ensemble-ssp585.png",
+        "originalFile": "research/figures/maps/E2-ensemble-ssp585.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E2-agreement-ssp585",
+        "file": "validation/v10.2/before/maps/E2-agreement-ssp585.png",
+        "originalFile": "research/figures/maps/E2-agreement-ssp585.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E2-spread-ssp585",
+        "file": "validation/v10.2/before/maps/E2-spread-ssp585.png",
+        "originalFile": "research/figures/maps/E2-spread-ssp585.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E3-transfer-difference",
+        "file": "validation/v10.2/before/maps/E3-transfer-difference.png",
+        "originalFile": "research/figures/maps/E3-transfer-difference.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E4-alpha-response",
+        "file": "validation/v10.2/before/maps/E4-alpha-response.png",
+        "originalFile": "research/figures/maps/E4-alpha-response.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E4-beta-response",
+        "file": "validation/v10.2/before/maps/E4-beta-response.png",
+        "originalFile": "research/figures/maps/E4-beta-response.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E4-factorial-range",
+        "file": "validation/v10.2/before/maps/E4-factorial-range.png",
+        "originalFile": "research/figures/maps/E4-factorial-range.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E5-max-daily-rain",
+        "file": "validation/v10.2/before/maps/E5-max-daily-rain.png",
+        "originalFile": "research/figures/maps/E5-max-daily-rain.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E5-max-three-day-rain",
+        "file": "validation/v10.2/before/maps/E5-max-three-day-rain.png",
+        "originalFile": "research/figures/maps/E5-max-three-day-rain.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E5-longest-rainy-run",
+        "file": "validation/v10.2/before/maps/E5-longest-rainy-run.png",
+        "originalFile": "research/figures/maps/E5-longest-rainy-run.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E5-longest-dry-run",
+        "file": "validation/v10.2/before/maps/E5-longest-dry-run.png",
+        "originalFile": "research/figures/maps/E5-longest-dry-run.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E6-method-A",
+        "file": "validation/v10.2/before/maps/E6-method-A.png",
+        "originalFile": "research/figures/maps/E6-method-A.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E6-method-B",
+        "file": "validation/v10.2/before/maps/E6-method-B.png",
+        "originalFile": "research/figures/maps/E6-method-B.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E6-method-C",
+        "file": "validation/v10.2/before/maps/E6-method-C.png",
+        "originalFile": "research/figures/maps/E6-method-C.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E6-method-D",
+        "file": "validation/v10.2/before/maps/E6-method-D.png",
+        "originalFile": "research/figures/maps/E6-method-D.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      }
+    ],
+    "comparedPixels": 96390000,
+    "changedPixels": 0,
+    "paletteSamples": 864
+  },
+  "grasshopper": {
+    "actual": {
+      "weighted": 0.27618768755676704,
+      "faceMean": 0.2583598808967082,
+      "minimum": 0,
+      "maximum": 0.46640557050704956,
+      "face23308": 0.3440472483634949,
+      "face3359": 0.3449285924434662,
+      "face21876": 0,
+      "face28342": 0,
+      "priority": 37.51179757032604
+    },
+    "suppliedTargets": {
+      "weighted": 0.276188,
+      "faceMean": 0.25836,
+      "minimum": 0,
+      "maximum": 0.466406,
+      "face23308": 0.344047,
+      "face3359": 0.344929,
+      "face21876": 0,
+      "face28342": 0,
+      "priority": 37.511798
+    },
+    "discrepancies": {
+      "weighted": -3.1244323295265275e-7,
+      "faceMean": -1.1910329178466128e-7,
+      "minimum": 0,
+      "maximum": -4.294929504267131e-7,
+      "face23308": 2.483634948813318e-7,
+      "face3359": -4.075565337990916e-7,
+      "face21876": 0,
+      "face28342": 0,
+      "priority": -4.2967396041149186e-7
+    }
+  },
+  "framing": {
+    "01-default-monitoring": {
+      "css": {
+        "x": 0,
+        "y": 91.5625,
+        "width": 1008,
+        "height": 808
+      },
+      "pixels": {
+        "size": [
+          1008,
+          809
+        ],
+        "inkPixels": 278206,
+        "centroid": [
+          0.4929110889795149,
+          0.43574928474935476
+        ],
+        "span": [
+          0.7708333333333334,
+          0.7416563658838071
+        ]
+      },
+      "camera": {
+        "position": [
+          147.25495325685407,
+          -210.2554631918115,
+          242.78727406133117
+        ],
+        "target": [
+          0.049999237060546875,
+          -0.02500152587890625,
+          42.27500152463698
+        ]
+      },
+      "buffer": [
+        1008,
+        808
+      ]
+    },
+    "12-layout-1440-dpr2": {
+      "css": {
+        "x": 0,
+        "y": 91.5625,
+        "width": 1008,
+        "height": 808
+      },
+      "pixels": {
+        "size": [
+          2016,
+          1618
+        ],
+        "inkPixels": 1113786,
+        "centroid": [
+          0.49312026450736784,
+          0.4360973687988037
+        ],
+        "span": [
+          0.7708333333333334,
+          0.742274412855377
+        ]
+      },
+      "camera": {
+        "position": [
+          147.25495325685412,
+          -210.25546319181157,
+          242.78727406133123
+        ],
+        "target": [
+          0.049999237060546875,
+          -0.02500152587890625,
+          42.27500152463698
+        ]
+      },
+      "buffer": [
+        2016,
+        1616
+      ]
+    },
+    "12-layout-1280-dpr2": {
+      "css": {
+        "x": 0,
+        "y": 91.5625,
+        "width": 896,
+        "height": 708
+      },
+      "pixels": {
+        "size": [
+          1792,
+          1418
+        ],
+        "inkPixels": 787614,
+        "centroid": [
+          0.4937605567200884,
+          0.435161162672874
+        ],
+        "span": [
+          0.7276785714285714,
+          0.7115655853314528
+        ]
+      },
+      "camera": {
+        "position": [
+          153.45128090300108,
+          -219.1047361687774,
+          251.22747735465123
+        ],
+        "target": [
+          0.049999237060546875,
+          -0.02500152587890625,
+          42.27500152463698
+        ]
+      },
+      "buffer": [
+        1792,
+        1416
+      ]
+    },
+    "12-layout-768-dpr1": {
+      "css": {
+        "x": 0,
+        "y": 96.484375,
+        "width": 468,
+        "height": 804
+      },
+      "pixels": {
+        "size": [
+          468,
+          805
+        ],
+        "inkPixels": 68624,
+        "centroid": [
+          0.49594115487243257,
+          0.4714311781257558
+        ],
+        "span": [
+          0.7991452991452992,
+          0.36645962732919257
+        ]
+      },
+      "camera": {
+        "position": [
+          295.7986207847728,
+          -422.39780588597216,
+          445.12304832442635
+        ],
+        "target": [
+          0.049999237060546875,
+          -0.02500152587890625,
+          42.27500152463698
+        ]
+      },
+      "buffer": [
+        468,
+        804
+      ]
+    },
+    "12-layout-390-dpr2": {
+      "css": {
+        "x": 0,
+        "y": 130.296875,
+        "width": 390,
+        "height": 591
+      },
+      "pixels": {
+        "size": [
+          780,
+          1184
+        ],
+        "inkPixels": 189240,
+        "centroid": [
+          0.4958397964326943,
+          0.46325537302124575
+        ],
+        "span": [
+          0.7987179487179488,
+          0.41385135135135137
+        ]
+      },
+      "camera": {
+        "position": [
+          261.87882472363526,
+          -373.95531675215926,
+          398.9198791614818
+        ],
+        "target": [
+          0.049999237060546875,
+          -0.02500152587890625,
+          42.27500152463698
+        ]
+      },
+      "buffer": [
+        780,
+        1182
+      ]
+    }
+  },
+  "matched": {
+    "ordinaryFreshContexts": 3,
+    "originalScientificFreshContexts": 6,
+    "firstSceneMs": 335.60000014305115,
+    "firstReferenceMapMs": 537.2000000476837,
+    "coldFixedFaceEvidenceMs": 10.799999952316284,
+    "coldOrdinaryChartMs": 268,
+    "cachedFixedFaceEvidenceMs": 4.400000095367432,
+    "cachedOrdinaryChartMs": 4.400000095367432,
+    "twoYearOriginalWorkerMs": 509.5,
+    "sameYearOriginalWorkerMs": 258.10000014305115,
+    "mainV8BytesAfterInteractions": 19925240,
+    "newControls": [
+      {
+        "available": true,
+        "scope": "New-only controls have no baseline equivalent. Input-event to actual render return is separate from actionability overhead; annual DOM and completed original-worker history have separate times.",
+        "periodSlider": [
+          {
+            "id": "v101PeriodBlend",
+            "at": 1383.5,
+            "field": "persistencePercent-blend-0",
+            "ms": 26
+          },
+          {
+            "id": "v101PeriodBlend",
+            "at": 1448.7999999523163,
+            "field": "persistencePercent-blend-1",
+            "ms": 27.399999856948853
+          }
+        ],
+        "classification": {
+          "id": "v101Cutoff",
+          "at": 1582.6999998092651,
+          "field": "cut10Category",
+          "ms": 27.200000047683716
+        },
+        "uncertainty": [
+          {
+            "source": "models",
+            "actionToRenderReturnMs": 64.79999995231628
+          },
+          {
+            "source": "scenarios",
+            "actionToRenderReturnMs": 63.69999980926514
+          },
+          {
+            "source": "parameters",
+            "actionToRenderReturnMs": 64.90000009536743
+          },
+          {
+            "source": "temporal",
+            "actionToRenderReturnMs": 63.299999952316284
+          },
+          {
+            "source": "threshold",
+            "actionToRenderReturnMs": 63.700000047683716
+          }
+        ],
+        "annualAndDaily": {
+          "id": "v101Year",
+          "at": 2047.5999999046326,
+          "year": 2026,
+          "annualAt": 2049.0999999046326,
+          "dailyAt": 2309.2999999523163,
+          "annualMs": 1.5,
+          "dailyMs": 261.7000000476837
+        }
+      },
+      {
+        "available": true,
+        "scope": "New-only controls have no baseline equivalent. Input-event to actual render return is separate from actionability overhead; annual DOM and completed original-worker history have separate times.",
+        "periodSlider": [
+          {
+            "id": "v101PeriodBlend",
+            "at": 1339.5,
+            "field": "persistencePercent-blend-0",
+            "ms": 46.5
+          },
+          {
+            "id": "v101PeriodBlend",
+            "at": 1424.1000001430511,
+            "field": "persistencePercent-blend-1",
+            "ms": 28.5
+          }
+        ],
+        "classification": {
+          "id": "v101Cutoff",
+          "at": 1557,
+          "field": "cut10Category",
+          "ms": 28.799999952316284
+        },
+        "uncertainty": [
+          {
+            "source": "models",
+            "actionToRenderReturnMs": 65.20000004768372
+          },
+          {
+            "source": "scenarios",
+            "actionToRenderReturnMs": 64.79999995231628
+          },
+          {
+            "source": "parameters",
+            "actionToRenderReturnMs": 64.5
+          },
+          {
+            "source": "temporal",
+            "actionToRenderReturnMs": 64.40000009536743
+          },
+          {
+            "source": "threshold",
+            "actionToRenderReturnMs": 64.69999980926514
+          }
+        ],
+        "annualAndDaily": {
+          "id": "v101Year",
+          "at": 2022.6000001430511,
+          "year": 2026,
+          "annualAt": 2023.2999999523163,
+          "dailyAt": 2280.7999999523163,
+          "annualMs": 0.6999998092651367,
+          "dailyMs": 258.19999980926514
+        }
+      },
+      {
+        "available": true,
+        "scope": "New-only controls have no baseline equivalent. Input-event to actual render return is separate from actionability overhead; annual DOM and completed original-worker history have separate times.",
+        "periodSlider": [
+          {
+            "id": "v101PeriodBlend",
+            "at": 1310.7999999523163,
+            "field": "persistencePercent-blend-0",
+            "ms": 29.399999856948853
+          },
+          {
+            "id": "v101PeriodBlend",
+            "at": 1377.0999999046326,
+            "field": "persistencePercent-blend-1",
+            "ms": 30
+          }
+        ],
+        "classification": {
+          "id": "v101Cutoff",
+          "at": 1510.6999998092651,
+          "field": "cut10Category",
+          "ms": 28.800000190734863
+        },
+        "uncertainty": [
+          {
+            "source": "models",
+            "actionToRenderReturnMs": 64.70000004768372
+          },
+          {
+            "source": "scenarios",
+            "actionToRenderReturnMs": 64.20000004768372
+          },
+          {
+            "source": "parameters",
+            "actionToRenderReturnMs": 65.29999995231628
+          },
+          {
+            "source": "temporal",
+            "actionToRenderReturnMs": 64.09999990463257
+          },
+          {
+            "source": "threshold",
+            "actionToRenderReturnMs": 65.29999995231628
+          }
+        ],
+        "annualAndDaily": {
+          "id": "v101Year",
+          "at": 1977,
+          "year": 2026,
+          "annualAt": 1977.5999999046326,
+          "dailyAt": 2234.5,
+          "annualMs": 0.5999999046325684,
+          "dailyMs": 257.5
+        }
+      }
+    ],
+    "limits": "Local CPU/DOM/render-return observations, not WAN latency or physical screen-photon timing. API selection is labeled separately from pointer performance. Main V8 excludes workers, GPU heaps and unreported external ArrayBuffer stores. UI chart workload changes are descriptive and not a matched recurrence comparison; matched scientific API groups are separate. Identical scientific history requests are separate from differing UI/chart workloads. Cached reported0ms is below clock resolution, not zero cost."
+  },
+  "passed": true
+}
