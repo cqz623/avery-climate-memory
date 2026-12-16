@@ -1,0 +1,3454 @@
+{
+  "createdUtc": "2026-12-16T21:55:15.981Z",
+  "purpose": "Isolated native DPR2 actual2024 weather runtime, copied result bytes, cache operations and sampled main/observed-worker V8 memory",
+  "records": [
+    {
+      "name": "a correctly checksummed profile with a numeric identifier is rejected before replacing the validated frozen profile",
+      "detail": {
+        "error": "Normalization profile profile_id must be a nonempty string",
+        "retained": true,
+        "id": "weather-reference-nasa-power-avery-utc-2023-2024-2023-01-01-2023-12-31"
+      }
+    },
+    {
+      "name": "observed-worker startup failure resets busy controls without producing predictions or climate requests",
+      "detail": {
+        "busy": false,
+        "error": "Intentional observed-worker startup failure fixture",
+        "enabled": true,
+        "result": false
+      }
+    },
+    {
+      "name": "isolated native2024 cold run and result-buffer measurements recorded",
+      "detail": {
+        "wallMs": 1106.9000000953674,
+        "workerMs": 1011.7000000476837,
+        "resultBytes": 1253832,
+        "checkpointBytes": 5422112
+      }
+    },
+    {
+      "name": "daily scrubbing uses checkpoint/day-map requests without recomputing the annual run",
+      "detail": [
+        {
+          "index": 59,
+          "date": "2024-02-29",
+          "mapRoundTripMs": 3.3999998569488525,
+          "values": 29468
+        },
+        {
+          "index": 82,
+          "date": "2024-03-23",
+          "mapRoundTripMs": 1,
+          "values": 29468
+        },
+        {
+          "index": 100,
+          "date": "2024-04-10",
+          "mapRoundTripMs": 1.4000000953674316,
+          "values": 29468
+        },
+        {
+          "index": 365,
+          "date": "2024-12-31",
+          "mapRoundTripMs": 3.5,
+          "values": 29468
+        },
+        {
+          "index": 0,
+          "date": "2024-01-01",
+          "mapRoundTripMs": 0.5999999046325684,
+          "values": 29468
+        },
+        {
+          "index": 82,
+          "date": "2024-03-23",
+          "mapRoundTripMs": 0.39999985694885254,
+          "values": 29468
+        }
+      ]
+    },
+    {
+      "name": "same fixed dataset/profile/configuration returns an isolated cached run",
+      "detail": {
+        "wallMs": 46.89999985694885,
+        "cached": true
+      }
+    },
+    {
+      "name": "actual worker cache inspection confirms bounded runs/maps/histories/checkpoints and no full-building daily matrix",
+      "detail": {
+        "runCacheEntries": 2,
+        "runs": [
+          {
+            "signature": "bf65d64212f1bcbbb8b9f0bf865e1c31b102cf227822f04f1278484e44f9ad6a",
+            "analysisDays": 12,
+            "checkpoints": 1,
+            "mapCache": 1,
+            "historyCache": 7,
+            "fullBuildingHistoryStored": false
+          },
+          {
+            "signature": "4b0487935ff774dff032f77399f9f06a305e5d48bb87bdbea576f6d850416d68",
+            "analysisDays": 14,
+            "checkpoints": 1,
+            "mapCache": 1,
+            "historyCache": 32,
+            "fullBuildingHistoryStored": false
+          }
+        ],
+        "maximumTypedArrayLength": 29468,
+        "uniqueTypedBufferBytes": 5793576
+      }
+    },
+    {
+      "name": "actual sampled main and persistent observed-worker V8 memory recorded",
+      "detail": {
+        "mainPeak": {
+          "usedSize": 29653104,
+          "totalSize": 54706176,
+          "backingStorageSize": 32127791,
+          "embedderHeapUsedSize": 23811136
+        },
+        "workers": [
+          {
+            "samples": 83,
+            "peaks": {
+              "usedSize": 33091540,
+              "totalSize": 78331904,
+              "backingStorageSize": 17232595,
+              "embedderHeapUsedSize": 773712
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "sourceHashes": {
+    "index.html": "bbbebedcb10313378bc9bff49f94e60e787cccb8a790b4516de1edc55ca8c2ac",
+    "observed-weather.js": "9327d04a0efccb737bc34c220fe313a6b43a2865afbe58ef7a2339fed33dddfa",
+    "observed-weather-ui.js": "a1d2cf6ab181e9fe3f204381915ced6f2bf728d575da47317dc6f70f0dc215a2",
+    "observed-weather-worker.js": "fbe45c75aa311a32c0979791be5915af7317ab70316aa2566134a79ef6d45440",
+    "observed-weather.css": "204ab2a4e7c7eb0b6dbbd0a949e9b446a4814fad99710191669e80c3ade372a1",
+    "data/observed-weather/nasa-power-avery-2023-2024.json": "a20af6ae02a40952a3602cc6e041e1394f0349cfcb408485a58ac4c332b8b523"
+  },
+  "browser": "159.0.8154.107",
+  "environment": {
+    "dpr": 2,
+    "viewport": [
+      1440,
+      1000
+    ],
+    "logicalCores": 8,
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3, Unspecified Version)"
+  },
+  "cold": {
+    "before": {
+      "active": true,
+      "busy": false,
+      "mapBusy": false,
+      "signature": null,
+      "profile": {
+        "schema_version": "avery-normalization-profile/1.0",
+        "profile_id": "weather-reference-nasa-power-avery-utc-2023-2024-2023-01-01-2023-12-31",
+        "profile_type": "explicit_reference_weather",
+        "reference_dataset_id": "nasa-power-avery-utc-2023-2024",
+        "source_dataset_checksum": "61e67f7e03ae8898ab2c8c51ee68b7e15620a0555eff01cfcb15e4e7fcdc56a4",
+        "reference_start": "2023-01-01",
+        "reference_end": "2023-12-31",
+        "valid_reference_day_count": 365,
+        "denominators": {
+          "rain_wind": 15.390313972602742,
+          "solar": 3.983876986301372,
+          "vpd": 0.3170312225826907
+        },
+        "source_type": "reanalysis",
+        "units": {
+          "rain_wind": "mm·m/s",
+          "solar": "kWh/m²/day",
+          "vpd": "kPa"
+        },
+        "mean_convention": "Equal daily arithmetic mean of P×daily mean wind, daily horizontal irradiation and original-formula daily VPD; no clipping.",
+        "quality_control_policy": {
+          "accepted_flags": [
+            "source_value_available"
+          ],
+          "rejected_flags": [
+            "invalid",
+            "rejected",
+            "missing",
+            "suspect"
+          ],
+          "missing_sentinel": -999,
+          "policy": "Reject missing/nonfinite values and physically invalid values. No infilling. source_value_available is an availability screen, not a per-record upstream QC classification."
+        },
+        "provenance": {
+          "source_name": "NASA POWER actual-date reanalysis + satellite-derived solar; NOT Avery Hall station observations",
+          "station_or_grid_id": "POWER point requested at Columbia Avery map coordinates; native MERRA-2 0.5°×0.625° and CERES 1° grids (not a point station)",
+          "variable_provenance": {
+            "precipitation_mm": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "PRECTOTCORR",
+              "source_units": "mm/day",
+              "output_units": "mm",
+              "method": "MERRA-2 reanalysis corrected precipitation, native 0.5° latitude × 0.625° longitude grid",
+              "transformation": "Daily rate mm/day over a UTC 24-hour day is numerically mm accumulated in that day; no missing/trace replacement."
+            },
+            "wind_speed_m_s": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "WS10M",
+              "source_units": "m/s",
+              "output_units": "m/s",
+              "method": "MERRA-2 reanalysis scalar wind at 10m above grid-average elevation",
+              "transformation": "Provider daily mean, unchanged. Not a facade wind measurement; original fixed GH WDR spatial proxy is retained."
+            },
+            "ghi_kwh_m2_day": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "satellite_or_modeled_solar",
+              "source_variable": "ALLSKY_SFC_SW_DWN",
+              "source_units": "kW-hr/m^2/day",
+              "output_units": "kWh/m²/day",
+              "method": "CERES SYN1deg satellite-informed radiative-transfer solar estimate, native 1° grid",
+              "transformation": "Provider daily horizontal irradiation already in kWh/m²/day; unchanged, never multiplied as if instantaneous irradiance."
+            },
+            "air_temperature_c": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "T2M",
+              "source_units": "C",
+              "output_units": "°C",
+              "method": "MERRA-2 reanalysis 2m air temperature",
+              "transformation": "Provider daily mean Celsius, unchanged."
+            },
+            "relative_humidity_pct": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "RH2M",
+              "source_units": "%",
+              "output_units": "%",
+              "method": "MERRA-2 reanalysis 2m relative humidity",
+              "transformation": "Provider daily mean relative humidity %, unchanged. Not inferred from daily-mean dew point."
+            }
+          },
+          "timezone_or_day_boundary": "UTC"
+        },
+        "limitations": [
+          "Explicit selected reference period; not automatically representative observed climatology.",
+          "Frozen profile applies unchanged across every analysis window."
+        ],
+        "created_at": "2026-12-16T21:55:17.071Z",
+        "checksum": "6d673b6450b86258d58aa298c348871b5995059cb46792f760a832f0afa21de4"
+      },
+      "dataset": {
+        "checksum": "61e67f7e03ae8898ab2c8c51ee68b7e15620a0555eff01cfcb15e4e7fcdc56a4",
+        "metadata": {
+          "dataset_id": "nasa-power-avery-utc-2023-2024",
+          "schema_version": "avery-daily-weather/1.0",
+          "source_type": "reanalysis",
+          "source_name": "NASA POWER actual-date reanalysis + satellite-derived solar; NOT Avery Hall station observations",
+          "station_or_grid_id": "POWER point requested at Columbia Avery map coordinates; native MERRA-2 0.5°×0.625° and CERES 1° grids (not a point station)",
+          "latitude": 40.8083479,
+          "longitude": -73.9611729,
+          "timezone_or_day_boundary": "UTC",
+          "coverage_start": "2023-01-01",
+          "coverage_end": "2024-12-31",
+          "variable_provenance": {
+            "precipitation_mm": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "PRECTOTCORR",
+              "source_units": "mm/day",
+              "output_units": "mm",
+              "method": "MERRA-2 reanalysis corrected precipitation, native 0.5° latitude × 0.625° longitude grid",
+              "transformation": "Daily rate mm/day over a UTC 24-hour day is numerically mm accumulated in that day; no missing/trace replacement."
+            },
+            "wind_speed_m_s": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "WS10M",
+              "source_units": "m/s",
+              "output_units": "m/s",
+              "method": "MERRA-2 reanalysis scalar wind at 10m above grid-average elevation",
+              "transformation": "Provider daily mean, unchanged. Not a facade wind measurement; original fixed GH WDR spatial proxy is retained."
+            },
+            "ghi_kwh_m2_day": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "satellite_or_modeled_solar",
+              "source_variable": "ALLSKY_SFC_SW_DWN",
+              "source_units": "kW-hr/m^2/day",
+              "output_units": "kWh/m²/day",
+              "method": "CERES SYN1deg satellite-informed radiative-transfer solar estimate, native 1° grid",
+              "transformation": "Provider daily horizontal irradiation already in kWh/m²/day; unchanged, never multiplied as if instantaneous irradiance."
+            },
+            "air_temperature_c": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "T2M",
+              "source_units": "C",
+              "output_units": "°C",
+              "method": "MERRA-2 reanalysis 2m air temperature",
+              "transformation": "Provider daily mean Celsius, unchanged."
+            },
+            "relative_humidity_pct": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "RH2M",
+              "source_units": "%",
+              "output_units": "%",
+              "method": "MERRA-2 reanalysis 2m relative humidity",
+              "transformation": "Provider daily mean relative humidity %, unchanged. Not inferred from daily-mean dew point."
+            }
+          },
+          "units": {
+            "precipitation_mm": "mm",
+            "wind_speed_m_s": "m/s",
+            "ghi_kwh_m2_day": "kWh/m²/day",
+            "air_temperature_c": "°C",
+            "relative_humidity_pct": "%"
+          },
+          "aggregation_method": {
+            "type": "Provider-prepared daily values, no local reaggregation or interpolation",
+            "temporal_resolution": "daily",
+            "original_source_timezone": "UTC explicitly requested in API",
+            "conversion_method": "No timezone conversion; provider UTC day labels are preserved. They must not be relabeled New York local days.",
+            "output_daily_boundary": "UTC midnight-to-midnight [start,end)",
+            "source_time_standard": "UTC",
+            "precipitation_wind": "Daily precipitation multiplied by daily mean scalar wind by the existing recurrence; not a sum of hourly P×U.",
+            "temperature_humidity_vpd": "Original legacy VPD formula applied to these daily mean T/RH values; not a mean of hourly VPD."
+          },
+          "quality_control_policy": {
+            "accepted_flags": [
+              "source_value_available"
+            ],
+            "rejected_flags": [
+              "invalid",
+              "rejected",
+              "missing",
+              "suspect"
+            ],
+            "missing_sentinel": -999,
+            "policy": "Reject missing/nonfinite values and physically invalid values. No infilling. source_value_available is an availability screen, not a per-record upstream QC classification."
+          },
+          "provider": "NASA Langley Research Center / POWER",
+          "product_version": "POWER API v2.10.5; source tags MERRA2,SYN1DEG,POWER; upstream edition identified only through provider method documentation",
+          "official_source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+          "documentation_urls": [
+            "https://power.larc.nasa.gov/docs/services/api/temporal/daily/",
+            "https://power.larc.nasa.gov/docs/methodology/data/sources_meteorology/",
+            "https://power.larc.nasa.gov/docs/methodology/data/sources_fluxes/",
+            "https://power.larc.nasa.gov/docs/faqs/data/"
+          ],
+          "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+          "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+          "elevation_m": 75.84,
+          "elevation_definition": "Provider grid-average elevation, not measured Avery Hall ground/building elevation",
+          "requested_point_distance_from_avery_km": 0,
+          "distance_definition": "Requested coordinates are Columbia Operations Avery Hall map coordinates; the data still represent coarse grid cells, not colocated observations. No station exists at this API point.",
+          "location_source_url": "https://operations.cufo.columbia.edu/content/avery-hall",
+          "returned_api_geometry": {
+            "type": "Point",
+            "coordinates": [
+              -73.961,
+              40.808,
+              75.84
+            ]
+          },
+          "license_or_redistribution": "NASA POWER data publicly available/public domain without charges; acknowledge NASA POWER and original sources. See https://forum.earthdata.nasa.gov/viewtopic.php?t=506 . This transformed dataset is not an official NASA product or NASA endorsement.",
+          "limitations": [
+            "Actual historical date forcing from gridded reanalysis and satellite-informed radiation; not direct station observations or on-site weather measurements.",
+            "One reference year (2023) is available for an exploratory fixed normalization and warm-up demonstration; it is not established climatology.",
+            "MERRA-2 meteorology and CERES radiation have different native spatial resolutions. No site-scale weather accuracy, measured facade irradiance or physical moisture validation is claimed.",
+            "UTC daily windows differ from America/New_York local calendar days; daily totals cannot be shifted to local dates without original subdaily data.",
+            "The response header lists SYN1DEG but does not encode its edition; current provider method documentation identifies Edition4.2 for this historical period.",
+            "The source API returns 3-decimal point coordinates and grid-average elevation; these are not exact surveyed sensor coordinates.",
+            "No provider per-day scientific quality flag is available in this API response; finite/non-fill checks are not independent quality certification.",
+            "Observation-based hybrid denotes observation-assimilating reanalysis plus satellite-informed modeled radiation, not direct station or on-site measurement of the required forcing variables."
+          ],
+          "forcing_label": "Observation-based hybrid weather forcing — gridded reanalysis meteorology + satellite-derived/modeled solar; no station or on-site observations.",
+          "primary_meteorological_source_type": "reanalysis",
+          "source_components": [
+            "MERRA-2 reanalysis",
+            "CERES satellite/radiative-transfer solar"
+          ]
+        }
+      },
+      "dateIndex": 0,
+      "sourceRequests": 1,
+      "transferredTypedBytes": 0,
+      "publicResultTypedBytes": 0,
+      "metrics": null,
+      "initialization": null,
+      "geometry": 13,
+      "objects": 8,
+      "camera": [
+        238.17692380318493,
+        -340.1054941966189,
+        366.63481070950536
+      ],
+      "target": [
+        0.049999237060546875,
+        -0.02500152587890625,
+        42.27500152463698
+      ]
+    },
+    "wallMs": 1106.9000000953674,
+    "snapshot": {
+      "active": true,
+      "busy": false,
+      "mapBusy": false,
+      "signature": "a215d1dae9f3eab26979549c17531eb64daf864e5d206263f5fe4278e11ad35a",
+      "profile": {
+        "schema_version": "avery-normalization-profile/1.0",
+        "profile_id": "weather-reference-nasa-power-avery-utc-2023-2024-2023-01-01-2023-12-31",
+        "profile_type": "explicit_reference_weather",
+        "reference_dataset_id": "nasa-power-avery-utc-2023-2024",
+        "source_dataset_checksum": "61e67f7e03ae8898ab2c8c51ee68b7e15620a0555eff01cfcb15e4e7fcdc56a4",
+        "reference_start": "2023-01-01",
+        "reference_end": "2023-12-31",
+        "valid_reference_day_count": 365,
+        "denominators": {
+          "rain_wind": 15.390313972602742,
+          "solar": 3.983876986301372,
+          "vpd": 0.3170312225826907
+        },
+        "source_type": "reanalysis",
+        "units": {
+          "rain_wind": "mm·m/s",
+          "solar": "kWh/m²/day",
+          "vpd": "kPa"
+        },
+        "mean_convention": "Equal daily arithmetic mean of P×daily mean wind, daily horizontal irradiation and original-formula daily VPD; no clipping.",
+        "quality_control_policy": {
+          "accepted_flags": [
+            "source_value_available"
+          ],
+          "rejected_flags": [
+            "invalid",
+            "rejected",
+            "missing",
+            "suspect"
+          ],
+          "missing_sentinel": -999,
+          "policy": "Reject missing/nonfinite values and physically invalid values. No infilling. source_value_available is an availability screen, not a per-record upstream QC classification."
+        },
+        "provenance": {
+          "source_name": "NASA POWER actual-date reanalysis + satellite-derived solar; NOT Avery Hall station observations",
+          "station_or_grid_id": "POWER point requested at Columbia Avery map coordinates; native MERRA-2 0.5°×0.625° and CERES 1° grids (not a point station)",
+          "variable_provenance": {
+            "precipitation_mm": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "PRECTOTCORR",
+              "source_units": "mm/day",
+              "output_units": "mm",
+              "method": "MERRA-2 reanalysis corrected precipitation, native 0.5° latitude × 0.625° longitude grid",
+              "transformation": "Daily rate mm/day over a UTC 24-hour day is numerically mm accumulated in that day; no missing/trace replacement."
+            },
+            "wind_speed_m_s": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "WS10M",
+              "source_units": "m/s",
+              "output_units": "m/s",
+              "method": "MERRA-2 reanalysis scalar wind at 10m above grid-average elevation",
+              "transformation": "Provider daily mean, unchanged. Not a facade wind measurement; original fixed GH WDR spatial proxy is retained."
+            },
+            "ghi_kwh_m2_day": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "satellite_or_modeled_solar",
+              "source_variable": "ALLSKY_SFC_SW_DWN",
+              "source_units": "kW-hr/m^2/day",
+              "output_units": "kWh/m²/day",
+              "method": "CERES SYN1deg satellite-informed radiative-transfer solar estimate, native 1° grid",
+              "transformation": "Provider daily horizontal irradiation already in kWh/m²/day; unchanged, never multiplied as if instantaneous irradiance."
+            },
+            "air_temperature_c": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "T2M",
+              "source_units": "C",
+              "output_units": "°C",
+              "method": "MERRA-2 reanalysis 2m air temperature",
+              "transformation": "Provider daily mean Celsius, unchanged."
+            },
+            "relative_humidity_pct": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "RH2M",
+              "source_units": "%",
+              "output_units": "%",
+              "method": "MERRA-2 reanalysis 2m relative humidity",
+              "transformation": "Provider daily mean relative humidity %, unchanged. Not inferred from daily-mean dew point."
+            }
+          },
+          "timezone_or_day_boundary": "UTC"
+        },
+        "limitations": [
+          "Explicit selected reference period; not automatically representative observed climatology.",
+          "Frozen profile applies unchanged across every analysis window."
+        ],
+        "created_at": "2026-12-16T21:55:17.071Z",
+        "checksum": "6d673b6450b86258d58aa298c348871b5995059cb46792f760a832f0afa21de4"
+      },
+      "dataset": {
+        "checksum": "61e67f7e03ae8898ab2c8c51ee68b7e15620a0555eff01cfcb15e4e7fcdc56a4",
+        "metadata": {
+          "dataset_id": "nasa-power-avery-utc-2023-2024",
+          "schema_version": "avery-daily-weather/1.0",
+          "source_type": "reanalysis",
+          "source_name": "NASA POWER actual-date reanalysis + satellite-derived solar; NOT Avery Hall station observations",
+          "station_or_grid_id": "POWER point requested at Columbia Avery map coordinates; native MERRA-2 0.5°×0.625° and CERES 1° grids (not a point station)",
+          "latitude": 40.8083479,
+          "longitude": -73.9611729,
+          "timezone_or_day_boundary": "UTC",
+          "coverage_start": "2023-01-01",
+          "coverage_end": "2024-12-31",
+          "variable_provenance": {
+            "precipitation_mm": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "PRECTOTCORR",
+              "source_units": "mm/day",
+              "output_units": "mm",
+              "method": "MERRA-2 reanalysis corrected precipitation, native 0.5° latitude × 0.625° longitude grid",
+              "transformation": "Daily rate mm/day over a UTC 24-hour day is numerically mm accumulated in that day; no missing/trace replacement."
+            },
+            "wind_speed_m_s": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "WS10M",
+              "source_units": "m/s",
+              "output_units": "m/s",
+              "method": "MERRA-2 reanalysis scalar wind at 10m above grid-average elevation",
+              "transformation": "Provider daily mean, unchanged. Not a facade wind measurement; original fixed GH WDR spatial proxy is retained."
+            },
+            "ghi_kwh_m2_day": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "satellite_or_modeled_solar",
+              "source_variable": "ALLSKY_SFC_SW_DWN",
+              "source_units": "kW-hr/m^2/day",
+              "output_units": "kWh/m²/day",
+              "method": "CERES SYN1deg satellite-informed radiative-transfer solar estimate, native 1° grid",
+              "transformation": "Provider daily horizontal irradiation already in kWh/m²/day; unchanged, never multiplied as if instantaneous irradiance."
+            },
+            "air_temperature_c": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "T2M",
+              "source_units": "C",
+              "output_units": "°C",
+              "method": "MERRA-2 reanalysis 2m air temperature",
+              "transformation": "Provider daily mean Celsius, unchanged."
+            },
+            "relative_humidity_pct": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "RH2M",
+              "source_units": "%",
+              "output_units": "%",
+              "method": "MERRA-2 reanalysis 2m relative humidity",
+              "transformation": "Provider daily mean relative humidity %, unchanged. Not inferred from daily-mean dew point."
+            }
+          },
+          "units": {
+            "precipitation_mm": "mm",
+            "wind_speed_m_s": "m/s",
+            "ghi_kwh_m2_day": "kWh/m²/day",
+            "air_temperature_c": "°C",
+            "relative_humidity_pct": "%"
+          },
+          "aggregation_method": {
+            "type": "Provider-prepared daily values, no local reaggregation or interpolation",
+            "temporal_resolution": "daily",
+            "original_source_timezone": "UTC explicitly requested in API",
+            "conversion_method": "No timezone conversion; provider UTC day labels are preserved. They must not be relabeled New York local days.",
+            "output_daily_boundary": "UTC midnight-to-midnight [start,end)",
+            "source_time_standard": "UTC",
+            "precipitation_wind": "Daily precipitation multiplied by daily mean scalar wind by the existing recurrence; not a sum of hourly P×U.",
+            "temperature_humidity_vpd": "Original legacy VPD formula applied to these daily mean T/RH values; not a mean of hourly VPD."
+          },
+          "quality_control_policy": {
+            "accepted_flags": [
+              "source_value_available"
+            ],
+            "rejected_flags": [
+              "invalid",
+              "rejected",
+              "missing",
+              "suspect"
+            ],
+            "missing_sentinel": -999,
+            "policy": "Reject missing/nonfinite values and physically invalid values. No infilling. source_value_available is an availability screen, not a per-record upstream QC classification."
+          },
+          "provider": "NASA Langley Research Center / POWER",
+          "product_version": "POWER API v2.10.5; source tags MERRA2,SYN1DEG,POWER; upstream edition identified only through provider method documentation",
+          "official_source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+          "documentation_urls": [
+            "https://power.larc.nasa.gov/docs/services/api/temporal/daily/",
+            "https://power.larc.nasa.gov/docs/methodology/data/sources_meteorology/",
+            "https://power.larc.nasa.gov/docs/methodology/data/sources_fluxes/",
+            "https://power.larc.nasa.gov/docs/faqs/data/"
+          ],
+          "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+          "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+          "elevation_m": 75.84,
+          "elevation_definition": "Provider grid-average elevation, not measured Avery Hall ground/building elevation",
+          "requested_point_distance_from_avery_km": 0,
+          "distance_definition": "Requested coordinates are Columbia Operations Avery Hall map coordinates; the data still represent coarse grid cells, not colocated observations. No station exists at this API point.",
+          "location_source_url": "https://operations.cufo.columbia.edu/content/avery-hall",
+          "returned_api_geometry": {
+            "type": "Point",
+            "coordinates": [
+              -73.961,
+              40.808,
+              75.84
+            ]
+          },
+          "license_or_redistribution": "NASA POWER data publicly available/public domain without charges; acknowledge NASA POWER and original sources. See https://forum.earthdata.nasa.gov/viewtopic.php?t=506 . This transformed dataset is not an official NASA product or NASA endorsement.",
+          "limitations": [
+            "Actual historical date forcing from gridded reanalysis and satellite-informed radiation; not direct station observations or on-site weather measurements.",
+            "One reference year (2023) is available for an exploratory fixed normalization and warm-up demonstration; it is not established climatology.",
+            "MERRA-2 meteorology and CERES radiation have different native spatial resolutions. No site-scale weather accuracy, measured facade irradiance or physical moisture validation is claimed.",
+            "UTC daily windows differ from America/New_York local calendar days; daily totals cannot be shifted to local dates without original subdaily data.",
+            "The response header lists SYN1DEG but does not encode its edition; current provider method documentation identifies Edition4.2 for this historical period.",
+            "The source API returns 3-decimal point coordinates and grid-average elevation; these are not exact surveyed sensor coordinates.",
+            "No provider per-day scientific quality flag is available in this API response; finite/non-fill checks are not independent quality certification.",
+            "Observation-based hybrid denotes observation-assimilating reanalysis plus satellite-informed modeled radiation, not direct station or on-site measurement of the required forcing variables."
+          ],
+          "forcing_label": "Observation-based hybrid weather forcing — gridded reanalysis meteorology + satellite-derived/modeled solar; no station or on-site observations.",
+          "primary_meteorological_source_type": "reanalysis",
+          "source_components": [
+            "MERRA-2 reanalysis",
+            "CERES satellite/radiative-transfer solar"
+          ]
+        }
+      },
+      "performance": {
+        "elapsedMs": 1011.7000000476837,
+        "daysProcessed": 731,
+        "analysisDays": 366,
+        "warmupDays": 365,
+        "faceCount": 29468,
+        "fullBuildingDailyHistoryStored": false,
+        "checkpointCount": 23,
+        "checkpointStride": 16,
+        "initialSiteHistoryLimit": 32,
+        "cached": false,
+        "runCacheEntries": 1,
+        "dayCacheEntries": 1,
+        "historyCacheEntries": 7,
+        "checkpointBytes": 5422112,
+        "resultBytes": 1253832
+      },
+      "config": {
+        "analysisStart": "2024-01-01",
+        "analysisEnd": "2024-12-31",
+        "warmupPolicy": "preceding_year",
+        "warmupStart": "2023-01-01",
+        "initialState": 0,
+        "method": 1,
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4,
+        "warmupDays": 365,
+        "days": 366
+      },
+      "dateIndex": 0,
+      "days": 366,
+      "sourceRequests": 1,
+      "transferredTypedBytes": 1489576,
+      "publicResultTypedBytes": 1253832,
+      "metrics": {
+        "mean": {
+          "areaWeightedMean": 0.2279977755132501,
+          "min": 0,
+          "max": 0.37607489932155824
+        },
+        "peak": {
+          "areaWeightedMean": 0.7682436481172225,
+          "min": 0,
+          "max": 0.9263725465693204
+        },
+        "persistence": {
+          "areaWeightedMean": 22.58419636862389,
+          "min": 0,
+          "max": 46.44808743169399
+        },
+        "longest": {
+          "areaWeightedMean": 24.5694442868704,
+          "min": 0,
+          "max": 42
+        },
+        "events": {
+          "areaWeightedMean": 9.973078725978112,
+          "min": 0,
+          "max": 17
+        },
+        "wetDays": {
+          "areaWeightedMean": 82.65815870916408,
+          "min": 0,
+          "max": 170
+        }
+      },
+      "initialization": {
+        "endWarmupSpread": 8.154971422319036e-18,
+        "maxAnalysisSpread": 8.41231053157578e-18,
+        "endAnalysisSpread": 8.04504939379759e-18,
+        "warning": false
+      },
+      "geometry": 13,
+      "objects": 8,
+      "camera": [
+        238.1769238031835,
+        -340.10549419661703,
+        366.6348107095036
+      ],
+      "target": [
+        0.049999237060546875,
+        -0.02500152587890625,
+        42.27500152463698
+      ]
+    },
+    "traffic": [
+      {
+        "url": "observed-weather-worker.js",
+        "type": "init",
+        "id": 1,
+        "sentAt": 752.3000001907349,
+        "receivedAt": 788.6000001430511,
+        "roundTripMs": 36.299999952316284
+      },
+      {
+        "url": "observed-weather-worker.js",
+        "type": "run",
+        "id": 2,
+        "sentAt": 788.7000000476837,
+        "receivedAt": 1843.2000000476837,
+        "roundTripMs": 1054.5
+      }
+    ]
+  },
+  "maps": [
+    {
+      "index": 59,
+      "date": "2024-02-29",
+      "mapRoundTripMs": 3.3999998569488525,
+      "values": 29468
+    },
+    {
+      "index": 82,
+      "date": "2024-03-23",
+      "mapRoundTripMs": 1,
+      "values": 29468
+    },
+    {
+      "index": 100,
+      "date": "2024-04-10",
+      "mapRoundTripMs": 1.4000000953674316,
+      "values": 29468
+    },
+    {
+      "index": 365,
+      "date": "2024-12-31",
+      "mapRoundTripMs": 3.5,
+      "values": 29468
+    },
+    {
+      "index": 0,
+      "date": "2024-01-01",
+      "mapRoundTripMs": 0.5999999046325684,
+      "values": 29468
+    },
+    {
+      "index": 82,
+      "date": "2024-03-23",
+      "mapRoundTripMs": 0.39999985694885254,
+      "values": 29468
+    }
+  ],
+  "cached": {
+    "before": {
+      "active": true,
+      "busy": false,
+      "mapBusy": false,
+      "signature": "a215d1dae9f3eab26979549c17531eb64daf864e5d206263f5fe4278e11ad35a",
+      "profile": {
+        "schema_version": "avery-normalization-profile/1.0",
+        "profile_id": "weather-reference-nasa-power-avery-utc-2023-2024-2023-01-01-2023-12-31",
+        "profile_type": "explicit_reference_weather",
+        "reference_dataset_id": "nasa-power-avery-utc-2023-2024",
+        "source_dataset_checksum": "61e67f7e03ae8898ab2c8c51ee68b7e15620a0555eff01cfcb15e4e7fcdc56a4",
+        "reference_start": "2023-01-01",
+        "reference_end": "2023-12-31",
+        "valid_reference_day_count": 365,
+        "denominators": {
+          "rain_wind": 15.390313972602742,
+          "solar": 3.983876986301372,
+          "vpd": 0.3170312225826907
+        },
+        "source_type": "reanalysis",
+        "units": {
+          "rain_wind": "mm·m/s",
+          "solar": "kWh/m²/day",
+          "vpd": "kPa"
+        },
+        "mean_convention": "Equal daily arithmetic mean of P×daily mean wind, daily horizontal irradiation and original-formula daily VPD; no clipping.",
+        "quality_control_policy": {
+          "accepted_flags": [
+            "source_value_available"
+          ],
+          "rejected_flags": [
+            "invalid",
+            "rejected",
+            "missing",
+            "suspect"
+          ],
+          "missing_sentinel": -999,
+          "policy": "Reject missing/nonfinite values and physically invalid values. No infilling. source_value_available is an availability screen, not a per-record upstream QC classification."
+        },
+        "provenance": {
+          "source_name": "NASA POWER actual-date reanalysis + satellite-derived solar; NOT Avery Hall station observations",
+          "station_or_grid_id": "POWER point requested at Columbia Avery map coordinates; native MERRA-2 0.5°×0.625° and CERES 1° grids (not a point station)",
+          "variable_provenance": {
+            "precipitation_mm": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "PRECTOTCORR",
+              "source_units": "mm/day",
+              "output_units": "mm",
+              "method": "MERRA-2 reanalysis corrected precipitation, native 0.5° latitude × 0.625° longitude grid",
+              "transformation": "Daily rate mm/day over a UTC 24-hour day is numerically mm accumulated in that day; no missing/trace replacement."
+            },
+            "wind_speed_m_s": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "WS10M",
+              "source_units": "m/s",
+              "output_units": "m/s",
+              "method": "MERRA-2 reanalysis scalar wind at 10m above grid-average elevation",
+              "transformation": "Provider daily mean, unchanged. Not a facade wind measurement; original fixed GH WDR spatial proxy is retained."
+            },
+            "ghi_kwh_m2_day": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "satellite_or_modeled_solar",
+              "source_variable": "ALLSKY_SFC_SW_DWN",
+              "source_units": "kW-hr/m^2/day",
+              "output_units": "kWh/m²/day",
+              "method": "CERES SYN1deg satellite-informed radiative-transfer solar estimate, native 1° grid",
+              "transformation": "Provider daily horizontal irradiation already in kWh/m²/day; unchanged, never multiplied as if instantaneous irradiance."
+            },
+            "air_temperature_c": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "T2M",
+              "source_units": "C",
+              "output_units": "°C",
+              "method": "MERRA-2 reanalysis 2m air temperature",
+              "transformation": "Provider daily mean Celsius, unchanged."
+            },
+            "relative_humidity_pct": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "RH2M",
+              "source_units": "%",
+              "output_units": "%",
+              "method": "MERRA-2 reanalysis 2m relative humidity",
+              "transformation": "Provider daily mean relative humidity %, unchanged. Not inferred from daily-mean dew point."
+            }
+          },
+          "timezone_or_day_boundary": "UTC"
+        },
+        "limitations": [
+          "Explicit selected reference period; not automatically representative observed climatology.",
+          "Frozen profile applies unchanged across every analysis window."
+        ],
+        "created_at": "2026-12-16T21:55:17.071Z",
+        "checksum": "6d673b6450b86258d58aa298c348871b5995059cb46792f760a832f0afa21de4"
+      },
+      "dataset": {
+        "checksum": "61e67f7e03ae8898ab2c8c51ee68b7e15620a0555eff01cfcb15e4e7fcdc56a4",
+        "metadata": {
+          "dataset_id": "nasa-power-avery-utc-2023-2024",
+          "schema_version": "avery-daily-weather/1.0",
+          "source_type": "reanalysis",
+          "source_name": "NASA POWER actual-date reanalysis + satellite-derived solar; NOT Avery Hall station observations",
+          "station_or_grid_id": "POWER point requested at Columbia Avery map coordinates; native MERRA-2 0.5°×0.625° and CERES 1° grids (not a point station)",
+          "latitude": 40.8083479,
+          "longitude": -73.9611729,
+          "timezone_or_day_boundary": "UTC",
+          "coverage_start": "2023-01-01",
+          "coverage_end": "2024-12-31",
+          "variable_provenance": {
+            "precipitation_mm": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "PRECTOTCORR",
+              "source_units": "mm/day",
+              "output_units": "mm",
+              "method": "MERRA-2 reanalysis corrected precipitation, native 0.5° latitude × 0.625° longitude grid",
+              "transformation": "Daily rate mm/day over a UTC 24-hour day is numerically mm accumulated in that day; no missing/trace replacement."
+            },
+            "wind_speed_m_s": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "WS10M",
+              "source_units": "m/s",
+              "output_units": "m/s",
+              "method": "MERRA-2 reanalysis scalar wind at 10m above grid-average elevation",
+              "transformation": "Provider daily mean, unchanged. Not a facade wind measurement; original fixed GH WDR spatial proxy is retained."
+            },
+            "ghi_kwh_m2_day": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "satellite_or_modeled_solar",
+              "source_variable": "ALLSKY_SFC_SW_DWN",
+              "source_units": "kW-hr/m^2/day",
+              "output_units": "kWh/m²/day",
+              "method": "CERES SYN1deg satellite-informed radiative-transfer solar estimate, native 1° grid",
+              "transformation": "Provider daily horizontal irradiation already in kWh/m²/day; unchanged, never multiplied as if instantaneous irradiance."
+            },
+            "air_temperature_c": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "T2M",
+              "source_units": "C",
+              "output_units": "°C",
+              "method": "MERRA-2 reanalysis 2m air temperature",
+              "transformation": "Provider daily mean Celsius, unchanged."
+            },
+            "relative_humidity_pct": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "RH2M",
+              "source_units": "%",
+              "output_units": "%",
+              "method": "MERRA-2 reanalysis 2m relative humidity",
+              "transformation": "Provider daily mean relative humidity %, unchanged. Not inferred from daily-mean dew point."
+            }
+          },
+          "units": {
+            "precipitation_mm": "mm",
+            "wind_speed_m_s": "m/s",
+            "ghi_kwh_m2_day": "kWh/m²/day",
+            "air_temperature_c": "°C",
+            "relative_humidity_pct": "%"
+          },
+          "aggregation_method": {
+            "type": "Provider-prepared daily values, no local reaggregation or interpolation",
+            "temporal_resolution": "daily",
+            "original_source_timezone": "UTC explicitly requested in API",
+            "conversion_method": "No timezone conversion; provider UTC day labels are preserved. They must not be relabeled New York local days.",
+            "output_daily_boundary": "UTC midnight-to-midnight [start,end)",
+            "source_time_standard": "UTC",
+            "precipitation_wind": "Daily precipitation multiplied by daily mean scalar wind by the existing recurrence; not a sum of hourly P×U.",
+            "temperature_humidity_vpd": "Original legacy VPD formula applied to these daily mean T/RH values; not a mean of hourly VPD."
+          },
+          "quality_control_policy": {
+            "accepted_flags": [
+              "source_value_available"
+            ],
+            "rejected_flags": [
+              "invalid",
+              "rejected",
+              "missing",
+              "suspect"
+            ],
+            "missing_sentinel": -999,
+            "policy": "Reject missing/nonfinite values and physically invalid values. No infilling. source_value_available is an availability screen, not a per-record upstream QC classification."
+          },
+          "provider": "NASA Langley Research Center / POWER",
+          "product_version": "POWER API v2.10.5; source tags MERRA2,SYN1DEG,POWER; upstream edition identified only through provider method documentation",
+          "official_source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+          "documentation_urls": [
+            "https://power.larc.nasa.gov/docs/services/api/temporal/daily/",
+            "https://power.larc.nasa.gov/docs/methodology/data/sources_meteorology/",
+            "https://power.larc.nasa.gov/docs/methodology/data/sources_fluxes/",
+            "https://power.larc.nasa.gov/docs/faqs/data/"
+          ],
+          "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+          "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+          "elevation_m": 75.84,
+          "elevation_definition": "Provider grid-average elevation, not measured Avery Hall ground/building elevation",
+          "requested_point_distance_from_avery_km": 0,
+          "distance_definition": "Requested coordinates are Columbia Operations Avery Hall map coordinates; the data still represent coarse grid cells, not colocated observations. No station exists at this API point.",
+          "location_source_url": "https://operations.cufo.columbia.edu/content/avery-hall",
+          "returned_api_geometry": {
+            "type": "Point",
+            "coordinates": [
+              -73.961,
+              40.808,
+              75.84
+            ]
+          },
+          "license_or_redistribution": "NASA POWER data publicly available/public domain without charges; acknowledge NASA POWER and original sources. See https://forum.earthdata.nasa.gov/viewtopic.php?t=506 . This transformed dataset is not an official NASA product or NASA endorsement.",
+          "limitations": [
+            "Actual historical date forcing from gridded reanalysis and satellite-informed radiation; not direct station observations or on-site weather measurements.",
+            "One reference year (2023) is available for an exploratory fixed normalization and warm-up demonstration; it is not established climatology.",
+            "MERRA-2 meteorology and CERES radiation have different native spatial resolutions. No site-scale weather accuracy, measured facade irradiance or physical moisture validation is claimed.",
+            "UTC daily windows differ from America/New_York local calendar days; daily totals cannot be shifted to local dates without original subdaily data.",
+            "The response header lists SYN1DEG but does not encode its edition; current provider method documentation identifies Edition4.2 for this historical period.",
+            "The source API returns 3-decimal point coordinates and grid-average elevation; these are not exact surveyed sensor coordinates.",
+            "No provider per-day scientific quality flag is available in this API response; finite/non-fill checks are not independent quality certification.",
+            "Observation-based hybrid denotes observation-assimilating reanalysis plus satellite-informed modeled radiation, not direct station or on-site measurement of the required forcing variables."
+          ],
+          "forcing_label": "Observation-based hybrid weather forcing — gridded reanalysis meteorology + satellite-derived/modeled solar; no station or on-site observations.",
+          "primary_meteorological_source_type": "reanalysis",
+          "source_components": [
+            "MERRA-2 reanalysis",
+            "CERES satellite/radiative-transfer solar"
+          ]
+        }
+      },
+      "performance": {
+        "elapsedMs": 1011.7000000476837,
+        "daysProcessed": 731,
+        "analysisDays": 366,
+        "warmupDays": 365,
+        "faceCount": 29468,
+        "fullBuildingDailyHistoryStored": false,
+        "checkpointCount": 23,
+        "checkpointStride": 16,
+        "initialSiteHistoryLimit": 32,
+        "cached": false,
+        "runCacheEntries": 1,
+        "dayCacheEntries": 1,
+        "historyCacheEntries": 7,
+        "checkpointBytes": 5422112,
+        "resultBytes": 1253832
+      },
+      "config": {
+        "analysisStart": "2024-01-01",
+        "analysisEnd": "2024-12-31",
+        "warmupPolicy": "preceding_year",
+        "warmupStart": "2023-01-01",
+        "initialState": 0,
+        "method": 1,
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4,
+        "warmupDays": 365,
+        "days": 366
+      },
+      "dateIndex": 82,
+      "days": 366,
+      "sourceRequests": 1,
+      "transferredTypedBytes": 1489576,
+      "publicResultTypedBytes": 1253832,
+      "metrics": {
+        "mean": {
+          "areaWeightedMean": 0.2279977755132501,
+          "min": 0,
+          "max": 0.37607489932155824
+        },
+        "peak": {
+          "areaWeightedMean": 0.7682436481172225,
+          "min": 0,
+          "max": 0.9263725465693204
+        },
+        "persistence": {
+          "areaWeightedMean": 22.58419636862389,
+          "min": 0,
+          "max": 46.44808743169399
+        },
+        "longest": {
+          "areaWeightedMean": 24.5694442868704,
+          "min": 0,
+          "max": 42
+        },
+        "events": {
+          "areaWeightedMean": 9.973078725978112,
+          "min": 0,
+          "max": 17
+        },
+        "wetDays": {
+          "areaWeightedMean": 82.65815870916408,
+          "min": 0,
+          "max": 170
+        }
+      },
+      "initialization": {
+        "endWarmupSpread": 8.154971422319036e-18,
+        "maxAnalysisSpread": 8.41231053157578e-18,
+        "endAnalysisSpread": 8.04504939379759e-18,
+        "warning": false
+      },
+      "geometry": 13,
+      "objects": 8,
+      "camera": [
+        238.1769238031835,
+        -340.10549419661703,
+        366.6348107095036
+      ],
+      "target": [
+        0.049999237060546875,
+        -0.02500152587890625,
+        42.27500152463698
+      ]
+    },
+    "wallMs": 46.89999985694885,
+    "snapshot": {
+      "active": true,
+      "busy": false,
+      "mapBusy": false,
+      "signature": "a215d1dae9f3eab26979549c17531eb64daf864e5d206263f5fe4278e11ad35a",
+      "profile": {
+        "schema_version": "avery-normalization-profile/1.0",
+        "profile_id": "weather-reference-nasa-power-avery-utc-2023-2024-2023-01-01-2023-12-31",
+        "profile_type": "explicit_reference_weather",
+        "reference_dataset_id": "nasa-power-avery-utc-2023-2024",
+        "source_dataset_checksum": "61e67f7e03ae8898ab2c8c51ee68b7e15620a0555eff01cfcb15e4e7fcdc56a4",
+        "reference_start": "2023-01-01",
+        "reference_end": "2023-12-31",
+        "valid_reference_day_count": 365,
+        "denominators": {
+          "rain_wind": 15.390313972602742,
+          "solar": 3.983876986301372,
+          "vpd": 0.3170312225826907
+        },
+        "source_type": "reanalysis",
+        "units": {
+          "rain_wind": "mm·m/s",
+          "solar": "kWh/m²/day",
+          "vpd": "kPa"
+        },
+        "mean_convention": "Equal daily arithmetic mean of P×daily mean wind, daily horizontal irradiation and original-formula daily VPD; no clipping.",
+        "quality_control_policy": {
+          "accepted_flags": [
+            "source_value_available"
+          ],
+          "rejected_flags": [
+            "invalid",
+            "rejected",
+            "missing",
+            "suspect"
+          ],
+          "missing_sentinel": -999,
+          "policy": "Reject missing/nonfinite values and physically invalid values. No infilling. source_value_available is an availability screen, not a per-record upstream QC classification."
+        },
+        "provenance": {
+          "source_name": "NASA POWER actual-date reanalysis + satellite-derived solar; NOT Avery Hall station observations",
+          "station_or_grid_id": "POWER point requested at Columbia Avery map coordinates; native MERRA-2 0.5°×0.625° and CERES 1° grids (not a point station)",
+          "variable_provenance": {
+            "precipitation_mm": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "PRECTOTCORR",
+              "source_units": "mm/day",
+              "output_units": "mm",
+              "method": "MERRA-2 reanalysis corrected precipitation, native 0.5° latitude × 0.625° longitude grid",
+              "transformation": "Daily rate mm/day over a UTC 24-hour day is numerically mm accumulated in that day; no missing/trace replacement."
+            },
+            "wind_speed_m_s": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "WS10M",
+              "source_units": "m/s",
+              "output_units": "m/s",
+              "method": "MERRA-2 reanalysis scalar wind at 10m above grid-average elevation",
+              "transformation": "Provider daily mean, unchanged. Not a facade wind measurement; original fixed GH WDR spatial proxy is retained."
+            },
+            "ghi_kwh_m2_day": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "satellite_or_modeled_solar",
+              "source_variable": "ALLSKY_SFC_SW_DWN",
+              "source_units": "kW-hr/m^2/day",
+              "output_units": "kWh/m²/day",
+              "method": "CERES SYN1deg satellite-informed radiative-transfer solar estimate, native 1° grid",
+              "transformation": "Provider daily horizontal irradiation already in kWh/m²/day; unchanged, never multiplied as if instantaneous irradiance."
+            },
+            "air_temperature_c": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "T2M",
+              "source_units": "C",
+              "output_units": "°C",
+              "method": "MERRA-2 reanalysis 2m air temperature",
+              "transformation": "Provider daily mean Celsius, unchanged."
+            },
+            "relative_humidity_pct": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "RH2M",
+              "source_units": "%",
+              "output_units": "%",
+              "method": "MERRA-2 reanalysis 2m relative humidity",
+              "transformation": "Provider daily mean relative humidity %, unchanged. Not inferred from daily-mean dew point."
+            }
+          },
+          "timezone_or_day_boundary": "UTC"
+        },
+        "limitations": [
+          "Explicit selected reference period; not automatically representative observed climatology.",
+          "Frozen profile applies unchanged across every analysis window."
+        ],
+        "created_at": "2026-12-16T21:55:17.071Z",
+        "checksum": "6d673b6450b86258d58aa298c348871b5995059cb46792f760a832f0afa21de4"
+      },
+      "dataset": {
+        "checksum": "61e67f7e03ae8898ab2c8c51ee68b7e15620a0555eff01cfcb15e4e7fcdc56a4",
+        "metadata": {
+          "dataset_id": "nasa-power-avery-utc-2023-2024",
+          "schema_version": "avery-daily-weather/1.0",
+          "source_type": "reanalysis",
+          "source_name": "NASA POWER actual-date reanalysis + satellite-derived solar; NOT Avery Hall station observations",
+          "station_or_grid_id": "POWER point requested at Columbia Avery map coordinates; native MERRA-2 0.5°×0.625° and CERES 1° grids (not a point station)",
+          "latitude": 40.8083479,
+          "longitude": -73.9611729,
+          "timezone_or_day_boundary": "UTC",
+          "coverage_start": "2023-01-01",
+          "coverage_end": "2024-12-31",
+          "variable_provenance": {
+            "precipitation_mm": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "PRECTOTCORR",
+              "source_units": "mm/day",
+              "output_units": "mm",
+              "method": "MERRA-2 reanalysis corrected precipitation, native 0.5° latitude × 0.625° longitude grid",
+              "transformation": "Daily rate mm/day over a UTC 24-hour day is numerically mm accumulated in that day; no missing/trace replacement."
+            },
+            "wind_speed_m_s": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "WS10M",
+              "source_units": "m/s",
+              "output_units": "m/s",
+              "method": "MERRA-2 reanalysis scalar wind at 10m above grid-average elevation",
+              "transformation": "Provider daily mean, unchanged. Not a facade wind measurement; original fixed GH WDR spatial proxy is retained."
+            },
+            "ghi_kwh_m2_day": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "satellite_or_modeled_solar",
+              "source_variable": "ALLSKY_SFC_SW_DWN",
+              "source_units": "kW-hr/m^2/day",
+              "output_units": "kWh/m²/day",
+              "method": "CERES SYN1deg satellite-informed radiative-transfer solar estimate, native 1° grid",
+              "transformation": "Provider daily horizontal irradiation already in kWh/m²/day; unchanged, never multiplied as if instantaneous irradiance."
+            },
+            "air_temperature_c": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "T2M",
+              "source_units": "C",
+              "output_units": "°C",
+              "method": "MERRA-2 reanalysis 2m air temperature",
+              "transformation": "Provider daily mean Celsius, unchanged."
+            },
+            "relative_humidity_pct": {
+              "provider": "NASA Langley Research Center / POWER",
+              "product": "POWER Daily API actual-date daily time series",
+              "api_version": "v2.10.5",
+              "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+              "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+              "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+              "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+              "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+              "source_type": "reanalysis",
+              "source_variable": "RH2M",
+              "source_units": "%",
+              "output_units": "%",
+              "method": "MERRA-2 reanalysis 2m relative humidity",
+              "transformation": "Provider daily mean relative humidity %, unchanged. Not inferred from daily-mean dew point."
+            }
+          },
+          "units": {
+            "precipitation_mm": "mm",
+            "wind_speed_m_s": "m/s",
+            "ghi_kwh_m2_day": "kWh/m²/day",
+            "air_temperature_c": "°C",
+            "relative_humidity_pct": "%"
+          },
+          "aggregation_method": {
+            "type": "Provider-prepared daily values, no local reaggregation or interpolation",
+            "temporal_resolution": "daily",
+            "original_source_timezone": "UTC explicitly requested in API",
+            "conversion_method": "No timezone conversion; provider UTC day labels are preserved. They must not be relabeled New York local days.",
+            "output_daily_boundary": "UTC midnight-to-midnight [start,end)",
+            "source_time_standard": "UTC",
+            "precipitation_wind": "Daily precipitation multiplied by daily mean scalar wind by the existing recurrence; not a sum of hourly P×U.",
+            "temperature_humidity_vpd": "Original legacy VPD formula applied to these daily mean T/RH values; not a mean of hourly VPD."
+          },
+          "quality_control_policy": {
+            "accepted_flags": [
+              "source_value_available"
+            ],
+            "rejected_flags": [
+              "invalid",
+              "rejected",
+              "missing",
+              "suspect"
+            ],
+            "missing_sentinel": -999,
+            "policy": "Reject missing/nonfinite values and physically invalid values. No infilling. source_value_available is an availability screen, not a per-record upstream QC classification."
+          },
+          "provider": "NASA Langley Research Center / POWER",
+          "product_version": "POWER API v2.10.5; source tags MERRA2,SYN1DEG,POWER; upstream edition identified only through provider method documentation",
+          "official_source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+          "documentation_urls": [
+            "https://power.larc.nasa.gov/docs/services/api/temporal/daily/",
+            "https://power.larc.nasa.gov/docs/methodology/data/sources_meteorology/",
+            "https://power.larc.nasa.gov/docs/methodology/data/sources_fluxes/",
+            "https://power.larc.nasa.gov/docs/faqs/data/"
+          ],
+          "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+          "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+          "elevation_m": 75.84,
+          "elevation_definition": "Provider grid-average elevation, not measured Avery Hall ground/building elevation",
+          "requested_point_distance_from_avery_km": 0,
+          "distance_definition": "Requested coordinates are Columbia Operations Avery Hall map coordinates; the data still represent coarse grid cells, not colocated observations. No station exists at this API point.",
+          "location_source_url": "https://operations.cufo.columbia.edu/content/avery-hall",
+          "returned_api_geometry": {
+            "type": "Point",
+            "coordinates": [
+              -73.961,
+              40.808,
+              75.84
+            ]
+          },
+          "license_or_redistribution": "NASA POWER data publicly available/public domain without charges; acknowledge NASA POWER and original sources. See https://forum.earthdata.nasa.gov/viewtopic.php?t=506 . This transformed dataset is not an official NASA product or NASA endorsement.",
+          "limitations": [
+            "Actual historical date forcing from gridded reanalysis and satellite-informed radiation; not direct station observations or on-site weather measurements.",
+            "One reference year (2023) is available for an exploratory fixed normalization and warm-up demonstration; it is not established climatology.",
+            "MERRA-2 meteorology and CERES radiation have different native spatial resolutions. No site-scale weather accuracy, measured facade irradiance or physical moisture validation is claimed.",
+            "UTC daily windows differ from America/New_York local calendar days; daily totals cannot be shifted to local dates without original subdaily data.",
+            "The response header lists SYN1DEG but does not encode its edition; current provider method documentation identifies Edition4.2 for this historical period.",
+            "The source API returns 3-decimal point coordinates and grid-average elevation; these are not exact surveyed sensor coordinates.",
+            "No provider per-day scientific quality flag is available in this API response; finite/non-fill checks are not independent quality certification.",
+            "Observation-based hybrid denotes observation-assimilating reanalysis plus satellite-informed modeled radiation, not direct station or on-site measurement of the required forcing variables."
+          ],
+          "forcing_label": "Observation-based hybrid weather forcing — gridded reanalysis meteorology + satellite-derived/modeled solar; no station or on-site observations.",
+          "primary_meteorological_source_type": "reanalysis",
+          "source_components": [
+            "MERRA-2 reanalysis",
+            "CERES satellite/radiative-transfer solar"
+          ]
+        }
+      },
+      "performance": {
+        "elapsedMs": 1011.7000000476837,
+        "daysProcessed": 731,
+        "analysisDays": 366,
+        "warmupDays": 365,
+        "faceCount": 29468,
+        "fullBuildingDailyHistoryStored": false,
+        "checkpointCount": 23,
+        "checkpointStride": 16,
+        "initialSiteHistoryLimit": 32,
+        "cached": true,
+        "runCacheEntries": 1,
+        "dayCacheEntries": 4,
+        "historyCacheEntries": 7,
+        "checkpointBytes": 5422112,
+        "resultBytes": 1253832
+      },
+      "config": {
+        "analysisStart": "2024-01-01",
+        "analysisEnd": "2024-12-31",
+        "warmupPolicy": "preceding_year",
+        "warmupStart": "2023-01-01",
+        "initialState": 0,
+        "method": 1,
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4,
+        "warmupDays": 365,
+        "days": 366
+      },
+      "dateIndex": 0,
+      "days": 366,
+      "sourceRequests": 1,
+      "transferredTypedBytes": 1489576,
+      "publicResultTypedBytes": 1253832,
+      "metrics": {
+        "mean": {
+          "areaWeightedMean": 0.2279977755132501,
+          "min": 0,
+          "max": 0.37607489932155824
+        },
+        "peak": {
+          "areaWeightedMean": 0.7682436481172225,
+          "min": 0,
+          "max": 0.9263725465693204
+        },
+        "persistence": {
+          "areaWeightedMean": 22.58419636862389,
+          "min": 0,
+          "max": 46.44808743169399
+        },
+        "longest": {
+          "areaWeightedMean": 24.5694442868704,
+          "min": 0,
+          "max": 42
+        },
+        "events": {
+          "areaWeightedMean": 9.973078725978112,
+          "min": 0,
+          "max": 17
+        },
+        "wetDays": {
+          "areaWeightedMean": 82.65815870916408,
+          "min": 0,
+          "max": 170
+        }
+      },
+      "initialization": {
+        "endWarmupSpread": 8.154971422319036e-18,
+        "maxAnalysisSpread": 8.41231053157578e-18,
+        "endAnalysisSpread": 8.04504939379759e-18,
+        "warning": false
+      },
+      "geometry": 13,
+      "objects": 8,
+      "camera": [
+        238.1769238031835,
+        -340.10549419661703,
+        366.6348107095036
+      ],
+      "target": [
+        0.049999237060546875,
+        -0.02500152587890625,
+        42.27500152463698
+      ]
+    },
+    "traffic": [
+      {
+        "url": "observed-weather-worker.js",
+        "type": "init",
+        "id": 1,
+        "sentAt": 752.3000001907349,
+        "receivedAt": 788.6000001430511,
+        "roundTripMs": 36.299999952316284
+      },
+      {
+        "url": "observed-weather-worker.js",
+        "type": "run",
+        "id": 2,
+        "sentAt": 788.7000000476837,
+        "receivedAt": 1843.2000000476837,
+        "roundTripMs": 1054.5
+      },
+      {
+        "url": "observed-weather-worker.js",
+        "type": "map",
+        "id": 3,
+        "signature": "a215d1dae9f3eab26979549c17531eb64daf864e5d206263f5fe4278e11ad35a",
+        "sentAt": 1863.6000001430511,
+        "receivedAt": 1867,
+        "roundTripMs": 3.3999998569488525
+      },
+      {
+        "url": "observed-weather-worker.js",
+        "type": "map",
+        "id": 4,
+        "signature": "a215d1dae9f3eab26979549c17531eb64daf864e5d206263f5fe4278e11ad35a",
+        "sentAt": 1879.1000001430511,
+        "receivedAt": 1880.1000001430511,
+        "roundTripMs": 1
+      },
+      {
+        "url": "observed-weather-worker.js",
+        "type": "map",
+        "id": 5,
+        "signature": "a215d1dae9f3eab26979549c17531eb64daf864e5d206263f5fe4278e11ad35a",
+        "sentAt": 1896.5,
+        "receivedAt": 1897.9000000953674,
+        "roundTripMs": 1.4000000953674316
+      },
+      {
+        "url": "observed-weather-worker.js",
+        "type": "map",
+        "id": 6,
+        "signature": "a215d1dae9f3eab26979549c17531eb64daf864e5d206263f5fe4278e11ad35a",
+        "sentAt": 1913.7000000476837,
+        "receivedAt": 1917.2000000476837,
+        "roundTripMs": 3.5
+      },
+      {
+        "url": "observed-weather-worker.js",
+        "type": "map",
+        "id": 7,
+        "signature": "a215d1dae9f3eab26979549c17531eb64daf864e5d206263f5fe4278e11ad35a",
+        "sentAt": 1930.6000001430511,
+        "receivedAt": 1931.2000000476837,
+        "roundTripMs": 0.5999999046325684
+      },
+      {
+        "url": "observed-weather-worker.js",
+        "type": "map",
+        "id": 8,
+        "signature": "a215d1dae9f3eab26979549c17531eb64daf864e5d206263f5fe4278e11ad35a",
+        "sentAt": 1946.8000001907349,
+        "receivedAt": 1947.2000000476837,
+        "roundTripMs": 0.39999985694885254
+      },
+      {
+        "url": "observed-weather-worker.js",
+        "type": "run",
+        "id": 9,
+        "sentAt": 1973.7000000476837,
+        "receivedAt": 2006.3000001907349,
+        "roundTripMs": 32.60000014305115
+      }
+    ]
+  },
+  "windows": [
+    {
+      "wallMs": 544.2000000476837,
+      "config": {
+        "analysisStart": "2024-03-20",
+        "analysisEnd": "2024-03-31",
+        "warmupPolicy": "custom",
+        "warmupStart": "2023-01-01",
+        "initialState": 0,
+        "method": 1,
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4,
+        "warmupDays": 444,
+        "days": 12
+      },
+      "performance": {
+        "elapsedMs": 501.40000009536743,
+        "daysProcessed": 456,
+        "analysisDays": 12,
+        "warmupDays": 444,
+        "faceCount": 29468,
+        "fullBuildingDailyHistoryStored": false,
+        "checkpointCount": 1,
+        "checkpointStride": 14,
+        "initialSiteHistoryLimit": 32,
+        "cached": false,
+        "runCacheEntries": 2,
+        "dayCacheEntries": 1,
+        "historyCacheEntries": 7,
+        "checkpointBytes": 235744,
+        "resultBytes": 1181232
+      }
+    },
+    {
+      "wallMs": 656.7000000476837,
+      "config": {
+        "analysisStart": "2024-07-01",
+        "analysisEnd": "2024-07-14",
+        "warmupPolicy": "custom",
+        "warmupStart": "2023-01-01",
+        "initialState": 0,
+        "method": 1,
+        "a": 0.15,
+        "b": 0.2,
+        "th": 0.4,
+        "warmupDays": 547,
+        "days": 14
+      },
+      "performance": {
+        "elapsedMs": 612.7000000476837,
+        "daysProcessed": 561,
+        "analysisDays": 14,
+        "warmupDays": 547,
+        "faceCount": 29468,
+        "fullBuildingDailyHistoryStored": false,
+        "checkpointCount": 1,
+        "checkpointStride": 14,
+        "initialSiteHistoryLimit": 32,
+        "cached": false,
+        "runCacheEntries": 2,
+        "dayCacheEntries": 1,
+        "historyCacheEntries": 7,
+        "checkpointBytes": 235744,
+        "resultBytes": 1208952
+      }
+    }
+  ],
+  "privateCache": {
+    "runCacheEntries": 2,
+    "runs": [
+      {
+        "signature": "bf65d64212f1bcbbb8b9f0bf865e1c31b102cf227822f04f1278484e44f9ad6a",
+        "analysisDays": 12,
+        "checkpoints": 1,
+        "mapCache": 1,
+        "historyCache": 7,
+        "fullBuildingHistoryStored": false
+      },
+      {
+        "signature": "4b0487935ff774dff032f77399f9f06a305e5d48bb87bdbea576f6d850416d68",
+        "analysisDays": 14,
+        "checkpoints": 1,
+        "mapCache": 1,
+        "historyCache": 32,
+        "fullBuildingHistoryStored": false
+      }
+    ],
+    "maximumTypedArrayLength": 29468,
+    "uniqueTypedBufferBytes": 5793576
+  },
+  "memory": {
+    "main": {
+      "samples": [
+        {
+          "at": 1290.527416,
+          "usedSize": 23774888,
+          "totalSize": 48365568,
+          "embedderHeapUsedSize": 7240184,
+          "backingStorageSize": 23235980
+        },
+        {
+          "at": 1321.783583,
+          "usedSize": 17005616,
+          "totalSize": 49299456,
+          "embedderHeapUsedSize": 7382544,
+          "backingStorageSize": 23467373
+        },
+        {
+          "at": 1352.923166,
+          "usedSize": 17125508,
+          "totalSize": 49299456,
+          "embedderHeapUsedSize": 7389056,
+          "backingStorageSize": 23467373
+        },
+        {
+          "at": 1384.321041,
+          "usedSize": 17213456,
+          "totalSize": 49299456,
+          "embedderHeapUsedSize": 7389056,
+          "backingStorageSize": 23467373
+        },
+        {
+          "at": 1416.308833,
+          "usedSize": 17301648,
+          "totalSize": 49299456,
+          "embedderHeapUsedSize": 7391040,
+          "backingStorageSize": 23467373
+        },
+        {
+          "at": 1448.736583,
+          "usedSize": 17400408,
+          "totalSize": 49299456,
+          "embedderHeapUsedSize": 7431720,
+          "backingStorageSize": 23467373
+        },
+        {
+          "at": 1480.864666,
+          "usedSize": 17501540,
+          "totalSize": 49299456,
+          "embedderHeapUsedSize": 7579392,
+          "backingStorageSize": 23467373
+        },
+        {
+          "at": 1511.595458,
+          "usedSize": 17589528,
+          "totalSize": 49299456,
+          "embedderHeapUsedSize": 7727824,
+          "backingStorageSize": 23467373
+        },
+        {
+          "at": 1543.037208,
+          "usedSize": 17645460,
+          "totalSize": 49299456,
+          "embedderHeapUsedSize": 7728224,
+          "backingStorageSize": 23467373
+        },
+        {
+          "at": 1574.791583,
+          "usedSize": 17733264,
+          "totalSize": 49299456,
+          "embedderHeapUsedSize": 7746984,
+          "backingStorageSize": 23467373
+        },
+        {
+          "at": 1606.332583,
+          "usedSize": 17820940,
+          "totalSize": 49299456,
+          "embedderHeapUsedSize": 7765720,
+          "backingStorageSize": 23467373
+        },
+        {
+          "at": 1637.32075,
+          "usedSize": 17910288,
+          "totalSize": 49299456,
+          "embedderHeapUsedSize": 7894064,
+          "backingStorageSize": 23467373
+        },
+        {
+          "at": 1668.269916,
+          "usedSize": 18001316,
+          "totalSize": 49299456,
+          "embedderHeapUsedSize": 7909200,
+          "backingStorageSize": 23467373
+        },
+        {
+          "at": 1698.989583,
+          "usedSize": 18091440,
+          "totalSize": 49299456,
+          "embedderHeapUsedSize": 7938712,
+          "backingStorageSize": 23467373
+        },
+        {
+          "at": 1729.360583,
+          "usedSize": 18179552,
+          "totalSize": 49299456,
+          "embedderHeapUsedSize": 8098232,
+          "backingStorageSize": 23467373
+        },
+        {
+          "at": 1760.0655,
+          "usedSize": 18223288,
+          "totalSize": 49299456,
+          "embedderHeapUsedSize": 8105608,
+          "backingStorageSize": 23467373
+        },
+        {
+          "at": 1790.613541,
+          "usedSize": 18307724,
+          "totalSize": 49299456,
+          "embedderHeapUsedSize": 8263336,
+          "backingStorageSize": 23467373
+        },
+        {
+          "at": 1822.242416,
+          "usedSize": 18389468,
+          "totalSize": 49299456,
+          "embedderHeapUsedSize": 8282896,
+          "backingStorageSize": 23467373
+        },
+        {
+          "at": 1852.073583,
+          "usedSize": 18513972,
+          "totalSize": 49299456,
+          "embedderHeapUsedSize": 8293432,
+          "backingStorageSize": 23467373
+        },
+        {
+          "at": 1882.033291,
+          "usedSize": 18605920,
+          "totalSize": 49561600,
+          "embedderHeapUsedSize": 8435224,
+          "backingStorageSize": 23467373
+        },
+        {
+          "at": 1912.730083,
+          "usedSize": 18643224,
+          "totalSize": 49561600,
+          "embedderHeapUsedSize": 8583848,
+          "backingStorageSize": 23467373
+        },
+        {
+          "at": 1944.137791,
+          "usedSize": 18929816,
+          "totalSize": 49561600,
+          "embedderHeapUsedSize": 8587352,
+          "backingStorageSize": 23478010
+        },
+        {
+          "at": 1975.387458,
+          "usedSize": 18968164,
+          "totalSize": 49561600,
+          "embedderHeapUsedSize": 8866456,
+          "backingStorageSize": 23478010
+        },
+        {
+          "at": 2007.729166,
+          "usedSize": 19006364,
+          "totalSize": 49561600,
+          "embedderHeapUsedSize": 9006776,
+          "backingStorageSize": 23478010
+        },
+        {
+          "at": 2039.543833,
+          "usedSize": 19043668,
+          "totalSize": 49561600,
+          "embedderHeapUsedSize": 9007960,
+          "backingStorageSize": 23478010
+        },
+        {
+          "at": 2071.187125,
+          "usedSize": 19081892,
+          "totalSize": 49561600,
+          "embedderHeapUsedSize": 9001408,
+          "backingStorageSize": 23478010
+        },
+        {
+          "at": 2102.874583,
+          "usedSize": 19121464,
+          "totalSize": 49561600,
+          "embedderHeapUsedSize": 9265464,
+          "backingStorageSize": 23478010
+        },
+        {
+          "at": 2134.496625,
+          "usedSize": 19159688,
+          "totalSize": 49561600,
+          "embedderHeapUsedSize": 9265040,
+          "backingStorageSize": 23478010
+        },
+        {
+          "at": 2165.940583,
+          "usedSize": 19197000,
+          "totalSize": 49561600,
+          "embedderHeapUsedSize": 9266360,
+          "backingStorageSize": 23478010
+        },
+        {
+          "at": 2197.711958,
+          "usedSize": 19234280,
+          "totalSize": 49561600,
+          "embedderHeapUsedSize": 9272576,
+          "backingStorageSize": 23478010
+        },
+        {
+          "at": 2229.338083,
+          "usedSize": 19272504,
+          "totalSize": 49561600,
+          "embedderHeapUsedSize": 9410368,
+          "backingStorageSize": 23478010
+        },
+        {
+          "at": 2260.905958,
+          "usedSize": 19309808,
+          "totalSize": 49561600,
+          "embedderHeapUsedSize": 9422696,
+          "backingStorageSize": 23478010
+        },
+        {
+          "at": 2292.76175,
+          "usedSize": 19330300,
+          "totalSize": 49561600,
+          "embedderHeapUsedSize": 9430024,
+          "backingStorageSize": 23478010
+        },
+        {
+          "at": 2324.527208,
+          "usedSize": 19367604,
+          "totalSize": 49561600,
+          "embedderHeapUsedSize": 9444664,
+          "backingStorageSize": 23478010
+        },
+        {
+          "at": 2356.186875,
+          "usedSize": 19405804,
+          "totalSize": 49561600,
+          "embedderHeapUsedSize": 9598024,
+          "backingStorageSize": 23478010
+        },
+        {
+          "at": 2387.952375,
+          "usedSize": 19446012,
+          "totalSize": 49561600,
+          "embedderHeapUsedSize": 9746984,
+          "backingStorageSize": 23478010
+        },
+        {
+          "at": 2418.451208,
+          "usedSize": 18368568,
+          "totalSize": 51396608,
+          "embedderHeapUsedSize": 10420928,
+          "backingStorageSize": 24965511
+        },
+        {
+          "at": 2449.836833,
+          "usedSize": 20200508,
+          "totalSize": 51396608,
+          "embedderHeapUsedSize": 11342272,
+          "backingStorageSize": 25436999
+        },
+        {
+          "at": 2480.821375,
+          "usedSize": 25195556,
+          "totalSize": 51396608,
+          "embedderHeapUsedSize": 11984560,
+          "backingStorageSize": 25672743
+        },
+        {
+          "at": 2511.363791,
+          "usedSize": 19178132,
+          "totalSize": 52150272,
+          "embedderHeapUsedSize": 12673472,
+          "backingStorageSize": 26629810
+        },
+        {
+          "at": 2556.943916,
+          "usedSize": 20725476,
+          "totalSize": 52150272,
+          "embedderHeapUsedSize": 13322520,
+          "backingStorageSize": 28119386
+        },
+        {
+          "at": 2589.846333,
+          "usedSize": 27270744,
+          "totalSize": 52150272,
+          "embedderHeapUsedSize": 14884248,
+          "backingStorageSize": 28119422
+        },
+        {
+          "at": 2621.868541,
+          "usedSize": 20290364,
+          "totalSize": 53166080,
+          "embedderHeapUsedSize": 14884248,
+          "backingStorageSize": 28365679
+        },
+        {
+          "at": 2653.826041,
+          "usedSize": 20324944,
+          "totalSize": 53166080,
+          "embedderHeapUsedSize": 14884248,
+          "backingStorageSize": 28365679
+        },
+        {
+          "at": 2685.842958,
+          "usedSize": 20361216,
+          "totalSize": 53166080,
+          "embedderHeapUsedSize": 14884248,
+          "backingStorageSize": 28365679
+        },
+        {
+          "at": 2717.014375,
+          "usedSize": 20397344,
+          "totalSize": 53166080,
+          "embedderHeapUsedSize": 15111776,
+          "backingStorageSize": 28365679
+        },
+        {
+          "at": 2747.927291,
+          "usedSize": 20431632,
+          "totalSize": 53166080,
+          "embedderHeapUsedSize": 15111776,
+          "backingStorageSize": 28365679
+        },
+        {
+          "at": 2778.206458,
+          "usedSize": 20466840,
+          "totalSize": 53166080,
+          "embedderHeapUsedSize": 15111776,
+          "backingStorageSize": 28365679
+        },
+        {
+          "at": 2810.043041,
+          "usedSize": 20488528,
+          "totalSize": 53166080,
+          "embedderHeapUsedSize": 15066168,
+          "backingStorageSize": 28365679
+        },
+        {
+          "at": 2841.058208,
+          "usedSize": 20523736,
+          "totalSize": 53166080,
+          "embedderHeapUsedSize": 15196320,
+          "backingStorageSize": 28365679
+        },
+        {
+          "at": 2872.123041,
+          "usedSize": 20558032,
+          "totalSize": 53166080,
+          "embedderHeapUsedSize": 15196432,
+          "backingStorageSize": 28365679
+        },
+        {
+          "at": 2903.304208,
+          "usedSize": 20593240,
+          "totalSize": 53166080,
+          "embedderHeapUsedSize": 15197440,
+          "backingStorageSize": 28365679
+        },
+        {
+          "at": 2934.519791,
+          "usedSize": 20628448,
+          "totalSize": 53166080,
+          "embedderHeapUsedSize": 15566656,
+          "backingStorageSize": 28365679
+        },
+        {
+          "at": 2966.413791,
+          "usedSize": 20663656,
+          "totalSize": 53166080,
+          "embedderHeapUsedSize": 15696520,
+          "backingStorageSize": 28365679
+        },
+        {
+          "at": 2997.23025,
+          "usedSize": 20697944,
+          "totalSize": 53166080,
+          "embedderHeapUsedSize": 15805464,
+          "backingStorageSize": 28365679
+        },
+        {
+          "at": 3028.381375,
+          "usedSize": 20733152,
+          "totalSize": 53166080,
+          "embedderHeapUsedSize": 15805464,
+          "backingStorageSize": 28365679
+        },
+        {
+          "at": 3060.033625,
+          "usedSize": 20752596,
+          "totalSize": 53166080,
+          "embedderHeapUsedSize": 15902264,
+          "backingStorageSize": 28365679
+        },
+        {
+          "at": 3091.296958,
+          "usedSize": 20789388,
+          "totalSize": 53166080,
+          "embedderHeapUsedSize": 15902264,
+          "backingStorageSize": 28365679
+        },
+        {
+          "at": 3122.006,
+          "usedSize": 20822524,
+          "totalSize": 53166080,
+          "embedderHeapUsedSize": 15902264,
+          "backingStorageSize": 28365679
+        },
+        {
+          "at": 3152.383375,
+          "usedSize": 26210412,
+          "totalSize": 53166080,
+          "embedderHeapUsedSize": 16574424,
+          "backingStorageSize": 29782655
+        },
+        {
+          "at": 3183.699666,
+          "usedSize": 20893004,
+          "totalSize": 54181888,
+          "embedderHeapUsedSize": 17609432,
+          "backingStorageSize": 30028936
+        },
+        {
+          "at": 3222.097958,
+          "usedSize": 20928960,
+          "totalSize": 54181888,
+          "embedderHeapUsedSize": 17609432,
+          "backingStorageSize": 30028936
+        },
+        {
+          "at": 3253.562083,
+          "usedSize": 20960256,
+          "totalSize": 54181888,
+          "embedderHeapUsedSize": 17609432,
+          "backingStorageSize": 30028936
+        },
+        {
+          "at": 3285.681041,
+          "usedSize": 20997072,
+          "totalSize": 54181888,
+          "embedderHeapUsedSize": 17609432,
+          "backingStorageSize": 30028936
+        },
+        {
+          "at": 3317.633458,
+          "usedSize": 21030208,
+          "totalSize": 54181888,
+          "embedderHeapUsedSize": 17713160,
+          "backingStorageSize": 30028936
+        },
+        {
+          "at": 3349.737166,
+          "usedSize": 21064272,
+          "totalSize": 54181888,
+          "embedderHeapUsedSize": 17871568,
+          "backingStorageSize": 30028936
+        },
+        {
+          "at": 3381.479458,
+          "usedSize": 21098328,
+          "totalSize": 54181888,
+          "embedderHeapUsedSize": 17872576,
+          "backingStorageSize": 30028936
+        },
+        {
+          "at": 3413.071416,
+          "usedSize": 21138496,
+          "totalSize": 54181888,
+          "embedderHeapUsedSize": 17998408,
+          "backingStorageSize": 30028936
+        },
+        {
+          "at": 3444.100208,
+          "usedSize": 21171632,
+          "totalSize": 54181888,
+          "embedderHeapUsedSize": 18116592,
+          "backingStorageSize": 30028936
+        },
+        {
+          "at": 3475.244708,
+          "usedSize": 21190500,
+          "totalSize": 54181888,
+          "embedderHeapUsedSize": 18366216,
+          "backingStorageSize": 30028936
+        },
+        {
+          "at": 3507.256916,
+          "usedSize": 21224556,
+          "totalSize": 54181888,
+          "embedderHeapUsedSize": 18366216,
+          "backingStorageSize": 30028936
+        },
+        {
+          "at": 3539.2405,
+          "usedSize": 21259696,
+          "totalSize": 54181888,
+          "embedderHeapUsedSize": 18325736,
+          "backingStorageSize": 30028936
+        },
+        {
+          "at": 3570.222708,
+          "usedSize": 21293752,
+          "totalSize": 54181888,
+          "embedderHeapUsedSize": 18454200,
+          "backingStorageSize": 30028936
+        },
+        {
+          "at": 3601.2155,
+          "usedSize": 21327812,
+          "totalSize": 54181888,
+          "embedderHeapUsedSize": 18564560,
+          "backingStorageSize": 30028936
+        },
+        {
+          "at": 3632.250458,
+          "usedSize": 21361868,
+          "totalSize": 54181888,
+          "embedderHeapUsedSize": 18564560,
+          "backingStorageSize": 30028936
+        },
+        {
+          "at": 3664.526416,
+          "usedSize": 21395924,
+          "totalSize": 54181888,
+          "embedderHeapUsedSize": 18532152,
+          "backingStorageSize": 30028936
+        },
+        {
+          "at": 3695.919583,
+          "usedSize": 21429980,
+          "totalSize": 54181888,
+          "embedderHeapUsedSize": 18661152,
+          "backingStorageSize": 30028936
+        },
+        {
+          "at": 3726.890041,
+          "usedSize": 21447928,
+          "totalSize": 54181888,
+          "embedderHeapUsedSize": 18661208,
+          "backingStorageSize": 30028936
+        },
+        {
+          "at": 3757.882416,
+          "usedSize": 21481984,
+          "totalSize": 54181888,
+          "embedderHeapUsedSize": 18790200,
+          "backingStorageSize": 30028936
+        },
+        {
+          "at": 3789.052625,
+          "usedSize": 21518000,
+          "totalSize": 54181888,
+          "embedderHeapUsedSize": 18918184,
+          "backingStorageSize": 30028936
+        },
+        {
+          "at": 3820.491375,
+          "usedSize": 21551136,
+          "totalSize": 54181888,
+          "embedderHeapUsedSize": 19047192,
+          "backingStorageSize": 30028936
+        },
+        {
+          "at": 3851.871958,
+          "usedSize": 26716392,
+          "totalSize": 54181888,
+          "embedderHeapUsedSize": 19693840,
+          "backingStorageSize": 31473632
+        },
+        {
+          "at": 3882.830291,
+          "usedSize": 27952428,
+          "totalSize": 54444032,
+          "embedderHeapUsedSize": 21627352,
+          "backingStorageSize": 31732847
+        },
+        {
+          "at": 3913.2505,
+          "usedSize": 29391004,
+          "totalSize": 54706176,
+          "embedderHeapUsedSize": 23422640,
+          "backingStorageSize": 32073935
+        },
+        {
+          "at": 3986.784833,
+          "usedSize": 29653104,
+          "totalSize": 54706176,
+          "embedderHeapUsedSize": 23811136,
+          "backingStorageSize": 32127791
+        }
+      ],
+      "peaks": {
+        "usedSize": 29653104,
+        "totalSize": 54706176,
+        "backingStorageSize": 32127791,
+        "embedderHeapUsedSize": 23811136
+      }
+    },
+    "workers": [
+      {
+        "targetId": "E2FC904135444731A5C0175D63DFF396",
+        "url": "http://127.0.0.1:8782/avery-climate-memory/observed-weather-worker.js",
+        "samples": [
+          {
+            "at": 1311.328875,
+            "usedSize": 302616,
+            "totalSize": 786432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 0
+          },
+          {
+            "at": 1343.210833,
+            "usedSize": 15196184,
+            "totalSize": 37044224,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 1946602
+          },
+          {
+            "at": 1375.207208,
+            "usedSize": 20841820,
+            "totalSize": 56868864,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 2924591
+          },
+          {
+            "at": 1406.931708,
+            "usedSize": 16209560,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 5363153
+          },
+          {
+            "at": 1437.963291,
+            "usedSize": 16762468,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 5362385
+          },
+          {
+            "at": 1469.31775,
+            "usedSize": 16784752,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 5362385
+          },
+          {
+            "at": 1500.53275,
+            "usedSize": 16801412,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 5362385
+          },
+          {
+            "at": 1532.400041,
+            "usedSize": 16818060,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 5362385
+          },
+          {
+            "at": 1564.288416,
+            "usedSize": 16833376,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 5362385
+          },
+          {
+            "at": 1594.608166,
+            "usedSize": 16847224,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 5362385
+          },
+          {
+            "at": 1626.758833,
+            "usedSize": 16863896,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 5362385
+          },
+          {
+            "at": 1658.492041,
+            "usedSize": 16880556,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 5362385
+          },
+          {
+            "at": 1690.689416,
+            "usedSize": 16895884,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 5362385
+          },
+          {
+            "at": 1722.54875,
+            "usedSize": 16911012,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 5362385
+          },
+          {
+            "at": 1754.98275,
+            "usedSize": 16926380,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 5362385
+          },
+          {
+            "at": 1785.620958,
+            "usedSize": 19621564,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 5598129
+          },
+          {
+            "at": 1817.00175,
+            "usedSize": 18169732,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 5833873
+          },
+          {
+            "at": 1848.864875,
+            "usedSize": 14555828,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 6069617
+          },
+          {
+            "at": 1880.456125,
+            "usedSize": 14586772,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 6305361
+          },
+          {
+            "at": 1912.494208,
+            "usedSize": 14589336,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 6541105
+          },
+          {
+            "at": 1943.965083,
+            "usedSize": 14592860,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 6776849
+          },
+          {
+            "at": 1975.182666,
+            "usedSize": 14595556,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 7248337
+          },
+          {
+            "at": 2007.399166,
+            "usedSize": 14599096,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 7484081
+          },
+          {
+            "at": 2039.273041,
+            "usedSize": 14601612,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 7719825
+          },
+          {
+            "at": 2070.949833,
+            "usedSize": 14605200,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 7955569
+          },
+          {
+            "at": 2102.691041,
+            "usedSize": 14607716,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 8191313
+          },
+          {
+            "at": 2134.328708,
+            "usedSize": 14611436,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 8662801
+          },
+          {
+            "at": 2165.762375,
+            "usedSize": 14613920,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 8898545
+          },
+          {
+            "at": 2197.419666,
+            "usedSize": 14616484,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 9134289
+          },
+          {
+            "at": 2229.155,
+            "usedSize": 14620040,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 9370033
+          },
+          {
+            "at": 2260.765666,
+            "usedSize": 14622916,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 9841521
+          },
+          {
+            "at": 2292.426125,
+            "usedSize": 14626456,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 10077265
+          },
+          {
+            "at": 2324.389708,
+            "usedSize": 14629036,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 10313009
+          },
+          {
+            "at": 2355.940208,
+            "usedSize": 14632560,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 10548753
+          },
+          {
+            "at": 2387.742125,
+            "usedSize": 14636084,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 10784497
+          },
+          {
+            "at": 2418.118291,
+            "usedSize": 14708180,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 11655473
+          },
+          {
+            "at": 2449.612208,
+            "usedSize": 14713828,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 12126961
+          },
+          {
+            "at": 2480.211791,
+            "usedSize": 14716708,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 12362705
+          },
+          {
+            "at": 2510.548,
+            "usedSize": 14739364,
+            "totalSize": 56082432,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 12598449
+          },
+          {
+            "at": 2543.085166,
+            "usedSize": 16824888,
+            "totalSize": 57671680,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 12858719
+          },
+          {
+            "at": 2573.896541,
+            "usedSize": 20800000,
+            "totalSize": 58163200,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 13106195
+          },
+          {
+            "at": 2604.510041,
+            "usedSize": 22655468,
+            "totalSize": 58474496,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 13106195
+          },
+          {
+            "at": 2636.4,
+            "usedSize": 22863316,
+            "totalSize": 69943296,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 14090819
+          },
+          {
+            "at": 2667.321666,
+            "usedSize": 33091540,
+            "totalSize": 78331904,
+            "embedderHeapUsedSize": 773712,
+            "backingStorageSize": 16270896
+          },
+          {
+            "at": 2698.34075,
+            "usedSize": 4848212,
+            "totalSize": 43188224,
+            "embedderHeapUsedSize": 565992,
+            "backingStorageSize": 11499182
+          },
+          {
+            "at": 2730.47175,
+            "usedSize": 4919400,
+            "totalSize": 43188224,
+            "embedderHeapUsedSize": 565992,
+            "backingStorageSize": 11499182
+          },
+          {
+            "at": 2762.445583,
+            "usedSize": 4923128,
+            "totalSize": 43188224,
+            "embedderHeapUsedSize": 565992,
+            "backingStorageSize": 11499182
+          },
+          {
+            "at": 2794.514333,
+            "usedSize": 4926856,
+            "totalSize": 43188224,
+            "embedderHeapUsedSize": 565992,
+            "backingStorageSize": 11499182
+          },
+          {
+            "at": 2826.438041,
+            "usedSize": 4930616,
+            "totalSize": 43188224,
+            "embedderHeapUsedSize": 565992,
+            "backingStorageSize": 11499182
+          },
+          {
+            "at": 2858.549125,
+            "usedSize": 4934376,
+            "totalSize": 43188224,
+            "embedderHeapUsedSize": 565992,
+            "backingStorageSize": 11499182
+          },
+          {
+            "at": 2889.831208,
+            "usedSize": 4937292,
+            "totalSize": 43188224,
+            "embedderHeapUsedSize": 565992,
+            "backingStorageSize": 11499182
+          },
+          {
+            "at": 2920.929625,
+            "usedSize": 4940972,
+            "totalSize": 43188224,
+            "embedderHeapUsedSize": 565992,
+            "backingStorageSize": 11499182
+          },
+          {
+            "at": 2951.981708,
+            "usedSize": 4944716,
+            "totalSize": 43188224,
+            "embedderHeapUsedSize": 565992,
+            "backingStorageSize": 11499182
+          },
+          {
+            "at": 2983.83175,
+            "usedSize": 4948476,
+            "totalSize": 43188224,
+            "embedderHeapUsedSize": 565992,
+            "backingStorageSize": 11499182
+          },
+          {
+            "at": 3015.678625,
+            "usedSize": 4951408,
+            "totalSize": 43188224,
+            "embedderHeapUsedSize": 565992,
+            "backingStorageSize": 11499182
+          },
+          {
+            "at": 3047.509708,
+            "usedSize": 4955136,
+            "totalSize": 43188224,
+            "embedderHeapUsedSize": 565992,
+            "backingStorageSize": 11499182
+          },
+          {
+            "at": 3079.36275,
+            "usedSize": 4958848,
+            "totalSize": 43188224,
+            "embedderHeapUsedSize": 565992,
+            "backingStorageSize": 11499182
+          },
+          {
+            "at": 3111.589833,
+            "usedSize": 4963868,
+            "totalSize": 43188224,
+            "embedderHeapUsedSize": 565992,
+            "backingStorageSize": 11734926
+          },
+          {
+            "at": 3143.375125,
+            "usedSize": 9546012,
+            "totalSize": 43188224,
+            "embedderHeapUsedSize": 691920,
+            "backingStorageSize": 12359630
+          },
+          {
+            "at": 3173.838458,
+            "usedSize": 9546012,
+            "totalSize": 43188224,
+            "embedderHeapUsedSize": 691920,
+            "backingStorageSize": 12359630
+          },
+          {
+            "at": 3205.34225,
+            "usedSize": 6994096,
+            "totalSize": 44171264,
+            "embedderHeapUsedSize": 691920,
+            "backingStorageSize": 13040316
+          },
+          {
+            "at": 3237.887666,
+            "usedSize": 22988836,
+            "totalSize": 45678592,
+            "embedderHeapUsedSize": 691920,
+            "backingStorageSize": 14026261
+          },
+          {
+            "at": 3269.07675,
+            "usedSize": 15798468,
+            "totalSize": 44171264,
+            "embedderHeapUsedSize": 691920,
+            "backingStorageSize": 15717523
+          },
+          {
+            "at": 3300.2175,
+            "usedSize": 15880640,
+            "totalSize": 44171264,
+            "embedderHeapUsedSize": 691920,
+            "backingStorageSize": 15717523
+          },
+          {
+            "at": 3331.153208,
+            "usedSize": 15884336,
+            "totalSize": 44171264,
+            "embedderHeapUsedSize": 691920,
+            "backingStorageSize": 15717523
+          },
+          {
+            "at": 3362.095541,
+            "usedSize": 15888096,
+            "totalSize": 44171264,
+            "embedderHeapUsedSize": 691920,
+            "backingStorageSize": 15717523
+          },
+          {
+            "at": 3392.611916,
+            "usedSize": 15891044,
+            "totalSize": 44171264,
+            "embedderHeapUsedSize": 691920,
+            "backingStorageSize": 15717523
+          },
+          {
+            "at": 3424.53375,
+            "usedSize": 15894708,
+            "totalSize": 44171264,
+            "embedderHeapUsedSize": 691920,
+            "backingStorageSize": 15717523
+          },
+          {
+            "at": 3456.794333,
+            "usedSize": 15898436,
+            "totalSize": 44171264,
+            "embedderHeapUsedSize": 691920,
+            "backingStorageSize": 15717523
+          },
+          {
+            "at": 3488.486958,
+            "usedSize": 15902196,
+            "totalSize": 44171264,
+            "embedderHeapUsedSize": 691920,
+            "backingStorageSize": 15717523
+          },
+          {
+            "at": 3519.986125,
+            "usedSize": 15905048,
+            "totalSize": 44171264,
+            "embedderHeapUsedSize": 691920,
+            "backingStorageSize": 15717523
+          },
+          {
+            "at": 3552.76025,
+            "usedSize": 15908776,
+            "totalSize": 44171264,
+            "embedderHeapUsedSize": 691920,
+            "backingStorageSize": 15717523
+          },
+          {
+            "at": 3584.748,
+            "usedSize": 15912536,
+            "totalSize": 44171264,
+            "embedderHeapUsedSize": 691920,
+            "backingStorageSize": 15717523
+          },
+          {
+            "at": 3616.668416,
+            "usedSize": 15916296,
+            "totalSize": 44171264,
+            "embedderHeapUsedSize": 691920,
+            "backingStorageSize": 15717523
+          },
+          {
+            "at": 3647.937,
+            "usedSize": 15920056,
+            "totalSize": 44171264,
+            "embedderHeapUsedSize": 691920,
+            "backingStorageSize": 15717523
+          },
+          {
+            "at": 3678.156083,
+            "usedSize": 15922972,
+            "totalSize": 44171264,
+            "embedderHeapUsedSize": 691920,
+            "backingStorageSize": 15717523
+          },
+          {
+            "at": 3710.430708,
+            "usedSize": 15926684,
+            "totalSize": 44171264,
+            "embedderHeapUsedSize": 691920,
+            "backingStorageSize": 15717523
+          },
+          {
+            "at": 3741.48075,
+            "usedSize": 15930396,
+            "totalSize": 44171264,
+            "embedderHeapUsedSize": 691920,
+            "backingStorageSize": 15717523
+          },
+          {
+            "at": 3773.547083,
+            "usedSize": 15934156,
+            "totalSize": 44171264,
+            "embedderHeapUsedSize": 691920,
+            "backingStorageSize": 15717523
+          },
+          {
+            "at": 3805.777,
+            "usedSize": 20734480,
+            "totalSize": 44171264,
+            "embedderHeapUsedSize": 691920,
+            "backingStorageSize": 15953267
+          },
+          {
+            "at": 3837.147791,
+            "usedSize": 8886960,
+            "totalSize": 44171264,
+            "embedderHeapUsedSize": 691920,
+            "backingStorageSize": 16613251
+          },
+          {
+            "at": 3867.038458,
+            "usedSize": 9593576,
+            "totalSize": 44171264,
+            "embedderHeapUsedSize": 691920,
+            "backingStorageSize": 16747891
+          },
+          {
+            "at": 3896.946583,
+            "usedSize": 12136756,
+            "totalSize": 44171264,
+            "embedderHeapUsedSize": 691920,
+            "backingStorageSize": 17232595
+          }
+        ],
+        "peaks": {
+          "usedSize": 33091540,
+          "totalSize": 78331904,
+          "backingStorageSize": 17232595,
+          "embedderHeapUsedSize": 773712
+        }
+      }
+    ],
+    "note": "30ms CDP main and observed-worker target samples, unpaused production execution. Sampling may miss transient peaks and excludes full browser, GPU and native-process memory."
+  },
+  "final": {
+    "active": true,
+    "busy": false,
+    "mapBusy": false,
+    "signature": "bf65d64212f1bcbbb8b9f0bf865e1c31b102cf227822f04f1278484e44f9ad6a",
+    "profile": {
+      "schema_version": "avery-normalization-profile/1.0",
+      "profile_id": "weather-reference-nasa-power-avery-utc-2023-2024-2023-01-01-2023-12-31",
+      "profile_type": "explicit_reference_weather",
+      "reference_dataset_id": "nasa-power-avery-utc-2023-2024",
+      "source_dataset_checksum": "61e67f7e03ae8898ab2c8c51ee68b7e15620a0555eff01cfcb15e4e7fcdc56a4",
+      "reference_start": "2023-01-01",
+      "reference_end": "2023-12-31",
+      "valid_reference_day_count": 365,
+      "denominators": {
+        "rain_wind": 15.390313972602742,
+        "solar": 3.983876986301372,
+        "vpd": 0.3170312225826907
+      },
+      "source_type": "reanalysis",
+      "units": {
+        "rain_wind": "mm·m/s",
+        "solar": "kWh/m²/day",
+        "vpd": "kPa"
+      },
+      "mean_convention": "Equal daily arithmetic mean of P×daily mean wind, daily horizontal irradiation and original-formula daily VPD; no clipping.",
+      "quality_control_policy": {
+        "accepted_flags": [
+          "source_value_available"
+        ],
+        "rejected_flags": [
+          "invalid",
+          "rejected",
+          "missing",
+          "suspect"
+        ],
+        "missing_sentinel": -999,
+        "policy": "Reject missing/nonfinite values and physically invalid values. No infilling. source_value_available is an availability screen, not a per-record upstream QC classification."
+      },
+      "provenance": {
+        "source_name": "NASA POWER actual-date reanalysis + satellite-derived solar; NOT Avery Hall station observations",
+        "station_or_grid_id": "POWER point requested at Columbia Avery map coordinates; native MERRA-2 0.5°×0.625° and CERES 1° grids (not a point station)",
+        "variable_provenance": {
+          "precipitation_mm": {
+            "provider": "NASA Langley Research Center / POWER",
+            "product": "POWER Daily API actual-date daily time series",
+            "api_version": "v2.10.5",
+            "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+            "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+            "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+            "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+            "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+            "source_type": "reanalysis",
+            "source_variable": "PRECTOTCORR",
+            "source_units": "mm/day",
+            "output_units": "mm",
+            "method": "MERRA-2 reanalysis corrected precipitation, native 0.5° latitude × 0.625° longitude grid",
+            "transformation": "Daily rate mm/day over a UTC 24-hour day is numerically mm accumulated in that day; no missing/trace replacement."
+          },
+          "wind_speed_m_s": {
+            "provider": "NASA Langley Research Center / POWER",
+            "product": "POWER Daily API actual-date daily time series",
+            "api_version": "v2.10.5",
+            "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+            "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+            "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+            "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+            "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+            "source_type": "reanalysis",
+            "source_variable": "WS10M",
+            "source_units": "m/s",
+            "output_units": "m/s",
+            "method": "MERRA-2 reanalysis scalar wind at 10m above grid-average elevation",
+            "transformation": "Provider daily mean, unchanged. Not a facade wind measurement; original fixed GH WDR spatial proxy is retained."
+          },
+          "ghi_kwh_m2_day": {
+            "provider": "NASA Langley Research Center / POWER",
+            "product": "POWER Daily API actual-date daily time series",
+            "api_version": "v2.10.5",
+            "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+            "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+            "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+            "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+            "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+            "source_type": "satellite_or_modeled_solar",
+            "source_variable": "ALLSKY_SFC_SW_DWN",
+            "source_units": "kW-hr/m^2/day",
+            "output_units": "kWh/m²/day",
+            "method": "CERES SYN1deg satellite-informed radiative-transfer solar estimate, native 1° grid",
+            "transformation": "Provider daily horizontal irradiation already in kWh/m²/day; unchanged, never multiplied as if instantaneous irradiance."
+          },
+          "air_temperature_c": {
+            "provider": "NASA Langley Research Center / POWER",
+            "product": "POWER Daily API actual-date daily time series",
+            "api_version": "v2.10.5",
+            "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+            "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+            "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+            "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+            "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+            "source_type": "reanalysis",
+            "source_variable": "T2M",
+            "source_units": "C",
+            "output_units": "°C",
+            "method": "MERRA-2 reanalysis 2m air temperature",
+            "transformation": "Provider daily mean Celsius, unchanged."
+          },
+          "relative_humidity_pct": {
+            "provider": "NASA Langley Research Center / POWER",
+            "product": "POWER Daily API actual-date daily time series",
+            "api_version": "v2.10.5",
+            "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+            "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+            "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+            "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+            "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+            "source_type": "reanalysis",
+            "source_variable": "RH2M",
+            "source_units": "%",
+            "output_units": "%",
+            "method": "MERRA-2 reanalysis 2m relative humidity",
+            "transformation": "Provider daily mean relative humidity %, unchanged. Not inferred from daily-mean dew point."
+          }
+        },
+        "timezone_or_day_boundary": "UTC"
+      },
+      "limitations": [
+        "Explicit selected reference period; not automatically representative observed climatology.",
+        "Frozen profile applies unchanged across every analysis window."
+      ],
+      "created_at": "2026-12-16T21:55:17.071Z",
+      "checksum": "6d673b6450b86258d58aa298c348871b5995059cb46792f760a832f0afa21de4"
+    },
+    "dataset": {
+      "checksum": "61e67f7e03ae8898ab2c8c51ee68b7e15620a0555eff01cfcb15e4e7fcdc56a4",
+      "metadata": {
+        "dataset_id": "nasa-power-avery-utc-2023-2024",
+        "schema_version": "avery-daily-weather/1.0",
+        "source_type": "reanalysis",
+        "source_name": "NASA POWER actual-date reanalysis + satellite-derived solar; NOT Avery Hall station observations",
+        "station_or_grid_id": "POWER point requested at Columbia Avery map coordinates; native MERRA-2 0.5°×0.625° and CERES 1° grids (not a point station)",
+        "latitude": 40.8083479,
+        "longitude": -73.9611729,
+        "timezone_or_day_boundary": "UTC",
+        "coverage_start": "2023-01-01",
+        "coverage_end": "2024-12-31",
+        "variable_provenance": {
+          "precipitation_mm": {
+            "provider": "NASA Langley Research Center / POWER",
+            "product": "POWER Daily API actual-date daily time series",
+            "api_version": "v2.10.5",
+            "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+            "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+            "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+            "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+            "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+            "source_type": "reanalysis",
+            "source_variable": "PRECTOTCORR",
+            "source_units": "mm/day",
+            "output_units": "mm",
+            "method": "MERRA-2 reanalysis corrected precipitation, native 0.5° latitude × 0.625° longitude grid",
+            "transformation": "Daily rate mm/day over a UTC 24-hour day is numerically mm accumulated in that day; no missing/trace replacement."
+          },
+          "wind_speed_m_s": {
+            "provider": "NASA Langley Research Center / POWER",
+            "product": "POWER Daily API actual-date daily time series",
+            "api_version": "v2.10.5",
+            "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+            "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+            "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+            "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+            "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+            "source_type": "reanalysis",
+            "source_variable": "WS10M",
+            "source_units": "m/s",
+            "output_units": "m/s",
+            "method": "MERRA-2 reanalysis scalar wind at 10m above grid-average elevation",
+            "transformation": "Provider daily mean, unchanged. Not a facade wind measurement; original fixed GH WDR spatial proxy is retained."
+          },
+          "ghi_kwh_m2_day": {
+            "provider": "NASA Langley Research Center / POWER",
+            "product": "POWER Daily API actual-date daily time series",
+            "api_version": "v2.10.5",
+            "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+            "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+            "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+            "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+            "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+            "source_type": "satellite_or_modeled_solar",
+            "source_variable": "ALLSKY_SFC_SW_DWN",
+            "source_units": "kW-hr/m^2/day",
+            "output_units": "kWh/m²/day",
+            "method": "CERES SYN1deg satellite-informed radiative-transfer solar estimate, native 1° grid",
+            "transformation": "Provider daily horizontal irradiation already in kWh/m²/day; unchanged, never multiplied as if instantaneous irradiance."
+          },
+          "air_temperature_c": {
+            "provider": "NASA Langley Research Center / POWER",
+            "product": "POWER Daily API actual-date daily time series",
+            "api_version": "v2.10.5",
+            "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+            "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+            "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+            "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+            "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+            "source_type": "reanalysis",
+            "source_variable": "T2M",
+            "source_units": "C",
+            "output_units": "°C",
+            "method": "MERRA-2 reanalysis 2m air temperature",
+            "transformation": "Provider daily mean Celsius, unchanged."
+          },
+          "relative_humidity_pct": {
+            "provider": "NASA Langley Research Center / POWER",
+            "product": "POWER Daily API actual-date daily time series",
+            "api_version": "v2.10.5",
+            "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+            "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+            "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+            "daily_boundary": "UTC 00:00:00 inclusive to next UTC midnight exclusive",
+            "quality_flags": "The API response exposes fill_value=-999 but no per-record QC flags. source_value_available denotes finite/non-fill/within stated physical ranges only, not a ground-validation quality assertion.",
+            "source_type": "reanalysis",
+            "source_variable": "RH2M",
+            "source_units": "%",
+            "output_units": "%",
+            "method": "MERRA-2 reanalysis 2m relative humidity",
+            "transformation": "Provider daily mean relative humidity %, unchanged. Not inferred from daily-mean dew point."
+          }
+        },
+        "units": {
+          "precipitation_mm": "mm",
+          "wind_speed_m_s": "m/s",
+          "ghi_kwh_m2_day": "kWh/m²/day",
+          "air_temperature_c": "°C",
+          "relative_humidity_pct": "%"
+        },
+        "aggregation_method": {
+          "type": "Provider-prepared daily values, no local reaggregation or interpolation",
+          "temporal_resolution": "daily",
+          "original_source_timezone": "UTC explicitly requested in API",
+          "conversion_method": "No timezone conversion; provider UTC day labels are preserved. They must not be relabeled New York local days.",
+          "output_daily_boundary": "UTC midnight-to-midnight [start,end)",
+          "source_time_standard": "UTC",
+          "precipitation_wind": "Daily precipitation multiplied by daily mean scalar wind by the existing recurrence; not a sum of hourly P×U.",
+          "temperature_humidity_vpd": "Original legacy VPD formula applied to these daily mean T/RH values; not a mean of hourly VPD."
+        },
+        "quality_control_policy": {
+          "accepted_flags": [
+            "source_value_available"
+          ],
+          "rejected_flags": [
+            "invalid",
+            "rejected",
+            "missing",
+            "suspect"
+          ],
+          "missing_sentinel": -999,
+          "policy": "Reject missing/nonfinite values and physically invalid values. No infilling. source_value_available is an availability screen, not a per-record upstream QC classification."
+        },
+        "provider": "NASA Langley Research Center / POWER",
+        "product_version": "POWER API v2.10.5; source tags MERRA2,SYN1DEG,POWER; upstream edition identified only through provider method documentation",
+        "official_source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,WS10M,ALLSKY_SFC_SW_DWN,T2M,RH2M&community=RE&longitude=-73.9611729&latitude=40.8083479&start=20230101&end=20241231&format=JSON&time-standard=UTC",
+        "documentation_urls": [
+          "https://power.larc.nasa.gov/docs/services/api/temporal/daily/",
+          "https://power.larc.nasa.gov/docs/methodology/data/sources_meteorology/",
+          "https://power.larc.nasa.gov/docs/methodology/data/sources_fluxes/",
+          "https://power.larc.nasa.gov/docs/faqs/data/"
+        ],
+        "source_checksum_sha256": "69b919990bc9de39ad7f569ed018bd2386e5615bd319504fe7736c57b906e18f",
+        "retrieved_utc": "2026-12-10T01:49:48.367979+00:00",
+        "elevation_m": 75.84,
+        "elevation_definition": "Provider grid-average elevation, not measured Avery Hall ground/building elevation",
+        "requested_point_distance_from_avery_km": 0,
+        "distance_definition": "Requested coordinates are Columbia Operations Avery Hall map coordinates; the data still represent coarse grid cells, not colocated observations. No station exists at this API point.",
+        "location_source_url": "https://operations.cufo.columbia.edu/content/avery-hall",
+        "returned_api_geometry": {
+          "type": "Point",
+          "coordinates": [
+            -73.961,
+            40.808,
+            75.84
+          ]
+        },
+        "license_or_redistribution": "NASA POWER data publicly available/public domain without charges; acknowledge NASA POWER and original sources. See https://forum.earthdata.nasa.gov/viewtopic.php?t=506 . This transformed dataset is not an official NASA product or NASA endorsement.",
+        "limitations": [
+          "Actual historical date forcing from gridded reanalysis and satellite-informed radiation; not direct station observations or on-site weather measurements.",
+          "One reference year (2023) is available for an exploratory fixed normalization and warm-up demonstration; it is not established climatology.",
+          "MERRA-2 meteorology and CERES radiation have different native spatial resolutions. No site-scale weather accuracy, measured facade irradiance or physical moisture validation is claimed.",
+          "UTC daily windows differ from America/New_York local calendar days; daily totals cannot be shifted to local dates without original subdaily data.",
+          "The response header lists SYN1DEG but does not encode its edition; current provider method documentation identifies Edition4.2 for this historical period.",
+          "The source API returns 3-decimal point coordinates and grid-average elevation; these are not exact surveyed sensor coordinates.",
+          "No provider per-day scientific quality flag is available in this API response; finite/non-fill checks are not independent quality certification.",
+          "Observation-based hybrid denotes observation-assimilating reanalysis plus satellite-informed modeled radiation, not direct station or on-site measurement of the required forcing variables."
+        ],
+        "forcing_label": "Observation-based hybrid weather forcing — gridded reanalysis meteorology + satellite-derived/modeled solar; no station or on-site observations.",
+        "primary_meteorological_source_type": "reanalysis",
+        "source_components": [
+          "MERRA-2 reanalysis",
+          "CERES satellite/radiative-transfer solar"
+        ]
+      }
+    },
+    "performance": {
+      "elapsedMs": 501.40000009536743,
+      "daysProcessed": 456,
+      "analysisDays": 12,
+      "warmupDays": 444,
+      "faceCount": 29468,
+      "fullBuildingDailyHistoryStored": false,
+      "checkpointCount": 1,
+      "checkpointStride": 14,
+      "initialSiteHistoryLimit": 32,
+      "cached": true,
+      "runCacheEntries": 2,
+      "dayCacheEntries": 1,
+      "historyCacheEntries": 8,
+      "checkpointBytes": 235744,
+      "resultBytes": 1195824
+    },
+    "config": {
+      "analysisStart": "2024-03-20",
+      "analysisEnd": "2024-03-31",
+      "warmupPolicy": "custom",
+      "warmupStart": "2023-01-01",
+      "initialState": 0,
+      "method": 1,
+      "a": 0.15,
+      "b": 0.2,
+      "th": 0.4,
+      "warmupDays": 444,
+      "days": 12
+    },
+    "dateIndex": 3,
+    "days": 12,
+    "historyFace": 27916,
+    "sourceRequests": 1,
+    "transferredTypedBytes": 1431568,
+    "publicResultTypedBytes": 1195824,
+    "metrics": {
+      "mean": {
+        "areaWeightedMean": 0.4127139012156539,
+        "min": 0,
+        "max": 0.6407468907901065
+      },
+      "peak": {
+        "areaWeightedMean": 0.6644856092892777,
+        "min": 0,
+        "max": 0.9161570852534008
+      },
+      "persistence": {
+        "areaWeightedMean": 50.863507004254984,
+        "min": 0,
+        "max": 83.33333333333334
+      },
+      "longest": {
+        "areaWeightedMean": 5.82679678555751,
+        "min": 0,
+        "max": 9
+      },
+      "events": {
+        "areaWeightedMean": 1.1591201072759652,
+        "min": 0,
+        "max": 2
+      },
+      "wetDays": {
+        "areaWeightedMean": 6.1036208405105015,
+        "min": 0,
+        "max": 10
+      }
+    },
+    "initialization": {
+      "endWarmupSpread": 7.557613059651525e-18,
+      "maxAnalysisSpread": 8.246190597703583e-18,
+      "endAnalysisSpread": 7.445448291800071e-18,
+      "warning": false
+    },
+    "geometry": 14,
+    "objects": 9,
+    "camera": [
+      238.1769238031835,
+      -340.10549419661703,
+      366.6348107095036
+    ],
+    "target": [
+      0.049999237060546875,
+      -0.02500152587890625,
+      42.27500152463698
+    ]
+  },
+  "passed": true
+}

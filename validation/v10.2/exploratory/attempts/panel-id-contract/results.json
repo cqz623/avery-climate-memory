@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "avery-v102-native-acceptance/1.0",
+  "startedUtc": "2026-12-16T17:58:43.563Z",
+  "sourceIndexSha256": "ad6c1ccb47be5845da6d0704b456d865cb4e0551fcc19e226e21ac758097ab5c",
+  "checks": [],
+  "screenshots": [],
+  "videos": [],
+  "errors": [],
+  "limitations": [
+    "Actual native Chrome, original geometry and exact persisted data; no scientific fixture or timer mock.",
+    "Screenshot palette checks use3 native8-bit channel levels for raster antialiasing only; numerical vectors use exact equality. Camera drift alone allows1e-7 original coordinate units."
+  ],
+  "browser": "159.0.8154.107",
+  "passed": false,
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'annual-2026'\n- 'persistence:annual:0:annual-2026'\n\n    at verify (${CHECKOUT}/tests/v102-browser.cjs:31:519)\n    at async frames (${CHECKOUT}/tests/v102-browser.cjs:35:308)\n    at async ${CHECKOUT}/tests/v102-browser.cjs:42:296",
+  "finishedUtc": "2026-12-16T17:58:45.689Z"
+}

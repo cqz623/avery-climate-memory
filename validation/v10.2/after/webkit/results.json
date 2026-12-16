@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "avery-v101-webkit-smoke/1.0",
+  "startedUtc": "2026-12-16T21:53:19.656Z",
+  "sourceIndexSha256": "bbbebedcb10313378bc9bff49f94e60e787cccb8a790b4516de1edc55ca8c2ac",
+  "checks": [],
+  "pageErrors": [],
+  "limitations": [
+    "Cached Playwright WebKit runtime, not Safari.app. This smoke does not establish Safari UI, actual Safari page zoom, or physical external-monitor transfer behavior. Native Chrome supplies those separate actual page-zoom/DPR-transition cases."
+  ],
+  "failure": "browserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> ${USER_HOME}/Library/Caches/ms-playwright/webkit_mac14_arm64_special-2251/pw_run.sh --inspector-pipe --headless --no-startup-window\n<launched> pid=55498\n[pid=55498][err] ${USER_HOME}/Library/Caches/ms-playwright/webkit_mac14_arm64_special-2251/pw_run.sh: line 7: 55504 Bus error: 10           DYLD_FRAMEWORK_PATH=\"$DYLIB_PATH\" DYLD_LIBRARY_PATH=\"$DYLIB_PATH\" \"$PLAYWRIGHT\" \"$@\"\nCall log:\n\u001b[2m  - <launching> ${USER_HOME}/Library/Caches/ms-playwright/webkit_mac14_arm64_special-2251/pw_run.sh --inspector-pipe --headless --no-startup-window\u001b[22m\n\u001b[2m  - <launched> pid=55498\u001b[22m\n\u001b[2m  - [pid=55498][err] ${USER_HOME}/Library/Caches/ms-playwright/webkit_mac14_arm64_special-2251/pw_run.sh: line 7: 55504 Bus error: 10           DYLD_FRAMEWORK_PATH=\"$DYLIB_PATH\" DYLD_LIBRARY_PATH=\"$DYLIB_PATH\" \"$PLAYWRIGHT\" \"$@\"\u001b[22m\n\u001b[2m  - [pid=55498] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=55498] <kill>\u001b[22m\n\u001b[2m  - [pid=55498] <will force kill>\u001b[22m\n\u001b[2m  - [pid=55498] exception while trying to kill process: Error: kill ESRCH\u001b[22m\n\u001b[2m  - [pid=55498] <process did exit: exitCode=138, signal=null>\u001b[22m\n\u001b[2m  - [pid=55498] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=55498] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=55498] <gracefully close end>\u001b[22m\n\n    at Proxy.<anonymous> (${CHECKOUT}/tools/v102/archived-playwright.cjs:15:116)\n    at ${CHECKOUT}/tests/v101-webkit.cjs:15:39\n    at Object.<anonymous> (${CHECKOUT}/tests/v101-webkit.cjs:15:1959)",
+  "available": false,
+  "passed": null,
+  "skipped": "Native cached WebKit crashes during launch with Bus error10 before any page exists; no assertions executed. Safari.app was not tested.",
+  "finishedUtc": "2026-12-16T21:53:19.928Z"
+}

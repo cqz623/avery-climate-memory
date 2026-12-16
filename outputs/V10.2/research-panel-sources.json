@@ -1,0 +1,217 @@
+{
+  "schemaVersion": "avery-v102-panel-sources/1.0",
+  "primaryConfiguration": {
+    "key": "ACCESS-CM2|ssp585",
+    "model": "ACCESS-CM2",
+    "scenario": "ssp585",
+    "method": 1,
+    "solarLabel": "Seasonal V2.1",
+    "a": 0.15,
+    "b": 0.2,
+    "th": 0.4
+  },
+  "persistence": {
+    "reference": {
+      "value": 22.079894172294946,
+      "units": "%",
+      "source": "../../outputs/V10.0/experiment-summary.json",
+      "jsonPointer": "/cases/3/referencePersistencePercent"
+    },
+    "future": {
+      "value": 20.992723733280734,
+      "units": "%",
+      "source": "../../outputs/V10.0/experiment-summary.json",
+      "jsonPointer": "/cases/3/futurePersistencePercent"
+    },
+    "difference": {
+      "value": -1.087170439014212,
+      "units": "pp",
+      "source": "../../outputs/V10.0/experiment-summary.json",
+      "jsonPointer": "/cases/3/persistenceDifferencePP"
+    },
+    "withinCaseJaccardRangePercent": {
+      "minimum": 98.36813341588324,
+      "maximum": 99.63182448829468,
+      "cases": [
+        {
+          "key": "ACCESS-CM2|ssp245",
+          "valuePercent": 99.60367366080062,
+          "source": "../../outputs/V10.0/experiment-summary.json",
+          "jsonPointer": "/cases/0/periodHighOverlap/jaccard",
+          "sourceValueUnits": "fraction"
+        },
+        {
+          "key": "MRI-ESM2-0|ssp245",
+          "valuePercent": 99.58717610974068,
+          "source": "../../outputs/V10.0/experiment-summary.json",
+          "jsonPointer": "/cases/1/periodHighOverlap/jaccard",
+          "sourceValueUnits": "fraction"
+        },
+        {
+          "key": "MIROC6|ssp245",
+          "valuePercent": 99.33719419919603,
+          "source": "../../outputs/V10.0/experiment-summary.json",
+          "jsonPointer": "/cases/2/periodHighOverlap/jaccard",
+          "sourceValueUnits": "fraction"
+        },
+        {
+          "key": "ACCESS-CM2|ssp585",
+          "valuePercent": 99.63182448829468,
+          "source": "../../outputs/V10.0/experiment-summary.json",
+          "jsonPointer": "/cases/3/periodHighOverlap/jaccard",
+          "sourceValueUnits": "fraction"
+        },
+        {
+          "key": "MRI-ESM2-0|ssp585",
+          "valuePercent": 98.36813341588324,
+          "source": "../../outputs/V10.0/experiment-summary.json",
+          "jsonPointer": "/cases/4/periodHighOverlap/jaccard",
+          "sourceValueUnits": "fraction"
+        },
+        {
+          "key": "MIROC6|ssp585",
+          "valuePercent": 99.52420296365281,
+          "source": "../../outputs/V10.0/experiment-summary.json",
+          "jsonPointer": "/cases/5/periodHighOverlap/jaccard",
+          "sourceValueUnits": "fraction"
+        }
+      ],
+      "source": "../../outputs/V10.0/experiment-summary.json",
+      "jsonPointer": "/cases",
+      "scope": "Within each tested model/scenario, reference versus future pooled upper20 footprint; not cross-model agreement"
+    },
+    "annualSeries": {
+      "source": "animation-frame-manifest.json",
+      "jsonPointer": "/annualSeries"
+    }
+  },
+  "models": {
+    "directionDisagreement": {
+      "ssp245": {
+        "value": 84.23766606231138,
+        "units": "% original area",
+        "source": "../../outputs/V10.0/experiment-summary.json",
+        "jsonPointer": "/classification/agreement/ssp245/3/areaPercent"
+      },
+      "ssp585": {
+        "value": 56.67404251014614,
+        "units": "% original area",
+        "source": "../../outputs/V10.0/experiment-summary.json",
+        "jsonPointer": "/classification/agreement/ssp585/3/areaPercent"
+      }
+    }
+  },
+  "parameters": {
+    "year": 2046,
+    "range": {
+      "value": 22.523844690041226,
+      "units": "pp",
+      "source": "../../outputs/V10.0/experiment-summary.json",
+      "jsonPointer": "/parameterSensitivity/7/meanFaceRangePP"
+    },
+    "alphaLower": {
+      "value": -7.391098192327274,
+      "units": "pp",
+      "source": "../../outputs/V10.0/experiment-summary.json",
+      "jsonPointer": "/parameterSensitivity/7/alphaLowerDeltaPP"
+    },
+    "alphaUpper": {
+      "value": 5.36441816080614,
+      "units": "pp",
+      "source": "../../outputs/V10.0/experiment-summary.json",
+      "jsonPointer": "/parameterSensitivity/7/alphaUpperDeltaPP"
+    },
+    "betaLower": {
+      "value": 5.905312353078363,
+      "units": "pp",
+      "source": "../../outputs/V10.0/experiment-summary.json",
+      "jsonPointer": "/parameterSensitivity/7/betaLowerDeltaPP"
+    },
+    "betaUpper": {
+      "value": -4.4432510572988395,
+      "units": "pp",
+      "source": "../../outputs/V10.0/experiment-summary.json",
+      "jsonPointer": "/parameterSensitivity/7/betaUpperDeltaPP"
+    }
+  },
+  "threshold": {
+    "year": 2046,
+    "values": [
+      {
+        "value": 33.60974772125808,
+        "units": "%",
+        "source": "../../outputs/V10.0/experiment-summary.json",
+        "jsonPointer": "/parameterSensitivity/7/thresholdLowPPercent"
+      },
+      {
+        "value": 22.575614443280845,
+        "units": "%",
+        "source": "../../outputs/V10.0/experiment-summary.json",
+        "jsonPointer": "/parameterSensitivity/7/baselinePPercent"
+      },
+      {
+        "value": 13.609689124581156,
+        "units": "%",
+        "source": "../../outputs/V10.0/experiment-summary.json",
+        "jsonPointer": "/parameterSensitivity/7/thresholdHighPPercent"
+      }
+    ]
+  },
+  "monitoring": {
+    "faces": {
+      "value": 29468,
+      "units": "original faces",
+      "source": "../../outputs/V10.0/experiment-summary.json",
+      "jsonPointer": "/faceCount"
+    },
+    "regions": {
+      "value": 1136,
+      "units": "connected regions",
+      "source": "../../outputs/V10.0/experiment-summary.json",
+      "jsonPointer": "/regions/count"
+    },
+    "eligibleRegions": {
+      "value": 626,
+      "units": "eligible connected regions",
+      "source": "../../outputs/V10.0/experiment-summary.json",
+      "jsonPointer": "/regions/eligibleCount"
+    },
+    "candidates": {
+      "value": 6,
+      "units": "computational candidate locations",
+      "source": "../../outputs/V10.0/experiment-summary.json",
+      "jsonPointer": "/monitoringPlan/candidateCount"
+    },
+    "purposeCounts": {
+      "value": {
+        "1": 2,
+        "2": 2,
+        "3": 1,
+        "4": 1
+      },
+      "source": "../../outputs/V10.0/experiment-summary.json",
+      "jsonPointer": "/monitoringPlan/purposeCounts"
+    },
+    "candidateFaceIds": [
+      14474,
+      14907,
+      23094,
+      14936,
+      22904,
+      20119
+    ],
+    "classificationArea": {
+      "source": "../../outputs/V10.0/experiment-summary.json",
+      "jsonPointer": "/classification/categories"
+    }
+  },
+  "limitations": [
+    "Dimensionless uncalibrated modeled response proxy; not measured material moisture or deterioration probability.",
+    "Each climate experiment retains its own fixed normalization reference; comparisons are not absolute physical moisture differences.",
+    "Finite scenario/model-year realizations include weather variability; no isolated emissions-forcing or long-term trend claim.",
+    "Relative area ranking retains original area, exact ties and a separate zero response; no tie splitting.",
+    "2036 is an actual leap-year frame outside both archived pooled windows.",
+    "Six archived candidates require on-site verification; alternative classification previews do not relocate them.",
+    "Additional annual model/scenario full-face arrays were not retained and were not reproduced; complete pooled model/scenario experiments are available."
+  ]
+}

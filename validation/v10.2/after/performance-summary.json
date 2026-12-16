@@ -1,0 +1,146 @@
+{
+  "nativeContexts": 3,
+  "firstSceneMs": 334.10000014305115,
+  "firstResearchFrameMs": 554.9000000953674,
+  "interactions": {
+    "first-annual-data-frame": {
+      "actionToCompletedFrameMs": 81.5,
+      "researchPanelUpdateMs": 78.70000004768372
+    },
+    "annual-slider-End": {
+      "actionToCompletedFrameMs": 176.89999985694885,
+      "inputToCompletedFrameMs": 174.89999985694885,
+      "researchPanelUpdateMs": 25.299999952316284
+    },
+    "climate-model": {
+      "actionToCompletedFrameMs": 162.59999990463257,
+      "inputToCompletedFrameMs": 158.89999985694885,
+      "researchPanelUpdateMs": 11.5
+    },
+    "scenario": {
+      "actionToCompletedFrameMs": 146.90000009536743,
+      "inputToCompletedFrameMs": 144.29999995231628,
+      "researchPanelUpdateMs": 8.200000047683716
+    },
+    "wetting-parameter": {
+      "actionToCompletedFrameMs": 160.69999980926514,
+      "inputToCompletedFrameMs": 153.69999980926514,
+      "researchPanelUpdateMs": 13.299999952316284
+    },
+    "temporal-sampling": {
+      "actionToCompletedFrameMs": 162.89999985694885,
+      "inputToCompletedFrameMs": 148.89999985694885,
+      "researchPanelUpdateMs": 18.799999952316284
+    },
+    "wetness-threshold": {
+      "actionToCompletedFrameMs": 162,
+      "inputToCompletedFrameMs": 156.20000004768372,
+      "researchPanelUpdateMs": 10.599999904632568
+    },
+    "monitoring-decision-stage": {
+      "actionToCompletedFrameMs": 9.700000047683716,
+      "inputToCompletedFrameMs": 7.900000095367432,
+      "researchPanelUpdateMs": 8.399999856948853
+    }
+  },
+  "annualPlayback": {
+    "actualFrames": [
+      21,
+      21,
+      21
+    ],
+    "rawCompletedFrameObservations": [
+      21,
+      22,
+      22
+    ],
+    "priorManualFramePrefix": [
+      0,
+      1,
+      1
+    ],
+    "observationScope": "Ordered restart cycle is actual2026→2046. Some observer buffers also contain the previously completed manual2046 frame before Restart; raw traces remain unchanged.",
+    "elapsedMs": 10486.100000143051,
+    "frameLoadToRenderMs": 168.30000019073486
+  },
+  "tour": {
+    "frames": 39,
+    "elapsedMs": 24701.400000095367
+  },
+  "continuousLoop": {
+    "completedFrames": 42,
+    "geometriesBefore": 7,
+    "geometriesAfter": 7,
+    "objectsBefore": 9,
+    "objectsAfter": 9,
+    "cacheEntries": 8,
+    "mainV8Before": 25760608,
+    "mainV8After": 18388596
+  },
+  "mainV8OrdinaryMedianBytes": 15779176,
+  "localTransfer": {
+    "navigation": {
+      "transferSize": 7993790,
+      "encodedBodySize": 7993490,
+      "decodedBodySize": 7993490
+    },
+    "completedResourceTransferBytes": 21629904,
+    "completedResourceEncodedBytes": 21617604,
+    "frameDiagnostics": {
+      "requests": [
+        {
+          "path": "frames/annual-2026.bin.gz",
+          "bytes": 53665,
+          "durationMs": 52.5
+        },
+        {
+          "path": "frames/pooled-ACCESS-CM2-ssp585-reference.bin.gz",
+          "bytes": 94978,
+          "durationMs": 2.9000000953674316
+        },
+        {
+          "path": "frames/annual-2027.bin.gz",
+          "bytes": 50656,
+          "durationMs": 2.299999952316284
+        },
+        {
+          "path": "frames/annual-2028.bin.gz",
+          "bytes": 55566,
+          "durationMs": 2.5
+        }
+      ],
+      "bytes": 254865,
+      "decodedBytes": 2180644,
+      "downloads": 4,
+      "derivedFrames": 0,
+      "cacheEntries": 4,
+      "preloadFailures": 0,
+      "staleRequests": 0,
+      "cacheIds": [
+        "annual-2027",
+        "annual-2028",
+        "annual-2026",
+        "pooled-ACCESS-CM2-ssp585-reference"
+      ],
+      "pendingIds": []
+    }
+  },
+  "matchedOriginal": {
+    "fixedFace": 14474,
+    "coldEvidenceMs": 10.5,
+    "oneYearHistoryReadyMs": 261.2999999523163,
+    "twoYearAPI2026_2046Ms": 497.30000019073486,
+    "sameYearAPI2046_2046Ms": 247.80000019073486,
+    "historiesByteIdenticalToBefore": true,
+    "mainV8Bytes": 16819608
+  },
+  "limitations": [
+    "Three fresh local1440x900 DPR2 native Chrome contexts for ordinary completed-frame measurements; actual tour/continuous-loop observations use one of those contexts and real timers.",
+    "CPU/DOM/actual-render-return timings do not measure physical screen photon presentation or WAN latency. Input→completed-frame is distinct from label mutation.",
+    "Main V8/DOM counters exclude worker/GPU heaps and unreported external ArrayBuffers; not total browser RSS. No causal optimization claim, especially where V10.1 has no full-building annual/tour equivalent.",
+    "Instrumented navigation is used only for renderer timing. A separate uninstrumented fresh context supplies actual local HTTP transfer sizes.",
+    "The retained V10.1 interface is entered by real archive/disclosure actions in V10.2. Its ordinary selection/history workload differs from the new default; no causal speedup inferred.",
+    "Annual/modeled/configuration data are actual cached arrays, not generated by timers. Visible continuous numerical transitions deliberately add about120ms; reported completed-frame times include them.",
+    "HTTP sizes are a local static-server snapshot after first annual readiness; in-flight preloads can continue. Production CDN compression/network latency was not measured."
+  ]
+}

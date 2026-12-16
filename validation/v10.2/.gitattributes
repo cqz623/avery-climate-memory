@@ -1,0 +1,6 @@
+# Native evidence and RFC4180 browser exports are preserved without rewriting.
+*.png binary
+*.webm binary
+*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Retain exact failed-attempt console terminators as diagnostic evidence.
+*.log whitespace=blank-at-eol,space-before-tab,-blank-at-eof

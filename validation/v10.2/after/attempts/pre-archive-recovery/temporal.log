@@ -1,0 +1,13 @@
+PASS Integrated selection creates the actual temporal controller without manual initialization
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /separate|neither/i. Input:
+
+''
+
+    at ${CHECKOUT}/tests/v101-temporal-integration.cjs:34:149 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '',
+  expected: /separate|neither/i,
+  operator: 'match',
+  diff: 'simple'
+}

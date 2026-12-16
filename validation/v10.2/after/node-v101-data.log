@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: V10.1 inputs retain the exact sealed V10 raw/configuration/rules and original scientific fingerprints
+ok 1 - V10.1 inputs retain the exact sealed V10 raw/configuration/rules and original scientific fingerprints
+  ---
+  duration_ms: 23.072458
+  type: 'test'
+  ...
+# Subtest: calendar coverage contains all21 actual primary annual replays including separately executed leap year2036
+ok 2 - calendar coverage contains all21 actual primary annual replays including separately executed leap year2036
+  ---
+  duration_ms: 0.198166
+  type: 'test'
+  ...
+# Subtest: all three actual monitoring classifications reproduce original categories, memberships, flags and area summaries for every face
+ok 3 - all three actual monitoring classifications reproduce original categories, memberships, flags and area summaries for every face
+  ---
+  duration_ms: 433.41025
+  type: 'test'
+  ...
+# Subtest: alternative region eligibility and six reference candidate stability records use exact connected original-face regions without relocation
+ok 4 - alternative region eligibility and six reference candidate stability records use exact connected original-face regions without relocation
+  ---
+  duration_ms: 405.763375
+  type: 'test'
+  ...
+# Subtest: scenario and temporal uncertainty arrays retain signed scopes and fixed symmetric scales
+ok 5 - scenario and temporal uncertainty arrays retain signed scopes and fixed symmetric scales
+  ---
+  duration_ms: 3.979917
+  type: 'test'
+  ...
+# Subtest: all21 stored annual face vectors exactly match independent calls through the unchanged original engine
+ok 6 - all21 stored annual face vectors exactly match independent calls through the unchanged original engine
+  ---
+  duration_ms: 4311.855083
+  type: 'test'
+  ...
+# Subtest: stored annual records reproduce both frozen V10 pooled windows exactly without including2036
+ok 7 - stored annual records reproduce both frozen V10 pooled windows exactly without including2036
+  ---
+  duration_ms: 71.688875
+  type: 'test'
+  ...
+# Subtest: both representative-year threshold arrays preserve exact archived0.30/0.40/0.50 outputs and scopes
+ok 8 - both representative-year threshold arrays preserve exact archived0.30/0.40/0.50 outputs and scopes
+  ---
+  duration_ms: 17.340417
+  type: 'test'
+  ...
+# Subtest: binary decoder supports lossless Uint16 and Float64 and rejects misalignment, unsupported types and nonfinite evidence
+ok 9 - binary decoder supports lossless Uint16 and Float64 and rejects misalignment, unsupported types and nonfinite evidence
+  ---
+  duration_ms: 0.332584
+  type: 'test'
+  ...
+# Subtest: manifest validation rejects unequal coverage, fake2036 inclusion and face/chunk drift
+ok 10 - manifest validation rejects unequal coverage, fake2036 inclusion and face/chunk drift
+  ---
+  duration_ms: 19.608708
+  type: 'test'
+  ...
+# Subtest: repository-subpath startup reuses V10 arrays and loads no annual chunk or raw ensemble until selection
+ok 11 - repository-subpath startup reuses V10 arrays and loads no annual chunk or raw ensemble until selection
+  ---
+  duration_ms: 68.166417
+  type: 'test'
+  ...
+# Subtest: annual lookup deduplicates in-flight chunks, keeps eight-entry LRU and rejects invalid faces
+ok 12 - annual lookup deduplicates in-flight chunks, keeps eight-entry LRU and rejects invalid faces
+  ---
+  duration_ms: 52.4185
+  type: 'test'
+  ...
+# Subtest: loader rejects missing, truncated, tampered and mismatched-provenance reference resources
+ok 13 - loader rejects missing, truncated, tampered and mismatched-provenance reference resources
+  ---
+  duration_ms: 35.850792
+  type: 'test'
+  ...
+# Subtest: lazy annual evidence rejects corrupted chunk bytes and incomplete actual-year field data
+ok 14 - lazy annual evidence rejects corrupted chunk bytes and incomplete actual-year field data
+  ---
+  duration_ms: 120.17975
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6403.17725

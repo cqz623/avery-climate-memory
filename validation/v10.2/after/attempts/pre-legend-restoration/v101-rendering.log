@@ -1,0 +1,10 @@
+PASS default-monitoring-dpr1
+PASS Initial/reset actual-pixel framing DPR1
+PASS persistence-reference
+PASS persistence-visual-blend37
+PASS persistence-future
+PASS persistence-enhanced-future
+The expression evaluated to a falsy value:
+
+  assert.ok(await p.locator('.v101-clipping-notice').isVisible())
+

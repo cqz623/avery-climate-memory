@@ -1,0 +1,755 @@
+{
+  "startedUtc": "2026-12-16T22:49:54.744Z",
+  "scope": "Three fresh 1440x900 DPR2 native Chrome contexts for each workspace, run without concurrent correctness workloads. The precomputed reference and custom annual workloads are reported separately. Render-return CPU observations plus actual raster evidence do not measure physical photon presentation. Main V8 excludes worker/GPU heaps. Different payloads and evidence sections do not support a causal optimization claim.",
+  "referenceSamples": [
+    {
+      "repeat": 0,
+      "initial": {
+        "firstScene": 370.10000014305115,
+        "firstAnyMap": 588.1000001430511,
+        "firstReferenceMap": 588.1000001430511,
+        "readyObserved": 769.2000000476837,
+        "navigation": 403.7000000476837,
+        "raster": {
+          "file": "performance-reference-0.png",
+          "actualPixels": 2426580,
+          "dimensions": [
+            2074,
+            1170
+          ],
+          "coloredPixels": 226300,
+          "inkPixels": 322332,
+          "sha256": "7b336359820685340ea201b7760ef1482cd34c6c37ca1384b54ef83086ade55d"
+        },
+        "mainV8": {
+          "Documents": 1,
+          "Nodes": 5018,
+          "JSHeapUsedSize": 13600572,
+          "JSHeapTotalSize": 48168960
+        }
+      },
+      "mapSwitches": [
+        {
+          "map": "persistence",
+          "actionToRenderReturnMs": 63.69999980926514
+        },
+        {
+          "map": "uncertainty",
+          "actionToRenderReturnMs": 64.09999990463257
+        },
+        {
+          "map": "monitoring",
+          "actionToRenderReturnMs": 63.59999990463257
+        }
+      ],
+      "coldSelectedFace": {
+        "faceId": 28384,
+        "pointerToFaceSelectionMs": 4.299999952316284,
+        "pointerToSelectedEvidenceMs": 18.5,
+        "pointerToActualHistoryMs": 428.80000019073486
+      },
+      "cachedSelectedFace": {
+        "faceId": 28384,
+        "pointerToFaceSelectionMs": 2.1000001430511475,
+        "pointerToSelectedEvidenceMs": 5.5,
+        "pointerToActualHistoryMs": 15.799999952316284
+      },
+      "referenceData": {
+        "requests": [
+          {
+            "path": "monitoring-regions.json",
+            "phase": "regions",
+            "bytes": 1246663,
+            "durationMs": 10.5
+          },
+          {
+            "path": "explorer-map-data.bin",
+            "phase": "maps",
+            "bytes": 2652144,
+            "durationMs": 11.900000095367432
+          },
+          {
+            "path": "monitoring-plan.json",
+            "phase": "plan",
+            "bytes": 14707,
+            "durationMs": 11.799999952316284
+          },
+          {
+            "path": "faces/28160.bin",
+            "phase": "face evidence",
+            "bytes": 208896,
+            "durationMs": 8.5
+          }
+        ],
+        "bytes": 4122410,
+        "chunkDownloads": 1,
+        "chunkCacheEntries": 1
+      },
+      "bridge": {
+        "loaded": true,
+        "workspace": "reference",
+        "inputSource": "bundled",
+        "selectedFace": 28384,
+        "referenceDisplay": {
+          "id": "archive:cut20Category",
+          "label": "Monitoring purpose · upper-area top20%",
+          "min": 0,
+          "max": 6,
+          "units": "category",
+          "categorical": true,
+          "context": "Archived Reference Results · nominal upper-area top20% boundary; exact frozen V10 rules, six cases and twelve representative sensitivity cases. No candidate relocation.",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "year": 2046,
+            "day": 276,
+            "method": 1,
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "mode": "v10Reference"
+          }
+        },
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "v10Reference"
+        },
+        "advancedSettings": null,
+        "faceCount": 29468,
+        "meshId": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+        "camera": {
+          "position": [
+            127.19830146408702,
+            -181.6115959120511,
+            140.971649176153
+          ],
+          "target": [
+            0.049999237060546875,
+            -0.02500152587890625,
+            42.27500152463698
+          ]
+        },
+        "viewer": {
+          "css": [
+            1037,
+            584
+          ],
+          "buffer": [
+            2074,
+            1168
+          ],
+          "viewport": [
+            0,
+            0,
+            2074,
+            1168
+          ],
+          "scissor": false
+        },
+        "history": {
+          "inFlight": false,
+          "queued": false,
+          "faceCacheEntries": 1,
+          "workerFailed": false
+        },
+        "memory": {
+          "geometries": 8,
+          "textures": 0,
+          "sceneObjects": 11
+        }
+      },
+      "mainV8AfterInteractions": {
+        "Documents": 1,
+        "Nodes": 8829,
+        "JSHeapUsedSize": 27771124,
+        "JSHeapTotalSize": 50003968
+      },
+      "workerCount": 1
+    },
+    {
+      "repeat": 1,
+      "initial": {
+        "firstScene": 369.10000014305115,
+        "firstAnyMap": 588.1000001430511,
+        "firstReferenceMap": 588.1000001430511,
+        "readyObserved": 761.7000000476837,
+        "navigation": 402.7999999523163,
+        "raster": {
+          "file": "performance-reference-1.png",
+          "actualPixels": 2426580,
+          "dimensions": [
+            2074,
+            1170
+          ],
+          "coloredPixels": 226300,
+          "inkPixels": 322332,
+          "sha256": "7b336359820685340ea201b7760ef1482cd34c6c37ca1384b54ef83086ade55d"
+        },
+        "mainV8": {
+          "Documents": 1,
+          "Nodes": 5018,
+          "JSHeapUsedSize": 13683220,
+          "JSHeapTotalSize": 47906816
+        }
+      },
+      "mapSwitches": [
+        {
+          "map": "persistence",
+          "actionToRenderReturnMs": 54.700000047683716
+        },
+        {
+          "map": "uncertainty",
+          "actionToRenderReturnMs": 62.80000019073486
+        },
+        {
+          "map": "monitoring",
+          "actionToRenderReturnMs": 64.5
+        }
+      ],
+      "coldSelectedFace": {
+        "faceId": 28384,
+        "pointerToFaceSelectionMs": 4.099999904632568,
+        "pointerToSelectedEvidenceMs": 18.299999952316284,
+        "pointerToActualHistoryMs": 426.39999985694885
+      },
+      "cachedSelectedFace": {
+        "faceId": 28384,
+        "pointerToFaceSelectionMs": 2.200000047683716,
+        "pointerToSelectedEvidenceMs": 5.200000047683716,
+        "pointerToActualHistoryMs": 16.300000190734863
+      },
+      "referenceData": {
+        "requests": [
+          {
+            "path": "monitoring-regions.json",
+            "phase": "regions",
+            "bytes": 1246663,
+            "durationMs": 109.29999995231628
+          },
+          {
+            "path": "monitoring-plan.json",
+            "phase": "plan",
+            "bytes": 14707,
+            "durationMs": 109.40000009536743
+          },
+          {
+            "path": "explorer-map-data.bin",
+            "phase": "maps",
+            "bytes": 2652144,
+            "durationMs": 110.70000004768372
+          },
+          {
+            "path": "faces/28160.bin",
+            "phase": "face evidence",
+            "bytes": 208896,
+            "durationMs": 9.799999952316284
+          }
+        ],
+        "bytes": 4122410,
+        "chunkDownloads": 1,
+        "chunkCacheEntries": 1
+      },
+      "bridge": {
+        "loaded": true,
+        "workspace": "reference",
+        "inputSource": "bundled",
+        "selectedFace": 28384,
+        "referenceDisplay": {
+          "id": "archive:cut20Category",
+          "label": "Monitoring purpose · upper-area top20%",
+          "min": 0,
+          "max": 6,
+          "units": "category",
+          "categorical": true,
+          "context": "Archived Reference Results · nominal upper-area top20% boundary; exact frozen V10 rules, six cases and twelve representative sensitivity cases. No candidate relocation.",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "year": 2046,
+            "day": 276,
+            "method": 1,
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "mode": "v10Reference"
+          }
+        },
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "v10Reference"
+        },
+        "advancedSettings": null,
+        "faceCount": 29468,
+        "meshId": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+        "camera": {
+          "position": [
+            127.19830146408702,
+            -181.6115959120511,
+            140.971649176153
+          ],
+          "target": [
+            0.049999237060546875,
+            -0.02500152587890625,
+            42.27500152463698
+          ]
+        },
+        "viewer": {
+          "css": [
+            1037,
+            584
+          ],
+          "buffer": [
+            2074,
+            1168
+          ],
+          "viewport": [
+            0,
+            0,
+            2074,
+            1168
+          ],
+          "scissor": false
+        },
+        "history": {
+          "inFlight": false,
+          "queued": false,
+          "faceCacheEntries": 1,
+          "workerFailed": false
+        },
+        "memory": {
+          "geometries": 8,
+          "textures": 0,
+          "sceneObjects": 11
+        }
+      },
+      "mainV8AfterInteractions": {
+        "Documents": 1,
+        "Nodes": 8829,
+        "JSHeapUsedSize": 27827244,
+        "JSHeapTotalSize": 49217536
+      },
+      "workerCount": 1
+    },
+    {
+      "repeat": 2,
+      "initial": {
+        "firstScene": 326.09999990463257,
+        "firstAnyMap": 525.4000000953674,
+        "firstReferenceMap": 525.4000000953674,
+        "readyObserved": 670.7999999523163,
+        "navigation": 351.09999990463257,
+        "raster": {
+          "file": "performance-reference-2.png",
+          "actualPixels": 2426580,
+          "dimensions": [
+            2074,
+            1170
+          ],
+          "coloredPixels": 226300,
+          "inkPixels": 322332,
+          "sha256": "7b336359820685340ea201b7760ef1482cd34c6c37ca1384b54ef83086ade55d"
+        },
+        "mainV8": {
+          "Documents": 1,
+          "Nodes": 5018,
+          "JSHeapUsedSize": 13554068,
+          "JSHeapTotalSize": 48693248
+        }
+      },
+      "mapSwitches": [
+        {
+          "map": "persistence",
+          "actionToRenderReturnMs": 61.200000047683716
+        },
+        {
+          "map": "uncertainty",
+          "actionToRenderReturnMs": 64.39999985694885
+        },
+        {
+          "map": "monitoring",
+          "actionToRenderReturnMs": 64.5
+        }
+      ],
+      "coldSelectedFace": {
+        "faceId": 28384,
+        "pointerToFaceSelectionMs": 4,
+        "pointerToSelectedEvidenceMs": 18.799999952316284,
+        "pointerToActualHistoryMs": 428.40000009536743
+      },
+      "cachedSelectedFace": {
+        "faceId": 28384,
+        "pointerToFaceSelectionMs": 2.299999952316284,
+        "pointerToSelectedEvidenceMs": 5.299999952316284,
+        "pointerToActualHistoryMs": 16.59999990463257
+      },
+      "referenceData": {
+        "requests": [
+          {
+            "path": "monitoring-regions.json",
+            "phase": "regions",
+            "bytes": 1246663,
+            "durationMs": 10.100000143051147
+          },
+          {
+            "path": "explorer-map-data.bin",
+            "phase": "maps",
+            "bytes": 2652144,
+            "durationMs": 11.5
+          },
+          {
+            "path": "monitoring-plan.json",
+            "phase": "plan",
+            "bytes": 14707,
+            "durationMs": 11.400000095367432
+          },
+          {
+            "path": "faces/28160.bin",
+            "phase": "face evidence",
+            "bytes": 208896,
+            "durationMs": 10.300000190734863
+          }
+        ],
+        "bytes": 4122410,
+        "chunkDownloads": 1,
+        "chunkCacheEntries": 1
+      },
+      "bridge": {
+        "loaded": true,
+        "workspace": "reference",
+        "inputSource": "bundled",
+        "selectedFace": 28384,
+        "referenceDisplay": {
+          "id": "archive:cut20Category",
+          "label": "Monitoring purpose · upper-area top20%",
+          "min": 0,
+          "max": 6,
+          "units": "category",
+          "categorical": true,
+          "context": "Archived Reference Results · nominal upper-area top20% boundary; exact frozen V10 rules, six cases and twelve representative sensitivity cases. No candidate relocation.",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "year": 2046,
+            "day": 276,
+            "method": 1,
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "mode": "v10Reference"
+          }
+        },
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "v10Reference"
+        },
+        "advancedSettings": null,
+        "faceCount": 29468,
+        "meshId": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+        "camera": {
+          "position": [
+            127.19830146408702,
+            -181.6115959120511,
+            140.971649176153
+          ],
+          "target": [
+            0.049999237060546875,
+            -0.02500152587890625,
+            42.27500152463698
+          ]
+        },
+        "viewer": {
+          "css": [
+            1037,
+            584
+          ],
+          "buffer": [
+            2074,
+            1168
+          ],
+          "viewport": [
+            0,
+            0,
+            2074,
+            1168
+          ],
+          "scissor": false
+        },
+        "history": {
+          "inFlight": false,
+          "queued": false,
+          "faceCacheEntries": 1,
+          "workerFailed": false
+        },
+        "memory": {
+          "geometries": 8,
+          "textures": 0,
+          "sceneObjects": 11
+        }
+      },
+      "mainV8AfterInteractions": {
+        "Documents": 1,
+        "Nodes": 8829,
+        "JSHeapUsedSize": 27863500,
+        "JSHeapTotalSize": 50266112
+      },
+      "workerCount": 1
+    }
+  ],
+  "advancedSamples": [
+    {
+      "repeat": 0,
+      "initial": {
+        "firstScene": 322.90000009536743,
+        "firstMap": 454.5,
+        "ready": 463.40000009536743,
+        "navigation": 330.5,
+        "raster": {
+          "file": "performance-advanced-0.png",
+          "actualPixels": 3780000,
+          "dimensions": [
+            2100,
+            1800
+          ],
+          "coloredPixels": 367065,
+          "inkPixels": 241268,
+          "sha256": "140293712d653efac12c137d276501aac60e48c9f96f4c621fc77c9d1bbc07ef"
+        },
+        "mainV8": {
+          "Documents": 2,
+          "Nodes": 4484,
+          "JSHeapUsedSize": 12920712,
+          "JSHeapTotalSize": 37519360
+        }
+      },
+      "mapSwitches": [
+        {
+          "mode": "wdr",
+          "actionToRenderedFrameMs": 18.200000047683716
+        },
+        {
+          "mode": "sr",
+          "actionToRenderedFrameMs": 14.399999856948853
+        },
+        {
+          "mode": "priority",
+          "actionToRenderedFrameMs": 15.699999809265137
+        }
+      ],
+      "faceSelection": {
+        "faceId": 1517,
+        "pointerToFaceInfoMs": 2.5,
+        "pointerToHistoryMs": 250.59999990463257
+      },
+      "coldCustom": {
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.16,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "0"
+        },
+        "actionToRenderedFrameMs": 465.7000000476837
+      },
+      "cachedCustom": {
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.16,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "0"
+        },
+        "actionToRenderedFrameMs": 65.5
+      },
+      "mainV8AfterInteractions": {
+        "Documents": 2,
+        "Nodes": 5136,
+        "JSHeapUsedSize": 14651684,
+        "JSHeapTotalSize": 38305792
+      },
+      "workerCount": 1
+    },
+    {
+      "repeat": 1,
+      "initial": {
+        "firstScene": 315.2000000476837,
+        "firstMap": 436.2999999523163,
+        "ready": 442.40000009536743,
+        "navigation": 323.09999990463257,
+        "raster": {
+          "file": "performance-advanced-1.png",
+          "actualPixels": 3780000,
+          "dimensions": [
+            2100,
+            1800
+          ],
+          "coloredPixels": 367065,
+          "inkPixels": 241268,
+          "sha256": "140293712d653efac12c137d276501aac60e48c9f96f4c621fc77c9d1bbc07ef"
+        },
+        "mainV8": {
+          "Documents": 2,
+          "Nodes": 4484,
+          "JSHeapUsedSize": 12793416,
+          "JSHeapTotalSize": 38305792
+        }
+      },
+      "mapSwitches": [
+        {
+          "mode": "wdr",
+          "actionToRenderedFrameMs": 5.5
+        },
+        {
+          "mode": "sr",
+          "actionToRenderedFrameMs": 8.800000190734863
+        },
+        {
+          "mode": "priority",
+          "actionToRenderedFrameMs": 16.299999952316284
+        }
+      ],
+      "faceSelection": {
+        "faceId": 1517,
+        "pointerToFaceInfoMs": 2.4000000953674316,
+        "pointerToHistoryMs": 250.70000004768372
+      },
+      "coldCustom": {
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.16,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "0"
+        },
+        "actionToRenderedFrameMs": 466.5
+      },
+      "cachedCustom": {
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.16,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "0"
+        },
+        "actionToRenderedFrameMs": 65
+      },
+      "mainV8AfterInteractions": {
+        "Documents": 2,
+        "Nodes": 5136,
+        "JSHeapUsedSize": 14284776,
+        "JSHeapTotalSize": 39878656
+      },
+      "workerCount": 1
+    },
+    {
+      "repeat": 2,
+      "initial": {
+        "firstScene": 323.10000014305115,
+        "firstMap": 442.90000009536743,
+        "ready": 447.10000014305115,
+        "navigation": 331.10000014305115,
+        "raster": {
+          "file": "performance-advanced-2.png",
+          "actualPixels": 3780000,
+          "dimensions": [
+            2100,
+            1800
+          ],
+          "coloredPixels": 367065,
+          "inkPixels": 241268,
+          "sha256": "140293712d653efac12c137d276501aac60e48c9f96f4c621fc77c9d1bbc07ef"
+        },
+        "mainV8": {
+          "Documents": 2,
+          "Nodes": 4484,
+          "JSHeapUsedSize": 12792552,
+          "JSHeapTotalSize": 40665088
+        }
+      },
+      "mapSwitches": [
+        {
+          "mode": "wdr",
+          "actionToRenderedFrameMs": 6.700000047683716
+        },
+        {
+          "mode": "sr",
+          "actionToRenderedFrameMs": 12.700000047683716
+        },
+        {
+          "mode": "priority",
+          "actionToRenderedFrameMs": 15.700000047683716
+        }
+      ],
+      "faceSelection": {
+        "faceId": 1517,
+        "pointerToFaceInfoMs": 2.4000000953674316,
+        "pointerToHistoryMs": 250.80000019073486
+      },
+      "coldCustom": {
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.16,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "0"
+        },
+        "actionToRenderedFrameMs": 465.69999980926514
+      },
+      "cachedCustom": {
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.16,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "0"
+        },
+        "actionToRenderedFrameMs": 65
+      },
+      "mainV8AfterInteractions": {
+        "Documents": 2,
+        "Nodes": 5136,
+        "JSHeapUsedSize": 14607004,
+        "JSHeapTotalSize": 41189376
+      },
+      "workerCount": 1
+    }
+  ],
+  "errors": [],
+  "uiMigration": "V10.1 Reference paired-year history is explicitly opened after evidence appears. Its timing includes that disclosure action and is not ordinary V10.1 one-year history latency. Original Advanced sequence and all assertions are unchanged.",
+  "browser": "159.0.8154.107",
+  "passed": true,
+  "finishedUtc": "2026-12-16T22:50:05.390Z",
+  "sourceIndexSha256": "6b28fd038c14174331634f8e0f98ac20f1c6538ee0c78a7e4cfa8f8260696812"
+}

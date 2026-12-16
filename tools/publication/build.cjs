@@ -6,6 +6,7 @@ const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_pro
 const {member}=require('./archive.cjs');
 const V10=require('../v10/build-site.cjs');
 const V101=require('../v101/build-site.cjs');
+const V102=require('../v102/build-site.cjs');
 const ROOT=path.resolve(__dirname,'../..'),BASE='b2e123fb7c304b10b96fc7951e32d4ca862b93a4';
 const read=p=>JSON.parse(fs.readFileSync(path.join(ROOT,p),'utf8'));
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
@@ -102,5 +103,5 @@ index=index.slice(0,dataStart)+advanced+'<h2>07 / Project &amp; methods</h2>'+ab
 for(const heading of ['01 / View','02 / Visualization','03 / Climate & time'])index=index.replace('<h2>'+heading+'</h2>','<h2 class="control-anchor">'+heading+'</h2>');
 index=index.replace('</aside></div>',footer()+'</aside></div>');
 index=index.replace('</body></html>','<script src="publication.js"></script><script src="publication-config.js"></script></body></html>');
-write('index.html',V101.adaptSimulator(V10.adaptSimulator(index)));
-console.log('Generated V10.1 interactive Explorer and preserved Advanced Simulation/documents; original scientific assets unchanged.');
+write('index.html',V102.adaptSimulator(V101.adaptSimulator(V10.adaptSimulator(index))));
+console.log('Generated V10.2 animated research Explorer and preserved Advanced Simulation/documents; original scientific assets unchanged.');

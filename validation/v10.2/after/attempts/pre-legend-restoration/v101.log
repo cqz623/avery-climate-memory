@@ -1,0 +1,13 @@
+PIXELS 01-default-monitoring {"size":[1037,585],"inkPixels":262636,"centroid":[0.4855576537924245,0.4339286260546103],"span":[0.7222757955641272,0.9179487179487179]}
+PASS 01-default-monitoring native pixel/layout and analytical material
+PASS Original geometry is selected by an actual native canvas pointer
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.v101-map-legend details>summary')[22m
+
+    at Proxy.<anonymous> (${CHECKOUT}/tools/v102/archived-playwright.cjs:11:408)
+    at async workflow1 (${CHECKOUT}/tests/v101-browser.cjs:31:801)
+    at async ${CHECKOUT}/tests/v101-browser.cjs:35:679 {
+  log: [ "  - waiting for locator('.v101-map-legend details>summary')" ],
+  name: 'TimeoutError'
+}
