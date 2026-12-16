@@ -1,0 +1,221 @@
+{
+  "schemaVersion": "avery-v10-independent-review/1.0",
+  "reviewer": "Independent scientific and serialized-result reviewer",
+  "scope": "New V10 loader, viewer bridge, contextual UI, static publication adapter, map/result scopes and public findings against executed evidence; existing scientific engine was not modified by this reviewer.",
+  "scientificOutcome": "No P0/P1 scientific, numerical precision, source identity or security defect found in reviewed paths.",
+  "scientificChecks": [
+    "All 29468 original face IDs, original geometry, registration, six climate datasets and worker source fingerprints remain explicit and preserved.",
+    "Pooled persistence uses actual 3652-day windows; archived equal-year definitions and independent annual initialization remain distinct.",
+    "Endpoint Float32 daily histories are actual outputs and clearly separate from full-precision pooled-period summaries.",
+    "Absolute persistence scales are shared; signed differences use fixed symmetric blue-white-red bounds and original-area weighting.",
+    "Five membership-instability families retain their own scopes and remain separate from direction agreement and continuous response ranges.",
+    "Reference research and custom exploratory simulation/monitoring plans are explicitly labeled; original imported priority results remain fixed.",
+    "Reference loader fetches bounded map/region/plan payloads, lazily fetches face chunks with bounded LRU, verifies hashes and does not auto-download raw ensemble.",
+    "Public findings reproduce all six case results, category areas, connected-region counts and candidate face IDs without assuming future increases.",
+    "Field observations, material calibration, installation constraints and deterioration validation remain explicitly unavailable or proposed future work.",
+    "Dynamic DOM text and publication interpolation escape source text; no new external credential or backend path was introduced."
+  ],
+  "issues": [
+    {
+      "id": "V10-REV-001",
+      "severity": "P2",
+      "title": "Same-face evidence did not reopen after Overview",
+      "originalLocations": [
+        "explorer-ui.js:311",
+        "tools/v10/explorer-bridge.js:116"
+      ],
+      "trigger": "Select a face, open Overview, then select the same surface or candidate again.",
+      "cause": "UI selection cleared while bridge selected/lastFace persisted; same-face callback was deduplicated.",
+      "sourceResolution": [
+        "explorer-ui.js:312 calls bridge.clearSelection()",
+        "tools/v10/explorer-bridge.js:275 resets selected and lastFace, cancels stale histories and hides highlights"
+      ],
+      "status": "resolved: source independently reviewed and named regression checks passed",
+      "testNames": [
+        "Overview followed by selecting the same candidate reopens its evidence"
+      ],
+      "testReport": "validation/v10.0/after/explorer/results.json",
+      "namedRegressionsPassed": true,
+      "resolutionVerification": "Independent read-only source inspection plus existing actual browser regression result records; reviewer did not modify production fixes."
+    },
+    {
+      "id": "V10-REV-002",
+      "severity": "P2",
+      "title": "History request could remain unresolved after worker failure",
+      "originalLocations": [
+        "tools/v10/explorer-bridge.js:153",
+        "index.html original worker.onerror"
+      ],
+      "trigger": "A scientific worker error occurs while a local history request is active or queued.",
+      "cause": "Original error path reset worker activity but did not settle new bridge promises.",
+      "sourceResolution": [
+        "tools/v10/explorer-bridge.js:79 uses a guarded one-per-worker listener, rejects queued/current history with an actionable error, and clears active requests",
+        "tools/v10/explorer-bridge.js:171 rejects new histories from failed worker",
+        "tools/v10/explorer-bridge.js:207 reloads verified source when returning after worker failure"
+      ],
+      "status": "resolved: source independently reviewed and named regression checks passed",
+      "testNames": [
+        "Simulated worker error settles both in-flight and queued history promises",
+        "Reference return reinitializes the failed worker from verified original inputs",
+        "Simulated queued latest-face worker failure replaces the chart requesting message with the actual error"
+      ],
+      "testReport": "validation/v10.0/after/explorer/results.json",
+      "namedRegressionsPassed": true,
+      "resolutionVerification": "Independent read-only source inspection plus existing actual browser regression result records; reviewer did not modify production fixes."
+    },
+    {
+      "id": "V10-REV-003",
+      "severity": "P2",
+      "title": "Persisted page restoration retained disposed Explorer and original worker state",
+      "originalLocations": [
+        "explorer-ui.js:439",
+        "tools/v10/explorer-bridge.js:312"
+      ],
+      "trigger": "Browser restores a cached page after pagehide cleanup.",
+      "cause": "Both new Explorer cleanup and the preexisting application pagehide worker/resize cleanup lacked restored-page initialization.",
+      "sourceResolution": [
+        "tools/v10/explorer-bridge.js:344 reloads the same static URL on persisted pageshow, retaining query/hash"
+      ],
+      "status": "resolved: source independently reviewed and named regression checks passed",
+      "testNames": [
+        "Simulated persisted pageshow reloads the static viewer and reference workspace"
+      ],
+      "verificationLimit": "Regression dispatches a synthetic persisted PageTransitionEvent; actual browser BFCache admission/restoration is not claimed. Independent actual-navigation probe was sandbox-blocked before browser launch.",
+      "testReport": "validation/v10.0/after/explorer/results.json",
+      "namedRegressionsPassed": true,
+      "resolutionVerification": "Independent read-only source inspection plus existing actual browser regression result records; reviewer did not modify production fixes."
+    }
+  ],
+  "serializedResultTests": {
+    "path": "tests/v10-results.test.cjs",
+    "command": "node --test tests/v10-results.test.cjs",
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "allFaceIds": 29468,
+    "mapColumns": 17,
+    "detailColumns": 51,
+    "mapAndDetailScalarsChecked": 2003824,
+    "faceChunks": 58,
+    "scope": "Full binary/CSV delivery and loader contract; no simulation calls."
+  },
+  "privacyScan": {
+    "scope": "git diff --name-only origin/main plus git ls-files --others --exclude-standard",
+    "scannedFiles": 581,
+    "excludedFiles": [],
+    "excludedReport": "validation/v10.0/independent-review.json",
+    "gzipPayloadsDecompressed": true,
+    "matchTotals": {
+      "absolute_user_home_path": 35
+    },
+    "filesWithMatches": [
+      {
+        "file": "validation/v10.0/after/browser-execution.json",
+        "matches": {
+          "absolute_user_home_path": 1
+        }
+      },
+      {
+        "file": "validation/v10.0/after/launch-attempt/browser-execution.json",
+        "matches": {
+          "absolute_user_home_path": 1
+        }
+      },
+      {
+        "file": "validation/v10.0/after/methodology/final-download-verification.json",
+        "matches": {
+          "absolute_user_home_path": 3
+        }
+      },
+      {
+        "file": "validation/v10.0/after/methodology/methodology-browser-results.json",
+        "matches": {
+          "absolute_user_home_path": 3
+        }
+      },
+      {
+        "file": "validation/v10.0/after/publication/publication-browser-results.json",
+        "matches": {
+          "absolute_user_home_path": 3
+        }
+      },
+      {
+        "file": "validation/v10.0/after/publication/publication-download-results.json",
+        "matches": {
+          "absolute_user_home_path": 3
+        }
+      },
+      {
+        "file": "validation/v10.0/after/research/research-aggregate-browser-results.json",
+        "matches": {
+          "absolute_user_home_path": 3
+        }
+      },
+      {
+        "file": "validation/v10.0/after/research/research-browser-results.json",
+        "matches": {
+          "absolute_user_home_path": 3
+        }
+      },
+      {
+        "file": "validation/v10.0/after/research/research-config-browser-results.json",
+        "matches": {
+          "absolute_user_home_path": 3
+        }
+      },
+      {
+        "file": "validation/v10.0/after/research/research-engine-browser-results.json",
+        "matches": {
+          "absolute_user_home_path": 3
+        }
+      },
+      {
+        "file": "validation/v10.0/after/research/research-events-browser-results.json",
+        "matches": {
+          "absolute_user_home_path": 3
+        }
+      },
+      {
+        "file": "validation/v10.0/after/research/research-final-download-verification.json",
+        "matches": {
+          "absolute_user_home_path": 3
+        }
+      },
+      {
+        "file": "validation/v10.0/after/research/research-monitoring-browser-results.json",
+        "matches": {
+          "absolute_user_home_path": 3
+        }
+      }
+    ],
+    "finalRootScreening": {
+      "performedBy": "Root agent after all validation writers stopped",
+      "report": "validation/v10.0/privacy-audit.json",
+      "passed": true,
+      "localUserPathMatches": 0,
+      "credentialPatternMatches": 0
+    },
+    "finalNormalizationPending": false,
+    "stage": "Initial independent scan before normalization; final root screening is recorded below."
+  },
+  "remainingLimitations": [
+    "Source review and software reproduction do not establish physical validation or observed field evidence.",
+    "BFCache guard was tested with a synthetic persisted event; actual browser cache admission was not verified."
+  ],
+  "reviewSourceFiles": {
+    "explorer-data.js": "ba1089bc034fd60dbff7aca12de32b5d35a075c5cdeece6feac803c81bde9bc5",
+    "explorer-ui.js": "bccfa9276066dd7c1fc14daa4b1d69d24a796f28d6268437bcb44a81b17759ac",
+    "tools/v10/explorer-bridge.js": "38825a7bd26acb694bf18fee47dd426c773069e46d106d1b58ecd233860688ae",
+    "tools/v10/build-site.cjs": "4256088a2d281cec9eaccff823fd471be7b8cf12b10cc3ed8b32a72d77fc3802"
+  },
+  "updatedUtc": "2026-12-16T03:50:06.897677+00:00",
+  "browserRegressionContext": {
+    "report": "validation/v10.0/after/explorer/results.json",
+    "reviewedIssueChecksPassed": 5,
+    "wholeSuitePassed": true,
+    "wholeSuiteFailureSummary": null,
+    "interpretation": "All five review-fix checks and the complete 33-check Explorer browser suite passed. Worker error/persisted-pageshow recovery are synthetic event tests; scientific daily charts elsewhere use the unchanged original worker.",
+    "wholeSuiteChecks": 33,
+    "pageErrors": 0
+  }
+}

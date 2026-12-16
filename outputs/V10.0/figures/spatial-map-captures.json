@@ -1,0 +1,1364 @@
+{
+  "schemaVersion": "avery-v10-native-map-captures/1.0",
+  "generatedUtc": "2026-12-16T03:22:22.735Z",
+  "base": "http://127.0.0.1:8779/avery-climate-memory/",
+  "maps": [
+    {
+      "id": "01-persistence-map",
+      "map": "persistence",
+      "title": "Where does modeled moisture persist?",
+      "caption": "Future pooled modeled persistence, 2037–2046. Continuous values are for the declared ACCESS-CM2 / SSP5-8.5 reference configuration; cross-experiment classification stability is reported separately.",
+      "markers": false,
+      "manifest": {
+        "version": "V10.0",
+        "protocolId": "V10-MONITORING-ROBUSTNESS-1",
+        "source": {
+          "sourceRevision": "d3ce1fe1c59f2f9c15dbc34b71a83d662d76f42f",
+          "workerSha256": "d60b2c8b99383a2450ef6c209f2a04fa318220ed5fd0c4744dd68c5e37801dfe",
+          "spatialSha256": "c6579a0e9a38ee9a709a7eec04e297066eca7f8faaf43822afe1d3fd00a9f7ad",
+          "climateBlockSha256": "22c1ac1b5a6a57de0a107cf53e090b4b00cf127f57bd1a41e6b4754f0865f8d8",
+          "geometryBlockSha256": "7ab418a2ce228bc2fff3f5e326df7f322ab69130d02fdd4bbe43e5176da2d267",
+          "datasetChecksums": {
+            "ACCESS-CM2|ssp245": "2e25a623e4fc577555dd6e53b97c7285497c96948d121d54b300900463f0acbd",
+            "MRI-ESM2-0|ssp245": "08b073c1ea9fcee82ddc7d359dc1eb9c8b61ea51e1b3ee83b8aa26cd05497821",
+            "MRI-ESM2-0|ssp585": "63c4b59f2c382509c28165ef10ceb59a9211bb95afea026dc7a3a61bb19e85f8",
+            "MIROC6|ssp245": "50abe0beb3ff156794911d0d71e625fe3cb3d8d3ba3afb94b6170276a7ac51b8",
+            "ACCESS-CM2|ssp585": "a21722e36cb4ead364a7a199dd4de7ae3a7aa9627a0464b247d247380f219fe6",
+            "MIROC6|ssp585": "f934bbf0f6c3133d0bb6b74f344964dece5c5e1f93f80f1272f9aceae89e3218"
+          },
+          "implementation": "Exact unchanged inline workerCode from index.html executed in native lexical scope; adapter only",
+          "units": {
+            "area": "ft²",
+            "mean": "dimensionless index",
+            "peak": "dimensionless index",
+            "persistence": "percent of days (differences percentage points)",
+            "longest": "days",
+            "events": "dry-to-wet events per analysis year"
+          },
+          "mergedBaseline": "88fa3ff9e876c3fa76339b12844d4dc0fbfc733a",
+          "configurationSha256": "2bd7fcb66abeaed69db3d543c3b3dd4fa169b15be13d455bff41a6d0324f5953",
+          "runnerSha256": "a06d6d2ba63c3c3bdca054c6423d9f3478493aa7306e8df60f169bec241a523f",
+          "statisticsSha256": "a7933c073aedfeccb1254347f7c855a493862f6b039a85883d69e4904b61ecde",
+          "legacySummarySha256": "b6a5da0a6d543b61f914bc835c8c24507a2a0db30143c44ff081207d370fb53e",
+          "rawArtifact": {
+            "path": "outputs/V10.0/reference-inputs.json.gz",
+            "bytes": 17468632,
+            "sha256": "52cf423788d67bc96bbeb72122c37b71773e91ecd14a61118270f6aa86e4a35b",
+            "uncompressedBytes": 152774433
+          },
+          "protocolSha256": "2bd7fcb66abeaed69db3d543c3b3dd4fa169b15be13d455bff41a6d0324f5953",
+          "classificationRulesSha256": "a31ae679acfecde61b4d0b0be44e3cf167a2a549f54f6c724d4149de1e9ba152",
+          "analysisSha256": "2265ea82e0f03443885bd40488d1867c1038983df3137855915339d0ed67318f"
+        },
+        "primaryConfiguration": {
+          "model": "ACCESS-CM2",
+          "scenario": "ssp585",
+          "solarMethod": 1,
+          "solarLabel": "Seasonal V2.1",
+          "alpha": 0.15,
+          "beta": 0.2,
+          "threshold": 0.4,
+          "referenceYears": [
+            2026,
+            2035
+          ],
+          "futureYears": [
+            2037,
+            2046
+          ],
+          "normalization": "Original independently fixed 2021-2031 statistics of each climate experiment",
+          "illustrativeHistoryYears": [
+            2026,
+            2046
+          ]
+        },
+        "periods": {
+          "reference": {
+            "start": 2026,
+            "end": 2035,
+            "years": [
+              2026,
+              2027,
+              2028,
+              2029,
+              2030,
+              2031,
+              2032,
+              2033,
+              2034,
+              2035
+            ],
+            "validDays": 3652
+          },
+          "future": {
+            "start": 2037,
+            "end": 2046,
+            "years": [
+              2037,
+              2038,
+              2039,
+              2040,
+              2041,
+              2042,
+              2043,
+              2044,
+              2045,
+              2046
+            ],
+            "validDays": 3652
+          }
+        }
+      },
+      "spec": {
+        "field": "futurePersistencePercent",
+        "label": "Future modeled persistence",
+        "min": 0,
+        "max": 100,
+        "units": "% of simulated days",
+        "palette": [
+          "#f0ede5",
+          "#becbd0",
+          "#71929d",
+          "#365f72"
+        ],
+        "context": "Primary ACCESS-CM2 / SSP5-8.5 / Seasonal V2.1 / α0.15 β0.20 θ0.40; 2026–2035 → 2037–2046 pooled days; fixed own-experiment 2021–2031 normalization",
+        "method": 1,
+        "variants": [
+          {
+            "field": "referencePersistencePercent",
+            "label": "Reference modeled persistence",
+            "min": 0,
+            "max": 100,
+            "units": "% of simulated days",
+            "palette": [
+              "#f0ede5",
+              "#becbd0",
+              "#71929d",
+              "#365f72"
+            ],
+            "context": "Primary ACCESS-CM2 / SSP5-8.5 / Seasonal V2.1 / α0.15 β0.20 θ0.40; 2026–2035 → 2037–2046 pooled days; fixed own-experiment 2021–2031 normalization",
+            "method": 1
+          },
+          {
+            "field": "futurePersistencePercent",
+            "label": "Future modeled persistence",
+            "min": 0,
+            "max": 100,
+            "units": "% of simulated days",
+            "palette": [
+              "#f0ede5",
+              "#becbd0",
+              "#71929d",
+              "#365f72"
+            ],
+            "context": "Primary ACCESS-CM2 / SSP5-8.5 / Seasonal V2.1 / α0.15 β0.20 θ0.40; 2026–2035 → 2037–2046 pooled days; fixed own-experiment 2021–2031 normalization",
+            "method": 1
+          },
+          {
+            "field": "persistenceDifferencePP",
+            "label": "Future minus reference persistence",
+            "min": -10,
+            "max": 10,
+            "units": "pp",
+            "palette": [
+              "#416e99",
+              "#fbfaf7",
+              "#b95543"
+            ],
+            "context": "Primary ACCESS-CM2 / SSP5-8.5 / Seasonal V2.1 / α0.15 β0.20 θ0.40; 2026–2035 → 2037–2046 pooled days; fixed own-experiment 2021–2031 normalization",
+            "method": 1
+          },
+          {
+            "field": "futureRelativeRank",
+            "label": "Future relative area rank",
+            "min": 0,
+            "max": 1,
+            "units": "relative rank",
+            "palette": [
+              "#f0ede5",
+              "#becbd0",
+              "#71929d",
+              "#365f72"
+            ],
+            "context": "Primary ACCESS-CM2 / SSP5-8.5 / Seasonal V2.1 / α0.15 β0.20 θ0.40; 2026–2035 → 2037–2046 pooled days; fixed own-experiment 2021–2031 normalization",
+            "method": 1
+          },
+          {
+            "field": "futureHighCount",
+            "label": "Future high-class support",
+            "min": 0,
+            "max": 6,
+            "units": "designed cases (not probability)",
+            "palette": [
+              "#f0ede5",
+              "#becbd0",
+              "#71929d",
+              "#365f72"
+            ],
+            "context": "Three models × two separate SSPs; frequency is descriptive within this design",
+            "method": 1
+          }
+        ]
+      },
+      "vectorSha256": "d4542d2f558a54d8c2d63525cd18e0973d2fb2791b01643a20b285272d41922b",
+      "candidates": [],
+      "snapshot": {
+        "loaded": true,
+        "workspace": "reference",
+        "inputSource": "bundled",
+        "selectedFace": -1,
+        "referenceDisplay": {
+          "id": "persistence:futurePersistencePercent",
+          "label": "Future modeled persistence",
+          "min": 0,
+          "max": 100,
+          "units": "% of simulated days",
+          "categorical": false,
+          "context": "Primary ACCESS-CM2 / SSP5-8.5 / Seasonal V2.1 / α0.15 β0.20 θ0.40; 2026–2035 → 2037–2046 pooled days; fixed own-experiment 2021–2031 normalization",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "year": 2046,
+            "day": 276,
+            "method": 1,
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "mode": "v10Reference"
+          }
+        },
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "v10Reference"
+        },
+        "advancedSettings": null,
+        "faceCount": 29468,
+        "meshId": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+        "camera": {
+          "position": [
+            210.83124281822091,
+            -301.0518144049369,
+            329.38644040247544
+          ],
+          "target": [
+            0.049999237060546875,
+            -0.02500152587890625,
+            42.27500152463698
+          ]
+        },
+        "viewer": {
+          "css": [
+            1120,
+            1008
+          ],
+          "buffer": [
+            2240,
+            2016
+          ],
+          "viewport": [
+            0,
+            0,
+            2240,
+            2016
+          ],
+          "scissor": false
+        },
+        "history": {
+          "inFlight": false,
+          "queued": false,
+          "faceCacheEntries": 0
+        },
+        "memory": {
+          "geometries": 6,
+          "textures": 0,
+          "sceneObjects": 8
+        }
+      },
+      "file": "outputs/V10.0/figures/raw/01-persistence-map-viewer.png",
+      "sha256": "fca7db09bd1178a174ccf241f79c265bfef5f138076b9ad2474f85739aa993d4",
+      "pixels": [
+        2240,
+        2018
+      ],
+      "actualInkPixels": 334701,
+      "inkCentroid": [
+        0.506446246585972,
+        0.5618009904963502
+      ],
+      "actualRange": {
+        "min": 0,
+        "max": 50.191675794085434
+      },
+      "clipping": {
+        "belowAreaPercent": 0,
+        "aboveAreaPercent": 0
+      }
+    },
+    {
+      "id": "02-prediction-uncertainty-map",
+      "map": "uncertainty",
+      "title": "Where do climate-model changes disagree?",
+      "caption": "Population standard deviation of pooled persistence changes among three compatible models within SSP5-8.5. This component is not a combined uncertainty score, probability or confidence interval.",
+      "markers": false,
+      "manifest": {
+        "version": "V10.0",
+        "protocolId": "V10-MONITORING-ROBUSTNESS-1",
+        "source": {
+          "sourceRevision": "d3ce1fe1c59f2f9c15dbc34b71a83d662d76f42f",
+          "workerSha256": "d60b2c8b99383a2450ef6c209f2a04fa318220ed5fd0c4744dd68c5e37801dfe",
+          "spatialSha256": "c6579a0e9a38ee9a709a7eec04e297066eca7f8faaf43822afe1d3fd00a9f7ad",
+          "climateBlockSha256": "22c1ac1b5a6a57de0a107cf53e090b4b00cf127f57bd1a41e6b4754f0865f8d8",
+          "geometryBlockSha256": "7ab418a2ce228bc2fff3f5e326df7f322ab69130d02fdd4bbe43e5176da2d267",
+          "datasetChecksums": {
+            "ACCESS-CM2|ssp245": "2e25a623e4fc577555dd6e53b97c7285497c96948d121d54b300900463f0acbd",
+            "MRI-ESM2-0|ssp245": "08b073c1ea9fcee82ddc7d359dc1eb9c8b61ea51e1b3ee83b8aa26cd05497821",
+            "MRI-ESM2-0|ssp585": "63c4b59f2c382509c28165ef10ceb59a9211bb95afea026dc7a3a61bb19e85f8",
+            "MIROC6|ssp245": "50abe0beb3ff156794911d0d71e625fe3cb3d8d3ba3afb94b6170276a7ac51b8",
+            "ACCESS-CM2|ssp585": "a21722e36cb4ead364a7a199dd4de7ae3a7aa9627a0464b247d247380f219fe6",
+            "MIROC6|ssp585": "f934bbf0f6c3133d0bb6b74f344964dece5c5e1f93f80f1272f9aceae89e3218"
+          },
+          "implementation": "Exact unchanged inline workerCode from index.html executed in native lexical scope; adapter only",
+          "units": {
+            "area": "ft²",
+            "mean": "dimensionless index",
+            "peak": "dimensionless index",
+            "persistence": "percent of days (differences percentage points)",
+            "longest": "days",
+            "events": "dry-to-wet events per analysis year"
+          },
+          "mergedBaseline": "88fa3ff9e876c3fa76339b12844d4dc0fbfc733a",
+          "configurationSha256": "2bd7fcb66abeaed69db3d543c3b3dd4fa169b15be13d455bff41a6d0324f5953",
+          "runnerSha256": "a06d6d2ba63c3c3bdca054c6423d9f3478493aa7306e8df60f169bec241a523f",
+          "statisticsSha256": "a7933c073aedfeccb1254347f7c855a493862f6b039a85883d69e4904b61ecde",
+          "legacySummarySha256": "b6a5da0a6d543b61f914bc835c8c24507a2a0db30143c44ff081207d370fb53e",
+          "rawArtifact": {
+            "path": "outputs/V10.0/reference-inputs.json.gz",
+            "bytes": 17468632,
+            "sha256": "52cf423788d67bc96bbeb72122c37b71773e91ecd14a61118270f6aa86e4a35b",
+            "uncompressedBytes": 152774433
+          },
+          "protocolSha256": "2bd7fcb66abeaed69db3d543c3b3dd4fa169b15be13d455bff41a6d0324f5953",
+          "classificationRulesSha256": "a31ae679acfecde61b4d0b0be44e3cf167a2a549f54f6c724d4149de1e9ba152",
+          "analysisSha256": "2265ea82e0f03443885bd40488d1867c1038983df3137855915339d0ed67318f"
+        },
+        "primaryConfiguration": {
+          "model": "ACCESS-CM2",
+          "scenario": "ssp585",
+          "solarMethod": 1,
+          "solarLabel": "Seasonal V2.1",
+          "alpha": 0.15,
+          "beta": 0.2,
+          "threshold": 0.4,
+          "referenceYears": [
+            2026,
+            2035
+          ],
+          "futureYears": [
+            2037,
+            2046
+          ],
+          "normalization": "Original independently fixed 2021-2031 statistics of each climate experiment",
+          "illustrativeHistoryYears": [
+            2026,
+            2046
+          ]
+        },
+        "periods": {
+          "reference": {
+            "start": 2026,
+            "end": 2035,
+            "years": [
+              2026,
+              2027,
+              2028,
+              2029,
+              2030,
+              2031,
+              2032,
+              2033,
+              2034,
+              2035
+            ],
+            "validDays": 3652
+          },
+          "future": {
+            "start": 2037,
+            "end": 2046,
+            "years": [
+              2037,
+              2038,
+              2039,
+              2040,
+              2041,
+              2042,
+              2043,
+              2044,
+              2045,
+              2046
+            ],
+            "validDays": 3652
+          }
+        }
+      },
+      "spec": {
+        "field": "modelSpreadPP",
+        "label": "Models: SD of period changes",
+        "min": 0,
+        "max": 2,
+        "units": "pp",
+        "palette": [
+          "#f0ede5",
+          "#becbd0",
+          "#71929d",
+          "#365f72"
+        ],
+        "context": "Three compatible models within SSP5-8.5; population SD of pooled persistence changes, not probability",
+        "method": 1,
+        "variants": [
+          {
+            "field": "modelSpreadPP",
+            "label": "Models: SD of period changes",
+            "min": 0,
+            "max": 2,
+            "units": "pp",
+            "palette": [
+              "#f0ede5",
+              "#becbd0",
+              "#71929d",
+              "#365f72"
+            ],
+            "context": "Three compatible models within SSP5-8.5; population SD of pooled persistence changes, not probability",
+            "method": 1
+          },
+          {
+            "field": "scenarioSpanPP",
+            "label": "Scenarios: paired future span",
+            "min": 0,
+            "max": 5,
+            "units": "pp",
+            "palette": [
+              "#f0ede5",
+              "#becbd0",
+              "#71929d",
+              "#365f72"
+            ],
+            "context": "Largest absolute future-persistence difference between paired SSPs among three models; levels, not change SD",
+            "method": 1
+          },
+          {
+            "field": "parameterRangePP",
+            "label": "Parameters: nine-cell range",
+            "min": 0,
+            "max": 50,
+            "units": "pp",
+            "palette": [
+              "#f0ede5",
+              "#becbd0",
+              "#71929d",
+              "#365f72"
+            ],
+            "context": "ACCESS-CM2 / SSP5-8.5 / 2046; α0.10/0.15/0.20 × β0.15/0.20/0.25, θ0.40",
+            "method": 1
+          },
+          {
+            "field": "temporalSDPP",
+            "label": "Temporal: annual variability",
+            "min": 0,
+            "max": 5,
+            "units": "pp",
+            "palette": [
+              "#f0ede5",
+              "#becbd0",
+              "#71929d",
+              "#365f72"
+            ],
+            "context": "ACCESS-CM2 / SSP5-8.5 / 2037–2046; population SD of ten annual persistence percentages",
+            "method": 1
+          },
+          {
+            "field": "thresholdRangePP",
+            "label": "Threshold: persistence range",
+            "min": 0,
+            "max": 50,
+            "units": "pp",
+            "palette": [
+              "#f0ede5",
+              "#becbd0",
+              "#71929d",
+              "#365f72"
+            ],
+            "context": "ACCESS-CM2 / SSP5-8.5 / 2046; moisture thresholds0.30/0.40/0.50 at fixed α0.15 β0.20",
+            "method": 1
+          }
+        ]
+      },
+      "vectorSha256": "95b5ba30535f3e96b3c8caf2288dc3dfb4f918705313ac8dca15c8199bf6b6d4",
+      "candidates": [],
+      "snapshot": {
+        "loaded": true,
+        "workspace": "reference",
+        "inputSource": "bundled",
+        "selectedFace": -1,
+        "referenceDisplay": {
+          "id": "uncertainty:modelSpreadPP",
+          "label": "Models: SD of period changes",
+          "min": 0,
+          "max": 2,
+          "units": "pp",
+          "categorical": false,
+          "context": "Three compatible models within SSP5-8.5; population SD of pooled persistence changes, not probability",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "year": 2046,
+            "day": 276,
+            "method": 1,
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "mode": "v10Reference"
+          }
+        },
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "v10Reference"
+        },
+        "advancedSettings": null,
+        "faceCount": 29468,
+        "meshId": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+        "camera": {
+          "position": [
+            210.83124281822023,
+            -301.0518144049362,
+            329.38644040247505
+          ],
+          "target": [
+            0.049999237060546875,
+            -0.02500152587890625,
+            42.27500152463698
+          ]
+        },
+        "viewer": {
+          "css": [
+            1120,
+            1008
+          ],
+          "buffer": [
+            2240,
+            2016
+          ],
+          "viewport": [
+            0,
+            0,
+            2240,
+            2016
+          ],
+          "scissor": false
+        },
+        "history": {
+          "inFlight": false,
+          "queued": false,
+          "faceCacheEntries": 0
+        },
+        "memory": {
+          "geometries": 6,
+          "textures": 0,
+          "sceneObjects": 8
+        }
+      },
+      "file": "outputs/V10.0/figures/raw/02-prediction-uncertainty-map-viewer.png",
+      "sha256": "aed6bc97954afd2884ad303997c92ff016ee88a6b994fd4062526799e581e170",
+      "pixels": [
+        2240,
+        2018
+      ],
+      "actualInkPixels": 358824,
+      "inkCentroid": [
+        0.5029754489666243,
+        0.5624253784143276
+      ],
+      "actualRange": {
+        "min": 0,
+        "max": 1.976207366178278
+      },
+      "clipping": {
+        "belowAreaPercent": 0,
+        "aboveAreaPercent": 0
+      }
+    },
+    {
+      "id": "03-evidence-monitoring-map",
+      "map": "monitoring",
+      "title": "Where should we monitor, and why?",
+      "caption": "Monitoring purpose from relative high-class support and five separately tested membership-stability families. Structural zeros, intermediate evidence and unavailable evidence remain separate.",
+      "markers": false,
+      "manifest": {
+        "version": "V10.0",
+        "protocolId": "V10-MONITORING-ROBUSTNESS-1",
+        "source": {
+          "sourceRevision": "d3ce1fe1c59f2f9c15dbc34b71a83d662d76f42f",
+          "workerSha256": "d60b2c8b99383a2450ef6c209f2a04fa318220ed5fd0c4744dd68c5e37801dfe",
+          "spatialSha256": "c6579a0e9a38ee9a709a7eec04e297066eca7f8faaf43822afe1d3fd00a9f7ad",
+          "climateBlockSha256": "22c1ac1b5a6a57de0a107cf53e090b4b00cf127f57bd1a41e6b4754f0865f8d8",
+          "geometryBlockSha256": "7ab418a2ce228bc2fff3f5e326df7f322ab69130d02fdd4bbe43e5176da2d267",
+          "datasetChecksums": {
+            "ACCESS-CM2|ssp245": "2e25a623e4fc577555dd6e53b97c7285497c96948d121d54b300900463f0acbd",
+            "MRI-ESM2-0|ssp245": "08b073c1ea9fcee82ddc7d359dc1eb9c8b61ea51e1b3ee83b8aa26cd05497821",
+            "MRI-ESM2-0|ssp585": "63c4b59f2c382509c28165ef10ceb59a9211bb95afea026dc7a3a61bb19e85f8",
+            "MIROC6|ssp245": "50abe0beb3ff156794911d0d71e625fe3cb3d8d3ba3afb94b6170276a7ac51b8",
+            "ACCESS-CM2|ssp585": "a21722e36cb4ead364a7a199dd4de7ae3a7aa9627a0464b247d247380f219fe6",
+            "MIROC6|ssp585": "f934bbf0f6c3133d0bb6b74f344964dece5c5e1f93f80f1272f9aceae89e3218"
+          },
+          "implementation": "Exact unchanged inline workerCode from index.html executed in native lexical scope; adapter only",
+          "units": {
+            "area": "ft²",
+            "mean": "dimensionless index",
+            "peak": "dimensionless index",
+            "persistence": "percent of days (differences percentage points)",
+            "longest": "days",
+            "events": "dry-to-wet events per analysis year"
+          },
+          "mergedBaseline": "88fa3ff9e876c3fa76339b12844d4dc0fbfc733a",
+          "configurationSha256": "2bd7fcb66abeaed69db3d543c3b3dd4fa169b15be13d455bff41a6d0324f5953",
+          "runnerSha256": "a06d6d2ba63c3c3bdca054c6423d9f3478493aa7306e8df60f169bec241a523f",
+          "statisticsSha256": "a7933c073aedfeccb1254347f7c855a493862f6b039a85883d69e4904b61ecde",
+          "legacySummarySha256": "b6a5da0a6d543b61f914bc835c8c24507a2a0db30143c44ff081207d370fb53e",
+          "rawArtifact": {
+            "path": "outputs/V10.0/reference-inputs.json.gz",
+            "bytes": 17468632,
+            "sha256": "52cf423788d67bc96bbeb72122c37b71773e91ecd14a61118270f6aa86e4a35b",
+            "uncompressedBytes": 152774433
+          },
+          "protocolSha256": "2bd7fcb66abeaed69db3d543c3b3dd4fa169b15be13d455bff41a6d0324f5953",
+          "classificationRulesSha256": "a31ae679acfecde61b4d0b0be44e3cf167a2a549f54f6c724d4149de1e9ba152",
+          "analysisSha256": "2265ea82e0f03443885bd40488d1867c1038983df3137855915339d0ed67318f"
+        },
+        "primaryConfiguration": {
+          "model": "ACCESS-CM2",
+          "scenario": "ssp585",
+          "solarMethod": 1,
+          "solarLabel": "Seasonal V2.1",
+          "alpha": 0.15,
+          "beta": 0.2,
+          "threshold": 0.4,
+          "referenceYears": [
+            2026,
+            2035
+          ],
+          "futureYears": [
+            2037,
+            2046
+          ],
+          "normalization": "Original independently fixed 2021-2031 statistics of each climate experiment",
+          "illustrativeHistoryYears": [
+            2026,
+            2046
+          ]
+        },
+        "periods": {
+          "reference": {
+            "start": 2026,
+            "end": 2035,
+            "years": [
+              2026,
+              2027,
+              2028,
+              2029,
+              2030,
+              2031,
+              2032,
+              2033,
+              2034,
+              2035
+            ],
+            "validDays": 3652
+          },
+          "future": {
+            "start": 2037,
+            "end": 2046,
+            "years": [
+              2037,
+              2038,
+              2039,
+              2040,
+              2041,
+              2042,
+              2043,
+              2044,
+              2045,
+              2046
+            ],
+            "validDays": 3652
+          }
+        }
+      },
+      "spec": {
+        "field": "monitoringCategory",
+        "label": "Monitoring purpose",
+        "min": 0,
+        "max": 6,
+        "units": "category",
+        "palette": [
+          "#c4c1b8",
+          "#b7784e",
+          "#80608c",
+          "#caa66b",
+          "#648a85",
+          "#e4dfd2",
+          "#aab3b6"
+        ],
+        "context": "Classification uses six climate cases and twelve representative sensitivity cases; purposes are conditional research recommendations",
+        "method": 1,
+        "categorical": true
+      },
+      "vectorSha256": "2126a527a42bfe5cbd9ec93943915f13ff8c792ed5b7c767f49e3a9bc558e5cc",
+      "candidates": [],
+      "snapshot": {
+        "loaded": true,
+        "workspace": "reference",
+        "inputSource": "bundled",
+        "selectedFace": -1,
+        "referenceDisplay": {
+          "id": "monitoring:monitoringCategory",
+          "label": "Monitoring purpose",
+          "min": 0,
+          "max": 6,
+          "units": "category",
+          "categorical": true,
+          "context": "Classification uses six climate cases and twelve representative sensitivity cases; purposes are conditional research recommendations",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "year": 2046,
+            "day": 276,
+            "method": 1,
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "mode": "v10Reference"
+          }
+        },
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "v10Reference"
+        },
+        "advancedSettings": null,
+        "faceCount": 29468,
+        "meshId": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+        "camera": {
+          "position": [
+            210.83124281822023,
+            -301.0518144049362,
+            329.38644040247505
+          ],
+          "target": [
+            0.049999237060546875,
+            -0.02500152587890625,
+            42.27500152463698
+          ]
+        },
+        "viewer": {
+          "css": [
+            1120,
+            1008
+          ],
+          "buffer": [
+            2240,
+            2016
+          ],
+          "viewport": [
+            0,
+            0,
+            2240,
+            2016
+          ],
+          "scissor": false
+        },
+        "history": {
+          "inFlight": false,
+          "queued": false,
+          "faceCacheEntries": 0
+        },
+        "memory": {
+          "geometries": 6,
+          "textures": 0,
+          "sceneObjects": 8
+        }
+      },
+      "file": "outputs/V10.0/figures/raw/03-evidence-monitoring-map-viewer.png",
+      "sha256": "98dd807f4566612be3c5d5f360f4f48990fc6dfad23ec7b528bd17e4cbd2b82a",
+      "pixels": [
+        2240,
+        2018
+      ],
+      "actualInkPixels": 381353,
+      "inkCentroid": [
+        0.5017756678195792,
+        0.5643929209882219
+      ],
+      "actualRange": {
+        "min": 0,
+        "max": 5
+      },
+      "clipping": {
+        "belowAreaPercent": 0,
+        "aboveAreaPercent": 0
+      }
+    },
+    {
+      "id": "08-monitoring-selection",
+      "map": "monitoring",
+      "title": "An evidence-based candidate monitoring plan",
+      "caption": "Six computational candidates selected from connected purpose regions under the declared budget, purpose slots, source-coordinate separation and representation rules. Visible markers show the current view; occluded locations are retained in the accompanying list. All require field verification.",
+      "markers": true,
+      "manifest": {
+        "version": "V10.0",
+        "protocolId": "V10-MONITORING-ROBUSTNESS-1",
+        "source": {
+          "sourceRevision": "d3ce1fe1c59f2f9c15dbc34b71a83d662d76f42f",
+          "workerSha256": "d60b2c8b99383a2450ef6c209f2a04fa318220ed5fd0c4744dd68c5e37801dfe",
+          "spatialSha256": "c6579a0e9a38ee9a709a7eec04e297066eca7f8faaf43822afe1d3fd00a9f7ad",
+          "climateBlockSha256": "22c1ac1b5a6a57de0a107cf53e090b4b00cf127f57bd1a41e6b4754f0865f8d8",
+          "geometryBlockSha256": "7ab418a2ce228bc2fff3f5e326df7f322ab69130d02fdd4bbe43e5176da2d267",
+          "datasetChecksums": {
+            "ACCESS-CM2|ssp245": "2e25a623e4fc577555dd6e53b97c7285497c96948d121d54b300900463f0acbd",
+            "MRI-ESM2-0|ssp245": "08b073c1ea9fcee82ddc7d359dc1eb9c8b61ea51e1b3ee83b8aa26cd05497821",
+            "MRI-ESM2-0|ssp585": "63c4b59f2c382509c28165ef10ceb59a9211bb95afea026dc7a3a61bb19e85f8",
+            "MIROC6|ssp245": "50abe0beb3ff156794911d0d71e625fe3cb3d8d3ba3afb94b6170276a7ac51b8",
+            "ACCESS-CM2|ssp585": "a21722e36cb4ead364a7a199dd4de7ae3a7aa9627a0464b247d247380f219fe6",
+            "MIROC6|ssp585": "f934bbf0f6c3133d0bb6b74f344964dece5c5e1f93f80f1272f9aceae89e3218"
+          },
+          "implementation": "Exact unchanged inline workerCode from index.html executed in native lexical scope; adapter only",
+          "units": {
+            "area": "ft²",
+            "mean": "dimensionless index",
+            "peak": "dimensionless index",
+            "persistence": "percent of days (differences percentage points)",
+            "longest": "days",
+            "events": "dry-to-wet events per analysis year"
+          },
+          "mergedBaseline": "88fa3ff9e876c3fa76339b12844d4dc0fbfc733a",
+          "configurationSha256": "2bd7fcb66abeaed69db3d543c3b3dd4fa169b15be13d455bff41a6d0324f5953",
+          "runnerSha256": "a06d6d2ba63c3c3bdca054c6423d9f3478493aa7306e8df60f169bec241a523f",
+          "statisticsSha256": "a7933c073aedfeccb1254347f7c855a493862f6b039a85883d69e4904b61ecde",
+          "legacySummarySha256": "b6a5da0a6d543b61f914bc835c8c24507a2a0db30143c44ff081207d370fb53e",
+          "rawArtifact": {
+            "path": "outputs/V10.0/reference-inputs.json.gz",
+            "bytes": 17468632,
+            "sha256": "52cf423788d67bc96bbeb72122c37b71773e91ecd14a61118270f6aa86e4a35b",
+            "uncompressedBytes": 152774433
+          },
+          "protocolSha256": "2bd7fcb66abeaed69db3d543c3b3dd4fa169b15be13d455bff41a6d0324f5953",
+          "classificationRulesSha256": "a31ae679acfecde61b4d0b0be44e3cf167a2a549f54f6c724d4149de1e9ba152",
+          "analysisSha256": "2265ea82e0f03443885bd40488d1867c1038983df3137855915339d0ed67318f"
+        },
+        "primaryConfiguration": {
+          "model": "ACCESS-CM2",
+          "scenario": "ssp585",
+          "solarMethod": 1,
+          "solarLabel": "Seasonal V2.1",
+          "alpha": 0.15,
+          "beta": 0.2,
+          "threshold": 0.4,
+          "referenceYears": [
+            2026,
+            2035
+          ],
+          "futureYears": [
+            2037,
+            2046
+          ],
+          "normalization": "Original independently fixed 2021-2031 statistics of each climate experiment",
+          "illustrativeHistoryYears": [
+            2026,
+            2046
+          ]
+        },
+        "periods": {
+          "reference": {
+            "start": 2026,
+            "end": 2035,
+            "years": [
+              2026,
+              2027,
+              2028,
+              2029,
+              2030,
+              2031,
+              2032,
+              2033,
+              2034,
+              2035
+            ],
+            "validDays": 3652
+          },
+          "future": {
+            "start": 2037,
+            "end": 2046,
+            "years": [
+              2037,
+              2038,
+              2039,
+              2040,
+              2041,
+              2042,
+              2043,
+              2044,
+              2045,
+              2046
+            ],
+            "validDays": 3652
+          }
+        }
+      },
+      "spec": {
+        "field": "monitoringCategory",
+        "label": "Monitoring purpose",
+        "min": 0,
+        "max": 6,
+        "units": "category",
+        "palette": [
+          "#c4c1b8",
+          "#b7784e",
+          "#80608c",
+          "#caa66b",
+          "#648a85",
+          "#e4dfd2",
+          "#aab3b6"
+        ],
+        "context": "Classification uses six climate cases and twelve representative sensitivity cases; purposes are conditional research recommendations",
+        "method": 1,
+        "categorical": true
+      },
+      "vectorSha256": "2126a527a42bfe5cbd9ec93943915f13ff8c792ed5b7c767f49e3a9bc558e5cc",
+      "candidates": [
+        {
+          "candidateId": "V10-01",
+          "faceId": 14474,
+          "regionId": "R1-13472",
+          "regionIndex": 39,
+          "category": 1,
+          "monitoringPurpose": "Persistent Exposure Monitoring",
+          "coordinates": [
+            66.40963745117188,
+            -71.01419067382812,
+            32.27827453613281
+          ],
+          "coordinateSystem": "Rhino Z-up",
+          "units": "Feet",
+          "orientationGroup": 0,
+          "heightBand": 1,
+          "referencePersistencePercent": 47.015334063526836,
+          "futurePersistencePercent": 44.331872946330776,
+          "persistenceDifferencePP": -2.6834611171960603,
+          "referenceHighSupportCases": 6,
+          "futureHighSupportCases": 6,
+          "testedClimateCases": 6,
+          "classificationStable": true,
+          "classificationInstabilitySources": [],
+          "modelAgreement": {
+            "scenario": "ssp585",
+            "increasing": 0,
+            "decreasing": 3,
+            "numericallyUnchanged": 0
+          },
+          "parameterSensitivityRangePP": 33.42465753424658,
+          "minimumDistanceToEarlierCandidate": null,
+          "regionArea": 2749.873095825942,
+          "selectionRationale": "Persistent Exposure Monitoring; relative high support 6/6 reference and 6/6 future. Membership stable across tested source families; absolute response uncertainty remains separately reported. One representative from connected region R1-13472, using orientation/height representation, region area and distance rules.",
+          "suggestedObservationVariables": [
+            "Surface moisture readings with documented instrument/method and units",
+            "Local air temperature and relative humidity",
+            "Rainfall/exposure context",
+            "Post-rain drying observations"
+          ],
+          "fieldVerificationRequirements": [
+            "Verify exact façade location and material",
+            "Review access, heritage restrictions and installation safety",
+            "Check probe contact, obstructions and representativeness",
+            "Define instrument calibration, timing, units and quality-control protocol"
+          ],
+          "fieldVerified": false,
+          "selectionMethod": "prospectively declared categorical region representative; not a weighted uncertainty index",
+          "custom": false
+        },
+        {
+          "candidateId": "V10-02",
+          "faceId": 14907,
+          "regionId": "R1-14694",
+          "regionIndex": 40,
+          "category": 1,
+          "monitoringPurpose": "Persistent Exposure Monitoring",
+          "coordinates": [
+            49.138661702473954,
+            -54.16181437174479,
+            16.848875681559242
+          ],
+          "coordinateSystem": "Rhino Z-up",
+          "units": "Feet",
+          "orientationGroup": 1,
+          "heightBand": 0,
+          "referencePersistencePercent": 45.399780941949615,
+          "futurePersistencePercent": 42.85323110624316,
+          "persistenceDifferencePP": -2.5465498357064575,
+          "referenceHighSupportCases": 6,
+          "futureHighSupportCases": 6,
+          "testedClimateCases": 6,
+          "classificationStable": true,
+          "classificationInstabilitySources": [],
+          "modelAgreement": {
+            "scenario": "ssp585",
+            "increasing": 0,
+            "decreasing": 3,
+            "numericallyUnchanged": 0
+          },
+          "parameterSensitivityRangePP": 32.32876712328767,
+          "minimumDistanceToEarlierCandidate": 28.641849440157454,
+          "regionArea": 371.6274801854954,
+          "selectionRationale": "Persistent Exposure Monitoring; relative high support 6/6 reference and 6/6 future. Membership stable across tested source families; absolute response uncertainty remains separately reported. One representative from connected region R1-14694, using orientation/height representation, region area and distance rules.",
+          "suggestedObservationVariables": [
+            "Surface moisture readings with documented instrument/method and units",
+            "Local air temperature and relative humidity",
+            "Rainfall/exposure context",
+            "Post-rain drying observations"
+          ],
+          "fieldVerificationRequirements": [
+            "Verify exact façade location and material",
+            "Review access, heritage restrictions and installation safety",
+            "Check probe contact, obstructions and representativeness",
+            "Define instrument calibration, timing, units and quality-control protocol"
+          ],
+          "fieldVerified": false,
+          "selectionMethod": "prospectively declared categorical region representative; not a weighted uncertainty index",
+          "custom": false
+        },
+        {
+          "candidateId": "V10-03",
+          "faceId": 23094,
+          "regionId": "R2-23092",
+          "regionIndex": 739,
+          "category": 2,
+          "monitoringPurpose": "Model Validation Monitoring",
+          "coordinates": [
+            157.06924438476562,
+            29.992908477783203,
+            33.83333206176758
+          ],
+          "coordinateSystem": "Rhino Z-up",
+          "units": "Feet",
+          "orientationGroup": 4,
+          "heightBand": 1,
+          "referencePersistencePercent": 42.278203723986856,
+          "futurePersistencePercent": 40.0328587075575,
+          "persistenceDifferencePP": -2.2453450164293542,
+          "referenceHighSupportCases": 5,
+          "futureHighSupportCases": 6,
+          "testedClimateCases": 6,
+          "classificationStable": false,
+          "classificationInstabilitySources": [
+            "models",
+            "scenarios",
+            "parameters",
+            "temporal",
+            "threshold"
+          ],
+          "modelAgreement": {
+            "scenario": "ssp585",
+            "increasing": 0,
+            "decreasing": 3,
+            "numericallyUnchanged": 0
+          },
+          "parameterSensitivityRangePP": 32.6027397260274,
+          "minimumDistanceToEarlierCandidate": 135.73509720144304,
+          "regionArea": 8.720031081529633,
+          "selectionRationale": "Model Validation Monitoring; relative high support 5/6 reference and 6/6 future. Membership changes under models, scenarios, parameters, temporal, threshold. One representative from connected region R2-23092, using orientation/height representation, region area and distance rules.",
+          "suggestedObservationVariables": [
+            "Surface moisture readings with documented instrument/method and units",
+            "Local air temperature and relative humidity",
+            "Rainfall/exposure context",
+            "Post-rain drying observations"
+          ],
+          "fieldVerificationRequirements": [
+            "Verify exact façade location and material",
+            "Review access, heritage restrictions and installation safety",
+            "Check probe contact, obstructions and representativeness",
+            "Define instrument calibration, timing, units and quality-control protocol"
+          ],
+          "fieldVerified": false,
+          "selectionMethod": "prospectively declared categorical region representative; not a weighted uncertainty index",
+          "custom": false
+        },
+        {
+          "candidateId": "V10-04",
+          "faceId": 14936,
+          "regionId": "R2-14726",
+          "regionIndex": 49,
+          "category": 2,
+          "monitoringPurpose": "Model Validation Monitoring",
+          "coordinates": [
+            46.48324203491211,
+            -58.937042236328125,
+            57.21888732910156
+          ],
+          "coordinateSystem": "Rhino Z-up",
+          "units": "Feet",
+          "orientationGroup": 1,
+          "heightBand": 2,
+          "referencePersistencePercent": 41.86746987951807,
+          "futurePersistencePercent": 39.512595837897045,
+          "persistenceDifferencePP": -2.3548740416210237,
+          "referenceHighSupportCases": 6,
+          "futureHighSupportCases": 6,
+          "testedClimateCases": 6,
+          "classificationStable": false,
+          "classificationInstabilitySources": [
+            "parameters",
+            "temporal",
+            "threshold"
+          ],
+          "modelAgreement": {
+            "scenario": "ssp585",
+            "increasing": 0,
+            "decreasing": 3,
+            "numericallyUnchanged": 0
+          },
+          "parameterSensitivityRangePP": 30.684931506849313,
+          "minimumDistanceToEarlierCandidate": 34.131406580382,
+          "regionArea": 25.768187974002345,
+          "selectionRationale": "Model Validation Monitoring; relative high support 6/6 reference and 6/6 future. Membership changes under parameters, temporal, threshold. One representative from connected region R2-14726, using orientation/height representation, region area and distance rules.",
+          "suggestedObservationVariables": [
+            "Surface moisture readings with documented instrument/method and units",
+            "Local air temperature and relative humidity",
+            "Rainfall/exposure context",
+            "Post-rain drying observations"
+          ],
+          "fieldVerificationRequirements": [
+            "Verify exact façade location and material",
+            "Review access, heritage restrictions and installation safety",
+            "Check probe contact, obstructions and representativeness",
+            "Define instrument calibration, timing, units and quality-control protocol"
+          ],
+          "fieldVerified": false,
+          "selectionMethod": "prospectively declared categorical region representative; not a weighted uncertainty index",
+          "custom": false
+        },
+        {
+          "candidateId": "V10-05",
+          "faceId": 22904,
+          "regionId": "R3-22902",
+          "regionIndex": 709,
+          "category": 3,
+          "monitoringPurpose": "Exploratory Monitoring",
+          "coordinates": [
+            133.8731231689453,
+            -11.720555305480957,
+            33.83333206176758
+          ],
+          "coordinateSystem": "Rhino Z-up",
+          "units": "Feet",
+          "orientationGroup": 4,
+          "heightBand": 1,
+          "referencePersistencePercent": 39.75903614457831,
+          "futurePersistencePercent": 37.34939759036145,
+          "persistenceDifferencePP": -2.409638554216862,
+          "referenceHighSupportCases": 0,
+          "futureHighSupportCases": 0,
+          "testedClimateCases": 6,
+          "classificationStable": false,
+          "classificationInstabilitySources": [
+            "parameters"
+          ],
+          "modelAgreement": {
+            "scenario": "ssp585",
+            "increasing": 0,
+            "decreasing": 3,
+            "numericallyUnchanged": 0
+          },
+          "parameterSensitivityRangePP": 32.602739726027394,
+          "minimumDistanceToEarlierCandidate": 47.729164043137395,
+          "regionArea": 8.720031081529633,
+          "selectionRationale": "Exploratory Monitoring; relative high support 0/6 reference and 0/6 future. Membership changes under parameters. One representative from connected region R3-22902, using orientation/height representation, region area and distance rules.",
+          "suggestedObservationVariables": [
+            "Surface moisture readings with documented instrument/method and units",
+            "Local air temperature and relative humidity",
+            "Rainfall/exposure context",
+            "Post-rain drying observations"
+          ],
+          "fieldVerificationRequirements": [
+            "Verify exact façade location and material",
+            "Review access, heritage restrictions and installation safety",
+            "Check probe contact, obstructions and representativeness",
+            "Define instrument calibration, timing, units and quality-control protocol"
+          ],
+          "fieldVerified": false,
+          "selectionMethod": "prospectively declared categorical region representative; not a weighted uncertainty index",
+          "custom": false
+        },
+        {
+          "candidateId": "V10-06",
+          "faceId": 20119,
+          "regionId": "R4-20098",
+          "regionIndex": 414,
+          "category": 4,
+          "monitoringPurpose": "Reference Monitoring",
+          "coordinates": [
+            81.96493530273438,
+            -80.52236938476562,
+            14.670753479003906
+          ],
+          "coordinateSystem": "Rhino Z-up",
+          "units": "Feet",
+          "orientationGroup": 2,
+          "heightBand": 0,
+          "referencePersistencePercent": 9.748083242059145,
+          "futurePersistencePercent": 9.036144578313253,
+          "persistenceDifferencePP": -0.711938663745892,
+          "referenceHighSupportCases": 0,
+          "futureHighSupportCases": 0,
+          "testedClimateCases": 6,
+          "classificationStable": true,
+          "classificationInstabilitySources": [],
+          "modelAgreement": {
+            "scenario": "ssp585",
+            "increasing": 1,
+            "decreasing": 2,
+            "numericallyUnchanged": 0
+          },
+          "parameterSensitivityRangePP": 17.534246575342465,
+          "minimumDistanceToEarlierCandidate": 25.345562756174658,
+          "regionArea": 208.64576403972492,
+          "selectionRationale": "Reference Monitoring; relative high support 0/6 reference and 0/6 future. Membership stable across tested source families; absolute response uncertainty remains separately reported. One representative from connected region R4-20098, using orientation/height representation, region area and distance rules.",
+          "suggestedObservationVariables": [
+            "Surface moisture readings with documented instrument/method and units",
+            "Local air temperature and relative humidity",
+            "Rainfall/exposure context",
+            "Post-rain drying observations"
+          ],
+          "fieldVerificationRequirements": [
+            "Verify exact façade location and material",
+            "Review access, heritage restrictions and installation safety",
+            "Check probe contact, obstructions and representativeness",
+            "Define instrument calibration, timing, units and quality-control protocol"
+          ],
+          "fieldVerified": false,
+          "selectionMethod": "prospectively declared categorical region representative; not a weighted uncertainty index",
+          "custom": false
+        }
+      ],
+      "snapshot": {
+        "loaded": true,
+        "workspace": "reference",
+        "inputSource": "bundled",
+        "selectedFace": -1,
+        "referenceDisplay": {
+          "id": "monitoring:monitoringCategory",
+          "label": "Monitoring purpose",
+          "min": 0,
+          "max": 6,
+          "units": "category",
+          "categorical": true,
+          "context": "Classification uses six climate cases and twelve representative sensitivity cases; purposes are conditional research recommendations",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "year": 2046,
+            "day": 276,
+            "method": 1,
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "mode": "v10Reference"
+          }
+        },
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "v10Reference"
+        },
+        "advancedSettings": null,
+        "faceCount": 29468,
+        "meshId": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+        "camera": {
+          "position": [
+            210.83124281822023,
+            -301.0518144049362,
+            329.38644040247505
+          ],
+          "target": [
+            0.049999237060546875,
+            -0.02500152587890625,
+            42.27500152463698
+          ]
+        },
+        "viewer": {
+          "css": [
+            1120,
+            1008
+          ],
+          "buffer": [
+            2240,
+            2016
+          ],
+          "viewport": [
+            0,
+            0,
+            2240,
+            2016
+          ],
+          "scissor": false
+        },
+        "history": {
+          "inFlight": false,
+          "queued": false,
+          "faceCacheEntries": 0
+        },
+        "memory": {
+          "geometries": 6,
+          "textures": 0,
+          "sceneObjects": 9
+        }
+      },
+      "file": "outputs/V10.0/figures/raw/08-monitoring-selection-viewer.png",
+      "sha256": "f34938299da85d520b7817d05c036a2b382e20f11d5deab921fcf5d1b6c00930",
+      "pixels": [
+        2240,
+        2018
+      ],
+      "actualInkPixels": 381353,
+      "inkCentroid": [
+        0.5017756678195792,
+        0.5643929209882219
+      ],
+      "actualRange": {
+        "min": 0,
+        "max": 5
+      },
+      "clipping": {
+        "belowAreaPercent": 0,
+        "aboveAreaPercent": 0
+      }
+    }
+  ],
+  "errors": [],
+  "browser": "159.0.8154.59",
+  "passed": true
+}

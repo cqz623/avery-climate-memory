@@ -1,0 +1,204 @@
+{
+  "purpose": "Investigate supplemental responsive geometry-count failure: distinguish incomplete initial GPU upload from accumulating resize geometry",
+  "runs": [
+    {
+      "version": "PR15",
+      "samples": [
+        {
+          "stage": "original-ready-plus-200ms",
+          "time": 2899.899999856949,
+          "faces": 29468,
+          "values": 29468,
+          "busy": false,
+          "geometries": 13,
+          "triangles": 130210,
+          "frames": 6
+        },
+        {
+          "stage": "plus-300ms",
+          "time": 3203.399999856949,
+          "faces": 29468,
+          "values": 29468,
+          "busy": false,
+          "geometries": 13,
+          "triangles": 130210,
+          "frames": 10
+        },
+        {
+          "stage": "plus-500ms",
+          "time": 3706.199999809265,
+          "faces": 29468,
+          "values": 29468,
+          "busy": false,
+          "geometries": 13,
+          "triangles": 130210,
+          "frames": 14
+        },
+        {
+          "stage": "resize-1000",
+          "time": 4299.199999809265,
+          "faces": 29468,
+          "values": 29468,
+          "busy": false,
+          "geometries": 13,
+          "triangles": 130210,
+          "frames": 15
+        },
+        {
+          "stage": "resize-999",
+          "time": 4531,
+          "faces": 29468,
+          "values": 29468,
+          "busy": false,
+          "geometries": 13,
+          "triangles": 130210,
+          "frames": 18
+        },
+        {
+          "stage": "resize-768",
+          "time": 4895.199999809265,
+          "faces": 29468,
+          "values": 29468,
+          "busy": false,
+          "geometries": 13,
+          "triangles": 130210,
+          "frames": 20
+        },
+        {
+          "stage": "resize-767",
+          "time": 5104.699999809265,
+          "faces": 29468,
+          "values": 29468,
+          "busy": false,
+          "geometries": 13,
+          "triangles": 130210,
+          "frames": 27
+        },
+        {
+          "stage": "resize-1400",
+          "time": 5519,
+          "faces": 29468,
+          "values": 29468,
+          "busy": false,
+          "geometries": 13,
+          "triangles": 130210,
+          "frames": 28
+        },
+        {
+          "stage": "resize-1512",
+          "time": 5727.199999809265,
+          "faces": 29468,
+          "values": 29468,
+          "busy": false,
+          "geometries": 13,
+          "triangles": 130210,
+          "frames": 32
+        }
+      ]
+    },
+    {
+      "version": "V10",
+      "samples": [
+        {
+          "stage": "original-ready-plus-200ms",
+          "time": 875.2000000476837,
+          "faces": 29468,
+          "values": 29468,
+          "busy": false,
+          "geometries": 5,
+          "triangles": 150325,
+          "source": "bundled",
+          "frames": 3
+        },
+        {
+          "stage": "plus-300ms",
+          "time": 1336.2000000476837,
+          "faces": 29468,
+          "values": 29468,
+          "busy": false,
+          "geometries": 13,
+          "triangles": 130210,
+          "source": "bundled",
+          "frames": 4
+        },
+        {
+          "stage": "plus-500ms",
+          "time": 1839.2000000476837,
+          "faces": 29468,
+          "values": 29468,
+          "busy": false,
+          "geometries": 13,
+          "triangles": 130210,
+          "source": "bundled",
+          "frames": 12
+        },
+        {
+          "stage": "resize-1000",
+          "time": 2369.5,
+          "faces": 29468,
+          "values": 29468,
+          "busy": false,
+          "geometries": 13,
+          "triangles": 130210,
+          "source": "bundled",
+          "frames": 13
+        },
+        {
+          "stage": "resize-999",
+          "time": 2580.2000000476837,
+          "faces": 29468,
+          "values": 29468,
+          "busy": false,
+          "geometries": 13,
+          "triangles": 130210,
+          "source": "bundled",
+          "frames": 16
+        },
+        {
+          "stage": "resize-768",
+          "time": 2788.0999999046326,
+          "faces": 29468,
+          "values": 29468,
+          "busy": false,
+          "geometries": 13,
+          "triangles": 130210,
+          "source": "bundled",
+          "frames": 19
+        },
+        {
+          "stage": "resize-767",
+          "time": 3017.7999999523163,
+          "faces": 29468,
+          "values": 29468,
+          "busy": false,
+          "geometries": 13,
+          "triangles": 130210,
+          "source": "bundled",
+          "frames": 21
+        },
+        {
+          "stage": "resize-1400",
+          "time": 3243,
+          "faces": 29468,
+          "values": 29468,
+          "busy": false,
+          "geometries": 13,
+          "triangles": 130210,
+          "source": "bundled",
+          "frames": 24
+        },
+        {
+          "stage": "resize-1512",
+          "time": 3455.5999999046326,
+          "faces": 29468,
+          "values": 29468,
+          "busy": false,
+          "geometries": 13,
+          "triangles": 130210,
+          "source": "bundled",
+          "frames": 26
+        }
+      ]
+    }
+  ]
+}

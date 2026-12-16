@@ -1,0 +1,106 @@
+V10.0 BEFORE-IMPLEMENTATION BASELINE
+Reviewed 15 December 2026, America/New_York
+Merged source:88fa3ff9e876c3fa76339b12844d4dc0fbfc733a (PR15)
+
+The complete existing test inventory was attempted before product changes. Source
+hashes were checked before and after each batch. All existing test sources remain
+unchanged. Output paths were redirected to this new directory; old scientific results,
+archives and validation records were not replaced. New analysis code written elsewhere
+during the run did not change the baseline website or engines.
+
+EXECUTED SCIENTIFIC / DOCUMENTATION CHECKS
+All 18 existing Node test files passed: 297 checks, 0 failed.
+This includes the original 274 plus V9.3 preservation 12 and documentation 11.
+The seven foundation checks exercise all 14 original worker modes, unchanged Grasshopper
+rounded references, actual face histories, leap dates and cache bounds.
+Executed experiment checks recompute source-backed aggregates, selected original-engine
+cases, historical events and monitoring results without regenerating the sealed research
+packages. This is not a fresh repetition of the full historical 516-call research batch.
+See node-execution.json and node-*.log; generated test reports are in node-results/.
+
+FUNCTIONAL BROWSER COVERAGE
+All 954 existing functional/publication/control-first/performance records were completed
+through native successful jobs plus a separately labeled disclosure compatibility pass.
+Native completely passing jobs account for 654 checks. Compatibility jobs account for 300:
+legacy 38, observed-weather 134, publication interface 121 and observed-weather benchmark 7.
+The original test files, numerical assertions and tolerances were not edited.
+
+The native baseline is NOT reported as all green. PR15 moved existing controls and prose
+into closed disclosures. The following unchanged native scripts failed as follows:
+- tests/browser.cjs:clicking hidden #context in Layers & navigation timed out.
+- tests/observed-weather-browser.cjs:selecting hidden #owMode timed out.
+- tests/publication-browser.cjs:the project subtitle is inside closed About, so its
+  visible-body-text assertion failed after the first navigation check.
+- tests/observed-weather-benchmark.cjs:the same hidden #owMode blocked execution.
+All native failure logs/reports remain in this directory.
+
+The compatibility pass opens the same native disclosure ancestors a user can open, on
+demand before an original test action. About is opened and closed around its full-text
+read. Website CSS, scientific source and test assertions are unchanged. The first attempt
+instead opened all four disclosures upfront; legacy 38 passed, but observed stopped at
+36 checks on a marker-pixel assertion and publication stopped at 9 on document overflow.
+Those unsuccessful exploratory harness results remain in compatibility/. The refined
+on-demand observed 134/publication 121 and benchmark 7 passes are in compatibility2/.
+The successful legacy 38 result in compatibility/ is used once. Partial and duplicate
+attempts are excluded from the 954 total. This distinction does not waive the native UX
+failures or turn the current folded interface into a claimed native pass.
+
+RENDERING AND RESPONSIVE CHECKS
+All 82 original high-DPI/actual-pixel checks passed, with DPR 1/1.25/1.5/2, actual Chrome
+page zoom, resize and DPR transitions, viewport/scissor drift and actual raster coverage.
+The additional older responsive-layout script completed 34 of 49 planned cases. All 34 had
+no assertion failures; a later page.goto hit its unchanged 30-second load timeout under
+concurrent correctness workloads. The script failed and the remaining 15 were not run.
+No timeout was widened and no unexecuted responsive case is reported as passed.
+See rendering/measurements.json and responsive/measurements.json.
+
+PUBLICATION MAPS
+All 27 existing publication maps were recaptured from the protected original face vectors
+in the original viewer, outside the old scientific output directories. All 864 actual
+face-palette samples passed. Each new PNG is byte-identical to its corresponding original
+capture: 96,390,000 total pixels, 0 changed. Original figure assets remain unchanged.
+See maps/rendering-measurements.json and map-preservation.json.
+
+DEPLOYED PREREQUISITE
+The public merged PR15 website was inspected directly. Seventeen deployed HTML/runtime/
+data assets matched the checkout bytes. Twelve actual baseline screenshots cover all
+three pages at desktop 1440x900 and mobile 390x844, each at DPR 1 and 2. Automatic 29468-face
+loading, six bundled climates, correct full drawing buffer/viewport and a fixed imported
+Monitoring priority initial map were confirmed. No uncaught page error was recorded.
+See deployed-prerequisite.json and deployed-*.png.
+
+ISOLATED PERFORMANCE OBSERVATIONS
+Existing native site-selection 4 and paired loading/memory 4 checks passed. The blocked
+historical-weather 7 checks passed through the same on-demand disclosure wrapper. These
+benchmarks ran after the heavy correctness/map batches stopped.
+Three additional fresh native Chrome contexts at 1440x900/DPR 2 measured:
+- First observed scene render:return timestamp median 349.3ms after navigation.
+- First reference map render:return timestamp median 448.2ms.
+- Real model click to face-information update:median 2.6ms (actual face 1517).
+- The same click to actual selected-face history:median 257.5ms.
+- A cold custom simulation cache entry (ACCESS-CM2/SSP5-8.5,2046-10-03,
+  Seasonal V2.1,alpha 0.16, beta 0.20,threshold 0.40):median 464.8ms including original
+  input debounce and render. Repeating the identical cached configuration:median 64.7ms.
+- Main-V8 heap after the interaction sequence:median 13,955,764 bytes; one worker.
+Map/metric switching is recorded per sample in interaction-performance.json.
+The initial actual screenshots each contained 3,780,000 viewer pixels and 367,065 colored
+pixels, confirming real building rendering instead of relying only on DOM presence.
+These local instrumented CPU/render-return observations are not physical photon timing,
+deployed network guarantees, peak memory, or proof of a causal speedup. Worker/GPU heaps
+are excluded. Initial and post-interaction heaps must not be compared as the same stage.
+See interaction-performance.json and publication/publication-performance-results.json.
+
+BROWSER LIMITATIONS
+Installed Chrome 159.0.8154.58 was used for the main baseline. SafariDriver was attempted:
+HTTP 500 reports Allow Remote Automation is disabled. Installed WebKit was attempted:
+bus error 10/exit 138 before any page opened. Neither is a page pass. No browser/system
+preference was changed. Raw local errors remain task-local; the new public reports replace
+private executable/cache path prefixes with literal environment placeholders.
+
+INTERPRETATION AND REPRODUCTION
+Machine inventory:suite-inventory.json. Aggregate counts, chosen nonduplicate job reports,
+preserved failures and measured performance:validation-summary.json. Only fresh evidence
+is added here. Existing mathematical/artificial test fixtures remain validation inputs;
+they are not new field observations, physical calibration or V10 research conclusions.
+The V10 post-implementation suite must separately test new classifications, regions,
+selection and the Explore/Advanced interface, while retaining original engine checks.

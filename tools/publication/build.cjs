@@ -4,6 +4,7 @@
 // are read-only. The committed site does not require this optional generator.
 const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),crypto=require('node:crypto');
 const {member}=require('./archive.cjs');
+const V10=require('../v10/build-site.cjs');
 const ROOT=path.resolve(__dirname,'../..'),BASE='b2e123fb7c304b10b96fc7951e32d4ca862b93a4';
 const read=p=>JSON.parse(fs.readFileSync(path.join(ROOT,p),'utf8'));
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
@@ -45,7 +46,7 @@ function documentPresentation(html,current){
 let methodology=member(path.join(ROOT,'methodology/avery-v9.1-traceability.zip'),'methodology.html').toString('utf8');
 methodology=documentPresentation(methodology,'methodology');
 methodology=methodology.replace(/(<section id="([^"]+)"[\s\S]*?)(<\/section>)/g,(_,body,id,end)=>body+linksForMethod(id)+end);
-write('methodology.html',methodology);
+write('methodology.html',V10.adaptMethodology(methodology));
 let findings=member(path.join(ROOT,'research/avery-v9.2-research.zip'),'findings.html').toString('utf8');
 findings=documentPresentation(findings,'findings');
 findings=findings.replace(/(<section id="questions"[\s\S]*?)(<\/section>)/,(_,body,end)=>body+overviewHTML()+end);
@@ -62,7 +63,7 @@ findings=findings.replace(/(<section id="(E[1-6])"[\s\S]*?)(<\/section>)/g,(_,bo
 });
 if(bindings.length!==6)throw Error('Expected six preserved experiment links');
 write('publication/configurations.json',JSON.stringify({schemaVersion:'avery-publication-configurations/1.0',version:'V9.3',sourceRevision:BASE,policy:'Presentation bindings only. Read-only published definitions; manual settings are exploratory. Original simulation handlers are authoritative.',configurations:bindings},null,2)+'\n');
-write('findings.html',findings);
+write('findings.html',V10.adaptFindings(findings));
 let index=cp.execFileSync('git',['show',BASE+':index.html'],{cwd:ROOT,encoding:'utf8',maxBuffer:20*1024*1024});
 index=index.replace('<title>Avery Hall | Climate Memory</title>',`<title>${title} | Simulation</title>`);
 index=index.replace('</head>','<link rel="stylesheet" href="publication.css"></head>');
@@ -100,5 +101,5 @@ index=index.slice(0,dataStart)+advanced+'<h2>07 / Project &amp; methods</h2>'+ab
 for(const heading of ['01 / View','02 / Visualization','03 / Climate & time'])index=index.replace('<h2>'+heading+'</h2>','<h2 class="control-anchor">'+heading+'</h2>');
 index=index.replace('</aside></div>',footer()+'</aside></div>');
 index=index.replace('</body></html>','<script src="publication.js"></script><script src="publication-config.js"></script></body></html>');
-write('index.html',index);
-console.log('Generated V9.3 presentation for Simulation, Methodology and Research Findings; scientific assets unchanged.');
+write('index.html',V10.adaptSimulator(index));
+console.log('Generated V10 Explorer, Advanced Simulation, Methodology and Research Findings; original scientific assets unchanged.');

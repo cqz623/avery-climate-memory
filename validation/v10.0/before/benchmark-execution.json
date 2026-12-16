@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "avery-v10-existing-baseline/1.0",
+  "baselineCommit": "88fa3ff9e876c3fa76339b12844d4dc0fbfc733a",
+  "phase": "benchmark",
+  "startedUtc": "2026-12-16T02:00:20.784Z",
+  "scope": "Unmodified existing tests before V10 product changes; outputs isolated in the new before directory. Failed original presentation contracts are preserved as failures.",
+  "jobs": [
+    {
+      "name": "site-selection-benchmark",
+      "testFile": "tests/site-selection-benchmark.cjs",
+      "testSourceSha256": "6bdf8a145f30303d032d1bd5ab44f4b9febe1697328868e5215a0918369926fd",
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 22341,
+      "records": 4,
+      "passed": 4,
+      "failed": 0,
+      "report": "site-selection-benchmark/isolated-browser-benchmark.json",
+      "log": "benchmark-site-selection-benchmark.log"
+    },
+    {
+      "name": "observed-weather-benchmark",
+      "testFile": "tests/observed-weather-benchmark.cjs",
+      "testSourceSha256": "82bd2aad8aea2c56f8faa61adace7d933f3de9e7b029eaa5b539072faf584ade",
+      "status": 1,
+      "signal": null,
+      "elapsedMs": 61279,
+      "records": 0,
+      "passed": null,
+      "failed": null,
+      "report": "observed-weather-benchmark/isolated-observed-weather-benchmark.json",
+      "log": "benchmark-observed-weather-benchmark.log"
+    },
+    {
+      "name": "publication-performance",
+      "testFile": "tests/publication-performance.cjs",
+      "testSourceSha256": "dce8c446cd42c9b03e24b448575cdaf33d340d8190692dc2ac717552a315dc13",
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 22251,
+      "records": 4,
+      "passed": 4,
+      "failed": 0,
+      "report": "publication/publication-performance-results.json",
+      "log": "benchmark-publication-performance.log"
+    }
+  ],
+  "sourceHashes": {
+    "index.html": "9156706d9f7cb94c413c0619bcbb0080f09b31dff3e3dac945b3d875d9eef9d4",
+    "methodology.html": "a55ca3321a0607519529eca5c4adbb45b792d66ecffc0bc174a6caa772931b62",
+    "findings.html": "dc1622fb584e184f5c7aa3ff3bb1566faaf46dec39ac9c994f504527f216c812",
+    "publication.css": "d4e919a9cc67217fb7f001ec1463f96f9e6777f8510676ffe83d0795a0b69473",
+    "publication.js": "d8c86c35b045740b249c5f79c6d726ad8a4ca33f8d85220b2a4d1c929d54d82a",
+    "observed-weather-ui.js": "a1d2cf6ab181e9fe3f204381915ced6f2bf728d575da47317dc6f70f0dc215a2",
+    "site-selection-ui.js": "8964107b485f3a173f3ec96862bf8be3400953b9c96244db95bd7937c2797246"
+  },
+  "finishedUtc": "2026-12-16T02:02:06.664Z",
+  "passed": false,
+  "executedRecords": 8,
+  "failedJobs": [
+    "observed-weather-benchmark"
+  ]
+}

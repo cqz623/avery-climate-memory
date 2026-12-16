@@ -1,0 +1,353 @@
+{
+  "schemaVersion": "avery-v10-focused-experiment/1.0",
+  "version": "V10.0",
+  "title": "Robustness of Monitoring Priorities under Climate and Model Uncertainty",
+  "declaration": {
+    "declaredUtc": "2026-12-16T01:55:19.699Z",
+    "timing": "Fixed before the new V10.0 executions; informed by already published V9.2 findings. This is not a blinded independent preregistration."
+  },
+  "mergedBaseline": "88fa3ff9e876c3fa76339b12844d4dc0fbfc733a",
+  "source": {
+    "sourceRevision": "d3ce1fe1c59f2f9c15dbc34b71a83d662d76f42f",
+    "workerSha256": "d60b2c8b99383a2450ef6c209f2a04fa318220ed5fd0c4744dd68c5e37801dfe",
+    "spatialSha256": "c6579a0e9a38ee9a709a7eec04e297066eca7f8faaf43822afe1d3fd00a9f7ad",
+    "climateBlockSha256": "22c1ac1b5a6a57de0a107cf53e090b4b00cf127f57bd1a41e6b4754f0865f8d8",
+    "geometryBlockSha256": "7ab418a2ce228bc2fff3f5e326df7f322ab69130d02fdd4bbe43e5176da2d267",
+    "datasetChecksums": {
+      "ACCESS-CM2|ssp245": "2e25a623e4fc577555dd6e53b97c7285497c96948d121d54b300900463f0acbd",
+      "MRI-ESM2-0|ssp245": "08b073c1ea9fcee82ddc7d359dc1eb9c8b61ea51e1b3ee83b8aa26cd05497821",
+      "MRI-ESM2-0|ssp585": "63c4b59f2c382509c28165ef10ceb59a9211bb95afea026dc7a3a61bb19e85f8",
+      "MIROC6|ssp245": "50abe0beb3ff156794911d0d71e625fe3cb3d8d3ba3afb94b6170276a7ac51b8",
+      "ACCESS-CM2|ssp585": "a21722e36cb4ead364a7a199dd4de7ae3a7aa9627a0464b247d247380f219fe6",
+      "MIROC6|ssp585": "f934bbf0f6c3133d0bb6b74f344964dece5c5e1f93f80f1272f9aceae89e3218"
+    },
+    "implementation": "Exact unchanged inline workerCode from index.html executed in native lexical scope; adapter only",
+    "units": {
+      "area": "ft²",
+      "mean": "dimensionless index",
+      "peak": "dimensionless index",
+      "persistence": "percent of days (differences percentage points)",
+      "longest": "days",
+      "events": "dry-to-wet events per analysis year"
+    }
+  },
+  "inputSummary": {
+    "path": "research/results/legacy/summary.json",
+    "sha256": "b6a5da0a6d543b61f914bc835c8c24507a2a0db30143c44ff081207d370fb53e"
+  },
+  "classificationRules": {
+    "path": "outputs/V10.0/classification-rules.json",
+    "sha256": "a31ae679acfecde61b4d0b0be44e3cf167a2a549f54f6c724d4149de1e9ba152",
+    "role": "Prospectively declared classification/region/candidate rules; canonical rule definitions are in this separate immutable input."
+  },
+  "models": [
+    "ACCESS-CM2",
+    "MRI-ESM2-0",
+    "MIROC6"
+  ],
+  "scenarios": [
+    "ssp245",
+    "ssp585"
+  ],
+  "keys": [
+    "ACCESS-CM2|ssp245",
+    "MRI-ESM2-0|ssp245",
+    "MIROC6|ssp245",
+    "ACCESS-CM2|ssp585",
+    "MRI-ESM2-0|ssp585",
+    "MIROC6|ssp585"
+  ],
+  "solar": {
+    "method": 1,
+    "label": "Seasonal V2.1"
+  },
+  "parameters": {
+    "a": 0.15,
+    "b": 0.2,
+    "th": 0.4
+  },
+  "periods": {
+    "reference": {
+      "start": 2026,
+      "end": 2035,
+      "years": [
+        2026,
+        2027,
+        2028,
+        2029,
+        2030,
+        2031,
+        2032,
+        2033,
+        2034,
+        2035
+      ],
+      "validDays": 3652
+    },
+    "future": {
+      "start": 2037,
+      "end": 2046,
+      "years": [
+        2037,
+        2038,
+        2039,
+        2040,
+        2041,
+        2042,
+        2043,
+        2044,
+        2045,
+        2046
+      ],
+      "validDays": 3652
+    }
+  },
+  "excludedBridgeYear": 2036,
+  "representativeYears": [
+    2026,
+    2046
+  ],
+  "primaryCases": [
+    {
+      "id": "V10-P-ACCESS-CM2-ssp245",
+      "key": "ACCESS-CM2|ssp245",
+      "model": "ACCESS-CM2",
+      "scenario": "ssp245",
+      "method": 1
+    },
+    {
+      "id": "V10-P-MRI-ESM2-0-ssp245",
+      "key": "MRI-ESM2-0|ssp245",
+      "model": "MRI-ESM2-0",
+      "scenario": "ssp245",
+      "method": 1
+    },
+    {
+      "id": "V10-P-MIROC6-ssp245",
+      "key": "MIROC6|ssp245",
+      "model": "MIROC6",
+      "scenario": "ssp245",
+      "method": 1
+    },
+    {
+      "id": "V10-P-ACCESS-CM2-ssp585",
+      "key": "ACCESS-CM2|ssp585",
+      "model": "ACCESS-CM2",
+      "scenario": "ssp585",
+      "method": 1
+    },
+    {
+      "id": "V10-P-MRI-ESM2-0-ssp585",
+      "key": "MRI-ESM2-0|ssp585",
+      "model": "MRI-ESM2-0",
+      "scenario": "ssp585",
+      "method": 1
+    },
+    {
+      "id": "V10-P-MIROC6-ssp585",
+      "key": "MIROC6|ssp585",
+      "model": "MIROC6",
+      "scenario": "ssp585",
+      "method": 1
+    }
+  ],
+  "sensitivityCases": [
+    {
+      "id": "V10-S-ACCESS-CM2-ssp245-2026",
+      "key": "ACCESS-CM2|ssp245",
+      "model": "ACCESS-CM2",
+      "scenario": "ssp245",
+      "year": 2026,
+      "method": 1
+    },
+    {
+      "id": "V10-S-ACCESS-CM2-ssp245-2046",
+      "key": "ACCESS-CM2|ssp245",
+      "model": "ACCESS-CM2",
+      "scenario": "ssp245",
+      "year": 2046,
+      "method": 1
+    },
+    {
+      "id": "V10-S-MRI-ESM2-0-ssp245-2026",
+      "key": "MRI-ESM2-0|ssp245",
+      "model": "MRI-ESM2-0",
+      "scenario": "ssp245",
+      "year": 2026,
+      "method": 1
+    },
+    {
+      "id": "V10-S-MRI-ESM2-0-ssp245-2046",
+      "key": "MRI-ESM2-0|ssp245",
+      "model": "MRI-ESM2-0",
+      "scenario": "ssp245",
+      "year": 2046,
+      "method": 1
+    },
+    {
+      "id": "V10-S-MIROC6-ssp245-2026",
+      "key": "MIROC6|ssp245",
+      "model": "MIROC6",
+      "scenario": "ssp245",
+      "year": 2026,
+      "method": 1
+    },
+    {
+      "id": "V10-S-MIROC6-ssp245-2046",
+      "key": "MIROC6|ssp245",
+      "model": "MIROC6",
+      "scenario": "ssp245",
+      "year": 2046,
+      "method": 1
+    },
+    {
+      "id": "V10-S-ACCESS-CM2-ssp585-2026",
+      "key": "ACCESS-CM2|ssp585",
+      "model": "ACCESS-CM2",
+      "scenario": "ssp585",
+      "year": 2026,
+      "method": 1
+    },
+    {
+      "id": "V10-S-ACCESS-CM2-ssp585-2046",
+      "key": "ACCESS-CM2|ssp585",
+      "model": "ACCESS-CM2",
+      "scenario": "ssp585",
+      "year": 2046,
+      "method": 1
+    },
+    {
+      "id": "V10-S-MRI-ESM2-0-ssp585-2026",
+      "key": "MRI-ESM2-0|ssp585",
+      "model": "MRI-ESM2-0",
+      "scenario": "ssp585",
+      "year": 2026,
+      "method": 1
+    },
+    {
+      "id": "V10-S-MRI-ESM2-0-ssp585-2046",
+      "key": "MRI-ESM2-0|ssp585",
+      "model": "MRI-ESM2-0",
+      "scenario": "ssp585",
+      "year": 2046,
+      "method": 1
+    },
+    {
+      "id": "V10-S-MIROC6-ssp585-2026",
+      "key": "MIROC6|ssp585",
+      "model": "MIROC6",
+      "scenario": "ssp585",
+      "year": 2026,
+      "method": 1
+    },
+    {
+      "id": "V10-S-MIROC6-ssp585-2046",
+      "key": "MIROC6|ssp585",
+      "model": "MIROC6",
+      "scenario": "ssp585",
+      "year": 2046,
+      "method": 1
+    }
+  ],
+  "sensitivity": {
+    "alphas": [
+      0.1,
+      0.15,
+      0.2
+    ],
+    "betas": [
+      0.15,
+      0.2,
+      0.25
+    ],
+    "factorialThreshold": 0.4,
+    "thresholds": [
+      0.3,
+      0.4,
+      0.5
+    ],
+    "baselineSlot": 4,
+    "parameterBitOrder": "alpha outer, beta inner; 9 bits for slots0..8",
+    "thresholdBitOrder": "threshold0.30,0.40,0.50; 3 bits"
+  },
+  "aggregation": {
+    "persistence": "100 * sum authoritative qualifying target-year days / sum valid target-year days; fractional P is this percentage divided by100",
+    "pooledMean": "unrounded Float64 annual means weighted by actual target-year days",
+    "annualPSD": "population SD of10 annual persistence percentages, with equal annual weights",
+    "eventFrequency": "mean original dry-to-wet transition count per independently initialized analysis year",
+    "longest": "both maximum and arithmetic mean of original annual longest runs; never join year boundaries",
+    "legacyCheck": "Equal-year means of all5 original annual metrics reproduce the archived E1 period vectors; they remain distinct from pooled-day persistence."
+  },
+  "initialization": {
+    "initialIndex": 0,
+    "warmup": "Each target year independently runs the complete preceding calendar year; warm-up excluded from metrics",
+    "normalization": "Each climate experiment retains its own fixed2021–2031/4017-day reference statistics"
+  },
+  "duration": {
+    "definition": "Mean duration of analysis-year-clipped above-threshold segments. Segments=originalEvents+(firstDayWet?1:0); pool wet days/segments across independently initialized years.",
+    "firstDaySource": "actual original Float32 daily cache; annual qualifying-day count remains original Float64 classification",
+    "firstDayAmbiguityTolerance": 1e-7,
+    "onAmbiguous": "Null segment count/duration for the affected face/period; never replace the original persistence or invent a first-day state",
+    "onNoSegments": "Null mean duration"
+  },
+  "precision": {
+    "annualParityAbsoluteTolerance": 1e-12,
+    "integerWetDayRecoveryTolerancePP": 1e-9,
+    "changeSignTolerancePP": 1e-9,
+    "changeSignInterpretation": "arithmetic-noise tolerance only; not a physically negligible damage threshold",
+    "grasshopperDisplayedAbsoluteTolerance": 5e-7
+  },
+  "ranking": {
+    "policy": "Positive exact ties use descending original-total-area midranks; relative rank is one minus that fraction. Exact zero has separate rank zero. High-class boundary equality is inclusive.",
+    "highAreaCutoffsPercent": [
+      10,
+      20,
+      30
+    ],
+    "primaryCutoffPercent": 20,
+    "correlation": "Original-area weighted Pearson correlation of the declared zero-separate area midranks; null if a rank variance is zero"
+  },
+  "classification": {
+    "high": "At least5 of6 climate experiments are high in both reference and future periods",
+    "low": "At most1 of6 experiments is high in each period",
+    "intermediate": "All other positive-exposure cases",
+    "structural": "Zero imported WDR or no positive modeled mean index is unavailable structural evidence, not field-verified dryness",
+    "stability": "Classification membership, not absolute prediction accuracy. Unstable if any of the five explicitly named membership-change families is present.",
+    "families": [
+      "within-scenario3-model high membership is mixed in either period",
+      "paired SSP membership differs for a model in either period",
+      "any representative-year9-cell parameter mask is neither0 nor511",
+      "any representative-year3-threshold mask is neither0 nor7",
+      "any matched2026/reference-period or2046/future-period membership differs"
+    ],
+    "directionAgreement": "Reported separately within each SSP; does not change the monitoring-purpose stability category"
+  },
+  "candidateSelection": {
+    "budget": 6,
+    "quotas": {
+      "persistentExposure": 2,
+      "modelValidation": 2,
+      "exploratory": 1,
+      "reference": 1
+    },
+    "shortfallPolicy": "Do not fill a missing purpose by silently substituting a different category",
+    "region": "Exact-coordinate welded shared-edge adjacency within monitoring category and original orientation",
+    "minimumRegionFaces": 2,
+    "onePerRegion": true,
+    "minSeparationFractionOfOriginalDiagonal": 0.03,
+    "ordering": "Lexicographic orientation and height-band diversity, then region original area; choose actual source face center nearest area-weighted mean supplied centers",
+    "fieldVerified": false
+  },
+  "expectedDesign": {
+    "primaryAnnualConfigurations": 120,
+    "declaredSensitivityConfigurations": 132,
+    "baselineEndpointConfigurationsReused": 12,
+    "uniqueOriginalAnnualInvocations": 240
+  },
+  "scopeLimits": [
+    "All six model/scenario runs retain independently fixed normalizations; no cross-SSP probability or calibrated physical moisture meaning.",
+    "Parameter and wetness-threshold sensitivity is evaluated in2026/2046 only, not across all twenty primary years.",
+    "Existing Annual V1 results are supporting formulation evidence, not newly pooled Seasonal results.",
+    "No new climate scenario, moisture equation, field observation, calibrated material parameter or physical validation."
+  ]
+}

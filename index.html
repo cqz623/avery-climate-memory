@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Avery Hall Climate Memory | Simulation</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Where should we monitor? | Avery Hall Climate Memory</title>
 <style>
 :root{--bg:#F5F3EE;--panel:#FBFAF7;--ink:#22252A;--muted:#6B6A66;--faint:#9A978F;--line:#E2DED5;--chip:#EFECE5;--accent:#3A6E94;--font:"Helvetica Neue",Helvetica,Arial,sans-serif}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.5 var(--font);-webkit-font-smoothing:antialiased}html,body{width:100%;height:100%;overflow:hidden}.wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:minmax(0,1fr);grid-template-areas:"viewer sidebar";width:100%;height:100vh;height:100dvh;overflow:hidden}.wrap>main{grid-area:viewer;position:relative;min-width:0;min-height:0;overflow:hidden}#view{position:absolute;inset:0}canvas{display:block;outline:none}#view canvas{width:100%;height:100%}.wrap>aside{grid-area:sidebar;min-height:0;height:100%;overflow-x:hidden;background:var(--panel);border-left:1px solid var(--line);padding:25px 23px 38px;overflow-y:auto;overscroll-behavior:contain;min-width:0}.eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 8px}h1{font-size:25px;font-weight:500;line-height:1.12;letter-spacing:-.035em;margin:0 0 10px}h2{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;border-top:1px solid var(--line);padding-top:15px;margin:23px 0 10px}p{margin:0 0 9px}.small,.lede{color:var(--muted);font-size:12px}.ctl{margin:10px 0}.ctl label{display:flex;justify-content:space-between;align-items:baseline;font-weight:500;gap:10px}.val{color:var(--accent);font-variant-numeric:tabular-nums}select,button,input{font:inherit}select,button,.filelabel{border:1px solid var(--line);background:var(--panel);border-radius:3px;color:var(--ink);padding:7px 9px}select{width:100%;margin-top:5px}button,.filelabel{cursor:pointer}button:hover,.filelabel:hover{background:var(--chip)}button:disabled,select:disabled,input:disabled{opacity:.45;cursor:default}input[type=range]{width:100%;margin:8px 0 0;accent-color:var(--accent)}input[type=checkbox]{accent-color:var(--accent)}.ends{display:flex;justify-content:space-between;color:var(--faint);font-size:10px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions{display:flex;gap:6px;flex-wrap:wrap}.primary{background:#315B76;color:white;border-color:#315B76;width:100%;margin-top:7px}.primary:hover{background:#24475E}.primary:disabled{background:#315B76}.status{padding:10px 11px;border:1px solid var(--line);background:#F4F1EA;border-radius:3px;font-size:11.5px;overflow-wrap:anywhere;margin:8px 0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden}.stat{background:var(--panel);padding:10px 11px;min-width:0}.stat.mainstat{grid-column:1/-1;background:var(--chip)}.stat .k{font-size:10.5px;color:var(--muted)}.stat .v{font-size:17px;font-variant-numeric:tabular-nums;font-weight:500}.mainstat .v{font-size:25px;letter-spacing:-.03em}.bar{height:9px;border-radius:1px;margin:6px 0 2px}.hidden,[hidden]{display:none!important}details{border-top:1px solid var(--line);padding-top:12px;margin-top:18px}summary{font-size:12px;font-weight:500;cursor:pointer}details p{margin:9px 0;color:var(--muted);font-size:12px}#faceInfo{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:11.5px;font-variant-numeric:tabular-nums}td{border-bottom:1px solid var(--line);padding:5px 0}td:last-child{text-align:right}.note{font-size:11px;color:var(--muted)}#error{color:#8E2C48}#viewError{position:absolute;inset:0;display:grid;place-items:center;padding:20px;color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}#chart{display:block;width:100%;height:90px}#chart text{font:10px var(--font);fill:var(--muted)}/* Sidebar widths follow the CSS viewport, including browser page zoom. */
 @media(min-width:1000px){.wrap{grid-template-columns:minmax(0,1fr) 340px}}
@@ -11,7 +11,7 @@
 #comparisonStatus,#comparisonContext{margin-top:8px}#comparisonStats{margin-top:8px}#temporalPanel>summary{color:var(--accent)}
 </style><link rel="stylesheet" href="site-selection.css">
 <link rel="stylesheet" href="observed-weather.css">
-<link rel="stylesheet" href="publication.css"></head><body><a class="publication-skip" href="#simulationControls">Skip to simulation controls</a><div class="wrap"><main aria-label="Interactive 3D building viewer"><div id="view"></div><section class="timeline" aria-label="Daily simulation timeline"><div class="timeline-head"><span>Daily timeline <span class="version">V5.1 / V5.2</span></span><output id="timelineDate" for="timelineDay">—</output></div><input id="timelineDay" type="range" min="1" max="365" value="276" step="1" aria-label="Simulation date" disabled><div class="timeline-controls"><button id="play" disabled>Play</button><button id="pause" disabled>Pause</button><button id="restart" disabled>Restart</button><label for="speed">Days / second</label><select id="speed" disabled><option value="1">1</option><option value="5">5</option><option value="10">10</option></select></div><p id="timelineNote" class="note">Load spatial data to enable daily playback.</p></section><div id="viewError" hidden></div></main><aside class="publication-sidebar control-first-sidebar" id="simulationControls" tabindex="-1">
+<link rel="stylesheet" href="publication.css"><link rel="stylesheet" href="explorer.css"></head><body><a class="publication-skip" href="#simulationControls">Skip to simulation controls</a><div class="wrap"><main aria-label="Interactive 3D building viewer"><div id="view"></div><section class="timeline" aria-label="Daily simulation timeline"><div class="timeline-head"><span>Daily timeline <span class="version">V5.1 / V5.2</span></span><output id="timelineDate" for="timelineDay">—</output></div><input id="timelineDay" type="range" min="1" max="365" value="276" step="1" aria-label="Simulation date" disabled><div class="timeline-controls"><button id="play" disabled>Play</button><button id="pause" disabled>Pause</button><button id="restart" disabled>Restart</button><label for="speed">Days / second</label><select id="speed" disabled><option value="1">1</option><option value="5">5</option><option value="10">10</option></select></div><p id="timelineNote" class="note">Load spatial data to enable daily playback.</p></section><div id="viewError" hidden></div></main><aside class="publication-sidebar control-first-sidebar" id="simulationControls" tabindex="-1">
 <header class="simulation-heading"><h1>Avery Hall Climate Memory</h1><nav class="publication-nav publication-sidebar-nav" id="publicationNav" aria-label="Primary research sections"><a href="index.html" aria-current="page">Simulation</a><a href="methodology.html" id="researchMethodologyLink" target="_blank" rel="noopener">Methodology</a><a href="findings.html" id="researchFindingsLink" target="_blank" rel="noopener">Research Findings</a></nav></header><p id="researchConfigNote" class="note" hidden></p><div id="publicationConfigStatus" class="publication-context" hidden><p id="publicationConfigMessage" role="status" aria-live="polite"></p><p>Source experiment: <span id="publicationExperimentId"></span></p><details><summary>Published settings &amp; fixed assumptions</summary><p id="publicationConfigParameters"></p><p id="publicationConfigAssumptions"></p></details><a id="publicationReturn" href="findings.html">Return to corresponding research findings ↗</a></div>
 <div id="status" class="status" role="status">Loading built-in spatial data · six climate datasets are included.</div><div id="error" role="alert" class="small"></div>
 <h2 class="control-anchor">01 / View</h2><div class="actions"><button id="reset">Reset view</button><button id="top">Top view</button><button id="elevation">Elevation</button></div><details id="viewOptions"><summary>Layers &amp; navigation</summary><p class="small">Drag to orbit · Scroll to zoom · Right-drag to pan · Click a surface to inspect its face ID.</p><div class="ctl"><label><span>Reference building (roof &amp; details)</span><input id="referenceLayer" type="checkbox" checked></label><label><span>Analysis surfaces</span><input id="analysisLayer" type="checkbox" checked disabled></label><label><span>Surrounding buildings</span><input id="context" type="checkbox" checked></label><label><span>Monitoring sites</span><input id="sites" type="checkbox" checked disabled></label><label><span>Analysis mesh edges</span><input id="edges" type="checkbox" disabled></label></div><p id="alignmentNote" class="note">Reference geometry is shown before spatial data is loaded.</p>
@@ -72,7 +72,7 @@
 <h2>05 / Selected surface</h2><div id="faceInfo" class="small">Click a face on the analysis mesh to see its values.</div><div id="siteList"></div><section id="moistureHistory" hidden aria-label="Selected face annual moisture history"><h3>Annual moisture history <span class="version">V5.2</span></h3><p id="historyContext" class="note"></p><p id="historyStatus" class="note" role="status"></p><svg id="moistureChart" viewBox="0 0 340 155" role="slider" tabindex="0" aria-label="Selected face simulated daily moisture; click or use arrow keys to change date" aria-valuemin="1" aria-valuemax="365" hidden></svg><table id="historyStats"><tbody></tbody></table><p id="historyExplanation" class="note">Dynamic simulation for the selected settings. Dashed line = wetness threshold; vertical line = selected date. Click the chart or use arrow keys to select a day. Annual statistics retain the original recurrence and event-count convention.</p></section>
 <h2>06 / Daily climate input</h2><p class="small" id="climateDate"></p><table><tbody id="climateTable"></tbody></table><p class="note" style="margin-top:7px">Daily precipitation · selected climate year (mm/day)</p><svg id="chart" viewBox="0 0 340 90" role="img" aria-label="Daily precipitation for selected climate year"></svg>
 <details id="advancedDataControls"><summary>Advanced · custom data &amp; historical weather</summary><p class="note">Optional research inputs. No uploads are needed to use the built-in building and climate simulations.</p><details id="customSpatialData"><summary>Replace spatial JSON · optional</summary><p class="note">The building spatial JSON and six CMIP6 datasets load automatically. Replace the spatial JSON only for a custom study or a loading fallback.</p><p class="note">Reference building and context are embedded from the supplied PV viewer. They are not the analysis mesh. Reference geometry and analysis surfaces can be shown separately or together. The reference model is illustrative. The analysis layer and monitoring markers use a display-only rigid registration fitted to the principal wall planes. Local details may still differ. Context is hidden on import until you choose to show it.</p>
-<div class="actions" style="margin-top:8px"><label class="filelabel" for="file" tabindex="0">Load spatial JSON</label><input id="file" class="sr-only" type="file" accept=".json,application/json"></div></details></details><h2>07 / Project &amp; methods</h2><details id="projectAbout"><summary>About this research project</summary><p class="eyebrow">Academic computational research · V9.3</p><p class="publication-subtitle">Climate-driven modeling of masonry moisture response and conservation priorities</p><p class="publication-credit">Qizhen Chen · Columbia GSAPP</p><p class="publication-description">Grasshopper-derived environmental exposure fields inform dynamic annual and seasonal climate-memory models, future climate comparisons, sensitivity, uncertainty and computational monitoring recommendations.</p><p class="publication-limit">Dimensionless, physically uncalibrated index. No field measurements, physical calibration or independent physical validation. <a href="methodology.html#limitations">Scientific limitations</a>.</p><p>Fixed priority and six-experiment maps use the original 0.15 / 0.20 / 0.40 parameters and 2046 comparison year.</p><p class="publication-crossrefs"><a href="methodology.html#climate-memory" target="_blank" rel="noopener">Model &amp; initialization ↗</a><a href="findings.html#researchOverview" target="_blank" rel="noopener">Research overview ↗</a></p></details><details><summary>Method & limitations</summary><p>CMIP6: ACCESS-CM2, MRI-ESM2-0 and MIROC6; SSP2-4.5 and SSP5-8.5; daily 2021–2051 records. Each experiment is normalized to its own 2021–2031 mean rain-wind, horizontal solar and vapor pressure deficit.</p><p>V2.1 recurrence: wetting = 1 − (1 − M) exp(−αR); drying = wetting × exp[−(0.03 + β(0.5 SR + 0.5 VPD))]. Each target year has one prior warm-up year. Seasonal solar transfer uses four EPW-derived coefficients and the fixed annual maximum.</p><p>Mode 10 compares the 2046 minus 2026 wetness persistence change under seasonal versus annual solar transfer. Six-experiment sensitivity maps are calculated from the same recurrence with fixed original parameters; spread is population standard deviation. Monitoring priority is imported from the fixed six-experiment study, not recomputed. The timeline and annual history are dynamic simulations and do not update that priority map.</p><p>Moisture is a dimensionless uncalibrated index, not material moisture content or damage risk. Daily rain × wind is a proxy, not directional hourly WDR. Zero WDR faces cannot wet in this model. A single-year comparison does not establish a climate trend. Priority scores and 1 pp sensitivity thresholds are descriptive.</p></details><p class="note" style="margin-top:15px">Geometry: supplied Avery Hall PV viewer and Grasshopper analysis export. Climate: supplied NASA GDDP-CMIP6 CSVs. Browser simulation: port of Avery Spatial Climate Memory V2.1.</p><footer class="publication-footer" id="publicationResources"><p><strong>Avery Hall Climate Memory</strong><br>An academic computational research project by Qizhen Chen at Columbia GSAPP.</p><details id="publicationDownloads"><summary>Downloads &amp; reproducibility resources</summary><div class="publication-resource-grid"><div><h3>Methodology</h3><ul><li><a href="methodology/methodology.txt" download>Methodology document</a><span class="publication-resource-size">TXT · 126.3 KiB</span></li><li><a href="methodology/avery-v9.1-traceability.zip" download>Methodology traceability package</a><span class="publication-resource-size">ZIP · 2.76 MiB</span></li><li><a href="methodology/formulas.json" download>Exact formula registry</a><span class="publication-resource-size">JSON · 58.2 KiB</span></li><li><a href="methodology/parameters.json" download>Parameter definitions and units</a><span class="publication-resource-size">JSON · 11.1 KiB</span></li><li><a href="methodology/data-sources.json" download>Data sources and processing</a><span class="publication-resource-size">JSON · 39.3 KiB</span></li><li><a href="methodology/references.json" download>Verified references</a><span class="publication-resource-size">JSON · 14.9 KiB</span></li><li><a href="methodology/implementation-map.json" download>Pinned implementation anchors</a><span class="publication-resource-size">JSON · 28.3 KiB</span></li><li><a href="methodology/unresolved-sources.json" download>Seven unresolved provenance issues</a><span class="publication-resource-size">JSON · 6.1 KiB</span></li></ul></div><div><h3>Research</h3><ul><li><a href="research/report.txt" download>Completed E1–E6 research report</a><span class="publication-resource-size">TXT · 28.9 KiB</span></li><li><a href="research/experiment-matrix.json" download>Sealed experiment matrix</a><span class="publication-resource-size">JSON · 1.6 KiB</span></li><li><a href="research/config/legacy-experiments.json" download>E1–E4 experiment configurations</a><span class="publication-resource-size">JSON · 45.7 KiB</span></li><li><a href="research/config/events-monitoring-experiments.json" download>E5–E6 experiment configurations</a><span class="publication-resource-size">JSON · 643.7 KiB</span></li><li><a href="research/avery-v9.2-research.zip" download>Core research reproducibility package</a><span class="publication-resource-size">ZIP · 37.44 MiB · large download</span></li><li><a href="research/reproduction.txt" download>Reproduction instructions</a><span class="publication-resource-size">TXT · 4.8 KiB</span></li></ul></div><div><h3>Data and statistical summaries</h3><ul><li><a href="research/results/legacy/summary.json" download>E1–E4 quantitative results</a><span class="publication-resource-size">JSON · 2.58 MiB</span></li><li><a href="research/results/legacy/E1-ACCESS-CM2-ssp585-seasonal-faces.csv" download>Canonical 29,468-face results</a><span class="publication-resource-size">CSV · 3.60 MiB</span></li><li><a href="research/results/legacy/annual-building-series.csv" download>Annual building-level series</a><span class="publication-resource-size">CSV · 30.1 KiB</span></li><li><a href="research/results/events/e5-summary.json" download>Historical event results</a><span class="publication-resource-size">JSON · 238.0 KiB</span></li><li><a href="research/results/events/weather-building-history.csv" download>Historical forcing and modeled building history</a><span class="publication-resource-size">CSV · 203.7 KiB</span></li><li><a href="research/results/monitoring/e6-summary.json" download>All monitoring strategy results</a><span class="publication-resource-size">JSON · 2.36 MiB</span></li><li><a href="research/results/monitoring/strategy-summary.csv" download>Monitoring strategy table</a><span class="publication-resource-size">CSV · 32.3 KiB</span></li><li><a href="research/results/tables/representative-face-histories.csv.gz" download>Representative-face daily histories</a><span class="publication-resource-size">CSV.gz · 1.43 MiB</span></li><li><a href="research/artifact-manifest.json" download>Complete V9.2 output manifest</a><span class="publication-resource-size">JSON · 65.1 KiB</span></li></ul></div><div><h3>Publication figures</h3><ul><li><a href="research/figures/chart-manifest.json" download>All 17 statistical plot records</a><span class="publication-resource-size">JSON · 307.8 KiB</span></li><li><a href="research/figures/maps/publication-manifest.json" download>All 27 spatial map records</a><span class="publication-resource-size">JSON · 44.0 KiB</span></li><li><a href="research/figures/E2-model-change.svg" download>Model comparison figure</a><span class="publication-resource-size">SVG · 17.7 KiB</span></li><li><a href="research/figures/E5-event-trajectories.png" download>Historical event response figure</a><span class="publication-resource-size">PNG · 233.3 KiB</span></li></ul></div><div><h3>Validation and verification</h3><ul><li><a href="validation/v9.1/VALIDATION.txt" download>V9.1 methodology validation</a><span class="publication-resource-size">TXT · 13.6 KiB</span></li><li><a href="validation/v9.2/VALIDATION.txt" download>V9.2 experiment/publication validation</a><span class="publication-resource-size">TXT · 16.1 KiB</span></li><li><a href="validation/v9.2/all-checks-summary.json" download>V9.2 machine-readable check summary</a><span class="publication-resource-size">JSON · 2.6 KiB</span></li><li><a href="methodology/source-audit.txt" download>Original research-source audit</a><span class="publication-resource-size">TXT · 8.7 KiB</span></li></ul></div><div><h3>Repository</h3><ul><li><a href="https://github.com/cqz623/avery-climate-memory">Original research repository</a></li><li><a href="https://cqz623.github.io/avery-climate-memory/">Published simulation entry</a></li></ul></div></div></details><p><a href="publication/V9.3-release-notes.txt">V9.3 release summary</a> · <a href="publication/project-inventory.txt">Project inventory</a> · <a href="publication/publication-readiness.txt">Publication readiness</a></p><p>Computational research only; conservation and monitoring implications require independent site review. Original imported monitoring scores remain fixed. No physical observation or calibration module is introduced.</p></footer></aside></div>
+<div class="actions" style="margin-top:8px"><label class="filelabel" for="file" tabindex="0">Load spatial JSON</label><input id="file" class="sr-only" type="file" accept=".json,application/json"></div></details></details><h2>07 / Project &amp; methods</h2><details id="projectAbout"><summary>About this research project</summary><p class="eyebrow">Academic computational research · V9.3</p><p class="publication-subtitle">Climate-driven modeling of masonry moisture response and conservation priorities</p><p class="publication-credit">Qizhen Chen · Columbia GSAPP</p><p class="publication-description">Grasshopper-derived environmental exposure fields inform dynamic annual and seasonal climate-memory models, future climate comparisons, sensitivity, uncertainty and computational monitoring recommendations.</p><p class="publication-limit">Dimensionless, physically uncalibrated index. No field measurements, physical calibration or independent physical validation. <a href="methodology.html#limitations">Scientific limitations</a>.</p><p>Fixed priority and six-experiment maps use the original 0.15 / 0.20 / 0.40 parameters and 2046 comparison year.</p><p class="publication-crossrefs"><a href="methodology.html#climate-memory" target="_blank" rel="noopener">Model &amp; initialization ↗</a><a href="findings.html#researchOverview" target="_blank" rel="noopener">Research overview ↗</a></p></details><details><summary>Method & limitations</summary><p>CMIP6: ACCESS-CM2, MRI-ESM2-0 and MIROC6; SSP2-4.5 and SSP5-8.5; daily 2021–2051 records. Each experiment is normalized to its own 2021–2031 mean rain-wind, horizontal solar and vapor pressure deficit.</p><p>V2.1 recurrence: wetting = 1 − (1 − M) exp(−αR); drying = wetting × exp[−(0.03 + β(0.5 SR + 0.5 VPD))]. Each target year has one prior warm-up year. Seasonal solar transfer uses four EPW-derived coefficients and the fixed annual maximum.</p><p>Mode 10 compares the 2046 minus 2026 wetness persistence change under seasonal versus annual solar transfer. Six-experiment sensitivity maps are calculated from the same recurrence with fixed original parameters; spread is population standard deviation. Monitoring priority is imported from the fixed six-experiment study, not recomputed. The timeline and annual history are dynamic simulations and do not update that priority map.</p><p>Moisture is a dimensionless uncalibrated index, not material moisture content or damage risk. Daily rain × wind is a proxy, not directional hourly WDR. Zero WDR faces cannot wet in this model. A single-year comparison does not establish a climate trend. Priority scores and 1 pp sensitivity thresholds are descriptive.</p></details><p class="note" style="margin-top:15px">Geometry: supplied Avery Hall PV viewer and Grasshopper analysis export. Climate: supplied NASA GDDP-CMIP6 CSVs. Browser simulation: port of Avery Spatial Climate Memory V2.1.</p><footer class="publication-footer" id="publicationResources"><div class="v10-resources"><h3>V10.0 evidence &amp; reproducibility</h3><p><a href="outputs/V10.0/RESEARCH_FINDINGS.md">Research findings</a> · <a href="outputs/V10.0/SCIENTIFIC_AUDIT.md">Scientific audit</a> · <a href="outputs/V10.0/RESEARCH_EXPERIMENT.md">Experiment protocol</a> · <a href="outputs/V10.0/CLASSIFICATION_METHODOLOGY.md">Classification &amp; selection methods</a> · <a href="outputs/V10.0/VALIDATION.txt">Validation &amp; limitations</a></p><p><a href="outputs/V10.0/experiment-configurations.json" download>Exact configurations</a> · <a href="outputs/V10.0/experiment-summary.json" download>Numerical summary</a> · <a href="outputs/V10.0/face-level-persistence.csv" download>Face persistence CSV</a> · <a href="outputs/V10.0/face-level-uncertainty.csv" download>Face uncertainty CSV</a> · <a href="outputs/V10.0/monitoring-regions.csv" download>Regions CSV</a> · <a href="outputs/V10.0/monitoring-plan.json" download>Candidate plan JSON</a> · <a href="outputs/V10.0/monitoring-plan.csv" download>Candidate plan CSV</a> · <a href="outputs/V10.0/empty-field-observation-template.csv" download>Empty future observation template</a></p><p><a href="outputs/V10.0/reference-inputs.json.gz" download>Raw ensemble · optional 17 MB gzip</a>. This reproducibility download is not loaded by the explorer. Original V9.1–V9.3 resources remain below.</p></div><p><strong>Avery Hall Climate Memory</strong><br>An academic computational research project by Qizhen Chen at Columbia GSAPP.</p><details id="publicationDownloads"><summary>Downloads &amp; reproducibility resources</summary><div class="publication-resource-grid"><div><h3>Methodology</h3><ul><li><a href="methodology/methodology.txt" download>Methodology document</a><span class="publication-resource-size">TXT · 126.3 KiB</span></li><li><a href="methodology/avery-v9.1-traceability.zip" download>Methodology traceability package</a><span class="publication-resource-size">ZIP · 2.76 MiB</span></li><li><a href="methodology/formulas.json" download>Exact formula registry</a><span class="publication-resource-size">JSON · 58.2 KiB</span></li><li><a href="methodology/parameters.json" download>Parameter definitions and units</a><span class="publication-resource-size">JSON · 11.1 KiB</span></li><li><a href="methodology/data-sources.json" download>Data sources and processing</a><span class="publication-resource-size">JSON · 39.3 KiB</span></li><li><a href="methodology/references.json" download>Verified references</a><span class="publication-resource-size">JSON · 14.9 KiB</span></li><li><a href="methodology/implementation-map.json" download>Pinned implementation anchors</a><span class="publication-resource-size">JSON · 28.3 KiB</span></li><li><a href="methodology/unresolved-sources.json" download>Seven unresolved provenance issues</a><span class="publication-resource-size">JSON · 6.1 KiB</span></li></ul></div><div><h3>Research</h3><ul><li><a href="research/report.txt" download>Completed E1–E6 research report</a><span class="publication-resource-size">TXT · 28.9 KiB</span></li><li><a href="research/experiment-matrix.json" download>Sealed experiment matrix</a><span class="publication-resource-size">JSON · 1.6 KiB</span></li><li><a href="research/config/legacy-experiments.json" download>E1–E4 experiment configurations</a><span class="publication-resource-size">JSON · 45.7 KiB</span></li><li><a href="research/config/events-monitoring-experiments.json" download>E5–E6 experiment configurations</a><span class="publication-resource-size">JSON · 643.7 KiB</span></li><li><a href="research/avery-v9.2-research.zip" download>Core research reproducibility package</a><span class="publication-resource-size">ZIP · 37.44 MiB · large download</span></li><li><a href="research/reproduction.txt" download>Reproduction instructions</a><span class="publication-resource-size">TXT · 4.8 KiB</span></li></ul></div><div><h3>Data and statistical summaries</h3><ul><li><a href="research/results/legacy/summary.json" download>E1–E4 quantitative results</a><span class="publication-resource-size">JSON · 2.58 MiB</span></li><li><a href="research/results/legacy/E1-ACCESS-CM2-ssp585-seasonal-faces.csv" download>Canonical 29,468-face results</a><span class="publication-resource-size">CSV · 3.60 MiB</span></li><li><a href="research/results/legacy/annual-building-series.csv" download>Annual building-level series</a><span class="publication-resource-size">CSV · 30.1 KiB</span></li><li><a href="research/results/events/e5-summary.json" download>Historical event results</a><span class="publication-resource-size">JSON · 238.0 KiB</span></li><li><a href="research/results/events/weather-building-history.csv" download>Historical forcing and modeled building history</a><span class="publication-resource-size">CSV · 203.7 KiB</span></li><li><a href="research/results/monitoring/e6-summary.json" download>All monitoring strategy results</a><span class="publication-resource-size">JSON · 2.36 MiB</span></li><li><a href="research/results/monitoring/strategy-summary.csv" download>Monitoring strategy table</a><span class="publication-resource-size">CSV · 32.3 KiB</span></li><li><a href="research/results/tables/representative-face-histories.csv.gz" download>Representative-face daily histories</a><span class="publication-resource-size">CSV.gz · 1.43 MiB</span></li><li><a href="research/artifact-manifest.json" download>Complete V9.2 output manifest</a><span class="publication-resource-size">JSON · 65.1 KiB</span></li></ul></div><div><h3>Publication figures</h3><ul><li><a href="research/figures/chart-manifest.json" download>All 17 statistical plot records</a><span class="publication-resource-size">JSON · 307.8 KiB</span></li><li><a href="research/figures/maps/publication-manifest.json" download>All 27 spatial map records</a><span class="publication-resource-size">JSON · 44.0 KiB</span></li><li><a href="research/figures/E2-model-change.svg" download>Model comparison figure</a><span class="publication-resource-size">SVG · 17.7 KiB</span></li><li><a href="research/figures/E5-event-trajectories.png" download>Historical event response figure</a><span class="publication-resource-size">PNG · 233.3 KiB</span></li></ul></div><div><h3>Validation and verification</h3><ul><li><a href="validation/v9.1/VALIDATION.txt" download>V9.1 methodology validation</a><span class="publication-resource-size">TXT · 13.6 KiB</span></li><li><a href="validation/v9.2/VALIDATION.txt" download>V9.2 experiment/publication validation</a><span class="publication-resource-size">TXT · 16.1 KiB</span></li><li><a href="validation/v9.2/all-checks-summary.json" download>V9.2 machine-readable check summary</a><span class="publication-resource-size">JSON · 2.6 KiB</span></li><li><a href="methodology/source-audit.txt" download>Original research-source audit</a><span class="publication-resource-size">TXT · 8.7 KiB</span></li></ul></div><div><h3>Repository</h3><ul><li><a href="https://github.com/cqz623/avery-climate-memory">Original research repository</a></li><li><a href="https://cqz623.github.io/avery-climate-memory/">Published simulation entry</a></li></ul></div></div></details><p><a href="publication/V9.3-release-notes.txt">V9.3 release summary</a> · <a href="publication/project-inventory.txt">Project inventory</a> · <a href="publication/publication-readiness.txt">Publication readiness</a></p><p>Computational research only; conservation and monitoring implications require independent site review. Original imported monitoring scores remain fixed. No physical observation or calibration module is introduced.</p></footer></aside></div>
 <script>/**
  * @license
  * Copyright 2010-2021 Three.js Authors
@@ -4819,5 +4819,366 @@ if (globalThis.AveryObservedWeatherUI) {
     $(id).addEventListener('change', () => observedUI.layers());
 }
 
+/* V10_EXPLORER_BRIDGE_START
+ * Additive viewer/UI adapter, injected immediately before the existing application
+ * IIFE closes. It delegates to the original paint, picking and scientific worker.
+ * No simulation equation, source field or original function body is replaced.
+ */
+(() => {
+  const original = {load, paint, inspect, requestHistory, pump, onWorker, syncTimeline};
+  const BUNDLED_SHA = 'c6579a0e9a38ee9a709a7eec04e297066eca7f8faaf43822afe1d3fd00a9f7ad';
+  const CANONICAL_SHA = 'a77c11e6dfcde3284de39895a909334613c736625aaade3c7a58b677f2615a60';
+  const GEOMETRY_SHA = '28c534333c528bd126dc7c51b9dddd70d5e54478af45d1660a8744c63abc5345';
+  const query = new URLSearchParams(location.search);
+  const hash = new URLSearchParams(location.hash.slice(1));
+  const fieldIDs = ['metric','model','scenario','year','day','solar','alpha','beta','threshold'];
+  const layerIDs = ['context','referenceLayer','analysisLayer','sites','edges'];
+  const listeners = new Set(), chartCache = new Map();
+  const observedWorkers = new WeakSet();
+  const state = {
+    reference: query.get('workspace') !== 'advanced' && hash.get('research') !== 'V9.2',
+    epoch: 0, sequence: 0, pending: null, request: null, source: 'unloaded',
+    sourceToken: 0, spatialCheck: Promise.resolve(), bundled: null, restoring: null, geometryMatches: false,
+    latestHistoryKey: null,
+    custom: null, lastFace: -1, referenceDisplay: null, disposed: false, failedWorker: null,
+  };
+  let markerGroup = null, markerGeometry = null, markerMaterials = [];
+  let highlight = null, highlightGeometry = null, highlightMaterial = null;
+  let markerDown = null;
+  const abortError = message => Object.assign(new Error(message || 'Superseded face selection'), {name:'AbortError'});
+  const digest = async bytes => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(v=>v.toString(16).padStart(2,'0')).join('');
+  const deferred = () => { let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b;});return {promise,resolve,reject}; };
+  function emit(name,payload) {
+    for (const callbacks of listeners) if (typeof callbacks[name] === 'function') {
+      try { callbacks[name](payload); } catch (error) { console.error('Monitoring Explorer callback failed',error); }
+    }
+  }
+  function validFace(face) {
+    return !!data && Number.isInteger(face) && face >= 0 && face < data.metadata.face_count;
+  }
+  function getFace(face) {
+    if (!validFace(face)) throw Error('Invalid original face ID');
+    const f=data.face_data,g=data.geometry,coordinates=g.face_centers.slice(3*face,3*face+3);
+    return {faceId:face,coordinates,displayCoordinates:displayPoint(...coordinates),area:g.face_areas[face],
+      orientationId:f.orientation_ids[face],orientation:groups[f.orientation_ids[face]]||'Unknown orientation',
+      wdrBase:f.wdr_base[face],annualSolarRadiation:f.sr_base[face],annualSolarTransfer:f.k_annual[face],
+      seasonalSolarTransfer:{spring:f.k_spring[face],summer:f.k_summer[face],autumn:f.k_autumn[face],winter:f.k_winter[face]}};
+  }
+  function getSnapshot() {
+    const gl=renderer.getContext();
+    return {loaded:!!data,workspace:state.reference?'reference':'advanced',inputSource:state.source,
+      selectedFace:selected,referenceDisplay:state.referenceDisplay?{...state.referenceDisplay,configuration:{...state.referenceDisplay.configuration}}:null,
+      configuration:state.reference&&state.referenceDisplay?{...state.referenceDisplay.configuration}:current(),
+      advancedSettings:state.custom?{...state.custom.fields}:null,
+      faceCount:data?.metadata.face_count||0,meshId:data?.metadata.mesh_id||null,
+      camera:{position:camera.position.toArray(),target:controls.target.toArray()},
+      viewer:{css:[host.clientWidth,host.clientHeight],buffer:[gl.drawingBufferWidth,gl.drawingBufferHeight],
+        viewport:Array.from(gl.getParameter(gl.VIEWPORT)),scissor:gl.isEnabled(gl.SCISSOR_TEST)},
+      history:{inFlight:!!state.request,queued:!!state.pending,faceCacheEntries:chartCache.size,workerFailed:state.failedWorker===worker},
+      memory:{geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,sceneObjects:scene.children.length}};
+  }
+  function rememberCustom() {
+    return {fields:Object.fromEntries(fieldIDs.map(id=>[id,$(id).value])),layers:Object.fromEntries(layerIDs.map(id=>[id,$(id).checked]))};
+  }
+  function cameraState() { return {position:camera.position.toArray(),target:controls.target.toArray()}; }
+  function retainCamera(view) {
+    // Workspace CSS/hidden timeline may trigger the existing ResizeObserver. Keep
+    // its correct projection/buffer update while preserving the user's view.
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(state.disposed)return;
+      camera.position.fromArray(view.position);controls.target.fromArray(view.target);camera.lookAt(controls.target);controls.update();
+    }));
+  }
+  function cancelHistory(message) {
+    state.epoch++;state.latestHistoryKey=null;
+    if(state.pending)state.pending.reject(abortError(message));
+    state.pending=null;
+    // Existing annual recurrences finish synchronously inside their worker. Let
+    // that run populate its bounded cache; ignore its stale result in the UI.
+    if(state.request)state.request.stale=true;
+  }
+  function observeWorkerFailure() {
+    if(!worker||observedWorkers.has(worker))return;
+    const currentWorker=worker;observedWorkers.add(currentWorker);state.failedWorker=null;
+    currentWorker.addEventListener('error',event=>{
+      if(worker!==currentWorker||state.disposed)return;
+      const error=Error('Daily history worker failed: '+(event.message||'unexpected worker error')+'. Return to reference research to reinitialize it.');
+      // A queued latest face must receive a visible failure, rather than the
+      // AbortError used for an ordinary superseded selection.
+      if(state.pending)state.pending.reject(error);state.pending=null;
+      cancelHistory(error.message);
+      if(state.request)state.request.reject(error);state.request=null;
+      state.failedWorker=currentWorker;busy=false;activeTask=null;
+      emit('onError',{kind:'history-worker',message:error.message});syncTimeline();
+    });
+  }
+  function clearCandidates() {
+    if(markerGroup)scene.remove(markerGroup);
+    markerGeometry?.dispose();for(const material of markerMaterials)material.dispose();
+    markerGroup=null;markerGeometry=null;markerMaterials=[];
+  }
+  function updateOverlayVisibility() {
+    const visible=state.reference&&state.source==='bundled'&&!!mesh?.visible;
+    if(markerGroup)markerGroup.visible=visible;
+    if(highlight)highlight.visible=visible&&validFace(selected);
+    if(state.reference){if(siteGroup)siteGroup.visible=false;if(selectedMark)selectedMark.visible=false;}
+  }
+  function highlightFace(face) {
+    if(!validFace(face))return;
+    if(!highlight){
+      highlightGeometry=new THREE.BufferGeometry();highlightGeometry.setAttribute('position',new THREE.BufferAttribute(new Float32Array(36),3));
+      highlightMaterial=new THREE.LineBasicMaterial({color:0x1f2d35,depthTest:false,depthWrite:false});
+      highlight=new THREE.LineSegments(highlightGeometry,highlightMaterial);highlight.renderOrder=60;scene.add(highlight);
+    }
+    const g=data.geometry,edges=new Map();
+    // Original triangle ownership is sorted by face ID. No display registration
+    // or source coordinates are inferred or changed for the selection overlay.
+    let lo=0,hi=g.triangle_face_ids.length;
+    while(lo<hi){const mid=(lo+hi)>>>1;if(g.triangle_face_ids[mid]<face)lo=mid+1;else hi=mid;}
+    for(let t=lo;t<g.triangle_face_ids.length&&g.triangle_face_ids[t]===face;t++){
+      const vertices=g.triangles.slice(t*3,t*3+3);
+      for(let k=0;k<3;k++){const a=vertices[k],b=vertices[(k+1)%3],ap=g.vertices.slice(a*3,a*3+3).join('|'),bp=g.vertices.slice(b*3,b*3+3).join('|'),key=ap<bp?ap+' / '+bp:bp+' / '+ap;const edge=edges.get(key);if(edge)edge.count++;else edges.set(key,{a,b,count:1});}
+    }
+    const positions=highlightGeometry.attributes.position.array;let count=0;
+    for(const edge of edges.values())if(edge.count===1)for(const vertex of [edge.a,edge.b]){
+      if(count>=12)throw Error('Original face boundary exceeds its two-triangle ownership');
+      positions.set(displayPoint(...g.vertices.slice(vertex*3,vertex*3+3)),count++*3);
+    }
+    highlightGeometry.setDrawRange(0,count);highlightGeometry.attributes.position.needsUpdate=true;highlightGeometry.computeBoundingSphere();
+    updateOverlayVisibility();
+  }
+  function notifyFace(face,force=false) {
+    if(!state.reference||state.source!=='bundled'||!validFace(face))return;
+    highlightFace(face);
+    if(force||face!==state.lastFace){
+      if(face!==state.lastFace){
+        state.latestHistoryKey=null;
+        if(state.pending&&state.pending.face!==face){state.pending.reject(abortError());state.pending=null;}
+        if(state.request&&state.request.face!==face)state.request.stale=true;
+      }
+      state.lastFace=face;emit('onFace',getFace(face));
+    }
+  }
+  async function verifySpatial(d,token) {
+    try {
+      const fingerprint=await digest(new TextEncoder().encode(JSON.stringify(d)));
+      if(token!==state.sourceToken||d!==data||state.disposed)return;
+      state.source=fingerprint===CANONICAL_SHA?'bundled':'custom';
+      state.geometryMatches=state.source==='bundled'||(d.metadata.model_units==='Feet'&&d.metadata.coordinate_system==='Rhino Z-up'&&await digest(new TextEncoder().encode(JSON.stringify(d.geometry)))===GEOMETRY_SHA);
+      if(token!==state.sourceToken||d!==data||state.disposed)return;
+      if(state.source==='bundled')state.bundled=d;
+      updateOverlayVisibility();
+      emit('onSpatialChanged',getSnapshot());
+      if(state.reference&&state.source==='bundled'&&validFace(selected))notifyFace(selected,true);
+    }catch(error){if(token===state.sourceToken){state.source='unverified';emit('onError',{kind:'spatial',message:error.message});}}
+  }
+  function spatialLoaded(d) {
+    state.source='verifying';state.geometryMatches=false;state.sourceToken++;state.lastFace=-1;chartCache.clear();clearCandidates();
+    if(highlight)highlight.visible=false;
+    state.spatialCheck=verifySpatial(d,state.sourceToken);
+  }
+  function cloneHistory(r) {
+    return {...r,configuration:{...r.configuration},reference:Float32Array.from(r.reference),comparison:Float32Array.from(r.comparison)};
+  }
+  function historyConfig(input={}) {
+    const q={key:'ACCESS-CM2|ssp585',comparisonKey:'ACCESS-CM2|ssp585',referenceYear:2026,comparisonYear:2046,
+      method:1,a:0.15,b:0.20,th:0.40,metric:'persistence',...input};
+    // Bounds/normalization authority remains the unchanged compareHistory worker.
+    if(!climates[q.key]||!climates[q.comparisonKey||q.key])throw Error('Unsupported climate experiment');
+    return q;
+  }
+  function requestHistoryForFace(face,input) {
+    if(!state.reference||state.source!=='bundled')return Promise.reject(abortError('Reference inputs are not ready'));
+    if(state.failedWorker===worker)return Promise.reject(Error('The daily history worker is unavailable. Return to reference research to reinitialize it.'));
+    if(!validFace(face))return Promise.reject(Error('Invalid original face ID'));
+    const q=historyConfig(input),key=JSON.stringify([face,q.key,q.comparisonKey,q.referenceYear,q.comparisonYear,q.method,q.a,q.b,q.th]);
+    state.latestHistoryKey=key;
+    if(state.pending&&state.pending.key!==key){state.pending.reject(abortError());state.pending=null;}
+    if(state.request&&state.request.key!==key)state.request.stale=true;
+    if(chartCache.has(key)){
+      const cached=chartCache.get(key);chartCache.delete(key);chartCache.set(key,cached);
+      const result=cloneHistory(cached);emit('onHistory',result);return Promise.resolve(result);
+    }
+    if(state.request?.key===key&&!state.request.stale)return state.request.promise;
+    if(state.pending?.key===key)return state.pending.promise;
+    if(state.pending)state.pending.reject(abortError());
+    const request={...deferred(),face,q,key,epoch:state.epoch,stale:false};state.pending=request;pump();return request.promise;
+  }
+  function displayConfiguration(config) {
+    const q={key:config.key||'ACCESS-CM2|ssp585',year:config.year??2046,day:config.day??276,
+      method:config.method??1,a:config.a??0.15,b:config.b??0.20,th:config.th??0.40,mode:'v10Reference'};
+    if(!climates[q.key])throw Error('Unsupported reference display climate experiment');
+    return q;
+  }
+  function showReference(vector,config) {
+    if(!state.reference||state.source!=='bundled')throw Error('Restore verified reference inputs before displaying archived results');
+    if(vector.length!==data.metadata.face_count||!vector.every(Number.isFinite))throw Error('Reference values do not match original faces');
+    const {label,min,max,units,palette}=config;
+    if(typeof label!=='string'||typeof units!=='string'||!Number.isFinite(min)||!Number.isFinite(max)||max<=min||!Array.isArray(palette)||palette.length<2||palette.some(c=>!/^#[\da-f]{6}$/i.test(c)))throw Error('Invalid reference legend configuration');
+    if(config.categorical&&(min!==0||max!==palette.length-1||!vector.every(v=>Number.isInteger(v)&&v>=min&&v<=max)))throw Error('Categorical reference values require one exact color per integer code');
+    const q=displayConfiguration(config);
+    configs.v10Reference=[label,min,max,units,palette.slice()];
+    state.referenceDisplay={id:config.id||null,label,min,max,units,categorical:!!config.categorical,context:config.context||'',configuration:{...q}};
+    original.paint(vector,q);updateOverlayVisibility();
+    // The Explorer owns its visible scientific legend and contextual evidence.
+    // Hidden legacy statistics retain the original aggregation implementation.
+    set('resultContext',config.context||label);set('legendNote',config.legendNote||'');
+    return getSnapshot();
+  }
+  async function restoreBundledInputs() {
+    await state.spatialCheck;
+    if(state.source==='bundled'&&state.failedWorker!==worker)return;
+    if(state.restoring)return state.restoring;
+    state.restoring=(async()=>{
+      let d=state.bundled;
+      if(!d){
+        const response=await fetch(new URL('avery_spatial_data.json',document.baseURI));
+        if(!response.ok)throw Error('Bundled reference spatial data is unavailable');
+        const bytes=await response.arrayBuffer();
+        if(await digest(bytes)!==BUNDLED_SHA)throw Error('Bundled spatial data does not match the validated research source');
+        d=JSON.parse(new TextDecoder().decode(bytes));
+      }
+      load(d);await state.spatialCheck;
+      if(state.source!=='bundled')throw Error('Reference spatial verification failed');
+    })();
+    try{await state.restoring;}finally{state.restoring=null;}
+  }
+  async function enterReference() {
+    await state.spatialCheck;
+    const preserveView=state.geometryMatches;
+    const view=cameraState();
+    if(!state.reference)state.custom=rememberCustom();
+    if($('owMode')?.value==='observed'){$('owMode').value='legacy';$('owMode').dispatchEvent(new Event('change',{bubbles:true}));}
+    pausePlayback();clearTimeout(debounce);leaveTemporal(true);revision++;queuedRun=null;historyWant=null;
+    cancelHistory('Returned to reference research');state.reference=true;document.body.dataset.workspace='explore';
+    try{await restoreBundledInputs();}catch(error){emit('onError',{kind:'reference',message:error.message});throw error;}
+    if(!$('analysisLayer').checked){$('analysisLayer').checked=true;updateLayers();}
+    updateOverlayVisibility();if(preserveView)retainCamera(view);
+    emit('onSpatialChanged',getSnapshot());if(validFace(selected))notifyFace(selected,true);
+    return getSnapshot();
+  }
+  function enterAdvanced() {
+    if(!state.reference)return getSnapshot();
+    const view=cameraState();cancelHistory('Opened Advanced Simulation');state.reference=false;
+    document.body.dataset.workspace='advanced';updateOverlayVisibility();
+    if(state.custom){
+      for(const [id,value]of Object.entries(state.custom.fields))$(id).value=value;
+      for(const [id,value]of Object.entries(state.custom.layers))$(id).checked=value;
+    }
+    updateLayers();if(siteGroup)siteGroup.visible=$('sites').checked;
+    if(selectedMark)selectedMark.visible=$('analysisLayer').checked;
+    values=null;shownMode=null;shownConfig=null;
+    for(const id of ['mean','min','max','areaStat'])set(id,'—');
+    $('legend').hidden=true;$('fixedNote').hidden=true;
+    set('resultContext','Custom exploratory simulation · preparing the selected analysis.');
+    $('alpha').dispatchEvent(new Event('input',{bubbles:true}));$('run').click();
+    original.syncTimeline();retainCamera(view);return getSnapshot();
+  }
+  function setCandidates(candidates) {
+    if(!data||state.source!=='bundled')throw Error('Reference geometry is not ready');
+    if(!Array.isArray(candidates)||candidates.length>100)throw Error('Candidate overlay supports at most 100 proposed locations');
+    const seen=new Set();for(const candidate of candidates){const face=candidate.faceId??candidate.face_id;
+      if(!validFace(face)||seen.has(face)||!/^#[\da-f]{6}$/i.test(candidate.color||'#1f2d35'))throw Error('Invalid candidate location');seen.add(face);}
+    clearCandidates();if(!candidates.length)return;
+    markerGroup=new THREE.Group();markerGroup.name='V10 candidate monitoring locations';
+    const radius=new THREE.Box3().setFromObject(mesh).getSize(new THREE.Vector3()).length()*0.004;
+    markerGeometry=new THREE.SphereGeometry(radius,12,8);const materials=new Map();
+    for(const candidate of candidates){const face=candidate.faceId??candidate.face_id,color=candidate.color||'#1f2d35';
+      if(!materials.has(color)){const material=new THREE.MeshBasicMaterial({color,depthWrite:false});materials.set(color,material);markerMaterials.push(material);}
+      const point=new THREE.Mesh(markerGeometry,materials.get(color));point.position.set(...displayPoint(...data.geometry.face_centers.slice(face*3,face*3+3)));point.userData.face=face;point.renderOrder=40;markerGroup.add(point);
+    }
+    scene.add(markerGroup);updateOverlayVisibility();
+  }
+  function select(face,options={}) {
+    if(!validFace(face))throw Error('Invalid original face ID');
+    inspect(face,!!options.focus);return getFace(face);
+  }
+  function clearSelection() {
+    if(!state.reference)return getSnapshot();
+    cancelHistory('Opened research overview');selected=-1;state.lastFace=-1;
+    if(highlight)highlight.visible=false;if(selectedMark)selectedMark.visible=false;
+    set('faceInfo','Click a face on the analysis mesh to see its values.');$('moistureHistory').hidden=true;
+    return getSnapshot();
+  }
+  function projectFace(face) {
+    const point=new THREE.Vector3(...getFace(face).displayCoordinates).project(camera),rect=renderer.domElement.getBoundingClientRect();
+    return {faceId:face,x:rect.left+(point.x+1)*rect.width/2,y:rect.top+(1-point.y)*rect.height/2,withinClip:Math.abs(point.x)<=1&&Math.abs(point.y)<=1&&point.z>=-1&&point.z<=1};
+  }
+
+  pump=function(...args){
+    if(!busy&&state.reference&&state.pending&&data&&worker){
+      const request=state.pending;state.pending=null;request.id=1000000000+(++state.sequence);state.request=request;
+      busy=true;activeTask='explorerHistory';worker.postMessage({...request.q,type:'compareHistory',id:request.id,face:request.face});return;
+    }
+    return original.pump(...args);
+  };
+  onWorker=function(event){
+    const request=state.request,message=event.data;
+    if(request&&message.id===request.id){
+      state.request=null;busy=false;activeTask=null;
+      if(request.stale||!state.reference||request.epoch!==state.epoch||request.key!==state.latestHistoryKey)request.reject(abortError());
+      else if(message.error){const error=Error(message.error);request.reject(error);emit('onError',{kind:'history',faceId:request.face,message:error.message});}
+      else{
+        const result={faceId:request.face,configuration:{...request.q},reference:Float32Array.from(message.reference),comparison:Float32Array.from(message.comparison),referenceDays:message.referenceDays,comparisonDays:message.comparisonDays,precision:'Original Float32 daily cache; period reference summaries retain Float64.'};
+        chartCache.set(request.key,result);while(chartCache.size>32)chartCache.delete(chartCache.keys().next().value);
+        const delivered=cloneHistory(result);request.resolve(delivered);emit('onHistory',delivered);
+      }
+      $('run').disabled=false;pump();syncTimeline();return;
+    }
+    return original.onWorker(event);
+  };
+  paint=function(...args){if(!state.reference)return original.paint(...args);dirty=false;};
+  requestHistory=function(...args){if(!state.reference)return original.requestHistory(...args);};
+  inspect=function(face,focus=false){const result=original.inspect(face,focus);notifyFace(face);return result;};
+  load=function(...args){
+    cancelHistory('Spatial data changed');if(state.request)state.request.reject(abortError('Scientific worker replaced'));state.request=null;
+    const result=original.load(...args);observeWorkerFailure();spatialLoaded(data);return result;
+  };
+  syncTimeline=function(...args){
+    const result=original.syncTimeline(...args);
+    if(state.reference){$('play').disabled=true;$('pause').disabled=true;$('restart').disabled=true;$('timelineDay').disabled=true;$('speed').disabled=true;}
+    return result;
+  };
+  function markerPointerDown(event){if(state.reference&&event.button===0)markerDown=[event.clientX,event.clientY];}
+  function markerPointerUp(event){
+    const down=markerDown;markerDown=null;
+    if(!down||!state.reference||!markerGroup?.visible||event.button!==0||Math.hypot(event.clientX-down[0],event.clientY-down[1])>4)return;
+    const rect=renderer.domElement.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1),camera);
+    const hits=ray.intersectObjects(markerGroup.children,false);
+    if(hits.length){
+      const wall=mesh?.visible?ray.intersectObject(mesh,false):[];
+      if(wall.length&&wall[0].distance<hits[0].distance)return;
+      select(hits[0].object.userData.face,{focus:false});
+    }
+  }
+  renderer.domElement.addEventListener('pointerdown',markerPointerDown);
+  renderer.domElement.addEventListener('pointerup',markerPointerUp);
+  for(const id of layerIDs)$(id).addEventListener('change',updateOverlayVisibility);
+  function disposeExplorer(){
+    state.disposed=true;cancelHistory('Page closed');if(state.request)state.request.reject(abortError('Page closed'));state.request=null;
+    clearCandidates();if(highlight)scene.remove(highlight);highlightGeometry?.dispose();highlightMaterial?.dispose();
+    renderer.domElement.removeEventListener('pointerdown',markerPointerDown);renderer.domElement.removeEventListener('pointerup',markerPointerUp);listeners.clear();chartCache.clear();
+  }
+  window.addEventListener('pagehide',disposeExplorer,{once:true});
+  // The unchanged original app also terminates its worker / resize observer on
+  // pagehide. A restored BFCache page therefore needs a full static reinit.
+  window.addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
+  const api={
+    attach(callbacks){
+      if(!callbacks||typeof callbacks!=='object')throw Error('Explorer callbacks are required');listeners.add(callbacks);
+      if(data)callbacks.onSpatialChanged?.(getSnapshot());if(state.reference&&validFace(selected))callbacks.onFace?.(getFace(selected));
+      return()=>listeners.delete(callbacks);
+    },
+    getSnapshot,getFace,showReference,select,clearSelection,requestHistory:requestHistoryForFace,enterReference,enterAdvanced,
+    resetView(type='iso'){if(!['iso','top','elevation','current'].includes(type))throw Error('Unsupported camera view');fit(type);return getSnapshot();},
+    setCandidates,clearCandidates,projectFace,
+  };
+  Object.defineProperty(globalThis,'AveryMonitoringBridge',{value:Object.freeze(api),writable:false,configurable:false});
+  document.body.dataset.workspace=state.reference?'explore':'advanced';
+  if(worker){worker.onmessage=onWorker;observeWorkerFailure();}if(data)spatialLoaded(data);
 })();
-</script><script src="findings-config.js"></script><script src="publication.js"></script><script src="publication-config.js"></script></body></html>
+/* V10_EXPLORER_BRIDGE_END */
+
+
+})();
+</script><script src="findings-config.js"></script><script src="publication.js"></script><script src="publication-config.js"></script><script src="explorer-data.js"></script><script src="explorer-ui.js"></script></body></html>

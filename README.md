@@ -4,21 +4,22 @@
 
 An academic computational research project by **Qizhen Chen at Columbia GSAPP**.
 
-[Open Simulation](https://cqz623.github.io/avery-climate-memory/) · [Methodology](https://cqz623.github.io/avery-climate-memory/methodology.html) · [Research Findings](https://cqz623.github.io/avery-climate-memory/findings.html)
+[Explore monitoring evidence](https://cqz623.github.io/avery-climate-memory/) · [Methodology](https://cqz623.github.io/avery-climate-memory/methodology.html) · [Research Findings](https://cqz623.github.io/avery-climate-memory/findings.html)
 
 The platform investigates how climate exposure, annual and seasonal solar transfer, and response assumptions affect a simplified modeled moisture-memory index on Avery Hall. It connects supplied spatial environmental calculations with daily simulation, future-climate comparisons, sensitivity and uncertainty analysis, and computational monitoring recommendations. The index is dimensionless and physically uncalibrated.
 
-V9.3 is the final planned computational consolidation and publication candidate. Completion remains subject to final review and deployment verification. No final GitHub release is published automatically, and the public website remains the last approved deployment until review and deployment are complete.
+V10.0 is the evidence-based Monitoring Explorer candidate, developed from merged PR #15 (`88fa3ff9e876c3fa76339b12844d4dc0fbfc733a`). Completion remains subject to final review and deployment verification. No final GitHub release is published automatically, and the public website remains the last approved deployment until review and deployment are complete.
 
 ## Website structure
 
-The existing simulator remains the direct entry page; no landing page is required.
+The existing building viewer remains the direct entry page. The default Monitoring Map answers **Where should we monitor?** Click a building face or candidate point to inspect spatial, temporal, mechanistic, uncertainty and decision evidence. No uploads or parameter entry are required.
 
 | Section | Purpose | Direct chapters / resources |
 |---|---|---|
-| [Simulation](https://cqz623.github.io/avery-climate-memory/) | Explore the existing building model, daily playback, selected-face histories and completed analysis capabilities. | Original geometry, camera controls, face picking, layer toggles and monitoring sites. |
+| [Explore](https://cqz623.github.io/avery-climate-memory/) | Three shared-camera maps: Persistence, Uncertainty and Monitoring (default). | Point selection, original face IDs, actual local histories and a constrained editable/exportable candidate plan. |
+| [Advanced Simulation](https://cqz623.github.io/avery-climate-memory/index.html?workspace=advanced) | Full original simulation controls, daily playback, comparisons, sensitivity, monitoring strategies and optional data inputs. | Custom exploratory settings remain separate from archived reference results; Return to reference restores bundled inputs. |
 | [Methodology](https://cqz623.github.io/avery-climate-memory/methodology.html) | Read all thirteen scientific-method chapters. | [Geometry](https://cqz623.github.io/avery-climate-memory/methodology.html#geometry), [climate-memory recurrence](https://cqz623.github.io/avery-climate-memory/methodology.html#climate-memory), [normalization](https://cqz623.github.io/avery-climate-memory/methodology.html#normalization), [monitoring](https://cqz623.github.io/avery-climate-memory/methodology.html#monitoring), [limitations](https://cqz623.github.io/avery-climate-memory/methodology.html#limitations). |
-| [Research Findings](https://cqz623.github.io/avery-climate-memory/findings.html) | Review completed E1–E6 experiments, quantitative results and original publication figures. | [E1](https://cqz623.github.io/avery-climate-memory/findings.html#E1), [E2](https://cqz623.github.io/avery-climate-memory/findings.html#E2), [E3](https://cqz623.github.io/avery-climate-memory/findings.html#E3), [E4](https://cqz623.github.io/avery-climate-memory/findings.html#E4), [E5](https://cqz623.github.io/avery-climate-memory/findings.html#E5), [E6](https://cqz623.github.io/avery-climate-memory/findings.html#E6), [downloads](https://cqz623.github.io/avery-climate-memory/findings.html#downloads). |
+| [Research Findings](https://cqz623.github.io/avery-climate-memory/findings.html) | Review V10 robustness findings and eight new figures; expand the dated archive for the unchanged E1–E6 experiments and 44 original figures. | [E1](https://cqz623.github.io/avery-climate-memory/findings.html#E1), [E2](https://cqz623.github.io/avery-climate-memory/findings.html#E2), [E3](https://cqz623.github.io/avery-climate-memory/findings.html#E3), [E4](https://cqz623.github.io/avery-climate-memory/findings.html#E4), [E5](https://cqz623.github.io/avery-climate-memory/findings.html#E5), [E6](https://cqz623.github.io/avery-climate-memory/findings.html#E6), [downloads](https://cqz623.github.io/avery-climate-memory/findings.html#downloads). |
 
 Existing experiment configuration links open the original simulator. Published configurations and subsequent exploratory edits are distinguished; editing controls does not overwrite the sealed experiment definitions or recompute imported fixed monitoring-priority results.
 
@@ -38,7 +39,19 @@ The existing simulation includes:
 - Existing wetting/drying/threshold sensitivity experiments, dynamic monitoring-priority composition and four computational site-selection strategies.
 - Optional actual-date NASA POWER historical forcing, explicit frozen reference profiles and initialization diagnostics.
 
-## Selected completed computational findings
+## V10.0 executed results
+
+Two independent executions each completed 240 unique annual configurations. The raw ensemble is byte-identical, and 348 comparisons against archived E1/E4 outputs reproduce 9,966,948 values exactly. All previously supplied Grasshopper references remain within the original rounded numerical precision. See [scientific audit](outputs/V10.0/SCIENTIFIC_AUDIT.md), [research findings](outputs/V10.0/RESEARCH_FINDINGS.md) and [validation](outputs/V10.0/VALIDATION.txt).
+
+V10 persistence pools qualifying simulated days within 2026–2035 and 2037–2046 (3652 days each). In ACCESS-CM2 / SSP5-8.5 / Seasonal V2.1 at α0.15 β0.20 θ0.40, original-area-weighted persistence changes 22.079894% → 20.992724% (−1.087170 pp). MRI-ESM2-0 / SSP5-8.5 increases; the other five combinations decrease. Each climate experiment retains its own fixed 2021–2031 normalization. These are finite modeled outcomes, not isolated emissions effects or physical moisture changes.
+
+The primary area-weighted upper 20% classification, tested at 10% and 30%, produces 1136 connected regions and six candidate points. Persistent Exposure / Model Validation / Exploratory / Reference purposes cover 18.850302% / 1.000077% / 1.285217% / 70.724779% of original analyzed area. Structural/no modeled wetting and intermediate categories are retained. “Reference” means outside the high class, not physically dry. Model, scenario, parameter, temporal and threshold membership changes remain separate. Classification stability is not prediction accuracy or agreement on change direction.
+
+[Exact experiment configurations](outputs/V10.0/experiment-configurations.json) · [classification rules](outputs/V10.0/classification-rules.json) · [methods and selection rules](outputs/V10.0/CLASSIFICATION_METHODOLOGY.md) · [summary](outputs/V10.0/experiment-summary.json) · [face persistence CSV](outputs/V10.0/face-level-persistence.csv) · [face uncertainty CSV](outputs/V10.0/face-level-uncertainty.csv) · [regions CSV](outputs/V10.0/monitoring-regions.csv) · [plan JSON](outputs/V10.0/monitoring-plan.json) · [plan CSV](outputs/V10.0/monitoring-plan.csv) · [empty future-observation template](outputs/V10.0/empty-field-observation-template.csv).
+
+Candidate face IDs are 14474,14907, 23094, 14936, 22904 and 20119. They remain `fieldVerified:false`. Selection uses categorical purpose quotas, connected regions, original orientation/height coverage and source-coordinate spacing; it does not infer physical access or installation feasibility. Manual changes export as custom plans and leave the reference bundle unchanged.
+
+## Archived V9.2 computational findings
 
 These statements reproduce the existing [V9.2 findings registry](research/findings-data.json). The rows answer different questions and use different metrics and aggregations; they are not a common effect-size scale. The complete contexts, settings, source pointers and tables remain in the [research report](research/report.txt).
 
@@ -89,9 +102,21 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory ..
 
 Then open `http://127.0.0.1:8765/avery-climate-memory/` when the checkout directory is named `avery-climate-memory`.
 
-The preserved [V9.2 instructions](research/reproduction.txt) describe optional scientific batch execution, table exports, figure generation and map capture. They identify the executed Node/Python/plotting/browser-helper versions. Those tools are needed only to reproduce prior research outputs, not to use the published platform. V9.3 introduces no additional experiment.
+The preserved [V9.2 instructions](research/reproduction.txt) describe optional scientific batch execution, table exports, figure generation and map capture. They identify the executed Node/Python/plotting/browser-helper versions. Those tools are needed only to reproduce prior research outputs, not to use the published platform. Those historical outputs remain unchanged. V10 adds the separately sealed robustness experiment described above.
 
-To reproduce the current V9.3 presentation, optionally run `node tools/publication/build.cjs` from a checkout containing the pinned Git commit `b2e123fb7c304b10b96fc7951e32d4ca862b93a4`. The builder reads the preserved archives, resource catalog and existing verified results; it writes only the three presentation pages plus `publication/overview.json` and `publication/configurations.json`. It does not rerun the scientific experiments. Run historical V9.1/V9.2 generators in an isolated snapshot checkout or extracted archival package so they do not overwrite the V9.3 presentation; the preservation tests use isolated copies for this reason.
+Optional V10 reproduction tools (Node and Python dependencies are for research reproduction only):
+
+```sh
+node tools/v10/experiment.cjs --run
+node tools/v10/build-results.cjs
+python3 tools/v10/figures.py
+node tools/publication/build.cjs
+node --test tests/*.test.cjs
+```
+
+Read the protocol before rerunning the experiment: it records initialization, full-precision annual aggregation, Float32 daily-cache ambiguity guards, exact source hashes, reduced sensitivity coverage and limitations. Run fresh repetitions in separate isolated snapshot checkouts; `--run` writes the executed reference artifacts and should not overwrite a reviewed output bundle. Do not use `--resume` for an independent repetition. The original reference artifact is sealed by [reproducibility.json](outputs/V10.0/reproducibility.json). Statistical figures retain exact plotted data in [statistical-manifest.json](outputs/V10.0/figures/statistical-manifest.json). Spatial figures use the actual original viewer and retain capture measurements. No backend or build system is required to visit the committed static site.
+
+The optional presentation builder reads the preserved archives and V10 executed summary; it writes only the three pages and the existing two presentation-binding JSON files. The exact V10 bridge addon is tested separately, then removed for byte-for-byte comparison of all six original inline blocks. Historical generators should be run in isolated snapshot checkouts so they do not overwrite the current presentation. The dated V9.3 audit hashes are still checked against their historical snapshot; the V10 validation separately audits current changes.
 
 ## Scientific and publication limits
 
