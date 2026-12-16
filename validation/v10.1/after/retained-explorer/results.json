@@ -1,0 +1,184 @@
+{
+  "startedUtc": "2026-12-16T04:57:24.947Z",
+  "base": "http://127.0.0.1:8781/avery-climate-memory/",
+  "checks": [
+    {
+      "name": "Explorer skip link focuses the contextual evidence panel",
+      "passed": true
+    },
+    {
+      "name": "Automatic reference monitoring map, unique DOM and no ensemble / face-history initialization",
+      "passed": true,
+      "loader": {
+        "requests": [
+          {
+            "path": "monitoring-plan.json",
+            "phase": "plan",
+            "bytes": 14707,
+            "durationMs": 1.9000000953674316
+          },
+          {
+            "path": "monitoring-regions.json",
+            "phase": "regions",
+            "bytes": 1246663,
+            "durationMs": 6.599999904632568
+          },
+          {
+            "path": "explorer-map-data.bin",
+            "phase": "maps",
+            "bytes": 2652144,
+            "durationMs": 9.5
+          }
+        ],
+        "bytes": 3913514,
+        "chunkDownloads": 0,
+        "chunkCacheEntries": 0
+      },
+      "referenceReadyMs": 569.338875
+    },
+    {
+      "name": "desktop-1440-dpr1-monitoring actual rendering",
+      "passed": true,
+      "measurements": {
+        "loaded": true,
+        "workspace": "reference",
+        "inputSource": "bundled",
+        "selectedFace": -1,
+        "referenceDisplay": {
+          "id": "monitoring:cut20Category",
+          "label": "Monitoring purpose · upper-area top20%",
+          "min": 0,
+          "max": 6,
+          "units": "category",
+          "categorical": true,
+          "context": "Archived Reference Results · nominal upper-area top20% boundary; exact frozen V10 rules, six cases and twelve representative sensitivity cases. No candidate relocation.",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "year": 2046,
+            "day": 276,
+            "method": 1,
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "mode": "v10Reference"
+          }
+        },
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "v10Reference"
+        },
+        "advancedSettings": null,
+        "faceCount": 29468,
+        "meshId": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+        "camera": {
+          "position": [
+            147.25495325685398,
+            -210.25546319181132,
+            242.787274061331
+          ],
+          "target": [
+            0.049999237060546875,
+            -0.02500152587890625,
+            42.27500152463698
+          ]
+        },
+        "viewer": {
+          "css": [
+            1008,
+            808
+          ],
+          "buffer": [
+            1008,
+            808
+          ],
+          "viewport": [
+            0,
+            0,
+            1008,
+            808
+          ],
+          "scissor": false
+        },
+        "history": {
+          "inFlight": false,
+          "queued": false,
+          "faceCacheEntries": 0,
+          "workerFailed": false
+        },
+        "memory": {
+          "geometries": 7,
+          "textures": 0,
+          "sceneObjects": 9
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1,
+        "canvas": {
+          "x": 0,
+          "y": 91.5625,
+          "width": 1008,
+          "height": 808
+        },
+        "aside": {
+          "x": 1008,
+          "y": 91.5625,
+          "width": 432,
+          "height": 808.4375
+        },
+        "main": {
+          "x": 0,
+          "y": 91.5625,
+          "width": 1008,
+          "height": 808.4375
+        },
+        "scroll": [
+          1440,
+          900
+        ]
+      },
+      "actualPixels": {
+        "dimensions": [
+          1008,
+          809
+        ],
+        "inkPixels": 79779,
+        "bounds": [
+          27,
+          236,
+          980,
+          787
+        ],
+        "centroid": [
+          0.5068245074637735,
+          0.5682102556148195
+        ],
+        "span": [
+          0.9464285714285714,
+          0.6823238566131026
+        ]
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "id": "desktop-1440-dpr1-monitoring",
+      "file": "validation/v10.1/after/retained-explorer/desktop-1440-dpr1-monitoring.png",
+      "sha256": "af7aa8435686ec5577852c32aad9ea8fd934b87971c8f7848279dbae7125744c"
+    }
+  ],
+  "limitations": [],
+  "pageErrors": [],
+  "browser": "159.0.8154.107",
+  "referenceReadyMs": 569.338875,
+  "finishedUtc": "2026-12-16T04:57:26.414Z",
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'monitoring'\n- 'uncertainty'\n\n    at ${CHECKOUT}/tests/v10-explorer-browser.cjs:82:10",
+  "passed": false
+}

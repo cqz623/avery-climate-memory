@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: Gregorian dates retain leap days, century rules and UTC day identity
+ok 1 - Gregorian dates retain leap days, century rules and UTC day identity
+  ---
+  duration_ms: 1.098834
+  type: 'test'
+  ...
+# Subtest: inclusive window statistics clip wet spells at both actual date boundaries
+ok 2 - inclusive window statistics clip wet spells at both actual date boundaries
+  ---
+  duration_ms: 0.217292
+  type: 'test'
+  ...
+# Subtest: single-day windows never import a neighboring long wet spell
+ok 3 - single-day windows never import a neighboring long wet spell
+  ---
+  duration_ms: 0.080583
+  type: 'test'
+  ...
+# Subtest: initially wet analysis day is a clipped segment rather than an inferred new event
+ok 4 - initially wet analysis day is a clipped segment rather than an inferred new event
+  ---
+  duration_ms: 0.414375
+  type: 'test'
+  ...
+# Subtest: full-year dry and continuously wet cases retain zero and complete day coverage
+ok 5 - full-year dry and continuously wet cases retain zero and complete day coverage
+  ---
+  duration_ms: 0.182458
+  type: 'test'
+  ...
+# Subtest: full-precision threshold equality qualifies without an invented physical tolerance
+ok 6 - full-precision threshold equality qualifies without an invented physical tolerance
+  ---
+  duration_ms: 0.085042
+  type: 'test'
+  ...
+# Subtest: Float32 boundary ambiguity prevents false exact window persistence and duration claims
+ok 7 - Float32 boundary ambiguity prevents false exact window persistence and duration claims
+  ---
+  duration_ms: 0.116542
+  type: 'test'
+  ...
+# Subtest: threshold spans retain actual gaps and explicit ambiguous intervals
+ok 8 - threshold spans retain actual gaps and explicit ambiguous intervals
+  ---
+  duration_ms: 0.350625
+  type: 'test'
+  ...
+# Subtest: missing data, invalid date windows and invalid threshold inputs are rejected
+ok 9 - missing data, invalid date windows and invalid threshold inputs are rejected
+  ---
+  duration_ms: 0.204833
+  type: 'test'
+  ...
+# Subtest: annual records preserve authoritative wet-day counts, leap-year coverage and bridge-year scope
+ok 10 - annual records preserve authoritative wet-day counts, leap-year coverage and bridge-year scope
+  ---
+  duration_ms: 0.177125
+  type: 'test'
+  ...
+# Subtest: actual archived Float32 histories reproduce original annual wet days, events and longest runs
+ok 11 - actual archived Float32 histories reproduce original annual wet days, events and longest runs
+  ---
+  duration_ms: 43.169375
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 85.756584

@@ -1,0 +1,145 @@
+{
+  "review": "V10.1 independent final read-only source review",
+  "reviewer": "v101_temporal",
+  "baselineCommit": "4c2d418be4e1c9999d91ebd18de61ef77be2c95d",
+  "reviewedUtc": "2026-12-16T05:00:07.114727+00:00",
+  "productionFiles": [
+    {
+      "path": "v101-data.js",
+      "sha256": "d3748a13cdeb33b8ff21c2e7986b95cf4571b5121f26b60df69d34b9ce58e92f"
+    },
+    {
+      "path": "explorer-spatial.js",
+      "sha256": "6b91826f1384dd355bf154b3aff0c3667878f5546df035f007fb289ed6c0704b"
+    },
+    {
+      "path": "explorer-forcing.js",
+      "sha256": "85e204231b4496ae57e81f09eef9de2171ed448c0afa8784c89c43415d4d8f7c"
+    },
+    {
+      "path": "tools/v101/explorer-bridge.js",
+      "sha256": "7e0fcd2a8ec7c576f854d508cffbab7895ce4acc58f3179d7c08d4d69094203b"
+    },
+    {
+      "path": "explorer-ui-v101.js",
+      "sha256": "dc5d57690d99539cae18fa932d0aa97e924d8dc714b1a1a94c6fbcfeb7ed7218"
+    },
+    {
+      "path": "explorer-temporal.js",
+      "sha256": "2788e204e0ef2ae559961d7c8af139138a71ef5c2b8f268551b4f920f24a08f4"
+    }
+  ],
+  "reviewMethod": "Read-only source review and original-input checks. No additional browser job was started. Browser assertions below reference the separate integrated test report, not source inspection alone. No blanket browser/cross-platform guarantee is asserted.",
+  "blockers": [],
+  "findings": [
+    {
+      "id": "V101-R01",
+      "severity": "P2",
+      "blocking": false,
+      "file": "explorer-spatial.js",
+      "line": 97,
+      "related": [
+        {
+          "file": "explorer-spatial.js",
+          "line": 32
+        },
+        {
+          "file": "tools/v101/explorer-bridge.js",
+          "line": 90
+        }
+      ],
+      "issue": "Persistence continuous display overrides category0 original faces to gray but continuous legend does not identify the gray override, so it can be confused with neutral context geometry.",
+      "recommendedChange": "Add compact gray key: no modeled wetting mechanism; not field-verified dryness. Preserve all values and colors.",
+      "status": "RESOLVED",
+      "resolvedUtc": "2026-12-16T05:00:07.114727+00:00",
+      "resolutionEvidence": {
+        "method": "Read-only final source inspection; no browser rerun in this review",
+        "file": "explorer-spatial.js",
+        "line": 100,
+        "literal": "No modeled wetting mechanism; not field-verified dryness"
+      }
+    },
+    {
+      "id": "V101-R02",
+      "severity": "P2",
+      "blocking": false,
+      "file": "explorer-ui-v101.js",
+      "line": 273,
+      "issue": "Monitoring decision table retains archived top20 purpose/region values but labels are unqualified while top10/30 preview can be active. Preview strip is correct; plan values are not changed.",
+      "recommendedChange": "Qualify these rows as archived top20 reference purpose/region.",
+      "status": "RESOLVED",
+      "resolvedUtc": "2026-12-16T05:00:07.114727+00:00",
+      "resolutionEvidence": {
+        "method": "Read-only final source inspection; no browser rerun in this review",
+        "file": "explorer-ui-v101.js",
+        "line": 273,
+        "literal": "Archived top20 monitoring purpose"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "scope": "Original source preservation",
+      "result": "PASS",
+      "evidence": {
+        "indexBlocks": {
+          "geomData": {
+            "byteIdentical": true,
+            "sha256": "7ab418a2ce228bc2fff3f5e326df7f322ab69130d02fdd4bbe43e5176da2d267"
+          },
+          "climateData": {
+            "byteIdentical": true,
+            "sha256": "22c1ac1b5a6a57de0a107cf53e090b4b00cf127f57bd1a41e6b4754f0865f8d8"
+          },
+          "workerCode": {
+            "byteIdentical": true,
+            "sha256": "d60b2c8b99383a2450ef6c209f2a04fa318220ed5fd0c4744dd68c5e37801dfe"
+          }
+        },
+        "spatialJsonGitBlob": "b66cda689482d7917f3f2d9040a287266a242135",
+        "spatialJsonMatchesBaseline": true,
+        "changedTrackedOutputFiles": []
+      }
+    },
+    {
+      "scope": "Loader integrity and scientific coverage",
+      "result": "REVIEWED",
+      "evidence": "V101Data validates exact ACCESS585Seasonal0.15/0.20/0.40 configuration, 29,468 alignment,21 Gregorian rows,2036 bridge/notpooled, classification20 parity, old raw-artifact/protocol provenance, binary checksum/size, bounded8chunk LRU and deduplicated pending reads. Annual rows derive actual worker statistics, not endpoint interpolation."
+    },
+    {
+      "scope": "Source-specific map units and previews",
+      "result": "REVIEWED",
+      "evidence": "Spatial maps keep pooled differences in pp, blend explicitly visual-only, rank explicitly area-relative, original top20 unchanged, top10/30 preview separate from candidate relocation. Five source maps have distinct scopes: six-case model/scenario membership, representative2026/2046 parameter/threshold sensitivity, endpoint-to-pool time differences."
+    },
+    {
+      "scope": "Daily data lifecycle and precision",
+      "result": "PASS_WITH_PRIOR_INTEGRATION_EVIDENCE",
+      "evidence": "16 integrated checks: actual selected worker history and strict Float32 array parity; exact integer and annualP parity; annual means/peaks tolerance1e-12 for one-ULP cross-runtime Math.exp;2036leap;scope-restricted threshold cases;last-wins held actual worker requests;cached latest request superseding active/queued tasks;changed face/reset/error recovery;one worker and32-entry bridge LRU;no ensemble job. Actual canvas PNG remained byte-identical while selected daily date/brush changed."
+    },
+    {
+      "scope": "Clear selection / Advanced / return / unload",
+      "result": "REVIEWED",
+      "evidence": "Selection tokens and temporal destruction block stale repaint; clearSelection cancels daily tasks and removes selected chart; Advanced restores original material/tone mapping and cancels temporal work; return reinitializes verified reference and resets spatial/temporal/custom plan; pagehide removes handlers and clears caches/material scratch."
+    },
+    {
+      "scope": "Forcing interpretation",
+      "result": "PASS_WITH_UNIT_AND_SOURCE_EVIDENCE",
+      "evidence": "Original climate() body is byte-exact. Diagnostic terms preserve original exposure normalizations and recurrence exponents. Raw climate units are separate from dimensionless exponent units; selected date synchronized; labels disclaim on-site observations/material fluxes/causal contribution. Eight forcing tests previously passed including actual Float32 recurrence residual checks."
+    },
+    {
+      "scope": "Plan immutability under preview",
+      "result": "REVIEWED",
+      "evidence": "Boundary/source views do not mutate working plan. Only explicit Add/Remove/Reset mutate custom plan; same budget/spacing/region rules preserved. Reference candidate export uses original configuration and plan; custom export clearly marked."
+    }
+  ],
+  "testReports": [
+    "validation/v10.1/after/temporal/results.json",
+    "validation/v10.1/component/temporal-component.json"
+  ],
+  "limitations": [
+    "This final pass adds no new Safari/WebKit or browser screenshots; root baseline/after suite owns viewport and pixel validation.",
+    "Current review hashes precede any root-owned label clarifications; rerun production source hashes after final freeze.",
+    "Not a new full240configuration experiment; old archived science remains preserved and supporting21year replay is validated separately by data agent."
+  ],
+  "openFindings": 0
+}

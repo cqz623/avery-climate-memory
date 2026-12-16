@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "avery-v10.1-complete-validation/1.0",
+  "stage": "before",
+  "startingCommit": "4c2d418be4e1c9999d91ebd18de61ef77be2c95d",
+  "startedUtc": "2026-12-16T04:15:47.517Z",
+  "scope": "Execute existing V10.0 scientific, native Explorer/document, original interaction/rendering and benchmark suites with isolated V10.1 outputs. Nested V10 harness baselineCommit is its historical scientific baseline88fa3ff, not the V10.1 starting main; this top-level startingCommit identifies the actual checkout.",
+  "jobs": [
+    {
+      "name": "node",
+      "args": [
+        "tools/v10/run-regressions.cjs",
+        "node"
+      ],
+      "startedUtc": "2026-12-16T04:15:47.532Z",
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 464658
+    },
+    {
+      "name": "browser",
+      "args": [
+        "tools/v10/run-regressions.cjs",
+        "browser"
+      ],
+      "startedUtc": "2026-12-16T04:23:32.192Z",
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 512499
+    },
+    {
+      "name": "rendering",
+      "args": [
+        "tools/v10/run-regressions.cjs",
+        "rendering"
+      ],
+      "startedUtc": "2026-12-16T04:32:04.691Z",
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 243495
+    },
+    {
+      "name": "maps",
+      "args": [
+        "tools/v10/run-regressions.cjs",
+        "maps"
+      ],
+      "startedUtc": "2026-12-16T04:36:08.187Z",
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 17870
+    },
+    {
+      "name": "explorer",
+      "args": [
+        "tests/v10-explorer-browser.cjs"
+      ],
+      "startedUtc": "2026-12-16T04:36:26.057Z",
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 14267
+    },
+    {
+      "name": "documents",
+      "args": [
+        "tests/v10-documents-browser.cjs"
+      ],
+      "startedUtc": "2026-12-16T04:36:40.325Z",
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 11778
+    },
+    {
+      "name": "benchmark",
+      "args": [
+        "tools/v10/run-regressions.cjs",
+        "benchmark"
+      ],
+      "startedUtc": "2026-12-16T04:36:52.103Z",
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 53459
+    },
+    {
+      "name": "interaction",
+      "args": [
+        "tools/v10/benchmark-explorer.cjs"
+      ],
+      "startedUtc": "2026-12-16T04:37:45.563Z",
+      "status": 0,
+      "signal": null,
+      "elapsedMs": 10629
+    },
+    {
+      "name": "matched",
+      "startedUtc": "2026-12-16T04:37:56.429Z",
+      "status": 0,
+      "signal": null
+    }
+  ],
+  "sourceBefore": {
+    "index.html": "7e3f36436221d7483105afd09db6f2d38ae476537fd13986315c2c29591a8cd2",
+    "explorer-data.js": "ba1089bc034fd60dbff7aca12de32b5d35a075c5cdeece6feac803c81bde9bc5",
+    "explorer-ui.js": "bccfa9276066dd7c1fc14daa4b1d69d24a796f28d6268437bcb44a81b17759ac",
+    "explorer.css": "30086cc2e53a9755b034639a1c0e65da1252bec55babc0620e9c752147725ad3",
+    "tools/v10/explorer-bridge.js": "38825a7bd26acb694bf18fee47dd426c773069e46d106d1b58ecd233860688ae",
+    "outputs/V10.0/explorer-manifest.json": "681eaa449834f31696b04ebcf0d15abe9080c107c170e9b28c5bedd44a0dbb40"
+  },
+  "finishedUtc": "2026-12-16T04:38:11.104Z",
+  "sourceAfter": {
+    "index.html": "7e3f36436221d7483105afd09db6f2d38ae476537fd13986315c2c29591a8cd2",
+    "explorer-data.js": "ba1089bc034fd60dbff7aca12de32b5d35a075c5cdeece6feac803c81bde9bc5",
+    "explorer-ui.js": "bccfa9276066dd7c1fc14daa4b1d69d24a796f28d6268437bcb44a81b17759ac",
+    "explorer.css": "30086cc2e53a9755b034639a1c0e65da1252bec55babc0620e9c752147725ad3",
+    "tools/v10/explorer-bridge.js": "38825a7bd26acb694bf18fee47dd426c773069e46d106d1b58ecd233860688ae",
+    "outputs/V10.0/explorer-manifest.json": "681eaa449834f31696b04ebcf0d15abe9080c107c170e9b28c5bedd44a0dbb40"
+  },
+  "sourceUnchanged": true,
+  "passed": true
+}

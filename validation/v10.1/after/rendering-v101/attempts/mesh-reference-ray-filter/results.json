@@ -1,0 +1,13 @@
+{
+  "startedUtc": "2026-12-16T04:49:40.471Z",
+  "sourceIndexSha256": "a5c547b0360700000c2603ec606e64ef07ee1f917c6f51f78ae7f5bad674adf3",
+  "checks": [],
+  "pageErrors": [],
+  "limitations": [
+    "Native Chrome only; this script does not establish physical material validity. Actual DPR/page-zoom tests use native PNG pixels, not projected geometry as a substitute."
+  ],
+  "browser": "159.0.8154.107",
+  "passed": false,
+  "failure": "AssertionError [ERR_ASSERTION]: Visible original faces provide actual raster samples\n    at assertState (${CHECKOUT}/tests/v101-rendering.cjs:37:10)\n    at async ${CHECKOUT}/tests/v101-rendering.cjs:44:15",
+  "finishedUtc": "2026-12-16T04:49:42.770Z"
+}

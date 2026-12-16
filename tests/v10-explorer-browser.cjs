@@ -13,7 +13,13 @@ const report={startedUtc:new Date().toISOString(),base:BASE,checks:[],screenshot
 const check=(name,detail={})=>{report.checks.push({name,passed:true,...detail});console.log('PASS',name);};
 const frame=page=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
 const ready=page=>page.waitForFunction(()=>window.AveryMonitoringExplorer?.getSnapshot().ready&&window.AveryMonitoringBridge?.getSnapshot().inputSource==='bundled',{},{timeout:60000});
-async function select(page,id){await page.evaluate(id=>AveryMonitoringBridge.select(id,{focus:false}),id);await page.waitForFunction(id=>AveryMonitoringExplorer.getSnapshot().selectedFace===id&&AveryMonitoringExplorer.getSnapshot().curveFace===id,id,{timeout:60000});}
+// V10.1 presentation migration only: the preserved paired V10 histories and
+// manual plan are now progressively disclosed. Perform their real native
+// disclosure actions before retaining every original data/cache/constraint check.
+async function reveal(locator){await locator.waitFor({state:'attached'});const ids=await locator.evaluate(e=>{const a=[];let i=0;for(let n=e.parentElement;n;n=n.parentElement)if(n.tagName==='DETAILS'&&!n.open){if(!n.id)n.id='v10-retained-disclosure-'+i++;a.unshift(n.id);}return a;});for(const id of ids)await locator.page().locator('#'+id+'>summary').click();}
+async function visibleClick(locator){await reveal(locator);await locator.click();}
+async function paired(page){const d=page.locator('#v101EndpointComparison');if(await page.evaluate(()=>!!window.AveryInteractionBridge)){await d.waitFor({state:'attached'});await reveal(d);if(!await d.evaluate(n=>n.open))await d.locator(':scope>summary').click();}}
+async function select(page,id){await page.evaluate(id=>AveryMonitoringBridge.select(id,{focus:false}),id);await page.waitForFunction(id=>AveryMonitoringExplorer.getSnapshot().selectedFace===id,id,{timeout:60000});await paired(page);await page.waitForFunction(id=>AveryMonitoringExplorer.getSnapshot().selectedFace===id&&AveryMonitoringExplorer.getSnapshot().curveFace===id,id,{timeout:60000});}
 async function nativeScreenshot(page){
  if(page.viewportSize())return page.screenshot({animations:'disabled',scale:'device'});
  // At actual Chrome page zoom, Playwright's CSS-sized crop is not the native
@@ -56,7 +62,7 @@ async function rendering(page,id,dpr){
  assert.ok(Math.max(...pixel.span)>.45&&Math.min(...pixel.span)>.16,'Actual rendered scene substantially fills its limiting viewport axis');
  const pixelFile=path.join(OUT,id+'-canvas.png');fs.writeFileSync(pixelFile,raw);check(id+' actual rendering',{measurements:measured,actualPixels:pixel});return measured;
 }
-async function download(page,button,file){const waiting=page.waitForEvent('download');await page.locator(button).click();const d=await waiting;const target=path.join(OUT,file);await d.saveAs(target);return fs.readFileSync(target,'utf8');}
+async function download(page,button,file){const waiting=page.waitForEvent('download');await visibleClick(page.locator(button));const d=await waiting;const target=path.join(OUT,file);await d.saveAs(target);return fs.readFileSync(target,'utf8');}
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--no-sandbox']});
  try{
@@ -65,18 +71,18 @@ async function download(page,button,file){const waiting=page.waitForEvent('downl
   page.on('pageerror',e=>report.pageErrors.push(e.message));
   const started=performance.now();await page.goto(BASE,{waitUntil:'domcontentloaded'});await ready(page);await frame(page);report.referenceReadyMs=performance.now()-started;
   assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('aside').count(),1);assert.equal(await page.locator('#publicationNav').count(),1);assert.equal(await page.locator('#view canvas').count(),1);
-  assert.equal(await page.locator('h1').textContent(),'Where should we monitor?');assert.equal(await page.locator('[role=tab]').count(),3);
+  assert.equal(await page.locator('h1').textContent(),'Where should we monitor?');assert.equal(await page.locator('#explorerMapBar [role=tab]').count(),3);
   await page.locator('.publication-skip').focus();await page.keyboard.press('Enter');assert.equal(await page.evaluate(()=>document.activeElement.id),'explorerEvidence');check('Explorer skip link focuses the contextual evidence panel');
   const initial=await page.evaluate(async()=>{const b=await V10ReferenceData.open();return{ui:AveryMonitoringExplorer.getSnapshot(),source:AveryMonitoringBridge.getSnapshot(),diagnostics:b.diagnostics(),plan:JSON.stringify(b.plan),faceCount:b.manifest.faceCount,categories:b.manifest.summary.categories};});
   assert.equal(initial.ui.map,'monitoring');assert.equal(initial.faceCount,29468);assert.equal(initial.diagnostics.chunkDownloads,0);assert.equal(initial.source.history.inFlight,false);
   for(const c of initial.categories)assert.ok((await page.locator('#explorerOverview').textContent()).includes(c.areaPercent.toFixed(2)+'%'),'Overview uses executed category area '+c.code);
   check('Automatic reference monitoring map, unique DOM and no ensemble / face-history initialization',{loader:initial.diagnostics,referenceReadyMs:report.referenceReadyMs});
   await rendering(page,'desktop-1440-dpr1-monitoring',1);
-  await page.locator('#explorerMap-monitoring').focus();await page.keyboard.press('ArrowLeft');
+  await page.locator('#explorerMap-monitoring').focus();await page.keyboard.press('ArrowLeft');await frame(page);
   assert.equal(await page.evaluate(()=>AveryMonitoringExplorer.getSnapshot().map),'uncertainty');assert.equal(await page.evaluate(()=>document.activeElement.id),'explorerMap-uncertainty');
-  await page.keyboard.press('Home');assert.equal(await page.evaluate(()=>AveryMonitoringExplorer.getSnapshot().map),'persistence');
-  await page.keyboard.press('End');assert.equal(await page.evaluate(()=>AveryMonitoringExplorer.getSnapshot().map),'monitoring');
-  assert.equal(await page.locator('[role=tab][tabindex="0"]').count(),1);check('Primary map tabs support roving arrow / Home / End keyboard navigation');
+  await page.keyboard.press('Home');await frame(page);assert.equal(await page.evaluate(()=>AveryMonitoringExplorer.getSnapshot().map),'persistence');
+  await page.keyboard.press('End');await frame(page);assert.equal(await page.evaluate(()=>AveryMonitoringExplorer.getSnapshot().map),'monitoring');
+  assert.equal(await page.locator('#explorerMapBar [role=tab][tabindex="0"]').count(),1);check('Primary map tabs support roving arrow / Home / End keyboard navigation');
   const camera=initial.source.camera;
   for(const map of ['persistence','uncertainty','monitoring']){
    await page.locator('#explorerMap-'+map).click();await frame(page);
@@ -94,7 +100,7 @@ async function download(page,button,file){const waiting=page.waitForEvent('downl
   }
   assert.ok(Number.isInteger(nativePick)&&nativePick>=0&&nativePick<29468,'A real pointer click on the rendered canvas selects an original analysis face');
   check('Native canvas picking updates original-face evidence',{selectedFace:nativePick});
-  const face=initial.ui.candidates[0];await page.locator('#explorerPlan li').first().locator('button').first().click();
+  const face=initial.ui.candidates[0];await visibleClick(page.locator('#explorerPlan li').first().locator('button').first());await page.waitForFunction(()=>!!document.getElementById('v101EndpointComparison'));await paired(page);
   await page.waitForFunction(id=>AveryMonitoringExplorer.getSnapshot().curveFace===id,face,{timeout:60000});
   assert.equal(await page.locator('[data-evidence-layer]').count(),5);
   const history=await page.evaluate(async id=>{
@@ -106,14 +112,14 @@ async function download(page,button,file){const waiting=page.waitForEvent('downl
   assert.equal(history.ui.selectedFace,face);assert.ok((await page.locator('#explorerSelected').textContent()).includes(history.face.futurePersistencePercent.toFixed(2)+'%'));
   await capture(page,'selected-face-evidence');check('Five evidence layers and two complete actual-worker daily curves',{faceId:face,days:[365,365],chartPrecision:'Original Float32 history; SVG coordinates rounded to0.001 user units'});
   await page.locator('.explorer-selection-title button').click();assert.equal(await page.evaluate(()=>AveryMonitoringExplorer.getSnapshot().selectedFace),null);
-  await page.locator('#explorerPlan li').first().locator('button').first().click();await page.waitForFunction(id=>AveryMonitoringExplorer.getSnapshot().selectedFace===id&&AveryMonitoringExplorer.getSnapshot().curveFace===id,face);check('Overview followed by selecting the same candidate reopens its evidence');
+  await visibleClick(page.locator('#explorerPlan li').first().locator('button').first());await page.waitForFunction(()=>!!document.getElementById('v101EndpointComparison'));await paired(page);await page.waitForFunction(id=>AveryMonitoringExplorer.getSnapshot().selectedFace===id&&AveryMonitoringExplorer.getSnapshot().curveFace===id,face);check('Overview followed by selecting the same candidate reopens its evidence');
   for(const map of ['persistence','uncertainty','monitoring']){await page.locator('#explorerMap-'+map).click();await frame(page);const s=await page.evaluate(()=>AveryMonitoringExplorer.getSnapshot());assert.equal(s.selectedFace,face);assert.equal(s.curveFace,face);}
   check('Map switches retain the selected original face and actual history');
-  await page.evaluate(ids=>ids.forEach(id=>AveryMonitoringBridge.select(id,{focus:false})),initial.ui.candidates);
+  await page.evaluate(ids=>ids.forEach(id=>AveryMonitoringBridge.select(id,{focus:false})),initial.ui.candidates);await page.waitForFunction(id=>AveryMonitoringExplorer.getSnapshot().selectedFace===id,initial.ui.candidates.at(-1));await paired(page);
   await page.waitForFunction(id=>AveryMonitoringExplorer.getSnapshot().curveFace===id,initial.ui.candidates.at(-1),{timeout:60000});check('Rapid selections are last-wins without stale chart replacement');
   const referenceExport=JSON.parse(await download(page,'#explorerExportJSON','reference-plan-export.json'));assert.equal(referenceExport.custom,false);assert.equal(referenceExport.candidates.length,6);
   const first=initial.ui.candidates[0];await select(page,first);
-  await page.locator(`#explorerPlan button[aria-label="Remove candidate face ${first}"]`).click();assert.equal((await page.evaluate(()=>AveryMonitoringExplorer.getSnapshot())).candidates.length,5);
+  await visibleClick(page.locator(`#explorerPlan button[aria-label="Remove candidate face ${first}"]`));assert.equal((await page.evaluate(()=>AveryMonitoringExplorer.getSnapshot())).candidates.length,5);
   await page.locator('[data-evidence-layer="5"]').evaluate(n=>n.open=true);await page.locator('#explorerEditCandidate').click();
   assert.equal((await page.evaluate(()=>AveryMonitoringExplorer.getSnapshot())).candidates.length,6);
   const customExport=JSON.parse(await download(page,'#explorerExportJSON','custom-plan-export.json'));assert.equal(customExport.custom,true);assert.equal(customExport.source,'Custom Exploratory Monitoring Plan');assert.equal(customExport.purposeQuotasEnforced,false);
@@ -123,8 +129,8 @@ async function download(page,button,file){const waiting=page.waitForEvent('downl
   check('Manual remove/add, six-location constraints and contextual JSON/CSV exports preserve the reference plan');
   const alternate=await page.evaluate(async()=>{const b=await V10ReferenceData.open(),ids=new Set(AveryMonitoringExplorer.getSnapshot().candidates);return b.regions.find(r=>r.eligible&&r.faces.some(id=>!ids.has(id))).faces.find(id=>!ids.has(id));});
   await select(page,alternate);await page.locator('[data-evidence-layer="5"]').evaluate(n=>n.open=true);await page.locator('#explorerEditCandidate').click();assert.ok((await page.locator('#explorerPlanMessage').textContent()).includes('budget is full'));check('Custom edits reject an over-budget seventh location');
-  await page.locator('#explorerResetPlan').click();assert.deepEqual((await page.evaluate(()=>AveryMonitoringExplorer.getSnapshot())).candidates,initial.ui.candidates);
-  const kept=initial.ui.candidates[1];await page.locator(`#explorerPlan button[aria-label="Remove candidate face ${first}"]`).click();
+  await visibleClick(page.locator('#explorerResetPlan'));assert.deepEqual((await page.evaluate(()=>AveryMonitoringExplorer.getSnapshot())).candidates,initial.ui.candidates);
+  const kept=initial.ui.candidates[1];await visibleClick(page.locator(`#explorerPlan button[aria-label="Remove candidate face ${first}"]`));
   const sameRegion=await page.evaluate(async id=>{const b=await V10ReferenceData.open(),c=b.plan.candidates.find(c=>c.faceId===id);return b.regions[c.regionIndex].faces.find(f=>f!==id);},kept);
   await select(page,sameRegion);await page.locator('[data-evidence-layer="5"]').evaluate(n=>n.open=true);await page.locator('#explorerEditCandidate').click();assert.ok((await page.locator('#explorerPlanMessage').textContent()).includes('already represents this connected region'));check('Custom edits reject duplicate connected-region representation');
   const tooClose=await page.evaluate(async()=>{
@@ -134,7 +140,7 @@ async function download(page,button,file){const waiting=page.waitForEvent('downl
   });
   if(tooClose!==null){await select(page,tooClose);await page.locator('[data-evidence-layer="5"]').evaluate(n=>n.open=true);await page.locator('#explorerEditCandidate').click();assert.ok((await page.locator('#explorerPlanMessage').textContent()).includes('closer than'));check('Custom edits reject source-coordinate spacing violations',{faceId:tooClose});}
   else report.limitations.push('No eligible real face in an unused region violated spacing against the five retained reference candidates; that UI rejection branch was not exercised.');
-  await page.locator('#explorerResetPlan').click();
+  await visibleClick(page.locator('#explorerResetPlan'));
   const memoryBefore=await page.evaluate(()=>AveryMonitoringBridge.getSnapshot().memory);
   for(let i=0;i<9;i++){await page.locator('#explorerMap-'+['monitoring','persistence','uncertainty'][i%3]).click();await frame(page);}
   const memoryAfter=await page.evaluate(()=>AveryMonitoringBridge.getSnapshot().memory);assert.ok(memoryAfter.geometries<=memoryBefore.geometries+1&&memoryAfter.textures<=memoryBefore.textures&&memoryAfter.sceneObjects<=memoryBefore.sceneObjects+1);check('Repeated map switches do not accumulate geometry or textures',{before:memoryBefore,after:memoryAfter});
@@ -182,8 +188,8 @@ async function download(page,button,file){const waiting=page.waitForEvent('downl
   assert.ok(failed.replies.every(r=>r.rejected&&r.name==='Error'));assert.ok(failed.next.rejected);assert.equal(failed.snapshot.history.inFlight,false);assert.equal(failed.snapshot.history.queued,false);assert.equal(failed.snapshot.history.workerFailed,true);
   check('Simulated worker error settles both in-flight and queued history promises',{simulation:'Test constructor holds compareHistory requests, then dispatches a synthetic worker ErrorEvent; this is not an observed native worker crash.'});
   await life.locator('#returnReference').click();await life.waitForFunction(()=>AveryMonitoringBridge.getSnapshot().inputSource==='bundled'&&!AveryMonitoringBridge.getSnapshot().history.workerFailed&&window.__v10Workers.length===2);check('Reference return reinitializes the failed worker from verified original inputs');
-  await life.evaluate(id=>AveryMonitoringBridge.select(id,{focus:false}),initial.ui.candidates[0]);await life.waitForFunction(()=>AveryMonitoringBridge.getSnapshot().history.inFlight);
-  await life.evaluate(id=>AveryMonitoringBridge.select(id,{focus:false}),initial.ui.candidates[1]);await life.waitForFunction(id=>AveryMonitoringExplorer.getSnapshot().selectedFace===id&&AveryMonitoringBridge.getSnapshot().history.queued,initial.ui.candidates[1]);
+  await life.evaluate(id=>AveryMonitoringBridge.select(id,{focus:false}),initial.ui.candidates[0]);await paired(life);await life.waitForFunction(()=>AveryMonitoringBridge.getSnapshot().history.inFlight);
+  await life.evaluate(id=>AveryMonitoringBridge.select(id,{focus:false}),initial.ui.candidates[1]);await paired(life);await life.waitForFunction(id=>AveryMonitoringExplorer.getSnapshot().selectedFace===id&&AveryMonitoringBridge.getSnapshot().history.queued,initial.ui.candidates[1]);
   await life.evaluate(()=>window.__v10Workers.at(-1).dispatchEvent(new ErrorEvent('error',{message:'simulated latest-face queue failure',cancelable:true})));
   await life.waitForFunction(()=>document.getElementById('explorerHistoryStatus')?.textContent.includes('Daily history worker failed'));
   assert.equal(await life.evaluate(()=>AveryMonitoringExplorer.getSnapshot().selectedFace),initial.ui.candidates[1]);check('Simulated queued latest-face worker failure replaces the chart requesting message with the actual error');

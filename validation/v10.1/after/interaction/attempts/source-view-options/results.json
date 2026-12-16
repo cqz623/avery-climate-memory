@@ -1,0 +1,220 @@
+{
+  "schemaVersion": "avery-v101-native-workflows/1.0",
+  "startedUtc": "2026-12-16T04:45:56.205Z",
+  "sourceIndexSha256": "47da12cb65ddd37af9f51c22ea3f116572f8d0a14729f89e15420cb7b3eab52e",
+  "checks": [
+    {
+      "name": "01-default-monitoring native pixel/layout and analytical material",
+      "passed": true,
+      "measurement": {
+        "loaded": true,
+        "workspace": "reference",
+        "inputSource": "bundled",
+        "selectedFace": -1,
+        "referenceDisplay": {
+          "id": "monitoring:cut20Category",
+          "label": "Monitoring purpose · upper-area top20%",
+          "min": 0,
+          "max": 6,
+          "units": "category",
+          "categorical": true,
+          "context": "Archived Reference Results · nominal upper-area top20% boundary; exact frozen V10 rules, six cases and twelve representative sensitivity cases. No candidate relocation.",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "year": 2046,
+            "day": 276,
+            "method": 1,
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "mode": "v10Reference"
+          }
+        },
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "v10Reference"
+        },
+        "advancedSettings": null,
+        "faceCount": 29468,
+        "meshId": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+        "camera": {
+          "position": [
+            171.83315600325537,
+            -245.356774453388,
+            276.26597945113673
+          ],
+          "target": [
+            0.049999237060546875,
+            -0.02500152587890625,
+            42.27500152463698
+          ]
+        },
+        "viewer": {
+          "css": [
+            1008,
+            808
+          ],
+          "buffer": [
+            1008,
+            808
+          ],
+          "viewport": [
+            0,
+            0,
+            1008,
+            808
+          ],
+          "scissor": false
+        },
+        "history": {
+          "inFlight": false,
+          "queued": false,
+          "faceCacheEntries": 0,
+          "workerFailed": false
+        },
+        "memory": {
+          "geometries": 7,
+          "textures": 0,
+          "sceneObjects": 9
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1,
+        "canvas": {
+          "x": 0,
+          "y": 91.5625,
+          "width": 1008,
+          "height": 808
+        },
+        "aside": {
+          "x": 1008,
+          "y": 91.5625,
+          "width": 432,
+          "height": 808.4375
+        },
+        "main": {
+          "x": 0,
+          "y": 91.5625,
+          "width": 1008,
+          "height": 808.4375
+        },
+        "scroll": [
+          1440,
+          900
+        ],
+        "style": {
+          "daily": {
+            "inFlight": false,
+            "queued": false,
+            "cacheEntries": 0
+          },
+          "analyticalMaterial": "MeshBasicMaterial",
+          "lightingIndependent": true,
+          "outputEncoding": 3000,
+          "display": {
+            "field": "cut20Category",
+            "label": "Monitoring purpose · upper-area top20%",
+            "min": 0,
+            "max": 6,
+            "units": "category"
+          }
+        }
+      },
+      "pixels": {
+        "size": [
+          1008,
+          809
+        ],
+        "inkPixels": 205539,
+        "centroid": [
+          0.4905490602447749,
+          0.4962604127393927
+        ],
+        "span": [
+          1,
+          0.8454882571075402
+        ]
+      }
+    },
+    {
+      "name": "Original geometry is selected by an actual native canvas pointer",
+      "passed": true,
+      "face": 2315
+    },
+    {
+      "name": "Workflow1 actual endpoints, continuous explicitly visual blend, signed difference and unchanged ranks/camera",
+      "passed": true
+    },
+    {
+      "name": "Workflow2 actual annual/leap-year/day/forcing/window statistics and representative threshold result",
+      "passed": true
+    },
+    {
+      "name": "Workflow3 exact top10/20/30 classes, real transitions, immutable candidates and reset",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    {
+      "id": "01-default-monitoring",
+      "file": "validation/v10.1/after/interaction/01-default-monitoring.png",
+      "sha256": "e7f580f8bd5b20b60bdd64e0f5dca031fb745209fd174c2fe787542ed96bf59c"
+    },
+    {
+      "id": "02-reference-persistence",
+      "file": "validation/v10.1/after/interaction/02-reference-persistence.png",
+      "sha256": "9891b5654f60a3d276f1dae9fa87e7127f9020872137d556d191776af153f6e2"
+    },
+    {
+      "id": "03-future-persistence",
+      "file": "validation/v10.1/after/interaction/03-future-persistence.png",
+      "sha256": "d7a29eda6ea104986327ca5531a3a628d947193a3dbc97e87f90b852e32b337b"
+    },
+    {
+      "id": "04-difference",
+      "file": "validation/v10.1/after/interaction/04-difference.png",
+      "sha256": "8654b5ddc2595cf280e4016305cb5a7cf5e562c37bf1d44b65057dd895e6f0bb"
+    },
+    {
+      "id": "05-temporal-exploration",
+      "file": "validation/v10.1/after/interaction/05-temporal-exploration.png",
+      "sha256": "1f274feb64aa0857211176ddde79284c7f1862d5e3862d68e020a8bb4ba38fcd"
+    },
+    {
+      "id": "06-threshold-sensitivity",
+      "file": "validation/v10.1/after/interaction/06-threshold-sensitivity.png",
+      "sha256": "5c22b81225efb0dc9859580a9c0ddb4e45885f55eee1e65ba249da40ac589822"
+    },
+    {
+      "id": "07-top10-preview",
+      "file": "validation/v10.1/after/interaction/07-top10-preview.png",
+      "sha256": "7c43dd36552a8025bc62f55925a438c4f2e2f321fb24b8066b4f670c3f19beff"
+    },
+    {
+      "id": "08-top30-preview",
+      "file": "validation/v10.1/after/interaction/08-top30-preview.png",
+      "sha256": "3df32c85b978731a1dcbc2ac9f9cc83b1829e84d00fc7a5869d2afb041c85f44"
+    },
+    {
+      "id": "09-classification-transitions",
+      "file": "validation/v10.1/after/interaction/09-classification-transitions.png",
+      "sha256": "994dcc928486a92b6edd724b3d96bc59c25fb8f8cce8f56bff2d000ff7d79043"
+    }
+  ],
+  "videos": [],
+  "latencies": [],
+  "limitations": [],
+  "pageErrors": [],
+  "browser": "159.0.8154.107",
+  "passed": false,
+  "error": "locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#v101SourceView')\u001b[22m\n\u001b[2m    - locator resolved to <select id=\"v101SourceView\" aria-label=\"Selected uncertainty source visualization\">[object HTMLOptionElement],[object HTMLOptionElem…</select>\u001b[22m\n\u001b[2m  - attempting select option action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - did not find some options\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - did not find some options\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    60 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m       - did not find some options\u001b[22m\n\u001b[2m     - retrying select option action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at workflow4 (${CHECKOUT}/tests/v101-browser.cjs:34:620)\n    at async ${CHECKOUT}/tests/v101-browser.cjs:35:736",
+  "finishedUtc": "2026-12-16T04:46:48.522Z"
+}

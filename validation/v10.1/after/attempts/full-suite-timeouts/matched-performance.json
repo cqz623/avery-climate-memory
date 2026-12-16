@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "avery-v10.1-matched-performance/1.0",
+  "startingCommit": "4c2d418be4e1c9999d91ebd18de61ef77be2c95d",
+  "sourceIndexSha256": "a5c547b0360700000c2603ec606e64ef07ee1f917c6f51f78ae7f5bad674adf3",
+  "startedUtc": "2026-12-16T07:08:19.157Z",
+  "base": "http://127.0.0.1:8781/avery-climate-memory/",
+  "method": {
+    "samplesPerWorkload": 3,
+    "viewport": [
+      1440,
+      900
+    ],
+    "dpr": 2,
+    "fixedFace": 14474,
+    "configuration": {
+      "key": "ACCESS-CM2|ssp585",
+      "comparisonKey": "ACCESS-CM2|ssp585",
+      "method": 1,
+      "a": 0.15,
+      "b": 0.2,
+      "th": 0.4,
+      "metric": "persistence"
+    },
+    "workloads": "Identical bridge selection for original face14474; identical original-worker two-year2026/2046 and same-year2046/2046 history requests in separate fresh contexts. Map-button action to actual render return is measured with the same native buttons. No 240-configuration ensemble is requested.",
+    "limits": "Local CPU/DOM/render-return observations, not WAN latency or physical screen-photon timing. API selection is labeled separately from pointer performance. Main V8 excludes workers, GPU heaps and unreported external ArrayBuffer stores. UI chart workload changes are descriptive and not a matched recurrence comparison; matched scientific API groups are separate."
+  },
+  "ordinary": [],
+  "history": [],
+  "errors": [],
+  "browser": "159.0.8154.107",
+  "passed": false,
+  "error": "page.waitForFunction: Timeout 30000ms exceeded.\n    at newControls (${CHECKOUT}/tools/v101/benchmark.cjs:33:60)\n    at async ${CHECKOUT}/tools/v101/benchmark.cjs:43:691",
+  "finishedUtc": "2026-12-16T07:08:50.904Z"
+}
