@@ -1,0 +1,296 @@
+{
+  "schemaVersion": "avery-v10.1-matched-performance/1.0",
+  "startingCommit": "4c2d418be4e1c9999d91ebd18de61ef77be2c95d",
+  "sourceIndexSha256": "7e3f36436221d7483105afd09db6f2d38ae476537fd13986315c2c29591a8cd2",
+  "startedUtc": "2026-12-16T04:37:56.658Z",
+  "base": "http://127.0.0.1:8781/avery-climate-memory/",
+  "method": {
+    "samplesPerWorkload": 3,
+    "viewport": [
+      1440,
+      900
+    ],
+    "dpr": 2,
+    "fixedFace": 14474,
+    "configuration": {
+      "key": "ACCESS-CM2|ssp585",
+      "comparisonKey": "ACCESS-CM2|ssp585",
+      "method": 1,
+      "a": 0.15,
+      "b": 0.2,
+      "th": 0.4,
+      "metric": "persistence"
+    },
+    "workloads": "Identical bridge selection for original face14474; identical original-worker two-year2026/2046 and same-year2046/2046 history requests in separate fresh contexts. Map-button action to actual render return is measured with the same native buttons. No 240-configuration ensemble is requested.",
+    "limits": "Local CPU/DOM/render-return observations, not WAN latency or physical screen-photon timing. API selection is labeled separately from pointer performance. Main V8 excludes workers, GPU heaps and unreported external ArrayBuffer stores. UI chart workload changes are descriptive and not a matched recurrence comparison; matched scientific API groups are separate. A reported cached duration of0ms means below the measurement clock resolution, not zero computational cost."
+  },
+  "ordinary": [
+    {
+      "repeat": 0,
+      "initial": {
+        "firstScene": 507.90000009536743,
+        "firstReferenceMap": 762.4000000953674,
+        "domContentLoaded": 532.2999999523163,
+        "readyObserved": 802.5999999046326
+      },
+      "maps": [
+        {
+          "mode": "persistence",
+          "actionToRenderReturnMs": 81.79999995231628
+        },
+        {
+          "mode": "uncertainty",
+          "actionToRenderReturnMs": 53.200000047683716
+        },
+        {
+          "mode": "monitoring",
+          "actionToRenderReturnMs": 64.70000004768372
+        }
+      ],
+      "raster": {
+        "file": "matched-reference-0.png",
+        "pixels": [
+          2016,
+          1618
+        ],
+        "inkPixels": 269109,
+        "sha256": "c5916fcc3b30f5ba6101efe8d8cd95e61cd7a96558a54be72dde10109e81456d"
+      },
+      "coldSelection": {
+        "apiSelectionToEvidenceMs": 9,
+        "apiSelectionToChartMs": 672.1000001430511,
+        "face": 14474
+      },
+      "cachedSelection": {
+        "apiSelectionToEvidenceMs": 2.0999999046325684,
+        "apiSelectionToChartMs": 2.5,
+        "face": 14474
+      },
+      "mainV8AfterInteractions": {
+        "Documents": 1,
+        "Nodes": 5724,
+        "JSHeapUsedSize": 14482672,
+        "JSHeapTotalSize": 47120384
+      },
+      "workerCount": 1,
+      "features": {
+        "annualChart": false,
+        "periodSlider": false,
+        "boundarySlider": false
+      },
+      "referenceData": {
+        "bytes": 4122410,
+        "chunkDownloads": 1,
+        "chunkCacheEntries": 1
+      }
+    },
+    {
+      "repeat": 1,
+      "initial": {
+        "firstScene": 456.30000019073486,
+        "firstReferenceMap": 655.6000001430511,
+        "domContentLoaded": 479.60000014305115,
+        "readyObserved": 678.2000000476837
+      },
+      "maps": [
+        {
+          "mode": "persistence",
+          "actionToRenderReturnMs": 141.5
+        },
+        {
+          "mode": "uncertainty",
+          "actionToRenderReturnMs": 114.40000009536743
+        },
+        {
+          "mode": "monitoring",
+          "actionToRenderReturnMs": 130.89999985694885
+        }
+      ],
+      "raster": {
+        "file": "matched-reference-1.png",
+        "pixels": [
+          2016,
+          1618
+        ],
+        "inkPixels": 269109,
+        "sha256": "c5916fcc3b30f5ba6101efe8d8cd95e61cd7a96558a54be72dde10109e81456d"
+      },
+      "coldSelection": {
+        "apiSelectionToEvidenceMs": 9.099999904632568,
+        "apiSelectionToChartMs": 1005.7999999523163,
+        "face": 14474
+      },
+      "cachedSelection": {
+        "apiSelectionToEvidenceMs": 2.4000000953674316,
+        "apiSelectionToChartMs": 2.799999952316284,
+        "face": 14474
+      },
+      "mainV8AfterInteractions": {
+        "Documents": 1,
+        "Nodes": 5952,
+        "JSHeapUsedSize": 18806344,
+        "JSHeapTotalSize": 47644672
+      },
+      "workerCount": 1,
+      "features": {
+        "annualChart": false,
+        "periodSlider": false,
+        "boundarySlider": false
+      },
+      "referenceData": {
+        "bytes": 4122410,
+        "chunkDownloads": 1,
+        "chunkCacheEntries": 1
+      }
+    },
+    {
+      "repeat": 2,
+      "initial": {
+        "firstScene": 456.59999990463257,
+        "firstReferenceMap": 674.4000000953674,
+        "domContentLoaded": 497,
+        "readyObserved": 737.2000000476837
+      },
+      "maps": [
+        {
+          "mode": "persistence",
+          "actionToRenderReturnMs": 131.39999985694885
+        },
+        {
+          "mode": "uncertainty",
+          "actionToRenderReturnMs": 120
+        },
+        {
+          "mode": "monitoring",
+          "actionToRenderReturnMs": 130.70000004768372
+        }
+      ],
+      "raster": {
+        "file": "matched-reference-2.png",
+        "pixels": [
+          2016,
+          1618
+        ],
+        "inkPixels": 269109,
+        "sha256": "c5916fcc3b30f5ba6101efe8d8cd95e61cd7a96558a54be72dde10109e81456d"
+      },
+      "coldSelection": {
+        "apiSelectionToEvidenceMs": 15.200000047683716,
+        "apiSelectionToChartMs": 655.0999999046326,
+        "face": 14474
+      },
+      "cachedSelection": {
+        "apiSelectionToEvidenceMs": 2.299999952316284,
+        "apiSelectionToChartMs": 2.5999999046325684,
+        "face": 14474
+      },
+      "mainV8AfterInteractions": {
+        "Documents": 1,
+        "Nodes": 5952,
+        "JSHeapUsedSize": 25056672,
+        "JSHeapTotalSize": 47382528
+      },
+      "workerCount": 1,
+      "features": {
+        "annualChart": false,
+        "periodSlider": false,
+        "boundarySlider": false
+      },
+      "referenceData": {
+        "bytes": 4122410,
+        "chunkDownloads": 1,
+        "chunkCacheEntries": 1
+      }
+    }
+  ],
+  "history": [
+    {
+      "repeat": 0,
+      "referenceYear": 2026,
+      "comparisonYear": 2046,
+      "coldMs": 561.4000000953674,
+      "cachedMs": 0,
+      "days": [
+        365,
+        365
+      ],
+      "referenceSha256": "72620c02b01fd625bc26ad7d654084b8907c8d1ba777f7963d6e59da8859108a",
+      "comparisonSha256": "31a3a06f0615c60b5e4682f25040c1654eeb323f693a3b1ffbc507b8669675a3",
+      "workerCount": 1
+    },
+    {
+      "repeat": 1,
+      "referenceYear": 2026,
+      "comparisonYear": 2046,
+      "coldMs": 574,
+      "cachedMs": 0,
+      "days": [
+        365,
+        365
+      ],
+      "referenceSha256": "72620c02b01fd625bc26ad7d654084b8907c8d1ba777f7963d6e59da8859108a",
+      "comparisonSha256": "31a3a06f0615c60b5e4682f25040c1654eeb323f693a3b1ffbc507b8669675a3",
+      "workerCount": 1
+    },
+    {
+      "repeat": 2,
+      "referenceYear": 2026,
+      "comparisonYear": 2046,
+      "coldMs": 566.1000001430511,
+      "cachedMs": 0,
+      "days": [
+        365,
+        365
+      ],
+      "referenceSha256": "72620c02b01fd625bc26ad7d654084b8907c8d1ba777f7963d6e59da8859108a",
+      "comparisonSha256": "31a3a06f0615c60b5e4682f25040c1654eeb323f693a3b1ffbc507b8669675a3",
+      "workerCount": 1
+    },
+    {
+      "repeat": 0,
+      "referenceYear": 2046,
+      "comparisonYear": 2046,
+      "coldMs": 276.7000000476837,
+      "cachedMs": 0,
+      "days": [
+        365,
+        365
+      ],
+      "referenceSha256": "31a3a06f0615c60b5e4682f25040c1654eeb323f693a3b1ffbc507b8669675a3",
+      "comparisonSha256": "31a3a06f0615c60b5e4682f25040c1654eeb323f693a3b1ffbc507b8669675a3",
+      "workerCount": 1
+    },
+    {
+      "repeat": 1,
+      "referenceYear": 2046,
+      "comparisonYear": 2046,
+      "coldMs": 285.10000014305115,
+      "cachedMs": 0,
+      "days": [
+        365,
+        365
+      ],
+      "referenceSha256": "31a3a06f0615c60b5e4682f25040c1654eeb323f693a3b1ffbc507b8669675a3",
+      "comparisonSha256": "31a3a06f0615c60b5e4682f25040c1654eeb323f693a3b1ffbc507b8669675a3",
+      "workerCount": 1
+    },
+    {
+      "repeat": 2,
+      "referenceYear": 2046,
+      "comparisonYear": 2046,
+      "coldMs": 288.40000009536743,
+      "cachedMs": 0,
+      "days": [
+        365,
+        365
+      ],
+      "referenceSha256": "31a3a06f0615c60b5e4682f25040c1654eeb323f693a3b1ffbc507b8669675a3",
+      "comparisonSha256": "31a3a06f0615c60b5e4682f25040c1654eeb323f693a3b1ffbc507b8669675a3",
+      "workerCount": 1
+    }
+  ],
+  "errors": [],
+  "browser": "159.0.8154.107",
+  "passed": true,
+  "finishedUtc": "2026-12-16T04:38:11.089Z"
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "avery-v101-webkit-smoke/1.0",
+  "startedUtc": "2026-12-16T07:51:47.896Z",
+  "sourceIndexSha256": "a5c547b0360700000c2603ec606e64ef07ee1f917c6f51f78ae7f5bad674adf3",
+  "checks": [],
+  "pageErrors": [],
+  "limitations": [
+    "Cached Playwright WebKit runtime, not Safari.app. This smoke does not establish Safari UI, actual Safari page zoom, or physical external-monitor transfer behavior. Native Chrome supplies those separate actual page-zoom/DPR-transition cases."
+  ],
+  "passed": false,
+  "failure": "browserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> ${USER_HOME}/Library/Caches/ms-playwright/webkit_mac14_arm64_special-2251/pw_run.sh --inspector-pipe --headless --no-startup-window\n<launched> pid=46732\n[pid=46732][err] ${USER_HOME}/Library/Caches/ms-playwright/webkit_mac14_arm64_special-2251/pw_run.sh: line 7: 46738 Bus error: 10           DYLD_FRAMEWORK_PATH=\"$DYLIB_PATH\" DYLD_LIBRARY_PATH=\"$DYLIB_PATH\" \"$PLAYWRIGHT\" \"$@\"\nCall log:\n\u001b[2m  - <launching> ${USER_HOME}/Library/Caches/ms-playwright/webkit_mac14_arm64_special-2251/pw_run.sh --inspector-pipe --headless --no-startup-window\u001b[22m\n\u001b[2m  - <launched> pid=46732\u001b[22m\n\u001b[2m  - [pid=46732][err] ${USER_HOME}/Library/Caches/ms-playwright/webkit_mac14_arm64_special-2251/pw_run.sh: line 7: 46738 Bus error: 10           DYLD_FRAMEWORK_PATH=\"$DYLIB_PATH\" DYLD_LIBRARY_PATH=\"$DYLIB_PATH\" \"$PLAYWRIGHT\" \"$@\"\u001b[22m\n\u001b[2m  - [pid=46732] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=46732] <kill>\u001b[22m\n\u001b[2m  - [pid=46732] <will force kill>\u001b[22m\n\u001b[2m  - [pid=46732] exception while trying to kill process: Error: kill ESRCH\u001b[22m\n\u001b[2m  - [pid=46732] <process did exit: exitCode=138, signal=null>\u001b[22m\n\u001b[2m  - [pid=46732] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=46732] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=46732] <gracefully close end>\u001b[22m\n\n    at ${CHECKOUT}/tests/v101-webkit.cjs:15:39\n    at Object.<anonymous> (${CHECKOUT}/tests/v101-webkit.cjs:15:1937)",
+  "finishedUtc": "2026-12-16T07:51:48.256Z"
+}

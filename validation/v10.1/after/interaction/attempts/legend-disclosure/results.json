@@ -1,0 +1,173 @@
+{
+  "schemaVersion": "avery-v101-native-workflows/1.0",
+  "startedUtc": "2026-12-16T04:39:31.113Z",
+  "sourceIndexSha256": "6b0e77f1a65b3ce96fca2bb0245f7247a4386029070e02e0320174796f838657",
+  "checks": [
+    {
+      "name": "01-default-monitoring native pixel/layout and analytical material",
+      "passed": true,
+      "measurement": {
+        "loaded": true,
+        "workspace": "reference",
+        "inputSource": "bundled",
+        "selectedFace": -1,
+        "referenceDisplay": {
+          "id": "monitoring:cut20Category",
+          "label": "Monitoring purpose · upper-area top20%",
+          "min": 0,
+          "max": 6,
+          "units": "category",
+          "categorical": true,
+          "context": "Archived Reference Results · nominal upper-area top20% boundary; exact frozen V10 rules, six cases and twelve representative sensitivity cases. No candidate relocation.",
+          "configuration": {
+            "key": "ACCESS-CM2|ssp585",
+            "year": 2046,
+            "day": 276,
+            "method": 1,
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "mode": "v10Reference"
+          }
+        },
+        "configuration": {
+          "key": "ACCESS-CM2|ssp585",
+          "year": 2046,
+          "day": 276,
+          "method": 1,
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4,
+          "mode": "v10Reference"
+        },
+        "advancedSettings": null,
+        "faceCount": 29468,
+        "meshId": "f2725034ffdfb62b6094e287871243c3b61a14016ec83ee6c8d1d603e77a644c",
+        "camera": {
+          "position": [
+            214.03081484707906,
+            -305.6212768203785,
+            333.7446732005708
+          ],
+          "target": [
+            0.049999237060546875,
+            -0.02500152587890625,
+            42.27500152463698
+          ]
+        },
+        "viewer": {
+          "css": [
+            1008,
+            808
+          ],
+          "buffer": [
+            1008,
+            808
+          ],
+          "viewport": [
+            0,
+            0,
+            1008,
+            808
+          ],
+          "scissor": false
+        },
+        "history": {
+          "inFlight": false,
+          "queued": false,
+          "faceCacheEntries": 0,
+          "workerFailed": false
+        },
+        "memory": {
+          "geometries": 7,
+          "textures": 0,
+          "sceneObjects": 9
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1,
+        "canvas": {
+          "x": 0,
+          "y": 91.5625,
+          "width": 1008,
+          "height": 808
+        },
+        "aside": {
+          "x": 1008,
+          "y": 91.5625,
+          "width": 432,
+          "height": 808.4375
+        },
+        "main": {
+          "x": 0,
+          "y": 91.5625,
+          "width": 1008,
+          "height": 808.4375
+        },
+        "scroll": [
+          1440,
+          900
+        ],
+        "style": {
+          "daily": {
+            "inFlight": false,
+            "queued": false,
+            "cacheEntries": 0
+          },
+          "analyticalMaterial": "MeshBasicMaterial",
+          "lightingIndependent": true,
+          "outputEncoding": 3000,
+          "display": {
+            "field": "cut20Category",
+            "label": "Monitoring purpose · upper-area top20%",
+            "min": 0,
+            "max": 6,
+            "units": "category"
+          }
+        }
+      },
+      "pixels": {
+        "size": [
+          1008,
+          809
+        ],
+        "inkPixels": 133084,
+        "centroid": [
+          0.49398538212886667,
+          0.4895355086570602
+        ],
+        "span": [
+          1,
+          0.7676143386897404
+        ]
+      }
+    },
+    {
+      "name": "Original geometry is selected by an actual native canvas pointer",
+      "passed": true,
+      "face": 26221
+    }
+  ],
+  "screenshots": [
+    {
+      "id": "01-default-monitoring",
+      "file": "validation/v10.1/after/interaction/01-default-monitoring.png",
+      "sha256": "4d1c948906a7e9312addd4034c32bcd4c20ee922a45dceecc8a3079ce750c1d5"
+    },
+    {
+      "id": "02-reference-persistence",
+      "file": "validation/v10.1/after/interaction/02-reference-persistence.png",
+      "sha256": "6003c90a5742bac9e1fad96a14e58a9bf290cb22cfe4413e299cc616d05af16b"
+    }
+  ],
+  "videos": [],
+  "latencies": [],
+  "limitations": [],
+  "pageErrors": [],
+  "browser": "159.0.8154.107",
+  "passed": false,
+  "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /interpol|simulated year/i. Input:\n\n'Visual blend 43% toward future · modeled persistence\\n' +\n  '0\\n' +\n  '100 % of simulated days\\n' +\n  'Source & interpretation'\n\n    at workflow1 (${CHECKOUT}/tests/v101-browser.cjs:31:644)\n    at async ${CHECKOUT}/tests/v101-browser.cjs:35:679",
+  "finishedUtc": "2026-12-16T04:39:37.841Z"
+}

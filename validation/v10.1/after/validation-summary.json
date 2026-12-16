@@ -1,0 +1,637 @@
+{
+  "schemaVersion": "avery-v10.1-after-summary/1.0",
+  "startingMain": "4c2d418be4e1c9999d91ebd18de61ef77be2c95d",
+  "completedUtc": "2026-12-16T07:53:36.327Z",
+  "sourceUnchangedDuringSuite": true,
+  "nodeChecks": 389,
+  "retainedNodeChecks": 344,
+  "newNodeChecks": 45,
+  "retainedBrowserChecks": 939,
+  "retainedBenchmarkRecords": 15,
+  "actualPixelChecks": 82,
+  "responsiveCases": 49,
+  "native": {
+    "v101": {
+      "passed": true,
+      "available": true,
+      "checks": 12,
+      "browser": "159.0.8154.107",
+      "pageErrors": []
+    },
+    "temporal": {
+      "passed": true,
+      "available": true,
+      "checks": 16,
+      "browser": "159.0.8154.107",
+      "pageErrors": []
+    },
+    "raster": {
+      "passed": true,
+      "available": true,
+      "checks": 26,
+      "browser": "159.0.8154.107",
+      "pageErrors": []
+    },
+    "webkit": {
+      "passed": null,
+      "available": false,
+      "skipped": "Native cached WebKit crashes during launch with Bus error10 before any page exists; no assertions executed. Safari.app was not tested.",
+      "checks": 0,
+      "pageErrors": []
+    },
+    "explorer": {
+      "passed": true,
+      "available": true,
+      "checks": 33,
+      "browser": "159.0.8154.107",
+      "pageErrors": []
+    },
+    "documents": {
+      "passed": true,
+      "available": true,
+      "checks": 32,
+      "browser": "159.0.8154.107",
+      "pageErrors": []
+    },
+    "component": {
+      "passed": true,
+      "available": true,
+      "checks": 9,
+      "pageErrors": []
+    }
+  },
+  "mapPixelPreservation": {
+    "passed": true,
+    "maps": [
+      {
+        "id": "E1-reference",
+        "file": "validation/v10.1/after/maps/E1-reference.png",
+        "originalFile": "research/figures/maps/E1-reference.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E1-future",
+        "file": "validation/v10.1/after/maps/E1-future.png",
+        "originalFile": "research/figures/maps/E1-future.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E1-difference",
+        "file": "validation/v10.1/after/maps/E1-difference.png",
+        "originalFile": "research/figures/maps/E1-difference.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E1-mean-difference",
+        "file": "validation/v10.1/after/maps/E1-mean-difference.png",
+        "originalFile": "research/figures/maps/E1-mean-difference.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E2-ACCESS-CM2-ssp245",
+        "file": "validation/v10.1/after/maps/E2-ACCESS-CM2-ssp245.png",
+        "originalFile": "research/figures/maps/E2-ACCESS-CM2-ssp245.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E2-MRI-ESM2-0-ssp245",
+        "file": "validation/v10.1/after/maps/E2-MRI-ESM2-0-ssp245.png",
+        "originalFile": "research/figures/maps/E2-MRI-ESM2-0-ssp245.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E2-MRI-ESM2-0-ssp585",
+        "file": "validation/v10.1/after/maps/E2-MRI-ESM2-0-ssp585.png",
+        "originalFile": "research/figures/maps/E2-MRI-ESM2-0-ssp585.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E2-MIROC6-ssp245",
+        "file": "validation/v10.1/after/maps/E2-MIROC6-ssp245.png",
+        "originalFile": "research/figures/maps/E2-MIROC6-ssp245.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E2-MIROC6-ssp585",
+        "file": "validation/v10.1/after/maps/E2-MIROC6-ssp585.png",
+        "originalFile": "research/figures/maps/E2-MIROC6-ssp585.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E2-ensemble-ssp245",
+        "file": "validation/v10.1/after/maps/E2-ensemble-ssp245.png",
+        "originalFile": "research/figures/maps/E2-ensemble-ssp245.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E2-agreement-ssp245",
+        "file": "validation/v10.1/after/maps/E2-agreement-ssp245.png",
+        "originalFile": "research/figures/maps/E2-agreement-ssp245.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E2-spread-ssp245",
+        "file": "validation/v10.1/after/maps/E2-spread-ssp245.png",
+        "originalFile": "research/figures/maps/E2-spread-ssp245.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E2-ensemble-ssp585",
+        "file": "validation/v10.1/after/maps/E2-ensemble-ssp585.png",
+        "originalFile": "research/figures/maps/E2-ensemble-ssp585.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E2-agreement-ssp585",
+        "file": "validation/v10.1/after/maps/E2-agreement-ssp585.png",
+        "originalFile": "research/figures/maps/E2-agreement-ssp585.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E2-spread-ssp585",
+        "file": "validation/v10.1/after/maps/E2-spread-ssp585.png",
+        "originalFile": "research/figures/maps/E2-spread-ssp585.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E3-transfer-difference",
+        "file": "validation/v10.1/after/maps/E3-transfer-difference.png",
+        "originalFile": "research/figures/maps/E3-transfer-difference.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E4-alpha-response",
+        "file": "validation/v10.1/after/maps/E4-alpha-response.png",
+        "originalFile": "research/figures/maps/E4-alpha-response.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E4-beta-response",
+        "file": "validation/v10.1/after/maps/E4-beta-response.png",
+        "originalFile": "research/figures/maps/E4-beta-response.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E4-factorial-range",
+        "file": "validation/v10.1/after/maps/E4-factorial-range.png",
+        "originalFile": "research/figures/maps/E4-factorial-range.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E5-max-daily-rain",
+        "file": "validation/v10.1/after/maps/E5-max-daily-rain.png",
+        "originalFile": "research/figures/maps/E5-max-daily-rain.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E5-max-three-day-rain",
+        "file": "validation/v10.1/after/maps/E5-max-three-day-rain.png",
+        "originalFile": "research/figures/maps/E5-max-three-day-rain.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E5-longest-rainy-run",
+        "file": "validation/v10.1/after/maps/E5-longest-rainy-run.png",
+        "originalFile": "research/figures/maps/E5-longest-rainy-run.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E5-longest-dry-run",
+        "file": "validation/v10.1/after/maps/E5-longest-dry-run.png",
+        "originalFile": "research/figures/maps/E5-longest-dry-run.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E6-method-A",
+        "file": "validation/v10.1/after/maps/E6-method-A.png",
+        "originalFile": "research/figures/maps/E6-method-A.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E6-method-B",
+        "file": "validation/v10.1/after/maps/E6-method-B.png",
+        "originalFile": "research/figures/maps/E6-method-B.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E6-method-C",
+        "file": "validation/v10.1/after/maps/E6-method-C.png",
+        "originalFile": "research/figures/maps/E6-method-C.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      },
+      {
+        "id": "E6-method-D",
+        "file": "validation/v10.1/after/maps/E6-method-D.png",
+        "originalFile": "research/figures/maps/E6-method-D.png",
+        "byteIdentical": true,
+        "vectorIdentical": true,
+        "pixels": 3570000,
+        "paletteSamples": 32
+      }
+    ],
+    "comparedPixels": 96390000,
+    "changedPixels": 0,
+    "paletteSamples": 864
+  },
+  "grasshopper": {
+    "actual": {
+      "weighted": 0.27618768755676704,
+      "faceMean": 0.2583598808967082,
+      "minimum": 0,
+      "maximum": 0.46640557050704956,
+      "face23308": 0.3440472483634949,
+      "face3359": 0.3449285924434662,
+      "face21876": 0,
+      "face28342": 0,
+      "priority": 37.51179757032604
+    },
+    "suppliedTargets": {
+      "weighted": 0.276188,
+      "faceMean": 0.25836,
+      "minimum": 0,
+      "maximum": 0.466406,
+      "face23308": 0.344047,
+      "face3359": 0.344929,
+      "face21876": 0,
+      "face28342": 0,
+      "priority": 37.511798
+    },
+    "discrepancies": {
+      "weighted": -3.1244323295265275e-7,
+      "faceMean": -1.1910329178466128e-7,
+      "minimum": 0,
+      "maximum": -4.294929504267131e-7,
+      "face23308": 2.483634948813318e-7,
+      "face3359": -4.075565337990916e-7,
+      "face21876": 0,
+      "face28342": 0,
+      "priority": -4.2967396041149186e-7
+    }
+  },
+  "originalScientificHistoriesByteIdentical": true,
+  "initialCoordinatorPassed": false,
+  "recovery": {
+    "schemaVersion": "avery-v10.1-validation-recovery/1.0",
+    "finishedUtc": "2026-12-16T07:53:36.272355+00:00",
+    "originalCoordinatorReport": "attempts/full-suite-timeouts/execution.json",
+    "originalCoordinatorPassed": false,
+    "unchangedScientificAssertionsAndTimeouts": true,
+    "productionSourcesUnchanged": true,
+    "sourceHashesAfterRecovery": {
+      "index.html": "a5c547b0360700000c2603ec606e64ef07ee1f917c6f51f78ae7f5bad674adf3",
+      "explorer-data.js": "ba1089bc034fd60dbff7aca12de32b5d35a075c5cdeece6feac803c81bde9bc5",
+      "explorer-ui.js": "bccfa9276066dd7c1fc14daa4b1d69d24a796f28d6268437bcb44a81b17759ac",
+      "explorer.css": "30086cc2e53a9755b034639a1c0e65da1252bec55babc0620e9c752147725ad3",
+      "tools/v10/explorer-bridge.js": "38825a7bd26acb694bf18fee47dd426c773069e46d106d1b58ecd233860688ae",
+      "outputs/V10.0/explorer-manifest.json": "681eaa449834f31696b04ebcf0d15abe9080c107c170e9b28c5bedd44a0dbb40",
+      "explorer-ui-v101.js": "dc5d57690d99539cae18fa932d0aa97e924d8dc714b1a1a94c6fbcfeb7ed7218",
+      "v101-data.js": "d3748a13cdeb33b8ff21c2e7986b95cf4571b5121f26b60df69d34b9ce58e92f",
+      "explorer-v101.css": "d259d32f2dc6e13e17680c86208bb932b3a98914766a2c055cb643e338ff0cda",
+      "explorer-spatial.js": "6b91826f1384dd355bf154b3aff0c3667878f5546df035f007fb289ed6c0704b",
+      "explorer-spatial.css": "807a1c3647b76b2cb2430315bb6ea451503e0b404f05f59b8f3771557486f218",
+      "explorer-temporal.js": "2788e204e0ef2ae559961d7c8af139138a71ef5c2b8f268551b4f920f24a08f4",
+      "explorer-temporal.css": "3db21a2cb82bce32ae8d1ac025852554fc4221de677e3c9405999cbfd1287c8a",
+      "explorer-forcing.js": "85e204231b4496ae57e81f09eef9de2171ed448c0afa8784c89c43415d4d8f7c",
+      "tools/v101/explorer-bridge.js": "7e0fcd2a8ec7c576f854d508cffbab7895ce4acc58f3179d7c08d4d69094203b",
+      "outputs/V10.1/interaction-manifest.json": "6bc248c9fe7ccb5e87ddc55a60211985ae7e84f3da039d91f1160fb70e2e8ae3"
+    },
+    "retainedBrowser": {
+      "passed": true,
+      "records": 939,
+      "resolvedJobs": [
+        {
+          "name": "site-selection",
+          "status": 0,
+          "elapsedMs": 62905,
+          "records": 107,
+          "testSourceSha256": "470fd9665493e12e575932bfb8f7db2c2e2bab000c8da2d9e9b8e37fc3206790"
+        },
+        {
+          "name": "research-ui",
+          "status": 0,
+          "elapsedMs": 22134,
+          "records": 50,
+          "testSourceSha256": "ca275ec6f9ed3f3fe9f160d34f17c5789db692d2c07e3f8b9e1824bd9c42ca17"
+        }
+      ],
+      "initialTimeouts": [
+        {
+          "name": "site-selection",
+          "elapsedMs": 983118,
+          "testSourceSha256": "470fd9665493e12e575932bfb8f7db2c2e2bab000c8da2d9e9b8e37fc3206790",
+          "failure": "Unchanged360000ms actual priority-source completion wait at fresh DPR2"
+        },
+        {
+          "name": "research-ui",
+          "elapsedMs": 1004617,
+          "testSourceSha256": "ca275ec6f9ed3f3fe9f160d34f17c5789db692d2c07e3f8b9e1824bd9c42ca17",
+          "failure": "Unchanged30000ms networkidle wait after DPR1 archive downloads; DOM/load events already fired"
+        }
+      ]
+    },
+    "optionalTimingHarness": {
+      "initialFailure": "No input event: benchmark pressed End while period slider already100. Harness now reads native starting value and chooses opposite endpoint. No website change or production/scientific assertion changed.",
+      "initialReport": "attempts/full-suite-timeouts/matched-performance.json",
+      "finalPassed": true,
+      "freshOrdinaryContexts": 3,
+      "freshIdenticalScientificContexts": 6
+    },
+    "webkit": {
+      "available": false,
+      "assertionsExecuted": 0,
+      "reason": "Cached WebKit native process Bus error10 before page startup, exit138. Safari.app not tested.",
+      "preservedInitialReport": "attempts/webkit-launch/results.json"
+    },
+    "passed": true
+  },
+  "recordings": [
+    {
+      "id": "workflow-1-stable-spatial-pattern",
+      "file": "validation/v10.1/after/interaction/recordings/workflow-1-stable-spatial-pattern.webm",
+      "bytes": 1530819,
+      "sha256": "3b0578e4950e7ae509611e06b6276a7002592c5d192268b397df6334aeb4a955",
+      "method": "Native Playwright video of actual browser controls, original geometry and source-derived evidence; no conceptual mockup or synthetic scientific data."
+    },
+    {
+      "id": "workflow-2-temporal-sampling",
+      "file": "validation/v10.1/after/interaction/recordings/workflow-2-temporal-sampling.webm",
+      "bytes": 1305715,
+      "sha256": "e5bd520d92df5ebc6bcd60ab93b4bb2df384821e2fe6e6c310fd8f193bb8a1ea",
+      "method": "Native Playwright video of actual browser controls, original geometry and source-derived evidence; no conceptual mockup or synthetic scientific data."
+    },
+    {
+      "id": "workflow-3-classification-robustness",
+      "file": "validation/v10.1/after/interaction/recordings/workflow-3-classification-robustness.webm",
+      "bytes": 1448710,
+      "sha256": "e8c0cf15ebdb4ae2657c3b70e40e75a76e4d5fc2a01cebc43424bf2d3dafa831",
+      "method": "Native Playwright video of actual browser controls, original geometry and source-derived evidence; no conceptual mockup or synthetic scientific data."
+    },
+    {
+      "id": "workflow-4-uncertainty-diagnosis",
+      "file": "validation/v10.1/after/interaction/recordings/workflow-4-uncertainty-diagnosis.webm",
+      "bytes": 2421420,
+      "sha256": "124730b173bf57f7ce8e8a02f3056a5b2d773160eb877153f8bfb5a7a5f252ae",
+      "method": "Native Playwright video of actual browser controls, original geometry and source-derived evidence; no conceptual mockup or synthetic scientific data."
+    }
+  ],
+  "matched": {
+    "firstSceneMs": 313.5,
+    "firstReferenceMapMs": 499.39999985694885,
+    "coldFixedFaceEvidenceMs": 13,
+    "coldOrdinaryOneYearChartMs": 264.7000000476837,
+    "cachedFixedFaceEvidenceMs": 4.5,
+    "cachedOrdinaryChartMs": 4.5,
+    "twoYearOriginalWorkerMs": 496.90000009536743,
+    "sameYearOriginalWorkerMs": 247.89999985694885,
+    "cachedOriginalWorkerMs": 0,
+    "mainV8BytesAfterInteractions": 19768072,
+    "newControls": [
+      {
+        "available": true,
+        "scope": "New-only controls have no baseline equivalent. Input-event to actual render return is separate from actionability overhead; annual DOM and completed original-worker history have separate times.",
+        "periodSlider": [
+          {
+            "id": "v101PeriodBlend",
+            "at": 1535.8999998569489,
+            "field": "persistencePercent-blend-0",
+            "ms": 30
+          },
+          {
+            "id": "v101PeriodBlend",
+            "at": 1602.0999999046326,
+            "field": "persistencePercent-blend-1",
+            "ms": 29.200000047683716
+          }
+        ],
+        "classification": {
+          "id": "v101Cutoff",
+          "at": 1735.2999999523163,
+          "field": "cut10Category",
+          "ms": 30.299999952316284
+        },
+        "uncertainty": [
+          {
+            "source": "models",
+            "actionToRenderReturnMs": 65.19999980926514
+          },
+          {
+            "source": "scenarios",
+            "actionToRenderReturnMs": 63.700000047683716
+          },
+          {
+            "source": "parameters",
+            "actionToRenderReturnMs": 62.90000009536743
+          },
+          {
+            "source": "temporal",
+            "actionToRenderReturnMs": 65.79999995231628
+          },
+          {
+            "source": "threshold",
+            "actionToRenderReturnMs": 64.59999990463257
+          }
+        ],
+        "annualAndDaily": {
+          "id": "v101Year",
+          "at": 2202.2999999523163,
+          "year": 2026,
+          "annualAt": 2203.0999999046326,
+          "dailyAt": 2460.2000000476837,
+          "annualMs": 0.7999999523162842,
+          "dailyMs": 257.90000009536743
+        }
+      },
+      {
+        "available": true,
+        "scope": "New-only controls have no baseline equivalent. Input-event to actual render return is separate from actionability overhead; annual DOM and completed original-worker history have separate times.",
+        "periodSlider": [
+          {
+            "id": "v101PeriodBlend",
+            "at": 1322.6999998092651,
+            "field": "persistencePercent-blend-0",
+            "ms": 44
+          },
+          {
+            "id": "v101PeriodBlend",
+            "at": 1406.0999999046326,
+            "field": "persistencePercent-blend-1",
+            "ms": 29.200000047683716
+          }
+        ],
+        "classification": {
+          "id": "v101Cutoff",
+          "at": 1539.5,
+          "field": "cut10Category",
+          "ms": 27.899999856948853
+        },
+        "uncertainty": [
+          {
+            "source": "models",
+            "actionToRenderReturnMs": 64.79999995231628
+          },
+          {
+            "source": "scenarios",
+            "actionToRenderReturnMs": 64.29999995231628
+          },
+          {
+            "source": "parameters",
+            "actionToRenderReturnMs": 64.79999995231628
+          },
+          {
+            "source": "temporal",
+            "actionToRenderReturnMs": 64.30000019073486
+          },
+          {
+            "source": "threshold",
+            "actionToRenderReturnMs": 65
+          }
+        ],
+        "annualAndDaily": {
+          "id": "v101Year",
+          "at": 2005.6999998092651,
+          "year": 2026,
+          "annualAt": 2006.3999998569489,
+          "dailyAt": 2259.699999809265,
+          "annualMs": 0.7000000476837158,
+          "dailyMs": 254
+        }
+      },
+      {
+        "available": true,
+        "scope": "New-only controls have no baseline equivalent. Input-event to actual render return is separate from actionability overhead; annual DOM and completed original-worker history have separate times.",
+        "periodSlider": [
+          {
+            "id": "v101PeriodBlend",
+            "at": 1276.2999999523163,
+            "field": "persistencePercent-blend-0",
+            "ms": 28
+          },
+          {
+            "id": "v101PeriodBlend",
+            "at": 1343.8999998569489,
+            "field": "persistencePercent-blend-1",
+            "ms": 28.40000009536743
+          }
+        ],
+        "classification": {
+          "id": "v101Cutoff",
+          "at": 1476.7000000476837,
+          "field": "cut10Category",
+          "ms": 28.899999856948853
+        },
+        "uncertainty": [
+          {
+            "source": "models",
+            "actionToRenderReturnMs": 63
+          },
+          {
+            "source": "scenarios",
+            "actionToRenderReturnMs": 66.20000004768372
+          },
+          {
+            "source": "parameters",
+            "actionToRenderReturnMs": 64.30000019073486
+          },
+          {
+            "source": "temporal",
+            "actionToRenderReturnMs": 63.10000014305115
+          },
+          {
+            "source": "threshold",
+            "actionToRenderReturnMs": 66
+          }
+        ],
+        "annualAndDaily": {
+          "id": "v101Year",
+          "at": 1941.8999998569489,
+          "year": 2026,
+          "annualAt": 1942.5999999046326,
+          "dailyAt": 2197,
+          "annualMs": 0.7000000476837158,
+          "dailyMs": 255.10000014305115
+        }
+      }
+    ],
+    "limits": "Local CPU/DOM/render-return observations, not WAN latency or physical screen-photon timing. API selection is labeled separately from pointer performance. Main V8 excludes workers, GPU heaps and unreported external ArrayBuffer stores. UI chart workload changes are descriptive and not a matched recurrence comparison; matched scientific API groups are separate. Ordinary BEFORE two-year and AFTER one-year UI charts are different workloads. No causal optimization claim. Cached reported0ms means below clock resolution, not zero cost."
+  },
+  "testMigration": "Retained V10 native assertions unchanged. Added native disclosures for lazy paired history/Decision plan, primary-tab scope, and completed-frame waits after primary map keyboard actions. Read-only retained benchmark adapter explicitly opens paired-year history; original dated benchmark unchanged.",
+  "passed": true
+}

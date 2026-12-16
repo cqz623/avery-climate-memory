@@ -8,7 +8,24 @@ An academic computational research project by **Qizhen Chen at Columbia GSAPP**.
 
 The platform investigates how climate exposure, annual and seasonal solar transfer, and response assumptions affect a simplified modeled moisture-memory index on Avery Hall. It connects supplied spatial environmental calculations with daily simulation, future-climate comparisons, sensitivity and uncertainty analysis, and computational monitoring recommendations. The index is dimensionless and physically uncalibrated.
 
-V10.0 is the evidence-based Monitoring Explorer candidate, developed from merged PR #15 (`88fa3ff9e876c3fa76339b12844d4dc0fbfc733a`). Completion remains subject to final review and deployment verification. No final GitHub release is published automatically, and the public website remains the last approved deployment until review and deployment are complete.
+V10.1 is a focused interactive extension of the Monitoring Explorer, developed from merged PR #16 (`4c2d418be4e1c9999d91ebd18de61ef77be2c95d`). Completion remains subject to final review and deployment verification. No final GitHub release is published automatically, and the public website remains the last approved deployment until review and deployment are complete.
+
+## V10.1 — investigating the evidence
+
+The primary interaction remains selecting an original building face. Contextual controls answer one question at a time:
+
+- **Persistence:** compare actual pooled reference/future endpoints, inspect their signed percentage-point difference, or compare original area ranks. Intermediate slider positions are explicitly visual interpolation, not simulated years. The fixed absolute scale remains available alongside a labeled enhanced display with its actual clipped-area percentage.
+- **Monitoring:** use the actual top10/20/30 classification results, inspect genuine area-weighted transitions and candidate stability, then return to the exact top20 reference map and six original points. Previewing a rule does not relocate candidates or overwrite their plan.
+- **Uncertainty:** inspect model, paired-scenario, parameter, temporal and threshold evidence separately. Membership indicators are categorical tested outcomes, not normalized uncertainty scores.
+- **Selected temporal evidence:** explore actual annual statistics, retrieve original-engine daily histories, scrub dates and brush inclusive intervals. Applied wetting/drying exponents and raw climate inputs remain distinct from the response index and from physical field measurements.
+
+The full-face annual sequence was not stored by V10.0. A separate supporting replay of the same primary configuration supplies 2026–2046 annual records. The separately executed2036 bridge year is excluded from both original pooled windows. Wetness-threshold previews retain the archived2026/2046 scope; other years use referenceθ0.40. Daily/window calculations retain explicit Float32-cache ambiguity guards, while annual statistics use the original worker's full-precision classifications. The building map stays pooled/classification evidence while selected-face dates and windows change.
+
+The existing viewer now fits the architecture more closely without scaling geometry. Analytical faces remain unlit; revised display palettes and neutral contextual surfaces are presentation changes. Advanced Simulation and every original scientific dataset, V10 result, figure and archived finding remain available. No fourth primary map, new response equation, composite risk score, backend or required build system is introduced.
+
+[V10.1 implementation](outputs/V10.1/IMPLEMENTATION_REPORT.md) · [interaction design](outputs/V10.1/INTERACTION_DESIGN.md) · [scientific preservation](outputs/V10.1/SCIENTIFIC_PRESERVATION.md) · [data availability](outputs/V10.1/DATA_AVAILABILITY.md) · [validation](outputs/V10.1/VALIDATION.txt) · [performance](outputs/V10.1/PERFORMANCE_REPORT.md).
+
+Optional supporting-data reproduction: `node tools/v101/build-data.cjs` writes only V10.1 outputs using the unchanged original engine. `node tools/publication/build.cjs` reproduces the current static presentation. Use an isolated checkout for historical V10 experiment replays; the reviewed V10.0 bundle is preserved.
 
 ## Website structure
 

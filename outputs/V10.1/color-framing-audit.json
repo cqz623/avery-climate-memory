@@ -1,0 +1,298 @@
+{
+  "schemaVersion": "avery-v101-v10-display-audit/1.0",
+  "baselineCommit": "4c2d418be4e1c9999d91ebd18de61ef77be2c95d",
+  "source": {
+    "indexSha256": "7e3f36436221d7483105afd09db6f2d38ae476537fd13986315c2c29591a8cd2",
+    "spatialSha256": "c6579a0e9a38ee9a709a7eec04e297066eca7f8faaf43822afe1d3fd00a9f7ad",
+    "rawSha256": "52cf423788d67bc96bbeb72122c37b71773e91ecd14a61118270f6aa86e4a35b"
+  },
+  "configuration": {
+    "model": "ACCESS-CM2",
+    "scenario": "ssp585",
+    "solarMethod": 1,
+    "solarLabel": "Seasonal V2.1",
+    "alpha": 0.15,
+    "beta": 0.2,
+    "threshold": 0.4,
+    "referenceYears": [
+      2026,
+      2035
+    ],
+    "futureYears": [
+      2037,
+      2046
+    ],
+    "normalization": "Original independently fixed 2021-2031 statistics of each climate experiment",
+    "illustrativeHistoryYears": [
+      2026,
+      2046
+    ]
+  },
+  "areaUnits": "ft²",
+  "persistenceUnits": "percent of valid simulated days",
+  "totalOriginalArea": 46502.70309410289,
+  "quantileDefinition": "Ascending original-face-area weighted empirical quantile: first value whose cumulative area reaches q×total original area; exact zero retained. This descriptive CDF is distinct from the frozen relative-area ranking midrank method.",
+  "reference": {
+    "minimum": 0,
+    "maximum": 53.39539978094195,
+    "areaWeightedMean": 22.079894172294946,
+    "areaWeightedQuantiles": {
+      "0": 0,
+      "1": 53.39539978094195,
+      "0.1": 5.695509309967141,
+      "0.25": 6.599123767798466,
+      "0.5": 9.857612267250822,
+      "0.75": 37.95180722891566,
+      "0.9": 46.93318729463308,
+      "0.95": 47.94633077765608,
+      "0.99": 49.561883899233294
+    },
+    "zeroFaces": 4400,
+    "zeroArea": 3659.7124642872877,
+    "zeroAreaPercent": 7.8698919004374694,
+    "enhanced0to50Clipping": {
+      "facesAbove": 263,
+      "areaAbove": 254.14434608710582,
+      "areaAbovePercent": 0.5465152113261441,
+      "facesBelow": 0,
+      "areaBelowPercent": 0
+    },
+    "bands": [
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "area": 23446.40127821249,
+        "faces": 15548,
+        "areaPercent": 50.41943740510383
+      },
+      {
+        "minimum": 10,
+        "maximum": 20,
+        "area": 1587.7029708817445,
+        "faces": 1347,
+        "areaPercent": 3.414216519131948
+      },
+      {
+        "minimum": 20,
+        "maximum": 30,
+        "area": 56.216846717071355,
+        "faces": 32,
+        "areaPercent": 0.1208894171233679
+      },
+      {
+        "minimum": 30,
+        "maximum": 40,
+        "area": 11244.866410354718,
+        "faces": 5828,
+        "areaPercent": 24.181102736328253
+      },
+      {
+        "minimum": 40,
+        "maximum": 50,
+        "area": 9902.832345554702,
+        "faces": 6440,
+        "areaPercent": 21.295175735301505
+      },
+      {
+        "minimum": 50,
+        "maximum": 60,
+        "area": 264.6832423818574,
+        "faces": 273,
+        "areaPercent": 0.5691781870104287
+      },
+      {
+        "minimum": 60,
+        "maximum": 70,
+        "area": 0,
+        "faces": 0,
+        "areaPercent": 0
+      },
+      {
+        "minimum": 70,
+        "maximum": 80,
+        "area": 0,
+        "faces": 0,
+        "areaPercent": 0
+      },
+      {
+        "minimum": 80,
+        "maximum": 90,
+        "area": 0,
+        "faces": 0,
+        "areaPercent": 0
+      },
+      {
+        "minimum": 90,
+        "maximum": 100,
+        "area": 0,
+        "faces": 0,
+        "areaPercent": 0
+      }
+    ]
+  },
+  "future": {
+    "minimum": 0,
+    "maximum": 50.191675794085434,
+    "areaWeightedMean": 20.992723733280734,
+    "areaWeightedQuantiles": {
+      "0": 0,
+      "1": 50.191675794085434,
+      "0.1": 5.284775465498357,
+      "0.25": 6.434830230010953,
+      "0.5": 9.173055859802847,
+      "0.75": 36.03504928806134,
+      "0.9": 44.27710843373494,
+      "0.95": 45.125958378970424,
+      "0.99": 46.60460021905805
+    },
+    "zeroFaces": 4400,
+    "zeroArea": 3659.7124642872877,
+    "zeroAreaPercent": 7.8698919004374694,
+    "enhanced0to50Clipping": {
+      "facesAbove": 1,
+      "areaAbove": 2.906677894759626,
+      "areaAbovePercent": 0.0062505568523138775,
+      "facesBelow": 0,
+      "areaBelowPercent": 0
+    },
+    "bands": [
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "area": 24147.98577434789,
+        "faces": 16110,
+        "areaPercent": 51.92813356565964
+      },
+      {
+        "minimum": 10,
+        "maximum": 20,
+        "area": 903.558417199016,
+        "faces": 795,
+        "areaPercent": 1.9430234310693184
+      },
+      {
+        "minimum": 20,
+        "maximum": 30,
+        "area": 553.3605382181614,
+        "faces": 236,
+        "areaPercent": 1.1899534895818438
+      },
+      {
+        "minimum": 30,
+        "maximum": 40,
+        "area": 12046.041956827705,
+        "faces": 6512,
+        "areaPercent": 25.903960749230706
+      },
+      {
+        "minimum": 40,
+        "maximum": 50,
+        "area": 8848.84972961512,
+        "faces": 5814,
+        "areaPercent": 19.02867820760566
+      },
+      {
+        "minimum": 50,
+        "maximum": 60,
+        "area": 2.906677894759626,
+        "faces": 1,
+        "areaPercent": 0.0062505568523138775
+      },
+      {
+        "minimum": 60,
+        "maximum": 70,
+        "area": 0,
+        "faces": 0,
+        "areaPercent": 0
+      },
+      {
+        "minimum": 70,
+        "maximum": 80,
+        "area": 0,
+        "faces": 0,
+        "areaPercent": 0
+      },
+      {
+        "minimum": 80,
+        "maximum": 90,
+        "area": 0,
+        "faces": 0,
+        "areaPercent": 0
+      },
+      {
+        "minimum": 90,
+        "maximum": 100,
+        "area": 0,
+        "faces": 0,
+        "areaPercent": 0
+      }
+    ]
+  },
+  "rendering": {
+    "analysisMeshBasicMaterial": true,
+    "linearOutputEncoding": true,
+    "referenceStandardMaterial": true,
+    "fixedAbsoluteScale": true,
+    "originalColorStops": [
+      "#f0ede5",
+      "#becbd0",
+      "#71929d",
+      "#365f72"
+    ],
+    "originalCamera": {
+      "fovDegrees": 32,
+      "azimuthDegrees": 145,
+      "elevationDegrees": 38,
+      "boundingSpherePadding": 1.08
+    },
+    "originalRegistrationRetained": true
+  },
+  "originalExpectedRGB": {
+    "meanReference": [
+      207,
+      214,
+      215
+    ],
+    "meanFuture": [
+      209,
+      216,
+      216
+    ],
+    "futureMedian": [
+      226,
+      228,
+      223
+    ],
+    "futureMaximum": [
+      151,
+      174,
+      182
+    ]
+  },
+  "originalActualPixelFraming": {
+    "report": "validation/v10.0/after/explorer/results.json",
+    "canvasCSS": [
+      1008,
+      808
+    ],
+    "buffer": [
+      2016,
+      1616
+    ],
+    "inkCentroid": [
+      0.5011337789673207,
+      0.559723705512404
+    ],
+    "inkSpan": [
+      0.5223214285714286,
+      0.5114409400123686
+    ]
+  },
+  "interpretation": [
+    "The original analytical mesh is already unlit; its quantitative vertex colors are not multiplied by scene lighting. Do not diagnose this as a missing MeshBasicMaterial fix.",
+    "The fixed0–100% scale uses only its lower roughly half for this actual primary distribution; much of its palette is therefore intentionally light. A stronger palette or explicitly labeled fixed0–50% enhanced view may improve readability without changing values.",
+    "The surrounding Avery reference/detail surfaces use lit beige standard materials. Roof, trim and other non-analysis geometry can look bright/cream without representing a computed persistence value.",
+    "Exact zero response in the analyzed mesh is separate from non-analyzed reference geometry, and neither establishes measured physical dryness.",
+    "A tighter Explore-only camera fit is a presentation change. No geometry, supplied center, faceID, registration or simulation result should change; Advanced original views remain separately validated."
+  ]
+}

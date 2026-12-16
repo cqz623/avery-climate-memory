@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: the initial spatial state is the exact V10 top20 Monitoring Map and original palette
+ok 1 - the initial spatial state is the exact V10 top20 Monitoring Map and original palette
+  ---
+  duration_ms: 2.042167
+  type: 'test'
+  ...
+# Subtest: Persistence slider endpoints retain the exact reference/future values, fixed comparable scales and explicit visual interpolation
+ok 2 - Persistence slider endpoints retain the exact reference/future values, fixed comparable scales and explicit visual interpolation
+  ---
+  duration_ms: 5.931167
+  type: 'test'
+  ...
+# Subtest: relative comparison uses actual original-area endpoint ranks and never substitutes interpolated ranks for an actual simulation
+ok 3 - relative comparison uses actual original-area endpoint ranks and never substitutes interpolated ranks for an actual simulation
+  ---
+  duration_ms: 4.456208
+  type: 'test'
+  ...
+# Subtest: Difference mode preserves actual future-minus-reference percentage points and fixed symmetric blue-white-red scale
+ok 4 - Difference mode preserves actual future-minus-reference percentage points and fixed symmetric blue-white-red scale
+  ---
+  duration_ms: 0.516208
+  type: 'test'
+  ...
+# Subtest: enhanced fixed0–50 display discloses exact original-area clipping and does not clip numerical values
+ok 5 - enhanced fixed0–50 display discloses exact original-area clipping and does not clip numerical values
+  ---
+  duration_ms: 15.717708
+  type: 'test'
+  ...
+# Subtest: all three categorical boundaries and change-only display use actual classifications without interpolation
+ok 6 - all three categorical boundaries and change-only display use actual classifications without interpolation
+  ---
+  duration_ms: 2.801584
+  type: 'test'
+  ...
+# Subtest: five uncertainty sources retain distinct units, scope, membership flags and signed temporal/scenario maps
+ok 7 - five uncertainty sources retain distinct units, scope, membership flags and signed temporal/scenario maps
+  ---
+  duration_ms: 6.613291
+  type: 'test'
+  ...
+# Subtest: model direction agreement remains separate from spread and remaps only its display category indices
+ok 8 - model direction agreement remains separate from spread and remaps only its display category indices
+  ---
+  duration_ms: 1.985209
+  type: 'test'
+  ...
+# Subtest: actual selected-face interpretations follow numerical changes and original relative ranks, without hardcoded face conclusions
+ok 9 - actual selected-face interpretations follow numerical changes and original relative ranks, without hardcoded face conclusions
+  ---
+  duration_ms: 0.301208
+  type: 'test'
+  ...
+# Subtest: repeated preview operations never mutate reference arrays, climate-case maps, original areas or the six reference locations
+ok 10 - repeated preview operations never mutate reference arrays, climate-case maps, original areas or the six reference locations
+  ---
+  duration_ms: 12.075833
+  type: 'test'
+  ...
+# Subtest: invalid state, missing face indexing and unusable area records are rejected
+ok 11 - invalid state, missing face indexing and unusable area records are rejected
+  ---
+  duration_ms: 0.18025
+  type: 'test'
+  ...
+# Subtest: selected monitoring decision text uses actual candidate identity, support and eligibility with structural/reference caveats
+ok 12 - selected monitoring decision text uses actual candidate identity, support and eligibility with structural/reference caveats
+  ---
+  duration_ms: 1.337333
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 132.616583

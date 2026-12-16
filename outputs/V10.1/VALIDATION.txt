@@ -1,0 +1,109 @@
+V10.1 — final local validation; unmerged, undeployed review candidate
+
+BASELINE
+Repository: cqz623/avery-climate-memory
+Starting main: 4c2d418be4e1c9999d91ebd18de61ef77be2c95d
+PR16 verified merged2026-12-16T03:58:54Z; merge commit equals starting main.
+Before development,17 deployed assets matched that main byte-for-byte.
+Final index SHA256: a5c547b0360700000c2603ec606e64ef07ee1f917c6f51f78ae7f5bad674adf3
+Node24.16.0; Playwright1.65.2; native Chrome159.0.8154.107.
+Static URL tested: http://127.0.0.1:8781/avery-climate-memory/
+
+BEFORE / AFTER
+Retained Node scientific/documentation assertions:344/344 pass in both.
+New Node assertions:45/45 pass AFTER (14data,8forcing,12spatial,11temporal).
+Total AFTER Node:389/389, no failures/skips.
+Retained browser assertions:939/939 pass in both final runs.
+Retained benchmark records:15/15 pass in both.
+Retained actual-pixel checks:82/82 pass in both.
+Retained responsive cases:49/49 pass in both.
+Native V10 Explorer:33/33 pass in both.
+Native documents:32/32 pass in both.
+Original research maps:27/27 byte-identical AFTER;96,390,000 pixels compared,
+0 changed pixels;864 palette samples. Existing archived figures untouched.
+
+NEW NATIVE VALIDATION
+Four workflows:12/12 broad checks pass;4 actual WebM recordings generated.
+Selected temporal integration:16/16 pass; standalone actual-data component9/9.
+Independent V10.1 raster/vector/color checks:26/26 pass.
+All22 tested map states compare all29,468 drawn face values exactly with source
+arrays (648,296 comparisons);257 actual visible palette pixel samples pass
+across17 captures, within the documented raster-channel sampling allowance.
+No unexpected page errors in successful native Chrome groups.
+Camera, selection and registration preserved; no accumulating geometry.
+Native DPR2 scene capture2016x1616; building width77.08% of viewer, height
+approximately74.2–74.3%, centroid about(0.493,0.436), no boundary cropping.
+Workflow raster masks at1440/1280/768/390 CSS sizes also verify framing.
+DPR1/1.25/1.5/2 and DPR transitions are covered by retained raster cases.
+Actual Chrome settings zoom:80/100/125/150/175/200% retained raster cases;
+100/125/150/200% default Explore cases. Native DPR1/2 new color/frame checks.
+Keyboard, reduced-motion, rapid requests, reference reset, plan immutability,
+brush/clipped intervals, leap2028/2036, unsupported-threshold-year restrictions,
+source-specific legends, actual daily records and precomputed-no-engine paths pass.
+Original daily playback, visualization modes, imported sites and Advanced controls
+are exercised through retained scientific/browser suites.
+
+SCIENTIFIC PRESERVATION
+Independent audit checks all2,485 original files (927,910,049bytes):2,480 identical,
+exactly5 authorized integration/documentation/test changes,0 unexpected changes.
+All original output trees, geometry, spatial JSON, registration, six climate
+datasets, worker code,240-configuration execution artifacts, original face IDs,
+monitoring rules, six reference candidates and scientific tolerances preserved.
+All6 merged-main inline scripts recover byte-for-byte by exact V10.1 addon removal;
+the6 pre-adapter scripts recover by exact removal of both additive bridges.
+All79 retained native Explorer assert.* calls/arguments preserved except2 primary
+tab selector scopes; new actions open disclosures and wait for completed frames.
+No scientific assertion or numerical tolerance was relaxed.
+21 supporting annual calls reproduce105 archived building/year metrics and all
+original endpoint/pooled vectors exactly.2036 is separately executed,366days,
+excluded from both original pools. Top10/20/30 classifications exactly reproduce
+the frozen original procedure; no interpolated category or relocated candidate.
+All6 matched original-API daily-history series hashes equal BEFORE.
+
+GRASSHOPPER REFERENCE, UNCHANGED
+ACCESS-CM2,ssp585,2046-10-03,SeasonalV2.1,a0.15,b0.20,threshold0.40:
+Area-weighted daily mean0.27618768755676704 (expected rounded0.276188)
+Face-average0.2583598808967082 (expected0.258360)
+Minimum0;maximum0.46640557050704956 (expected0.466406)
+Face23308=0.3440472483634949 (expected0.344047)
+Face3359=0.3449285924434662 (expected0.344929)
+Faces21876/28342=0 exactly.
+Imported monitoring priority weighted mean37.51179757032604 (expected37.511798).
+Maximum residual against supplied six-decimal references4.2967396041149186e-7,
+within unchanged5e-7 precision tolerance. No formula adjusted for agreement.
+
+RECOVERY AND LIMITATIONS
+Initial retained V7.3 fresh-DPR2 priority-completion wait timed out at its unchanged
+360000ms condition; research-ui networkidle timed out at its unchanged30000ms
+condition after archive downloads. No scientific assertion failed. Both original
+test files/timeouts were rerun unchanged and pass:107 records in62.9s and50 in22.1s.
+Initial logs/reports retained under after/attempts/full-suite-timeouts; recovery.json
+records final results and frozen runtime hashes. This history is not hidden.
+An optional new-control benchmark initially chose an already-active slider endpoint;
+the harness now chooses the opposite actual endpoint. Its failed attempt is retained.
+Final isolated matched benchmark passes; actual medians and workload distinctions
+are in PERFORMANCE_REPORT.md. A localized Node elapsed-time outlier is disclosed.
+Cached Playwright WebKit was attempted but native launch crashed with Bus error10,
+exit138 before any page existed:0 assertions executed, unavailable. Safari.app and
+physical MacBook screen/manual display handoff were not tested. No Safari-pass claim.
+No final public deployment was performed; Pages-subpath behavior was tested locally
+and verified prerequisite deployment assets were read before development.
+F32 daily/window precision, near-threshold ambiguity, independent annual warm-up,
+representative2026/2046 threshold scope, own-experiment normalization, uncalibrated
+index and field-unverified candidates remain explicit scientific limitations.
+
+REPORTS
+validation/v10.1/before/validation-summary.json
+validation/v10.1/after/validation-summary.json
+validation/v10.1/after/recovery.json
+validation/v10.1/preservation.json
+validation/v10.1/review.json (all findings resolved)
+outputs/V10.1/supporting-replay-validation.json
+outputs/V10.1/MEDIA.md (all12 requested screenshot states and4 actual recordings)
+outputs/V10.1/PERFORMANCE_REPORT.md
+
+Optional reproduction: node tools/v101/validate.cjs after
+Start the repository-parent static server first; use the existing development
+browser dependencies and environment variables documented by the coordinator.
+Optional independent preservation audit: node tools/v101/audit-preservation.cjs
+Static website hosting requires none of these development tools.
