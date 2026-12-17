@@ -72,13 +72,33 @@
   return responseAnnotation(view);
  }
  function create(options={}){
-  const doc=options.document||globalThis.document;if(!doc)throw Error('A document is required for research interpretation');let latest=prepare({},options),disposed=false;
+  const doc=options.document||globalThis.document;if(!doc)throw Error('A document is required for research interpretation');let latest=prepare({},options),disposed=false,rendered=null;
   const ns='http://www.w3.org/2000/svg',svgTags=new Set(['svg','line','path','rect','circle','text','title','g']);
-  const el=(tag,attrs={},...children)=>{const n=svgTags.has(tag)?doc.createElementNS(ns,tag):doc.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(v===undefined||v===null)continue;if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else if(k==='class')n.setAttribute('class',v);else n.setAttribute(k,String(v));}for(const c of children.flat())if(c!==null&&c!==undefined)n.append(c?.nodeType?c:doc.createTextNode(String(c)));return n;};
+  const handlers=new WeakMap();
+  const el=(tag,attrs={},...children)=>{const n=svgTags.has(tag)?doc.createElementNS(ns,tag):doc.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(v===undefined||v===null)continue;if(k.startsWith('on')){n.addEventListener(k.slice(2),v);if(!handlers.has(n))handlers.set(n,{});handlers.get(n)[k.slice(2)]=v;}else if(k==='class')n.setAttribute('class',v);else n.setAttribute(k,String(v));}for(const c of children.flat())if(c!==null&&c!==undefined)n.append(c?.nodeType?c:doc.createTextNode(String(c)));return n;};
   const p=(s,cls='v102-research-note')=>el('p',{class:cls},s),button=(label,fn,attrs={})=>el('button',{type:'button',onclick:fn,...attrs},label);
   const element=el('section',{id:'v102ResearchPanel',class:'v102-research-panel','aria-label':'Research interpretation'});
-  const heading=el('header',{class:'v102-research-intro'}),pending=el('p',{id:'v102ResearchPending',class:'v102-research-pending',role:'status','aria-live':'polite'}),current=el('section',{id:'v102ResearchCurrent',class:'v102-research-current','aria-label':'Displayed scientific frame'}),chart=el('section',{id:'v102ResearchCharts'}),findings=el('section',{id:'v102ResearchFindings'}),interpretation=el('p',{id:'v102ResearchInterpretation',class:'v102-research-interpretation'}),caveat=el('p',{id:'v102ResearchCaveat',class:'v102-research-note'}),selection=el('section',{id:'v102SelectedResearchValue',class:'v102-research-selected'}),limits=el('details',{id:'v102ResearchLimitations'},el('summary',{},'Scope & scientific limitations'),p('The moisture-response index is a simplified, dimensionless and physically uncalibrated proxy. It is not measured material moisture or a validated deterioration probability. Imported monitoring priorities, archived results and reference candidates remain unchanged.'));
+  const heading=el('header',{class:'v102-research-intro'}),pending=el('p',{id:'v102ResearchPending',class:'v102-research-pending',role:'status','aria-live':'polite','aria-atomic':'true'});
+  let current=el('section',{id:'v102ResearchCurrent',class:'v102-research-current','aria-label':'Displayed scientific frame'}),chart=el('section',{id:'v102ResearchCharts'}),findings=el('section',{id:'v102ResearchFindings'}),interpretation=el('p',{id:'v102ResearchInterpretation',class:'v102-research-interpretation'}),caveat=el('p',{id:'v102ResearchCaveat',class:'v102-research-note'}),selection=el('section',{id:'v102SelectedResearchValue',class:'v102-research-selected'}),limits=el('details',{id:'v102ResearchLimitations'},el('summary',{},'Scope & scientific limitations'),p('The moisture-response index is a simplified, dimensionless and physically uncalibrated proxy. It is not measured material moisture or a validated deterioration probability. Imported monitoring priorities, archived results and reference candidates remain unchanged.'));
   element.append(heading,pending,current,chart,findings,interpretation,caveat,selection,limits);
+  // Reconcile only this panel's presentation nodes. Existing chart points,
+  // disclosures and headings stay attached; callbacks follow the latest data.
+  function patchNode(target,next){
+   if(target.nodeType!==next.nodeType||target.nodeName!==next.nodeName||target.namespaceURI!==next.namespaceURI||target.nodeType===1&&target.id!==next.id){target.replaceWith(next);return;}
+   if(target.nodeType!==1){if(target.nodeValue!==next.nodeValue)target.nodeValue=next.nodeValue;return;}
+   for(const a of [...target.attributes])if(!next.hasAttribute(a.name))target.removeAttribute(a.name);
+   for(const a of next.attributes)if(target.getAttribute(a.name)!==a.value)target.setAttribute(a.name,a.value);
+   const before=handlers.get(target)||{},after=handlers.get(next)||{};
+   for(const[type,fn]of Object.entries(before))target.removeEventListener(type,fn);
+   for(const[type,fn]of Object.entries(after))target.addEventListener(type,fn);
+   handlers.set(target,after);patchChildren(target,next);
+  }
+  function patchChildren(target,next){
+   const old=[...target.childNodes],fresh=[...next.childNodes];
+   for(let i=0;i<fresh.length;i++)if(old[i])patchNode(old[i],fresh[i]);else target.append(fresh[i]);
+   for(let i=fresh.length;i<old.length;i++)old[i].remove();
+  }
+  function sameEvidence(a,b){return a&&a.current===b.current&&a.mode===b.mode&&a.source===b.source&&a.variant===b.variant&&a.axis===b.axis&&a.archive===b.archive&&a.customPlan===b.customPlan&&a.selected?.faceId===b.selected?.faceId;}
   function factText(record,d=6){return record&&finite(record.value)?fmt(record.value,d)+(record.units?' '+record.units:''):'Unavailable';}
   function fact(label,record){return el('div',{class:'v102-finding',title:record?.source?record.source+'#'+(record.jsonPointer||''):null},el('span',{},label),el('strong',{},factText(record)));}
   function svgBase(id,label,height=160){return el('svg',{id,viewBox:'0 0 400 '+height,role:'img','aria-label':label,class:'v102-research-chart'});}
@@ -102,7 +122,7 @@
   function parameterMatrix(v){const e=v.experiment;if(!e?.matrix)return p('Nine-condition matrix unavailable.');const table=el('table',{id:'v102ParameterMatrix',class:'v102-parameter-matrix'},el('caption',{},'Actual persistence (%) · β rows / α columns'),el('thead',{},el('tr',{},el('th',{scope:'col'},'β / α'),e.alpha.map(a=>el('th',{scope:'col'},fmt(a,2))))));
    table.append(el('tbody',{},e.matrix.map((row,i)=>el('tr',{},el('th',{scope:'row'},fmt(e.beta[i],2)),row.map(id=>{const d=v.frames[id],value=d?.stats?.areaWeightedMean,active=id===v.activeId,reference=d?.configuration?.a===.15&&d?.configuration?.b===.2;const b=button(finite(value)?fmt(value,2)+'%':'Unavailable',()=>options.onMatrixSelect?.(id,d),{id:'v102Matrix-'+id,'data-frame-id':id,'data-value':finite(value)?value:null,'aria-label':(d?.label||id)+(reference?' · reference':'')+': '+(finite(value)?value+' percent':'unavailable'),'aria-pressed':String(active),class:(reference?'reference ':'')+(active?'active':'')});b.disabled=!finite(value);return el('td',{},b);})))));return el('details',{id:'v102MatrixDisclosure'},el('summary',{},'Nine actual α–β combinations'),table,p('Reference cell outlined. Coefficients are assumptions, not calibrated material properties.'));
   }
-  function renderCurrent(v){current.replaceChildren();current.dataset.frameId=v.activeId||'';current.dataset.archive=String(v.archive);if(!v.current){current.append(el('strong',{},'Loading first valid frame…'));return;}
+  function renderCurrent(v){current.replaceChildren();current.dataset.frameId=v.activeId||'';current.dataset.archive=String(v.archive);current.dataset.empty=String(!v.current);if(!v.current){current.append(el('strong'),p('','v102-current-configuration'),el('dl'));return;}
    const label=v.archive?v.current.map?.config?.label:v.current.frame?.label||v.descriptor?.label||v.activeId;current.append(el('strong',{},label||'Actual displayed frame'),p(heldConfigurationText(v),'v102-current-configuration'));
    const rows=[];if(v.mode==='monitoring'&&!v.archive){rows.push(['Stage',v.monitoring.stage||v.descriptor?.stage||'Documented monitoring evidence']);rows.push(['Classification',Number(v.monitoring.cutoff||20)===20?'Archived top 20% reference':'Sensitivity Preview · top'+v.monitoring.cutoff+'%']);}
    else if(v.archive){const cfg=v.current.map?.config||{},mean=v.current.map?.areaWeightedMean??v.current.map?.stats?.areaWeightedMean??v.stats?.areaWeightedMean;rows.push(['Displayed quantity',cfg.units||'See map legend']);if(!cfg.categorical&&finite(mean))rows.push(['Original-area weighted displayed mean',fmt(mean)+' '+(cfg.units||'')]);rows.push(['Source',v.descriptor?.kind==='visual-interpolation'?'Visual interpolation; no new simulated state':'Archived V10.1 vector']);}
@@ -129,10 +149,31 @@
    if(stage==='sensitivity'||v.variant==='sensitivity'){const summary=monitoringTransitions(v),section=el('section',{id:'v102MonitoringTransitions','aria-label':'Actual monitoring classification transitions'});section.append(el('h3',{},'Changes from archived top 20%'),p(finite(summary.changedAreaPercent)?fmt(summary.changedAreaPercent,4)+'% of original analyzed area changes class at top '+cutoff+'%.':'Actual changed-area percentage is unavailable.'));if(summary.available&&summary.rows.length)section.append(el('ul',{class:'v102-category-key'},summary.rows.map(row=>el('li',{'data-from':row.from,'data-to':row.to,'data-area':row.area,'data-area-percent':row.areaPercent},el('span',{},row.fromLabel+' → '+row.toLabel),el('b',{},fmt(row.areaPercent,3)+'%')))),p('Largest two nonzero transitions; percentages use the complete original face area.'));else section.append(p(summary.available&&!summary.rows.length?'No nonzero off-diagonal transitions in the actual classification matrix.':'Detailed transition evidence is unavailable.'));findings.append(section);}
    const plan=v.monitoring.plan||options.reference?.plan,candidates=plan?.candidates||[];const list=el('ol',{id:'v102ReferenceCandidateList',class:'v102-candidate-list'},candidates.map(c=>el('li',{},button((c.candidateId||'Candidate')+' · Face '+c.faceId,()=>options.onSelectFace?.(c.faceId),{'data-face-id':c.faceId}),el('span',{},c.monitoringPurpose||''))));if(stage==='candidates')findings.append(el('h3',{},'Six archived reference locations'),list,p('Computational proposals only. Verify façade material, access, instrument calibration and exact placement on site.'));else findings.append(el('details',{id:'v102CandidateDisclosure'},el('summary',{},'Six archived reference locations'),list,p('All locations require on-site verification.')));if(v.customPlan)findings.append(p('Custom monitoring plan edits are retained in detailed evidence. This narrative preserves the archived reference locations.'));}
   function renderSelection(v){selection.hidden=!v.selected;selection.replaceChildren();if(!v.selected)return;const s=v.selected;selection.append(el('strong',{},'Selected original face '+s.faceId),p(s.available?(s.label||fmt(s.value)+(s.units?' '+s.units:'')):'Current-frame local evidence unavailable'),button('Open local evidence',()=>options.onOpenDetails?.(s.faceId),{id:'v102OpenLocalEvidence'}));if(Number.isInteger(s.wetDays)&&Number.isInteger(s.validDays))selection.append(p('Underlying annual response: '+s.wetDays+' / '+s.validDays+' qualifying days'+(finite(s.threshold)?' · θ '+fmt(s.threshold,2):'')));selection.dataset.faceId=String(s.faceId);selection.dataset.value=s.available?String(s.value):'';}
-  function update(context={}){if(disposed)return;const openIds=[...element.querySelectorAll('details[open]')].map(n=>n.id).filter(Boolean),focus=element.contains(doc.activeElement)?doc.activeElement.id:null;latest=prepare(context,options);const v=latest;element.dataset.mode=v.mode;element.dataset.source=v.source;element.dataset.frameId=v.activeId||'';heading.replaceChildren(el('h2',{},v.intro.title),p(v.mode==='uncertainty'?v.sourceInfo.question:v.intro.question,'v102-research-question'),p(v.intro.text));pending.hidden=!v.loading;pending.textContent=v.loading?'Loading '+(v.requestedFrame?.label||'requested experiment')+'. Displayed evidence below remains the last committed frame.':'';renderCurrent(v);chart.replaceChildren();findings.replaceChildren();
+  function update(context={}){
+   if(disposed)return;
+   latest=prepare(context,options);const v=latest;
+   // A nonvisual live region preserves accessibility without entering layout.
+   const announcement=v.loading?'Loading '+(v.requestedFrame?.label||'requested experiment')+'. Displayed evidence remains the committed frame.':v.current?'Displayed '+(v.current.frame?.label||v.descriptor?.label||'scientific frame')+'.':'';
+   if(pending.textContent!==announcement)pending.textContent=announcement;
+   if(sameEvidence(rendered,v))return getSnapshot();
+   const openIds=[...element.querySelectorAll('details[open]')].map(n=>n.id).filter(Boolean),focus=element.contains(doc.activeElement)?doc.activeElement.id:null,scrollHost=element.closest('aside'),scrollTop=scrollHost?.scrollTop;
+   const nextHeading=el('header',{},el('h2',{},v.intro.title),p(v.mode==='uncertainty'?v.sourceInfo.question:v.intro.question,'v102-research-question'),p(v.intro.text));
+   const targets={current,chart,findings,selection};
+   current=current.cloneNode(false);chart=chart.cloneNode(false);findings=findings.cloneNode(false);selection=selection.cloneNode(false);
+   try{
+   renderCurrent(v);
    if(v.archive){chart.append(p('Archived V10.1 map · '+(v.current?.map?.config?.label||'preserved vector')));if(v.mode==='persistence')findings.append(fact('Reference pooled persistence',v.facts.persistence?.reference),fact('Future pooled persistence',v.facts.persistence?.future));else findings.append(p('The original map is retained for detailed comparison. Return to the research player for actual annual or experimental frames.'));}
    else if(v.mode==='persistence')renderPersistence(v);else if(v.mode==='uncertainty')renderUncertainty(v);else renderMonitoring(v);
-   interpretation.textContent=currentInterpretation(v);caveat.textContent=sourceCaveat(v);caveat.hidden=!caveat.textContent;renderSelection(v);for(const id of openIds){const n=element.querySelector('#'+id);if(n)n.open=true;}if(focus)element.querySelector('#'+focus)?.focus({preventScroll:true});return getSnapshot();}
+   renderSelection(v);
+   for(const target of Object.values({current,chart,findings,selection}))for(const id of openIds){const n=target.querySelector('#'+id);if(n)n.open=true;}
+   element.dataset.mode=v.mode;element.dataset.source=v.source;element.dataset.frameId=v.activeId||'';patchChildren(heading,nextHeading);
+   patchNode(targets.current,current);patchNode(targets.chart,chart);patchNode(targets.findings,findings);patchNode(targets.selection,selection);
+   }finally{({current,chart,findings,selection}=targets);}
+   interpretation.textContent=currentInterpretation(v);caveat.textContent=sourceCaveat(v);caveat.hidden=!caveat.textContent;
+   if(focus)element.querySelector('#'+focus)?.focus({preventScroll:true});
+   if(scrollHost&&scrollHost.scrollTop!==scrollTop)scrollHost.scrollTop=scrollTop;
+   rendered=v;return getSnapshot();
+  }
   function getSnapshot(){return{mode:latest.mode,source:latest.source,frameId:latest.activeId,configuration:{...latest.configuration},archive:latest.archive,variant:latest.variant,loading:latest.loading,year:latest.configuration.year??null,selected:latest.selected?{...latest.selected}:null,currentMean:latest.stats?.areaWeightedMean??null,annualPoints:latest.annualSeries.length,temporal:latest.temporal,disposed};}
   function destroy(){disposed=true;element.remove();}
   update({mode:'monitoring'});return Object.freeze({element,update,getSnapshot,destroy});

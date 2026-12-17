@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "avery-v10.2.1-native-layout/1.0",
+  "stage": "after",
+  "startedUtc": "2026-12-16T23:32:51.277Z",
+  "sourceHashes": {
+    "index.html": "6b28fd038c14174331634f8e0f98ac20f1c6538ee0c78a7e4cfa8f8260696812",
+    "explorer-research-panel.js": "a92ecc3f155f1d041b3ce682f25669404a417ab06ee042acb7730e887846ae53",
+    "explorer-research-panel.css": "026c79e369c7cf454b74632c66ba4fb0164898c6ddc00ce8b95483444f4054d0",
+    "explorer-research.js": "a11aa83087cecd3271dc530b0d5369b9a2fcbc9db2f0721b52c89c4263dab8ff",
+    "explorer-playback.js": "54939150a96755e33d436edb30a22f8a054c5e354bd95b069890e71d5cb2bf23",
+    "explorer-playback.css": "5e731aae6f3c80351b0186a8080e3fa38f6f27e7e8a4ea049861a8a9482ec6ee",
+    "explorer-ui-v102.js": "d52f3edc0491b56b27d782addd4b216e4014461fe681e2d83eadc2a2dc382659",
+    "explorer-v102.css": "b5bd2e28e7e2ea7db265fbf10cfcee070ca7e21b159031917fefe554e0534011"
+  },
+  "checks": [],
+  "sequences": [],
+  "screenshots": [
+    {
+      "file": "validation/v10.2.1/after/held-request-loading.png",
+      "sha256": "fbf10bcdb056eae4f26b0694afb32d898cea7e4063f56c276c473da9737d54ec"
+    }
+  ],
+  "videos": [],
+  "errors": [],
+  "limitations": [
+    "Actual native Chrome, original scientific arrays, real timers and UI controls; only test-only observation hooks are appended to served HTML.",
+    "Cold means a fresh context; warm means a second pass in the same context/HTTP cache. The production eight-entry LRU intentionally does not retain every frame.",
+    "PerformanceObserver CLS is diagnostic only; loading-induced displacement is measured directly at stable current-frame DOM anchors while actual requests are held."
+  ],
+  "browser": "159.0.8154.107",
+  "heldLoading": {
+    "before": {
+      "at": 1073.3999998569489,
+      "positions": {
+        "heading": {
+          "top": 163.5625,
+          "height": 23.390625,
+          "width": 352.1875
+        },
+        "current": {
+          "top": 287.515625,
+          "height": 188.6875,
+          "width": 352.1875
+        },
+        "configuration": {
+          "top": 340.203125,
+          "height": 42,
+          "width": 330.1875
+        },
+        "charts": {
+          "top": 476.203125,
+          "height": 176.625,
+          "width": 352.1875
+        },
+        "chart": {
+          "top": 476.203125,
+          "height": 151.4375,
+          "width": 352.1875
+        },
+        "findings": {
+          "top": 661.828125,
+          "height": 229.96875,
+          "width": 352.1875
+        },
+        "interpretation": {
+          "top": 897.796875,
+          "height": 108,
+          "width": 352.1875
+        }
+      },
+      "nodes": {
+        "heading": 1,
+        "current": 2,
+        "configuration": 3,
+        "charts": 4,
+        "chart": 5,
+        "findings": 6,
+        "interpretation": 7
+      },
+      "scroll": 0,
+      "pending": {
+        "visible": false,
+        "height": 1,
+        "text": "Displayed 2026 · actual annual persistence."
+      },
+      "status": "ready",
+      "frame": "annual-2026",
+      "displayed": "persistence:annual:0:annual-2026",
+      "panel": "annual-2026",
+      "mode": "persistence",
+      "source": "models",
+      "configuration": "ACCESS-CM2 · SSP5-8.5 · 2026 · Seasonal V2.1 · α 0.15 · β 0.20 · θ 0.40",
+      "current": "2026 · actual annual persistenceACCESS-CM2 · SSP5-8.5 · 2026 · Seasonal V2.1 · α 0.15 · β 0.20 · θ 0.40Actual response persistence20.593828 %Current year − 20260.000000 ppValid simulated days365",
+      "legend": "2026 · actual annual persistence0%100Fixed scale & scope2026 · 365 valid simulated days. Own-experiment 2021–2031 normalization; simplified uncalibrated modeled indicator.Fixed scale throughout comparable frames. No frame-wise color rescaling.No modeled wetting mechanism; not field-verified dryness."
+    },
+    "pending": {
+      "at": 1675.6999998092651,
+      "positions": {
+        "heading": {
+          "top": 163.5625,
+          "height": 23.390625,
+          "width": 352.1875
+        },
+        "current": {
+          "top": 287.515625,
+          "height": 188.6875,
+          "width": 352.1875
+        },
+        "configuration": {
+          "top": 340.203125,
+          "height": 42,
+          "width": 330.1875
+        },
+        "charts": {
+          "top": 476.203125,
+          "height": 176.625,
+          "width": 352.1875
+        },
+        "chart": {
+          "top": 476.203125,
+          "height": 151.4375,
+          "width": 352.1875
+        },
+        "findings": {
+          "top": 661.828125,
+          "height": 229.96875,
+          "width": 352.1875
+        },
+        "interpretation": {
+          "top": 897.796875,
+          "height": 108,
+          "width": 352.1875
+        }
+      },
+      "nodes": {
+        "heading": 1,
+        "current": 2,
+        "configuration": 3,
+        "charts": 4,
+        "chart": 5,
+        "findings": 6,
+        "interpretation": 7
+      },
+      "scroll": 0,
+      "pending": {
+        "visible": false,
+        "height": 1,
+        "text": "Loading 2046 · actual annual persistence. Displayed evidence remains the committed frame."
+      },
+      "status": "loading",
+      "frame": "annual-2026",
+      "displayed": "persistence:annual:0:annual-2026",
+      "panel": "annual-2026",
+      "mode": "persistence",
+      "source": "models",
+      "configuration": "ACCESS-CM2 · SSP5-8.5 · 2026 · Seasonal V2.1 · α 0.15 · β 0.20 · θ 0.40",
+      "current": "2026 · actual annual persistenceACCESS-CM2 · SSP5-8.5 · 2026 · Seasonal V2.1 · α 0.15 · β 0.20 · θ 0.40Actual response persistence20.593828 %Current year − 20260.000000 ppValid simulated days365",
+      "legend": "2026 · actual annual persistence0%100Fixed scale & scope2026 · 365 valid simulated days. Own-experiment 2021–2031 normalization; simplified uncalibrated modeled indicator.Fixed scale throughout comparable frames. No frame-wise color rescaling.No modeled wetting mechanism; not field-verified dryness."
+    },
+    "maximumLoadingDisplacement": 0,
+    "pendingVerticalSpace": 1
+  },
+  "passed": false,
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    position: [\n+     127.19830146408702,\n+     -181.6115959120511,\n+     140.971649176153\n-     127.19830146408731,\n-     -181.61159591205129,\n-     140.97164917615316\n    ],\n    target: [\n      0.049999237060546875,\n      -0.02500152587890625,\n      42.27500152463698\n\n    at heldLoading (${CHECKOUT}/tests/v1021-layout.cjs:27:1630)\n    at async ${CHECKOUT}/tests/v1021-layout.cjs:42:233",
+  "finishedUtc": "2026-12-16T23:32:54.289Z"
+}
