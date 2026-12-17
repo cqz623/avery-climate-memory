@@ -38,3 +38,23 @@
 .v102-purpose-matrix strong{color:#26343d}
 .v102-candidate-list button{border-left:4px solid var(--purpose-color,#647174);font-variant-numeric:tabular-nums}
 .v102-research-panel[data-source="temporal"] .v102-research-current:not([data-archive="true"]) dl{min-height:115px}
+
+/* V10.2.5: one question, result, chart and concise takeaway. */
+.v1025-redundant-heading{display:none!important}
+.v102-research-step{font-size:8px;letter-spacing:.025em;color:#64736b;margin-bottom:8px;text-transform:none}
+.v102-research-panel h2{font-size:22px;font-weight:550;letter-spacing:-.025em;line-height:1.2;margin-bottom:9px}
+.v102-research-question{font-size:11px;color:#64736b;line-height:1.5}
+.v102-research-current{background:rgba(246,248,241,.65);border-color:#e1e5dc;border-radius:6px;padding:10px}
+.v102-research-current:not([data-archive="true"])>strong{font-size:10px;font-weight:500;color:#64736b;min-height:2.6em}
+.v102-research-current dl>div:first-child dd{font-size:21px;font-weight:550;color:#3e666b}
+.v102-research-current dl>div{font-size:10px}.v102-research-current dt{color:#64736b}
+.v102-research-current details{border-top:1px solid #e1e6dc}.v102-research-current summary{font-size:8px;color:#64736b;font-weight:400}
+.v102-research-panel h3{font-size:12px;font-weight:500;color:#4f6968}
+.v102-finding>span{font-size:10px;color:#64736b}.v102-finding strong{font-size:13px;font-weight:500;color:#506f70}
+.v102-chart-caption{font-size:8px;line-height:1.45;color:#64736b}
+.v102-research-interpretation{font-size:13px;line-height:1.55;color:#405e5e;border-top-color:#d3dfd4;min-height:6em}
+.v102-research-interpretation::before{font-size:8px;font-weight:500;letter-spacing:.06em;color:#64736b;margin-bottom:6px}
+.v102-research-panel summary{color:#64736b;font-weight:400;font-size:10px}
+#v1025AllocationDetails h3{font-size:11px}
+@media(max-width:767px){.v102-research-panel h2{font-size:21px}}
+.v102-research-panel[data-mode="monitoring"] .v102-research-current:not([data-archive="true"])>strong{display:none}

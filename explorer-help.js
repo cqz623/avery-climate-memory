@@ -62,6 +62,7 @@
   function visible(node,r=node?.getBoundingClientRect()){
    if(!node?.isConnected||!rectVisible(r)||!rectVisible(node.getBoundingClientRect()))return false;
    for(let p=node;p&&p!==doc.body;p=p.parentElement){
+    if(p.getAttribute('aria-hidden')==='true'||p.classList.contains('v1025-sr-only')||p.classList.contains('v1025-visually-hidden')||p.classList.contains('v1025-redundant-heading'))return false;
     const s=win.getComputedStyle(p);if(p.hidden||s.display==='none'||s.visibility==='hidden'||s.visibility==='collapse'||s.contentVisibility==='hidden')return false;
     // Closed details can retain nonzero Range rectangles in Chrome. Only the
     // direct summary is visible; descendants must not leave orphan badges.
@@ -78,13 +79,13 @@
   function contentRect(node){const range=doc.createRange();range.selectNodeContents(node);const rects=[...range.getClientRects()].filter(r=>r.width&&r.height);return rects[rects.length-1]||node.getBoundingClientRect();}
   function descriptors(){
    const list=[],add=(slot,key,selector,kind='inline',text=null)=>{const anchor=typeof selector==='string'?doc.querySelector(selector):selector;if(!anchor||!CONTENT[key])return;const r=kind==='inline'?contentRect(anchor):textRect(anchor,text);if(visible(anchor,r))list.push({slot,key,anchor,kind,text,rect:r});};
-   for(const mode of['persistence','uncertainty','monitoring'])add('mode-'+mode,mode,'#explorerMap-'+mode,'control');
-   for(const[source,key]of Object.entries({models:'climateModel',scenarios:'scenario',parameters:'parameters',temporal:'time',threshold:'threshold'}))add('source-'+source,key,'#v102Source-'+source,'control');
+   for(const mode of['persistence','uncertainty','monitoring'])add('mode-'+mode,mode,'#explorerMap-'+mode+'[aria-selected="true"]','control');
+   for(const[source,key]of Object.entries({models:'climateModel',scenarios:'scenario',parameters:'parameters',temporal:'time',threshold:'threshold'}))add('source-'+source,key,'#v102Source-'+source+'[aria-selected="true"]','control');
    const selected=(id,map)=>{const node=doc.querySelector(id);if(node)add('control-'+node.id,map[node.value],node,'control');};
    selected('#v102PersistenceMode',{annual:'annualEvolution',pooled:'longTermComparison'});selected('#v102PersistenceView',{absolute:'absolute',rank:'relativeRank',change:'change'});
    const source=doc.querySelector('#v102ResearchControls')?.dataset.source;
    selected('#v102ExperimentView',{response:'absolute',spread:'modelSpread',direction:'directionAgreement',membership:'membership',range:'range',difference:source==='scenarios'?'scenarioDifference':'parameterDifference'});
-   for(const axis of['wetting','drying'])add('axis-'+axis,axis,'#v102Axis-'+axis,'control');selected('#v102TemporalView',{difference:'time',membership:'membership'});
+   for(const axis of['wetting','drying'])add('axis-'+axis,axis,'#v102Axis-'+axis+'[aria-selected="true"]','control');selected('#v102TemporalView',{difference:'time',membership:'membership'});
    selected('#v102MonitoringMode',{decision:'decisionFormation',sensitivity:'classificationSensitivity'});selected('#v102ClassificationView',{purpose:'monitoring',changes:'classificationSensitivity'});
    const panel=doc.querySelector('#v102ResearchPanel'),mode=panel?.dataset.mode||'monitoring';add('overview','overview'+mode[0].toUpperCase()+mode.slice(1),'#v102ResearchPanel h2');
    for(const[id,key]of Object.entries({v102AnnualResearchChart:'chartAnnual',v102PooledComparisonChart:'chartPooled',v102ExperimentResponseChart:'chartResponses',v102ParameterResponseChart:'chartResponses',v102ThresholdResponseChart:'chartResponses',v102TemporalResearchChart:'chartTemporal',v102ModelDirectionChart:'directionDisagreement',v102DecisionDiagram:'diagramMonitoring',v102CategoryDistribution:'chartCategory',v102ParameterMatrix:'parameterMatrix'}))add('chart-'+id,key,'#'+id,'chart');
@@ -94,32 +95,41 @@
     outer:for(const node of labels)for(const term of terms){if(key==='reference'&&term==='Reference'&&!node.matches('#v102PurposeMatrix strong,.v102-candidate-list span,.v102-legend-row,.v102-category-key li'))continue;let text=term;if(term==='Exploratory / Reference')text='Reference';if(node.textContent.toLowerCase().includes(term.toLowerCase())&&visible(node,textRect(node,text))){add('category-'+key,key,node,'inline',text);break outer;}}
    }
    const plan=[...doc.querySelectorAll('#v102ResearchFindings h3,#v102CandidateDisclosure>summary')].find(n=>/six.*reference|six.*archived/i.test(n.textContent));add('candidate-plan','candidatePlan',plan);
-   return list;
+   // One annotation per visible concept; selecting another tab reveals its own help.
+   const concepts=new Set();return list.filter(item=>{if(concepts.has(item.key))return false;concepts.add(item.key);return true;});
   }
   const area=(a,b)=>Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));
   function placePopover(){
    if(!active||popover.hidden)return;const marker=markers.get(active);if(!marker||marker.button.hidden){close();return;}
-   const r=marker.button.getBoundingClientRect(),b=popover.getBoundingClientRect(),w=b.width,h=b.height,gap=8,pad=10;
-   const protectedRects=[...doc.querySelectorAll('#explorerMapBar,#v102ResearchControls,#v102Playback,#v102ResearchCharts svg,#v102CategoryDistribution,#v102DecisionDiagram,#v102ParameterMatrix')].filter(n=>visible(n)).map(n=>n.getBoundingClientRect());
+   const r=marker.button.getBoundingClientRect(),gap=8,pad=12;
+   // A touch/focus reveal must never put the card over its own trigger. Bound
+   // long cards to the larger vertical space first; existing overflow scrolls.
+   popover.style.maxHeight=Math.max(48,Math.floor(Math.max(r.top-pad-gap,win.innerHeight-pad-r.bottom-gap)))+'px';
+   const b=popover.getBoundingClientRect(),w=b.width,h=b.height,origin={left:r.left-3,top:r.top-3,right:r.right+3,bottom:r.bottom+3};
+   const protectedRects=[...doc.querySelectorAll('#explorerMapBar,#v102ResearchControls,#v102Playback,#v102ResearchCharts svg,#v102CategoryDistribution,#v102DecisionDiagram,#v102ParameterMatrix,#v102ResetView,#v1025ReferenceActions,#v101ReturnReference')].filter(n=>visible(n)).map(n=>n.getBoundingClientRect());
    const choices=[[r.left,r.bottom+gap],[r.right-w,r.bottom+gap],[r.left,r.top-h-gap],[r.right-w,r.top-h-gap],[r.right+gap,r.top],[r.left-w-gap,r.top]];
    const header=doc.querySelector('#v102WorkspaceHeader')?.getBoundingClientRect();if(header&&r.left<header.right&&r.top<header.bottom)choices.push([r.left,header.bottom+gap]);
-   let best=null;for(const[x,y]of choices){const left=Math.max(pad,Math.min(win.innerWidth-w-pad,x)),top=Math.max(pad,Math.min(win.innerHeight-h-pad,y)),box={left,top,right:left+w,bottom:top+h};const score=protectedRects.reduce((sum,q)=>sum+area(box,q),0)*100+Math.abs(left-r.left)+Math.abs(top-r.top);if(!best||score<best.score)best={left,top,score};}
+   for(const q of protectedRects)choices.push([r.left,q.top-h-gap],[r.right-w,q.top-h-gap],[r.left,q.bottom+gap],[r.right-w,q.bottom+gap],[q.left-w-gap,r.top],[q.right+gap,r.top]);
+   let best=null;for(const[x,y]of choices){const left=Math.max(pad,Math.min(win.innerWidth-w-pad,x)),top=Math.max(pad,Math.min(win.innerHeight-h-pad,y)),box={left,top,right:left+w,bottom:top+h},own=area(box,origin),rank=own>0?1:0;const score=protectedRects.reduce((sum,q)=>sum+area(box,q),0)*100+Math.abs(left-r.left)+Math.abs(top-r.top);if(!best||rank<best.rank||rank===best.rank&&(own<best.own||own===best.own&&score<best.score))best={left,top,score,own,rank};}
    popover.style.left=best.left+'px';popover.style.top=best.top+'px';
   }
   function close(){if(active){const m=markers.get(active);m?.button.setAttribute('aria-expanded','false');m?.button.removeAttribute('aria-describedby');}active=null;popover.hidden=true;delete popover.dataset.helpKey;}
   function open(slot){const marker=markers.get(slot);if(!marker||marker.button.hidden)return;const entry=CONTENT[marker.key];if(active!==slot)close();active=slot;title.textContent=entry.title;what.textContent=entry.what;why.textContent=entry.why;popover.dataset.helpKey=marker.key;popover.hidden=false;marker.button.setAttribute('aria-expanded','true');marker.button.setAttribute('aria-describedby',popover.id);placePopover();}
   function makeMarker(slot){
-   const button=doc.createElement('button');button.type='button';button.className='v1023-help-marker';button.textContent='?';button.dataset.helpSlot=slot;button.setAttribute('aria-controls',popover.id);button.setAttribute('aria-expanded','false');
+   const button=doc.createElement('button');button.type='button';button.className='v1023-help-marker';button.textContent='i';button.dataset.helpSlot=slot;button.setAttribute('aria-controls',popover.id);button.setAttribute('aria-expanded','false');
    button.addEventListener('pointerenter',()=>open(slot));button.addEventListener('focus',()=>open(slot));button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();open(slot);});
    button.addEventListener('pointerleave',event=>{if(!popover.contains(event.relatedTarget))close();});button.addEventListener('blur',()=>close());layer.append(button);return{button,key:null};
   }
   function refresh(){
    raf=0;if(disposed)return;if(doc.body.dataset.workspace!=='explore'){for(const m of markers.values())m.button.hidden=true;close();return;}
    const present=new Set(),placed=[];for(const d of descriptors()){present.add(d.slot);let m=markers.get(d.slot);if(!m){m=makeMarker(d.slot);markers.set(d.slot,m);}if(m.key!==d.key&&active===d.slot)close();m.key=d.key;m.anchor=d.anchor;const e=CONTENT[d.key];m.button.dataset.helpKey=d.key;m.button.setAttribute('aria-label','Explain '+e.title);m.button.hidden=false;
-    const r=d.rect;let left,top;if(d.kind==='control'){left=r.right-7;top=r.top-5;}else if(d.kind==='chart'){left=r.right-15;top=r.top-8;}else{left=r.right+3;top=r.top+(r.height-14)/2;}
-    left=Math.max(4,Math.min(win.innerWidth-18,left));top=Math.max(4,Math.min(win.innerHeight-18,top));
-    for(let attempts=0;attempts<8&&placed.some(b=>area({left,top,right:left+14,bottom:top+14},b)>0);attempts++){if(left+32<win.innerWidth)left+=16;else top=Math.max(4,top-16);}
-    placed.push({left,top,right:left+14,bottom:top+14});m.button.style.left=left+'px';m.button.style.top=top+'px';
+    const r=d.rect,hit=parseFloat(win.getComputedStyle(layer).getPropertyValue('--v1025-help-hit'))||18;let left,top;
+    if(d.kind==='control'){left=r.right-hit-(d.anchor.tagName==='SELECT'?15:3);top=r.top+(r.height-hit)/2;}
+    else if(d.kind==='chart'){left=r.right-hit;top=r.top-hit/2;}
+    else{left=r.right+4;top=r.top+(r.height-hit)/2;}
+    left=Math.max(4,Math.min(win.innerWidth-hit-4,left));top=Math.max(4,Math.min(win.innerHeight-hit-4,top));
+    for(let attempts=0;attempts<8&&placed.some(b=>area({left,top,right:left+hit,bottom:top+hit},b)>0);attempts++){if(left+hit*2+4<win.innerWidth)left+=hit+2;else top=Math.max(4,top-hit-2);}
+    placed.push({left,top,right:left+hit,bottom:top+hit});m.button.style.left=left+'px';m.button.style.top=top+'px';
    }
    for(const[slot,m]of markers)if(!present.has(slot)){m.button.hidden=true;if(active===slot)close();}placePopover();
   }

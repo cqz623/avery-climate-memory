@@ -1,0 +1,743 @@
+{
+  "schemaVersion": "avery-v10.2.5-native/1.0",
+  "stage": "after",
+  "base": "http://127.0.0.1:8788/avery-climate-memory/",
+  "beforeCommit": "1ecdd8529137e2d957930acabe8ca05b1473c838",
+  "startedUtc": "2026-12-17T07:04:43.006Z",
+  "sourceHashes": {
+    "index.html": "019b889081fc9f938589d7aeed5990aae89b481e64c456d6103b5c8ec3306761",
+    "explorer-research-panel.js": "0fa9d76bda0893892de4a921512c5b2030a6d10c3dc6c4d008ddac84a090fcc8",
+    "explorer-research-panel.css": "b56dbef12819f3f895af29cdf5222bf30c3e2543b15b64732d29c9fa21854a95",
+    "explorer-research.js": "2f333bb41c313dc71a8c999ba86468118337eb72bfe05b5d4ee32fd49a78c51f",
+    "explorer-playback.js": "e82e32750efdff56c3f37f6c9ba2d9327e3e438d472155b626d11ca783b60366",
+    "explorer-playback.css": "5e731aae6f3c80351b0186a8080e3fa38f6f27e7e8a4ea049861a8a9482ec6ee",
+    "explorer-ui-v102.js": "780b5875a429074b827bc1dfd8fc76dd98cf3a3ab307f23e7fb9ae4d9ba91557",
+    "explorer-v102.css": "32412130672fdb69ae3a681d20e46c07b1f4e00f5c452067a1e842952530f633",
+    "explorer-help.js": "4d0b0577b387de8de9e07b223051d29fdbe963f8a7fe81efd145d2a64f6603a2",
+    "explorer-help.css": "37ae4093fbd1b971878bffd7d53eb766171420fe65a6e47ea575336bfa3729c1",
+    "explorer-context.js": "63f7c0b3783868e4a4d6efcca5c541a3c6bce1c46bc654048fb4a08e39682dd1",
+    "explorer-candidate-labels.js": "9be52322058e75611b1ea1d73ca8c77af1948fead3f1241b52d1a2fd2f51e131",
+    "explorer-candidate-labels.css": "566c96e386b4b23dbf30e8651b84a3139009e8c3bd1f3f1ab81330f3c8fd1578"
+  },
+  "checks": [
+    {
+      "name": "Actual context-only pointer click leaves original selected face unchanged",
+      "passed": true,
+      "originalFace": 28592,
+      "contextPoint": {
+        "x": 41.480000000000004,
+        "y": 280.0425
+      }
+    },
+    {
+      "name": "Surroundings visible in actual rendered pixels; analytical building colors preserved",
+      "passed": true,
+      "surroundingPixels": 22493,
+      "interiorBuildingPixels": 281076,
+      "changedInterior": 0,
+      "changedInteriorFraction": 0,
+      "maximumInteriorDelta": 0,
+      "canvas": {
+        "x": 0,
+        "y": 195.5625,
+        "width": 1037,
+        "height": 704,
+        "bottom": 899.5625,
+        "right": 1037,
+        "position": "static",
+        "borderRadius": "0px"
+      }
+    },
+    {
+      "name": "Surrounding context stays visible through an actual camera orbit and science values stay exact",
+      "passed": true
+    },
+    {
+      "name": "Help native hover/leave, focus/blur, actual keyboard tab, click and Escape: persistence",
+      "passed": true,
+      "key": "persistence",
+      "card": {
+        "x": 109.46875,
+        "y": 203.5625,
+        "right": 403.46875,
+        "bottom": 367.25,
+        "width": 294,
+        "height": 163.6875,
+        "text": "Persistence\n\nHow often the modeled response counts as wet over valid simulated days.\n\nIt combines weather and response history, rather than rainfall alone. The response is a dimensionless, uncalibrated indicator, not measured material moisture.",
+        "role": "tooltip",
+        "id": "v1023HelpPopover"
+      },
+      "layoutDisplacement": 0
+    },
+    {
+      "name": "Help native hover/leave, focus/blur, actual keyboard tab, click and Escape: uncertainty",
+      "passed": true,
+      "key": "uncertainty",
+      "card": {
+        "x": 211.203125,
+        "y": 203.5625,
+        "right": 505.203125,
+        "bottom": 367.25,
+        "width": 294,
+        "height": 163.6875,
+        "text": "Uncertainty\n\nHow results change across tested models, scenarios, parameters, time samples and wet-day definitions.\n\nIt identifies predictions that need verification; it does not mean the research is invalid or give a probability of error.",
+        "role": "tooltip",
+        "id": "v1023HelpPopover"
+      },
+      "layoutDisplacement": 0
+    },
+    {
+      "name": "Help native hover/leave, focus/blur, actual keyboard tab, click and Escape: monitoring",
+      "passed": true,
+      "key": "monitoring",
+      "card": {
+        "x": 308.875,
+        "y": 203.5625,
+        "right": 602.875,
+        "bottom": 350,
+        "width": 294,
+        "height": 146.4375,
+        "text": "Monitoring\n\nUses persistence and uncertainty evidence to propose field-observation locations.\n\nMeasurements can check repeated exposure and test less settled predictions. Proposed locations still require on-site verification.",
+        "role": "tooltip",
+        "id": "v1023HelpPopover"
+      },
+      "layoutDisplacement": 0
+    },
+    {
+      "name": "Collected help markers across all investigations, map views, sources and monitoring evidence",
+      "passed": true,
+      "observedKeys": [
+        "absolute",
+        "annualEvolution",
+        "candidatePlan",
+        "change",
+        "chartAnnual",
+        "chartCategory",
+        "chartPooled",
+        "chartResponses",
+        "chartTemporal",
+        "climateModel",
+        "decisionFormation",
+        "diagramMonitoring",
+        "directionDisagreement",
+        "evidenceUnavailable",
+        "exploratory",
+        "intermediate",
+        "longTermComparison",
+        "modelValidation",
+        "monitoring",
+        "noWetting",
+        "overviewMonitoring",
+        "overviewPersistence",
+        "overviewUncertainty",
+        "parameterRange",
+        "parameters",
+        "persistence",
+        "persistentExposure",
+        "pooledChange",
+        "reference",
+        "relativeRank",
+        "scenario",
+        "spatialOverlap",
+        "threshold",
+        "time",
+        "uncertainty",
+        "wetting"
+      ],
+      "requiredKeys": [
+        "persistence",
+        "uncertainty",
+        "monitoring",
+        "annualEvolution",
+        "longTermComparison",
+        "absolute",
+        "relativeRank",
+        "change",
+        "climateModel",
+        "scenario",
+        "parameters",
+        "time",
+        "threshold",
+        "persistentExposure",
+        "modelValidation",
+        "exploratory",
+        "reference",
+        "intermediate",
+        "noWetting",
+        "evidenceUnavailable",
+        "overviewPersistence",
+        "overviewUncertainty",
+        "overviewMonitoring",
+        "chartAnnual",
+        "chartPooled",
+        "chartResponses",
+        "chartTemporal",
+        "diagramMonitoring",
+        "chartCategory",
+        "candidatePlan"
+      ],
+      "actuallyFocusedKeys": [
+        "absolute",
+        "annualEvolution",
+        "candidatePlan",
+        "change",
+        "chartAnnual",
+        "chartCategory",
+        "chartPooled",
+        "chartResponses",
+        "chartTemporal",
+        "climateModel",
+        "decisionFormation",
+        "diagramMonitoring",
+        "directionDisagreement",
+        "evidenceUnavailable",
+        "exploratory",
+        "intermediate",
+        "longTermComparison",
+        "modelValidation",
+        "monitoring",
+        "noWetting",
+        "overviewMonitoring",
+        "overviewPersistence",
+        "overviewUncertainty",
+        "parameterRange",
+        "parameters",
+        "persistence",
+        "persistentExposure",
+        "pooledChange",
+        "reference",
+        "relativeRank",
+        "scenario",
+        "spatialOverlap",
+        "threshold",
+        "time",
+        "uncertainty",
+        "wetting"
+      ]
+    }
+  ],
+  "sequences": [],
+  "screenshots": [
+    {
+      "file": "validation/v10.2.5/help-actions-smoke/persistence-surrounding-context.png",
+      "bytes": 196554,
+      "sha256": "a3b1705ad43dd73f9795fda878e36a35260b507461a78db078a8676fec6c8ee2"
+    },
+    {
+      "file": "validation/v10.2.5/help-actions-smoke/uncertainty-surrounding-context.png",
+      "bytes": 209615,
+      "sha256": "37619dc5af352487d6aecfc79bb7fa03f383db99224b9c0fbae0fa0f366c2fc7"
+    },
+    {
+      "file": "validation/v10.2.5/help-actions-smoke/monitoring-surrounding-context.png",
+      "bytes": 196101,
+      "sha256": "9f882250e049a1274a033abfb2334047d7ab5c0b725a1a27df9b82be8be4a6d8"
+    },
+    {
+      "file": "validation/v10.2.5/help-actions-smoke/surrounding-context-orbited.png",
+      "bytes": 186649,
+      "sha256": "b3053388af0723e12065b19b476b8d84853c20b74afa21b72c5f9dacd72267ad"
+    },
+    {
+      "file": "validation/v10.2.5/help-actions-smoke/detail-chartAnnual-help-open.png",
+      "bytes": 508434,
+      "sha256": "d15d0146bd82c031cc69e0d0aeacea42dffe9f9863a699087bca9038e5e7cc9e"
+    },
+    {
+      "file": "validation/v10.2.5/help-actions-smoke/persistence-help-hidden.png",
+      "bytes": 469108,
+      "sha256": "8e2b66d3c36ea1ae8f71eb213eaa175c0762d18989d117c6c35ff07b9db74a4f"
+    },
+    {
+      "file": "validation/v10.2.5/help-actions-smoke/persistence-help-open-hover.png",
+      "bytes": 513869,
+      "sha256": "62ffff65f4f6ccdf5d33c16cf3efbf3d9a5bc944a9e95e94f70bf0d18a1168bd"
+    },
+    {
+      "file": "validation/v10.2.5/help-actions-smoke/persistence-help-open-click.png",
+      "bytes": 512078,
+      "sha256": "a5c35bfdab6abd1bb3b154468ff5143bd29a6b54cccb64d8169be0157a73f5dc"
+    },
+    {
+      "file": "validation/v10.2.5/help-actions-smoke/uncertainty-help-hidden.png",
+      "bytes": 501778,
+      "sha256": "b4c0039b12f586956c2415b45b82b9bb20040709d55351db87fd60338d4136d8"
+    },
+    {
+      "file": "validation/v10.2.5/help-actions-smoke/uncertainty-help-open-hover.png",
+      "bytes": 548862,
+      "sha256": "b860191aac36f32051f7a281b159b65e00767bc005c576713d5000782cccf60d"
+    },
+    {
+      "file": "validation/v10.2.5/help-actions-smoke/uncertainty-help-open-click.png",
+      "bytes": 547276,
+      "sha256": "b2ce57832f664c7d2a2545d7da43e454bc69f26a45a48af7dbc7002ee934c383"
+    },
+    {
+      "file": "validation/v10.2.5/help-actions-smoke/detail-diagramMonitoring-help-open.png",
+      "bytes": 511825,
+      "sha256": "ac5ca79805d49dee06ba69e3e1b516c70763f78df454ca0d8c82c13e2b6f6785"
+    },
+    {
+      "file": "validation/v10.2.5/help-actions-smoke/detail-modelValidation-help-open.png",
+      "bytes": 494176,
+      "sha256": "e61c6af0876763f4a057fdc3593fe5638f23c8085d204d92c9ba50948027b8fc"
+    },
+    {
+      "file": "validation/v10.2.5/help-actions-smoke/detail-candidatePlan-help-open.png",
+      "bytes": 519803,
+      "sha256": "b99d283644e07822ace2d1db3fc39452d140874125f1a5accf7b6c93a7bf99b3"
+    },
+    {
+      "file": "validation/v10.2.5/help-actions-smoke/monitoring-help-hidden.png",
+      "bytes": 474505,
+      "sha256": "75d651a932b124582ca42de3a10ea8a0b94f47d27ccec8fc4a17278950827329"
+    },
+    {
+      "file": "validation/v10.2.5/help-actions-smoke/monitoring-help-open-hover.png",
+      "bytes": 520310,
+      "sha256": "bb4357d23466754ec4b12858e1adc0efd0cac96a703ae7012735f2f9e226644d"
+    },
+    {
+      "file": "validation/v10.2.5/help-actions-smoke/monitoring-help-open-click.png",
+      "bytes": 504175,
+      "sha256": "837fcde28981d0df9eb9876c9699882b3d6b98fe1d3e5e350166b698ca75180d"
+    },
+    {
+      "file": "validation/v10.2.5/help-actions-smoke/monitoring-legend-closed-no-orphans.png",
+      "bytes": 521455,
+      "sha256": "00cf3f686c2e2630451fe9975b81535808a5e6ea50dfb45591ed720d2e0c8564"
+    }
+  ],
+  "videos": [],
+  "errors": [],
+  "scope": "Native installed Google Chrome; production real timers, authoritative arrays and original geometry. Only observation hooks are appended to served HTML. Before runtime overlays are pinned to merged main 1ecdd852. No data responses are substituted except documented held/error response tests.",
+  "browser": "159.0.8154.107",
+  "context": {
+    "persistence": {
+      "visible": true,
+      "groundVisible": true,
+      "objects": [
+        {
+          "type": "Mesh",
+          "visible": true,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "positionCount": 54839,
+          "material": [
+            {
+              "type": "MeshBasicMaterial",
+              "color": "e8e6df",
+              "vertexColors": false,
+              "opacity": 1,
+              "transparent": false,
+              "depthWrite": false
+            }
+          ]
+        },
+        {
+          "type": "LineSegments",
+          "visible": true,
+          "attributes": [
+            "position"
+          ],
+          "positionCount": 15728,
+          "material": [
+            {
+              "type": "LineBasicMaterial",
+              "color": "d3d0c6",
+              "vertexColors": false,
+              "opacity": 1,
+              "transparent": false,
+              "depthWrite": false
+            }
+          ]
+        }
+      ],
+      "sourceVertexCount": 54839,
+      "sourceTriangleCount": 69511,
+      "contextSnapshot": {
+        "source": "index.html#geomData.context",
+        "coordinateSystem": "Rhino Z-up",
+        "units": "feet",
+        "displayOnly": true,
+        "analytical": false,
+        "explorePresentation": true,
+        "visible": true,
+        "groundVisible": true,
+        "nonPickable": true,
+        "geometryReused": true,
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ground": {
+          "radius": 1400,
+          "z": -0.15,
+          "renderOrder": -30
+        },
+        "objects": [
+          {
+            "type": "Mesh",
+            "vertices": 54839,
+            "triangles": 68609,
+            "material": "MeshBasicMaterial",
+            "color": "#e8e6df",
+            "renderOrder": -20,
+            "depthWrite": false,
+            "transparent": false,
+            "pickExcluded": true
+          },
+          {
+            "type": "LineSegments",
+            "vertices": 15728,
+            "triangles": 0,
+            "material": "LineBasicMaterial",
+            "color": "#d3d0c6",
+            "renderOrder": -19,
+            "depthWrite": false,
+            "transparent": false,
+            "pickExcluded": true
+          }
+        ]
+      }
+    },
+    "uncertainty": {
+      "visible": true,
+      "groundVisible": true,
+      "objects": [
+        {
+          "type": "Mesh",
+          "visible": true,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "positionCount": 54839,
+          "material": [
+            {
+              "type": "MeshBasicMaterial",
+              "color": "e8e6df",
+              "vertexColors": false,
+              "opacity": 1,
+              "transparent": false,
+              "depthWrite": false
+            }
+          ]
+        },
+        {
+          "type": "LineSegments",
+          "visible": true,
+          "attributes": [
+            "position"
+          ],
+          "positionCount": 15728,
+          "material": [
+            {
+              "type": "LineBasicMaterial",
+              "color": "d3d0c6",
+              "vertexColors": false,
+              "opacity": 1,
+              "transparent": false,
+              "depthWrite": false
+            }
+          ]
+        }
+      ],
+      "sourceVertexCount": 54839,
+      "sourceTriangleCount": 69511,
+      "contextSnapshot": {
+        "source": "index.html#geomData.context",
+        "coordinateSystem": "Rhino Z-up",
+        "units": "feet",
+        "displayOnly": true,
+        "analytical": false,
+        "explorePresentation": true,
+        "visible": true,
+        "groundVisible": true,
+        "nonPickable": true,
+        "geometryReused": true,
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ground": {
+          "radius": 1400,
+          "z": -0.15,
+          "renderOrder": -30
+        },
+        "objects": [
+          {
+            "type": "Mesh",
+            "vertices": 54839,
+            "triangles": 68609,
+            "material": "MeshBasicMaterial",
+            "color": "#e8e6df",
+            "renderOrder": -20,
+            "depthWrite": false,
+            "transparent": false,
+            "pickExcluded": true
+          },
+          {
+            "type": "LineSegments",
+            "vertices": 15728,
+            "triangles": 0,
+            "material": "LineBasicMaterial",
+            "color": "#d3d0c6",
+            "renderOrder": -19,
+            "depthWrite": false,
+            "transparent": false,
+            "pickExcluded": true
+          }
+        ]
+      }
+    },
+    "monitoring": {
+      "visible": true,
+      "groundVisible": true,
+      "objects": [
+        {
+          "type": "Mesh",
+          "visible": true,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "positionCount": 54839,
+          "material": [
+            {
+              "type": "MeshBasicMaterial",
+              "color": "e8e6df",
+              "vertexColors": false,
+              "opacity": 1,
+              "transparent": false,
+              "depthWrite": false
+            }
+          ]
+        },
+        {
+          "type": "LineSegments",
+          "visible": true,
+          "attributes": [
+            "position"
+          ],
+          "positionCount": 15728,
+          "material": [
+            {
+              "type": "LineBasicMaterial",
+              "color": "d3d0c6",
+              "vertexColors": false,
+              "opacity": 1,
+              "transparent": false,
+              "depthWrite": false
+            }
+          ]
+        }
+      ],
+      "sourceVertexCount": 54839,
+      "sourceTriangleCount": 69511,
+      "contextSnapshot": {
+        "source": "index.html#geomData.context",
+        "coordinateSystem": "Rhino Z-up",
+        "units": "feet",
+        "displayOnly": true,
+        "analytical": false,
+        "explorePresentation": true,
+        "visible": true,
+        "groundVisible": true,
+        "nonPickable": true,
+        "geometryReused": true,
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ground": {
+          "radius": 1400,
+          "z": -0.15,
+          "renderOrder": -30
+        },
+        "objects": [
+          {
+            "type": "Mesh",
+            "vertices": 54839,
+            "triangles": 68609,
+            "material": "MeshBasicMaterial",
+            "color": "#e8e6df",
+            "renderOrder": -20,
+            "depthWrite": false,
+            "transparent": false,
+            "pickExcluded": true
+          },
+          {
+            "type": "LineSegments",
+            "vertices": 15728,
+            "triangles": 0,
+            "material": "LineBasicMaterial",
+            "color": "#d3d0c6",
+            "renderOrder": -19,
+            "depthWrite": false,
+            "transparent": false,
+            "pickExcluded": true
+          }
+        ]
+      }
+    }
+  },
+  "help": {
+    "observedKeys": [
+      "absolute",
+      "annualEvolution",
+      "candidatePlan",
+      "change",
+      "chartAnnual",
+      "chartCategory",
+      "chartPooled",
+      "chartResponses",
+      "chartTemporal",
+      "climateModel",
+      "decisionFormation",
+      "diagramMonitoring",
+      "directionDisagreement",
+      "evidenceUnavailable",
+      "exploratory",
+      "intermediate",
+      "longTermComparison",
+      "modelValidation",
+      "monitoring",
+      "noWetting",
+      "overviewMonitoring",
+      "overviewPersistence",
+      "overviewUncertainty",
+      "parameterRange",
+      "parameters",
+      "persistence",
+      "persistentExposure",
+      "pooledChange",
+      "reference",
+      "relativeRank",
+      "scenario",
+      "spatialOverlap",
+      "threshold",
+      "time",
+      "uncertainty",
+      "wetting"
+    ],
+    "requiredKeys": [
+      "persistence",
+      "uncertainty",
+      "monitoring",
+      "annualEvolution",
+      "longTermComparison",
+      "absolute",
+      "relativeRank",
+      "change",
+      "climateModel",
+      "scenario",
+      "parameters",
+      "time",
+      "threshold",
+      "persistentExposure",
+      "modelValidation",
+      "exploratory",
+      "reference",
+      "intermediate",
+      "noWetting",
+      "evidenceUnavailable",
+      "overviewPersistence",
+      "overviewUncertainty",
+      "overviewMonitoring",
+      "chartAnnual",
+      "chartPooled",
+      "chartResponses",
+      "chartTemporal",
+      "diagramMonitoring",
+      "chartCategory",
+      "candidatePlan"
+    ],
+    "actuallyFocusedKeys": [
+      "absolute",
+      "annualEvolution",
+      "candidatePlan",
+      "change",
+      "chartAnnual",
+      "chartCategory",
+      "chartPooled",
+      "chartResponses",
+      "chartTemporal",
+      "climateModel",
+      "decisionFormation",
+      "diagramMonitoring",
+      "directionDisagreement",
+      "evidenceUnavailable",
+      "exploratory",
+      "intermediate",
+      "longTermComparison",
+      "modelValidation",
+      "monitoring",
+      "noWetting",
+      "overviewMonitoring",
+      "overviewPersistence",
+      "overviewUncertainty",
+      "parameterRange",
+      "parameters",
+      "persistence",
+      "persistentExposure",
+      "pooledChange",
+      "reference",
+      "relativeRank",
+      "scenario",
+      "spatialOverlap",
+      "threshold",
+      "time",
+      "uncertainty",
+      "wetting"
+    ]
+  },
+  "passed": false,
+  "failure": "locator.tap: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('button[data-help-key]:visible').first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" aria-expanded=\"false\" class=\"v1023-help-marker\" data-help-slot=\"overview\" aria-controls=\"v1023HelpPopover\" data-help-key=\"overviewPersistence\" aria-label=\"Explain What am I looking at? — Persistence\">i</button>\u001b[22m\n\u001b[2m  - attempting tap action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - performing tap action\u001b[22m\n\u001b[2m      - <p>Look for areas that remain relatively high across…</p> from <aside role=\"tooltip\" id=\"v1023HelpPopover\" class=\"v1023-help-popover\" aria-labelledby=\"v1023HelpTitle\" data-help-key=\"overviewPersistence\">…</aside> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - performing tap action\u001b[22m\n\u001b[2m      - <p>Look for areas that remain relatively high across…</p> from <aside role=\"tooltip\" id=\"v1023HelpPopover\" class=\"v1023-help-popover\" aria-labelledby=\"v1023HelpTitle\" data-help-key=\"overviewPersistence\">…</aside> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    52 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - performing tap action\u001b[22m\n\u001b[2m       - <p>Look for areas that remain relatively high across…</p> from <aside role=\"tooltip\" id=\"v1023HelpPopover\" class=\"v1023-help-popover\" aria-labelledby=\"v1023HelpTitle\" data-help-key=\"overviewPersistence\">…</aside> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying tap action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing tap action\u001b[22m\n\n    at module.exports.contextualHelp (${CHECKOUT}/tests/v1025-help.cjs:46:197)\n    at async ${CHECKOUT}/tests/v1025-native.cjs:55:585",
+  "finishedUtc": "2026-12-17T07:05:24.208Z"
+}

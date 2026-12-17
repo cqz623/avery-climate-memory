@@ -86,9 +86,10 @@
       ['persistence','uncertainty','monitoring'].map((name,index)=>button(el('span',{class:'explorer-mode-label'},el('span',{class:'explorer-mode-number','aria-hidden':'true'},String(index+1).padStart(2,'0')),name[0].toUpperCase()+name.slice(1)),()=>switchMap(name),{
         id:'explorerMap-'+name, role:'tab','aria-label':name[0].toUpperCase()+name.slice(1),title:'Step '+(index+1)+' of 3','aria-selected':name==='monitoring'?'true':'false','aria-controls':'view',tabindex:name==='monitoring'?0:-1,
       }))),
-    el('div', {class:'explorer-view-actions'}, button('Reset view',()=>bridge.resetView('iso')),
-      button('Return to Reference',()=>void returnReference(),{id:'v101ReturnReference'}),
-      button('Advanced simulation',enterAdvanced,{id:'openAdvanced'})));
+    el('div', {class:'explorer-view-actions'},button('Advanced simulation',enterAdvanced,{id:'openAdvanced'})));
+  const resetView=button(el('span',{'aria-hidden':'true'},'↺'),()=>bridge.resetView('iso'),{id:'v102ResetView',class:'v1025-view-reset','aria-label':'Reset view',title:'Reset view'});$('view').append(resetView);
+  const referenceAction=button('Return to reference',()=>void returnReference(),{id:'v101ReturnReference',class:'v1025-context-return',hidden:true});
+  function updateReferenceAction(){const research=state.researchController?.getSnapshot();referenceAction.hidden=!(state.reference&&(research?.archive||state.edited||state.spatial.inputSource==='custom'));}
   const viewerInstruction = p('Play a research experiment; select a location for secondary evidence.', 'explorer-view-instruction');
   const legend = el('section', {id:'explorerLegend',class:'explorer-legend','aria-label':'Research map legend'});
   const navigationNote = p('Drag to orbit · Scroll to zoom · Right-drag to pan', 'explorer-navigation-note');
@@ -123,7 +124,7 @@
       document.title='Avery Hall Climate Memory | Advanced Simulation';
     }
     subtitle.hidden=!reference;evidence.hidden=!reference;
-    mapBar.hidden=!reference;viewerInstruction.hidden=!reference;legend.hidden=!reference;navigationNote.hidden=!reference;if(state.spatialController)state.spatialController.element.hidden=!reference;
+    resetView.hidden=!reference;updateReferenceAction();mapBar.hidden=!reference;viewerInstruction.hidden=!reference;legend.hidden=!reference;navigationNote.hidden=!reference;if(state.spatialController)state.spatialController.element.hidden=!reference;
   }
   function setWorkspaceURL(reference) {
     const url=new URL(location.href);
@@ -377,7 +378,7 @@
       el('p',{id:'explorerPlanMessage',class:'explorer-note',role:'status','aria-live':'polite'})];
     if(plan.unfilledSlots?.length)nodes.push(p(`${plan.unfilledSlots.length} reference purpose slots could not satisfy the declared rules; quotas were not relaxed.`));
     planPanel.replaceChildren(...nodes);
-    if(state.reference && state.spatial.inputSource==='bundled')bridge.setCandidates(state.workingPlan.map(c=>({faceId:c.faceId,color:category(c.category)?.color||'#26343d'})));syncCandidateLabels();
+    if(state.reference && state.spatial.inputSource==='bundled')bridge.setCandidates(state.workingPlan.map(c=>({faceId:c.faceId,color:category(c.category)?.color||'#26343d'})));syncCandidateLabels();updateReferenceAction();
     state.researchController?.syncMarkers();
   }
   function refreshDecision() {
@@ -469,14 +470,14 @@
     const animationData=await window.V102Data.open({reference:state.bundle,interaction:state.interaction,areas:bridge.getAreas()});
     if(state.disposed||!state.reference||state.spatial.inputSource!=='bundled')return;
     const controller=window.AveryAnimatedResearch.create({data:animationData,reference:state.bundle,interaction:state.interaction,areas:bridge.getAreas(),bridge,
-      onSelectFace:id=>bridge.select(id,{focus:false}),
+      secondaryControls:referenceAction,onState:updateReferenceAction,onSelectFace:id=>bridge.select(id,{focus:false}),
       onOpenDetails:()=>{if(state.selected){localDetails.hidden=false;localDetails.open=true;localDetails.scrollIntoView({block:'nearest'});}},
       onError:reportError,
       onMode:mode=>{state.map=mode;for(const tab of mapBar.querySelectorAll('[role=tab]')){const active=tab.id==='explorerMap-'+mode;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;}viewerInstruction.textContent=mode==='persistence'?'Actual annual states and pooled-period evidence.':mode==='uncertainty'?'Choose one experiment; it plays independently and stops here.':'Play the documented evidence-to-monitoring decision stages.';},
       onArchiveMode:mode=>{state.spatialController.setMode(mode);},
       onContextChange:()=>{aside.scrollTop=0;},
       onArchiveReveal:()=>{archiveDetails.open=true;requestAnimationFrame(()=>{$('v101PeriodBlend')?.focus();archiveControls.scrollIntoView({block:'nearest'});});},
-      onFrame:current=>{syncCandidateLabels(current);state.paintIdentity=current.map.config.field;legend.replaceChildren(current.archived?state.spatialController.legendElement:controller.legendElement);if(current.monitoring){const input=$('v101Cutoff');if(Number(input.value)!==current.monitoring.cutoff){state.syncLegacy=true;input.value=current.monitoring.cutoff;input.dispatchEvent(new Event('input',{bubbles:true}));state.syncLegacy=false;}}},
+      onFrame:current=>{updateReferenceAction();syncCandidateLabels(current);state.paintIdentity=current.map.config.field;legend.replaceChildren(current.archived?state.spatialController.legendElement:controller.legendElement);if(current.monitoring){const input=$('v101Cutoff');if(Number(input.value)!==current.monitoring.cutoff){state.syncLegacy=true;input.value=current.monitoring.cutoff;input.dispatchEvent(new Event('input',{bubbles:true}));state.syncLegacy=false;}}},
     });
     state.researchController=controller;workspaceHeader.append(controller.controlsElement,controller.frameLabel);researchHolder.append(controller.panelElement);main.append(controller.playerElement);legend.replaceChildren(controller.legendElement);
     await controller.started;if(state.disposed||!state.reference||state.spatial.inputSource!=='bundled')return;if(!state.advancedEntered)bridge.resetView('iso');await bridge.afterRender();if(!state.disposed&&state.reference)state.researchReady=true;
@@ -486,7 +487,7 @@
   const detach=bridge.attach({
     onHover(hit){if(!hit||!state.ready||!state.reference){hover.hidden=true;return;}const id=hit.faceId,m=state.bundle.maps;const research=state.researchController?.getSnapshot();hover.textContent=`Face ${id} · Reference ${fmt(m.referencePersistencePercent[id],6)}% · Future ${fmt(m.futurePersistencePercent[id],6)}% · Δ ${fmt(m.persistenceDifferencePP[id],6)} pp`;const r=main.getBoundingClientRect();hover.title=`Original Float64 outputs: reference=${m.referencePersistencePercent[id]}; future=${m.futurePersistencePercent[id]}; difference=${m.persistenceDifferencePP[id]}`;hover.dataset.faceId=id;hover.style.left=Math.max(10,Math.min(hit.x-r.left+12,r.width-290))+'px';hover.style.top=Math.max(10,Math.min(hit.y-r.top+15,r.height-65))+'px';if(research&&!research.archive){const active=state.researchController.getFaceValue?.(id);if(active&&Number.isFinite(active.value)){hover.textContent='Face '+id+' · '+active.label+' · '+String(active.value)+' '+active.units;hover.title=hover.textContent;}}hover.hidden=false;},
     onSpatialChanged(snapshot){
-      state.spatial=snapshot;
+      state.spatial=snapshot;updateReferenceAction();
       if(state.reference && snapshot.selectedFace<0 && state.selected)clearSelection();
       if(state.reference && snapshot.inputSource==='custom')reportError('Custom spatial inputs are active. Return to reference research to restore the validated bundled source.');
       else if(state.reference && snapshot.inputSource==='bundled')void tryReady().catch(reportError);

@@ -1,11 +1,13 @@
-/* Hidden-by-default annotations, outside scientific panel and control flow. */
-.v1023-help-layer{position:fixed;inset:0;pointer-events:none;z-index:70}
-.v1023-help-marker{position:fixed;display:grid;place-items:center;box-sizing:border-box;width:14px;height:14px;min-width:14px;min-height:14px;margin:0;padding:0;border:1px solid #b6c4bf;border-radius:50%;background:#fbfaf6;color:#536e71;box-shadow:none;font:10px/1 Arial,sans-serif;pointer-events:auto;cursor:help}
-.v1023-help-marker:hover,.v1023-help-marker:focus-visible{background:#eaf0ed;border-color:#537b82;color:#294f5b}
-.v1023-help-marker:focus-visible{outline:2px solid #315f70;outline-offset:2px}
-.v1023-help-popover{position:fixed;box-sizing:border-box;width:278px;max-width:calc(100vw - 20px);height:auto;max-height:calc(100dvh - 20px);overflow:auto;margin:0;padding:10px 12px;background:#fbfcf8;color:#33474c;border:1px solid #c7d3cd;border-radius:5px;box-shadow:0 3px 16px rgba(32,46,48,.12);font:11px/1.5 Arial,sans-serif;pointer-events:auto;z-index:1}
-.v1023-help-popover strong{display:block;font-size:12px;font-weight:600;line-height:1.35;color:#294f5b}
-.v1023-help-popover p{margin:7px 0 0}.v1023-help-popover p:last-child{color:#617479}
+/* V10.2.5: quiet information markers and hidden research annotations. */
+.v1023-help-layer{--v1025-help-hit:18px;position:fixed;inset:0;pointer-events:none;z-index:70}
+.v1023-help-marker{position:fixed;display:grid;place-items:center;isolation:isolate;box-sizing:border-box;width:var(--v1025-help-hit);height:var(--v1025-help-hit);min-width:var(--v1025-help-hit);min-height:var(--v1025-help-hit);margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#78827e;box-shadow:none;font:600 9px/1 Georgia,serif;pointer-events:auto;cursor:help}
+.v1023-help-marker::before{content:'';position:absolute;inset:3px;z-index:-1;border:1px solid #b8bfba;border-radius:50%;background:#fbfaf7}
+.v1023-help-marker:hover,.v1023-help-marker:focus-visible{color:#3c4944;background:transparent}
+.v1023-help-marker:hover::before,.v1023-help-marker:focus-visible::before{background:#eef0ea;border-color:#85928a}
+.v1023-help-marker:focus-visible{outline:2px solid #52675d;outline-offset:1px}
+.v1023-help-popover{position:fixed;box-sizing:border-box;width:294px;max-width:calc(100vw - 24px);height:auto;max-height:calc(100dvh - 24px);overflow:auto;margin:0;padding:13px 15px;background:#fcfbf7;color:#46534e;border:1px solid #dedfd6;border-radius:9px;box-shadow:0 6px 24px rgba(38,49,42,.09);font:11.5px/1.5 system-ui,sans-serif;pointer-events:auto;z-index:1}
+.v1023-help-popover strong{display:block;font-size:12px;font-weight:600;line-height:1.35;color:#35453d}
+.v1023-help-popover p{margin:8px 0 0}.v1023-help-popover p:last-child{color:#64716a}
 .v1023-help-popover[hidden],.v1023-help-marker[hidden]{display:none!important}
 .v1023-help-layer *{animation:none!important;transition:none!important}
-@media(max-width:767px){.v1023-help-popover{font-size:12px;width:292px}.v1023-help-marker{width:15px;height:15px;font-size:11px}}
+@media(max-width:767px){.v1023-help-layer{--v1025-help-hit:22px}.v1023-help-marker{font-size:10px}.v1023-help-marker::before{inset:4px}.v1023-help-popover{font-size:12px;width:294px;padding:12px 14px}}
