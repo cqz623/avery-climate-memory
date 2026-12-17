@@ -26,3 +26,15 @@
 .v102-candidate-list li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:7px;margin:5px 0}.v102-candidate-list button{font-size:10px;padding:4px 5px}.v102-candidate-list span{font-size:9px;padding-left:0}
 @media(min-width:768px) and (max-width:1099px){.v102-research-current:not([data-archive="true"]) .v102-current-configuration{min-height:4.2em}}
 @media(max-width:767px){.v102-research-panel h2{font-size:21px}.v102-research-current:not([data-archive="true"]) .v102-current-configuration{min-height:4.2em}}
+
+/* V10.2.4: readable primary numbers; full precision stays in detailed evidence. */
+.v102-research-current:not([data-archive="true"])>strong{min-height:2.6em}
+.v102-research-current dl>div:first-child dd{font-size:19px;font-weight:600;color:#315f70;line-height:1.2}
+.v102-research-current dl>div{align-items:baseline}
+.v102-research-current details{margin:7px 0 0;padding-top:5px}
+.v102-research-current details .v102-current-configuration{min-height:0!important}
+.v102-research-current summary{font-size:9px}
+.v102-purpose-matrix>div{border-left:4px solid var(--purpose-color,#647174);background:#f8f8f3}
+.v102-purpose-matrix strong{color:#26343d}
+.v102-candidate-list button{border-left:4px solid var(--purpose-color,#647174);font-variant-numeric:tabular-nums}
+.v102-research-panel[data-source="temporal"] .v102-research-current:not([data-archive="true"]) dl{min-height:115px}

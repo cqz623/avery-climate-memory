@@ -29,8 +29,8 @@
         // keeps foreground context from tinting or hiding the analytical map.
         // Existing positions, indices, edges and world transforms are reused.
         record.presentationMaterial = object.isLineSegments
-          ? new THREE.LineBasicMaterial({ color: '#cbc8bf', depthWrite: false, toneMapped: false })
-          : new THREE.MeshBasicMaterial({ color: '#dfddd6', side: THREE.DoubleSide, depthWrite: false, toneMapped: false });
+          ? new THREE.LineBasicMaterial({ color: '#d3d0c6', depthWrite: false, toneMapped: false })
+          : new THREE.MeshBasicMaterial({ color: '#e8e6df', side: THREE.DoubleSide, depthWrite: false, toneMapped: false });
         object.material = record.presentationMaterial;
         object.renderOrder = object.isLineSegments ? -19 : -20;
         object.raycast = noPick;

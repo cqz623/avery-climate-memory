@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "avery-v10.2.4-native/1.0",
+  "stage": "before",
+  "base": "http://127.0.0.1:8787/avery-climate-memory/",
+  "beforeCommit": "c54ae1476b7d8b4c22225571a0dda9d2467c21ed",
+  "startedUtc": "2026-12-17T04:43:29.669Z",
+  "sourceHashes": {
+    "index.html": "73bcefc521177ba2f1bea0e3cfe521df12ccd5f9dbbba9655cab7d22df8139c8",
+    "explorer-research-panel.js": "e327a70b0572ec7f20f54b250dbd8d2654efba24ea08f878702dcfd356bf849e",
+    "explorer-research-panel.css": "bd5c59982618f967487d42d14ab3579f9a08e42bece408fcfce232161cd53493",
+    "explorer-research.js": "69f68086177a9e38efa1b9a03650c47f3a9a9699ee7755de6ccc182d02b43954",
+    "explorer-playback.js": "54939150a96755e33d436edb30a22f8a054c5e354bd95b069890e71d5cb2bf23",
+    "explorer-playback.css": "5e731aae6f3c80351b0186a8080e3fa38f6f27e7e8a4ea049861a8a9482ec6ee",
+    "explorer-ui-v102.js": "16d2d75dfa2d3884650e2daf1732adc1d72552143f7c8afa8ebca00bd041d98c",
+    "explorer-v102.css": "f60e38c4b323d02a7905580c88a552cd55b20d1de08a16c6e5cb99a0884bf227",
+    "explorer-help.js": "11e608cfa25e6710b7468858689a07a5d2081aa97390ae774885b6b5904f41fb",
+    "explorer-help.css": "24e497c22dccbb86062b3d37cbbb83bce7f7083f73c4af2a5873a7466cd55f8d",
+    "explorer-context.js": "b0e634ae54580303fd686093bae0a8f789e3b5b76a180193bcfd589ef6f8ee5d"
+  },
+  "checks": [],
+  "sequences": [],
+  "screenshots": [
+    {
+      "file": "validation/v10.2.4/before/persistence-context.png",
+      "bytes": 489175,
+      "sha256": "4d1f2ce31a410ad3c0471e2d68044e7e216aac42955b319505ca40a6981a4aad"
+    },
+    {
+      "file": "validation/v10.2.4/before/climate-model.png",
+      "bytes": 533309,
+      "sha256": "5f73f171432bd2b44fde7e32dd1f06a27d58d8c710df3f89ba7e627219504218"
+    },
+    {
+      "file": "validation/v10.2.4/before/scenario.png",
+      "bytes": 538578,
+      "sha256": "716f9a42c4a81ffb993cd532a7f9f3f13ff131be8a25d726713149ca6bd69168"
+    },
+    {
+      "file": "validation/v10.2.4/before/wetting.png",
+      "bytes": 529103,
+      "sha256": "031bc0abbc85c51a975d3d09d2440576b966eded7c2645438195d6bd3d2cda0f"
+    },
+    {
+      "file": "validation/v10.2.4/before/drying.png",
+      "bytes": 539552,
+      "sha256": "657c834eefed8d211954289586872d26584d8c99236317f9c8f34082448ca5aa"
+    },
+    {
+      "file": "validation/v10.2.4/before/temporal-sampling.png",
+      "bytes": 492885,
+      "sha256": "3722a0a01f9387826d5c6bd0f064bf8bcbe03ae7e5ea41fd5fe5bd6ee88f132d"
+    },
+    {
+      "file": "validation/v10.2.4/before/wetness-threshold.png",
+      "bytes": 530744,
+      "sha256": "3f4715b4f5c7766cafd6d080d406b36d966d2b13d3598119b67220e80bdbfb4c"
+    },
+    {
+      "file": "validation/v10.2.4/before/monitoring-classification.png",
+      "bytes": 471007,
+      "sha256": "9b3c1cf7a3c2a0e49e5e24baee56ea2907269d947b7663176a55b22ea2b71515"
+    },
+    {
+      "file": "validation/v10.2.4/before/monitoring-final-candidates.png",
+      "bytes": 475514,
+      "sha256": "c0ba17e1dc03e5318d68d37c763c02cd064efae8ae9ff9a5e5e89301bd5919f8"
+    }
+  ],
+  "videos": [],
+  "errors": [],
+  "scope": "Native installed Google Chrome; production real timers, authoritative arrays and original geometry. Only observation hooks are appended to served HTML. Before runtime overlays are pinned to merged main c54ae147. No data responses are substituted except documented held/error response tests.",
+  "browser": "159.0.8154.107",
+  "geometry": {
+    "sha256": "268f45847d28de727805904b513c910ac2a321289797bf1fff005b95edd8a028",
+    "originalFaceCount": 29468,
+    "vertexEntries": 318954,
+    "triangleEntries": 142146,
+    "faceIds": 47382,
+    "renderedPositionEntries": 426438
+  },
+  "rasters": {
+    "persistence": {
+      "file": "validation/v10.2.4/before/persistence-silhouette.png",
+      "widthCSS": 780,
+      "heightCSS": 575.5,
+      "actualPixels": 1143557,
+      "boundsPixels": [
+        257,
+        4,
+        1816,
+        1154
+      ],
+      "meshScale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "passed": false,
+  "failure": "locator.hover: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.v1024-help-marker[data-help-key=monitoring]:not([hidden])').first()\u001b[22m\n\n    at media (${CHECKOUT}/tests/v1024-native.cjs:17:108)\n    at async ${CHECKOUT}/tests/v1024-native.cjs:32:261",
+  "finishedUtc": "2026-12-17T04:44:07.218Z"
+}
