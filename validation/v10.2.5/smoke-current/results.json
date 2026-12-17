@@ -1,0 +1,7102 @@
+{
+  "schemaVersion": "avery-v10.2.5-native/1.0",
+  "stage": "after",
+  "base": "http://127.0.0.1:8788/avery-climate-memory/",
+  "beforeCommit": "1ecdd8529137e2d957930acabe8ca05b1473c838",
+  "startedUtc": "2026-12-17T07:06:50.248Z",
+  "sourceHashes": {
+    "index.html": "019b889081fc9f938589d7aeed5990aae89b481e64c456d6103b5c8ec3306761",
+    "explorer-research-panel.js": "0fa9d76bda0893892de4a921512c5b2030a6d10c3dc6c4d008ddac84a090fcc8",
+    "explorer-research-panel.css": "b56dbef12819f3f895af29cdf5222bf30c3e2543b15b64732d29c9fa21854a95",
+    "explorer-research.js": "2f333bb41c313dc71a8c999ba86468118337eb72bfe05b5d4ee32fd49a78c51f",
+    "explorer-playback.js": "e82e32750efdff56c3f37f6c9ba2d9327e3e438d472155b626d11ca783b60366",
+    "explorer-playback.css": "5e731aae6f3c80351b0186a8080e3fa38f6f27e7e8a4ea049861a8a9482ec6ee",
+    "explorer-ui-v102.js": "780b5875a429074b827bc1dfd8fc76dd98cf3a3ab307f23e7fb9ae4d9ba91557",
+    "explorer-v102.css": "0b9f1893aeb65a5f35a3e78db9fbe3410b242db329fb43b47d390b2ce8384d09",
+    "explorer-help.js": "4d0b0577b387de8de9e07b223051d29fdbe963f8a7fe81efd145d2a64f6603a2",
+    "explorer-help.css": "37ae4093fbd1b971878bffd7d53eb766171420fe65a6e47ea575336bfa3729c1",
+    "explorer-context.js": "63f7c0b3783868e4a4d6efcca5c541a3c6bce1c46bc654048fb4a08e39682dd1",
+    "explorer-candidate-labels.js": "9be52322058e75611b1ea1d73ca8c77af1948fead3f1241b52d1a2fd2f51e131",
+    "explorer-candidate-labels.css": "566c96e386b4b23dbf30e8651b84a3139009e8c3bd1f3f1ab81330f3c8fd1578"
+  },
+  "checks": [
+    {
+      "name": "Measured main/secondary/local hierarchy, headings, repeated labels and info marker reduction",
+      "passed": true,
+      "1440-persistence": {
+        "mode": "persistence",
+        "source": "models",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H2",
+            "text": "Where does moisture persist?"
+          }
+        ],
+        "visibleHeadingCount": 2,
+        "renderedHeadings": [
+          {
+            "tag": "H1",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H2",
+            "text": "Where does moisture persist?"
+          }
+        ],
+        "renderedHeadingCount": 2,
+        "localVisibleLabels": [],
+        "topActions": [
+          "Advanced simulation"
+        ],
+        "markerCount": 8,
+        "markers": [
+          {
+            "key": "overviewPersistence",
+            "text": "i",
+            "visualBadge": {
+              "width": 10,
+              "height": 10
+            },
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 1304.84375,
+              "y": 136.15625,
+              "width": 18,
+              "height": 18
+            }
+          },
+          {
+            "key": "noWetting",
+            "text": "i",
+            "visualBadge": {
+              "width": 10,
+              "height": 10
+            },
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 858.28125,
+              "y": 206.484375,
+              "width": 18,
+              "height": 18
+            }
+          },
+          {
+            "key": "persistence",
+            "text": "i",
+            "visualBadge": {
+              "width": 10,
+              "height": 10
+            },
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 109.46875,
+              "y": 106.5625,
+              "width": 18,
+              "height": 18
+            }
+          },
+          {
+            "key": "annualEvolution",
+            "text": "i",
+            "visualBadge": {
+              "width": 10,
+              "height": 10
+            },
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 134,
+              "y": 136.0625,
+              "width": 18,
+              "height": 18
+            }
+          },
+          {
+            "key": "absolute",
+            "text": "i",
+            "visualBadge": {
+              "width": 10,
+              "height": 10
+            },
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 259,
+              "y": 136.0625,
+              "width": 18,
+              "height": 18
+            }
+          },
+          {
+            "key": "chartAnnual",
+            "text": "i",
+            "visualBadge": {
+              "width": 10,
+              "height": 10
+            },
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 1396.984375,
+              "y": 385.296875,
+              "width": 18,
+              "height": 18
+            }
+          },
+          {
+            "key": "pooledChange",
+            "text": "i",
+            "visualBadge": {
+              "width": 10,
+              "height": 10
+            },
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 1180.046875,
+              "y": 575.921875,
+              "width": 18,
+              "height": 18
+            }
+          },
+          {
+            "key": "spatialOverlap",
+            "text": "i",
+            "visualBadge": {
+              "width": 10,
+              "height": 10
+            },
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 1208.3125,
+              "y": 626.265625,
+              "width": 18,
+              "height": 18
+            }
+          }
+        ],
+        "repeatedFrameLabels": [
+          {
+            "id": "v102ScientificLegend",
+            "text": "2046 · actual annual persistence"
+          },
+          {
+            "id": "v102FrameLabel",
+            "text": "2046 · actual annual persistence"
+          }
+        ],
+        "levels": {
+          "main": {
+            "text": "01\nPersistence",
+            "fontSize": 12,
+            "fontWeight": 650,
+            "color": "rgb(37, 60, 66)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "2px",
+            "radius": "0px",
+            "rect": {
+              "x": 14,
+              "y": 100.5625,
+              "width": 116.46875,
+              "height": 30
+            }
+          },
+          "secondary": null,
+          "local": {
+            "text": "Annual Evolution\nLong-term Comparison",
+            "fontSize": 9,
+            "fontWeight": 400,
+            "color": "rgb(83, 98, 95)",
+            "background": "rgb(250, 250, 245)",
+            "border": "1px",
+            "radius": "3px",
+            "rect": {
+              "x": 14,
+              "y": 133.0625,
+              "width": 153,
+              "height": 24
+            }
+          }
+        },
+        "bodyScrollWidth": 1440,
+        "viewportWidth": 1440
+      },
+      "1440-uncertainty": {
+        "mode": "uncertainty",
+        "source": "models",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H2",
+            "text": "How does climate-model selection affect modeled persistence?"
+          }
+        ],
+        "visibleHeadingCount": 2,
+        "renderedHeadings": [
+          {
+            "tag": "H1",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H2",
+            "text": "How does climate-model selection affect modeled persistence?"
+          }
+        ],
+        "renderedHeadingCount": 2,
+        "localVisibleLabels": [
+          "Period"
+        ],
+        "topActions": [
+          "Advanced simulation"
+        ],
+        "markerCount": 7,
+        "markers": [
+          {
+            "key": "overviewUncertainty",
+            "text": "i",
+            "visualBadge": {
+              "width": 10,
+              "height": 10
+            },
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 1244.015625,
+              "y": 159.546875,
+              "width": 18,
+              "height": 18
+            }
+          },
+          {
+            "key": "noWetting",
+            "text": "i",
+            "visualBadge": {
+              "width": 10,
+              "height": 10
+            },
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 858.28125,
+              "y": 206.484375,
+              "width": 18,
+              "height": 18
+            }
+          },
+          {
+            "key": "uncertainty",
+            "text": "i",
+            "visualBadge": {
+              "width": 10,
+              "height": 10
+            },
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 211.203125,
+              "y": 106.5625,
+              "width": 18,
+              "height": 18
+            }
+          },
+          {
+            "key": "climateModel",
+            "text": "i",
+            "visualBadge": {
+              "width": 10,
+              "height": 10
+            },
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 88.03125,
+              "y": 135.0625,
+              "width": 18,
+              "height": 18
+            }
+          },
+          {
+            "key": "absolute",
+            "text": "i",
+            "visualBadge": {
+              "width": 10,
+              "height": 10
+            },
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 368.171875,
+              "y": 163.0625,
+              "width": 18,
+              "height": 18
+            }
+          },
+          {
+            "key": "chartResponses",
+            "text": "i",
+            "visualBadge": {
+              "width": 10,
+              "height": 10
+            },
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 1396.984375,
+              "y": 429.28125,
+              "width": 18,
+              "height": 18
+            }
+          },
+          {
+            "key": "directionDisagreement",
+            "text": "i",
+            "visualBadge": {
+              "width": 10,
+              "height": 10
+            },
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 1191.828125,
+              "y": 602.578125,
+              "width": 18,
+              "height": 18
+            }
+          }
+        ],
+        "repeatedFrameLabels": [
+          {
+            "id": "v102ScientificLegend",
+            "text": "ACCESS-CM2 / ssp585 / 2037–2046"
+          },
+          {
+            "id": "v102FrameLabel",
+            "text": "ACCESS-CM2 / ssp585 / 2037–2046"
+          }
+        ],
+        "levels": {
+          "main": {
+            "text": "02\nUncertainty",
+            "fontSize": 12,
+            "fontWeight": 650,
+            "color": "rgb(37, 60, 66)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "2px",
+            "radius": "0px",
+            "rect": {
+              "x": 117.0625,
+              "y": 100.5625,
+              "width": 115.140625,
+              "height": 30
+            }
+          },
+          "secondary": {
+            "text": "Climate Model",
+            "fontSize": 10,
+            "fontWeight": 550,
+            "color": "rgb(64, 92, 96)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "1px",
+            "radius": "0px",
+            "rect": {
+              "x": 14,
+              "y": 132.5625,
+              "width": 95.03125,
+              "height": 23
+            }
+          },
+          "local": {
+            "text": "SSP2-4.5\nSSP5-8.5",
+            "fontSize": 9,
+            "fontWeight": 400,
+            "color": "rgb(83, 98, 95)",
+            "background": "rgb(250, 250, 245)",
+            "border": "1px",
+            "radius": "3px",
+            "rect": {
+              "x": 14,
+              "y": 160.0625,
+              "width": 82,
+              "height": 24
+            }
+          }
+        },
+        "bodyScrollWidth": 1440,
+        "viewportWidth": 1440
+      },
+      "1440-monitoring": {
+        "mode": "monitoring",
+        "source": "models",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H2",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H3",
+            "text": "Documented decision formation"
+          },
+          {
+            "tag": "H3",
+            "text": "Six archived reference locations"
+          }
+        ],
+        "visibleHeadingCount": 4,
+        "renderedHeadings": [
+          {
+            "tag": "H1",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H2",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H3",
+            "text": "Documented decision formation"
+          },
+          {
+            "tag": "H3",
+            "text": "Six archived reference locations"
+          }
+        ],
+        "renderedHeadingCount": 4,
+        "localVisibleLabels": [],
+        "topActions": [
+          "Advanced simulation"
+        ],
+        "markerCount": 9,
+        "markers": [
+          {
+            "key": "monitoring",
+            "text": "i",
+            "visualBadge": {
+              "width": 10,
+              "height": 10
+            },
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 308.875,
+              "y": 106.5625,
+              "width": 18,
+              "height": 18
+            }
+          },
+          {
+            "key": "decisionFormation",
+            "text": "i",
+            "visualBadge": {
+              "width": 10,
+              "height": 10
+            },
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 137,
+              "y": 136.0625,
+              "width": 18,
+              "height": 18
+            }
+          },
+          {
+            "key": "overviewMonitoring",
+            "text": "i",
+            "visualBadge": {
+              "width": 10,
+              "height": 10
+            },
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 1280.578125,
+              "y": 136.15625,
+              "width": 18,
+              "height": 18
+            }
+          },
+          {
+            "key": "diagramMonitoring",
+            "text": "i",
+            "visualBadge": {
+              "width": 10,
+              "height": 10
+            },
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 1396.984375,
+              "y": 388.546875,
+              "width": 18,
+              "height": 18
+            }
+          },
+          {
+            "key": "persistentExposure",
+            "text": "i",
+            "visualBadge": {
+              "width": 10,
+              "height": 10
+            },
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 1174.734375,
+              "y": 584.859375,
+              "width": 18,
+              "height": 18
+            }
+          },
+          {
+            "key": "modelValidation",
+            "text": "i",
+            "visualBadge": {
+              "width": 10,
+              "height": 10
+            },
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 1335.921875,
+              "y": 584.859375,
+              "width": 18,
+              "height": 18
+            }
+          },
+          {
+            "key": "exploratory",
+            "text": "i",
+            "visualBadge": {
+              "width": 10,
+              "height": 10
+            },
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 1311.890625,
+              "y": 664.953125,
+              "width": 18,
+              "height": 18
+            }
+          },
+          {
+            "key": "reference",
+            "text": "i",
+            "visualBadge": {
+              "width": 10,
+              "height": 10
+            },
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 1127.6875,
+              "y": 664.953125,
+              "width": 18,
+              "height": 18
+            }
+          },
+          {
+            "key": "candidatePlan",
+            "text": "i",
+            "visualBadge": {
+              "width": 10,
+              "height": 10
+            },
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 1288.046875,
+              "y": 864.59375,
+              "width": 18,
+              "height": 18
+            }
+          }
+        ],
+        "repeatedFrameLabels": [
+          {
+            "id": "v102FrameLabel",
+            "text": "Six reference candidates"
+          }
+        ],
+        "levels": {
+          "main": {
+            "text": "03\nMonitoring",
+            "fontSize": 12,
+            "fontWeight": 650,
+            "color": "rgb(37, 60, 66)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "2px",
+            "radius": "0px",
+            "rect": {
+              "x": 218.765625,
+              "y": 100.5625,
+              "width": 111.109375,
+              "height": 30
+            }
+          },
+          "secondary": null,
+          "local": {
+            "text": "Decision Formation\nClassification Sensitivity",
+            "fontSize": 9,
+            "fontWeight": 400,
+            "color": "rgb(83, 98, 95)",
+            "background": "rgb(250, 250, 245)",
+            "border": "1px",
+            "radius": "3px",
+            "rect": {
+              "x": 14,
+              "y": 133.0625,
+              "width": 156,
+              "height": 24
+            }
+          }
+        },
+        "bodyScrollWidth": 1440,
+        "viewportWidth": 1440
+      },
+      "390-persistence": {
+        "mode": "persistence",
+        "source": "models",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H2",
+            "text": "Where does moisture persist?"
+          }
+        ],
+        "visibleHeadingCount": 2,
+        "renderedHeadings": [
+          {
+            "tag": "H1",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H2",
+            "text": "Where does moisture persist?"
+          }
+        ],
+        "renderedHeadingCount": 2,
+        "localVisibleLabels": [],
+        "topActions": [
+          "Advanced simulation"
+        ],
+        "markerCount": 5,
+        "markers": [
+          {
+            "key": "overviewPersistence",
+            "text": "i",
+            "visualBadge": {
+              "width": 12,
+              "height": 12
+            },
+            "fontSize": 10,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 262.046875,
+              "y": 799.640625,
+              "width": 22,
+              "height": 22
+            }
+          },
+          {
+            "key": "noWetting",
+            "text": "i",
+            "visualBadge": {
+              "width": 12,
+              "height": 12
+            },
+            "fontSize": 10,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 311.03125,
+              "y": 272.171875,
+              "width": 22,
+              "height": 22
+            }
+          },
+          {
+            "key": "persistence",
+            "text": "i",
+            "visualBadge": {
+              "width": 12,
+              "height": 12
+            },
+            "fontSize": 10,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 93.828125,
+              "y": 124.609375,
+              "width": 22,
+              "height": 22
+            }
+          },
+          {
+            "key": "annualEvolution",
+            "text": "i",
+            "visualBadge": {
+              "width": 12,
+              "height": 12
+            },
+            "fontSize": 10,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 117,
+              "y": 174.109375,
+              "width": 22,
+              "height": 22
+            }
+          },
+          {
+            "key": "absolute",
+            "text": "i",
+            "visualBadge": {
+              "width": 12,
+              "height": 12
+            },
+            "fontSize": 10,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 83,
+              "y": 200.109375,
+              "width": 22,
+              "height": 22
+            }
+          }
+        ],
+        "repeatedFrameLabels": [
+          {
+            "id": "v102ScientificLegend",
+            "text": "2046 · actual annual persistence"
+          },
+          {
+            "id": "v102FrameLabel",
+            "text": "2046 · actual annual persistence"
+          }
+        ],
+        "levels": {
+          "main": {
+            "text": "01\nPersistence",
+            "fontSize": 11,
+            "fontWeight": 650,
+            "color": "rgb(37, 60, 66)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "2px",
+            "radius": "0px",
+            "rect": {
+              "x": 8,
+              "y": 121.609375,
+              "width": 110.828125,
+              "height": 28
+            }
+          },
+          "secondary": null,
+          "local": {
+            "text": "Annual Evolution\nLong-term Comparison",
+            "fontSize": 8,
+            "fontWeight": 400,
+            "color": "rgb(83, 98, 95)",
+            "background": "rgb(250, 250, 245)",
+            "border": "1px",
+            "radius": "3px",
+            "rect": {
+              "x": 8,
+              "y": 173.609375,
+              "width": 146,
+              "height": 23
+            }
+          }
+        },
+        "bodyScrollWidth": 390,
+        "viewportWidth": 390
+      },
+      "390-uncertainty": {
+        "mode": "uncertainty",
+        "source": "models",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H2",
+            "text": "How does climate-model selection affect modeled persistence?"
+          }
+        ],
+        "visibleHeadingCount": 2,
+        "renderedHeadings": [
+          {
+            "tag": "H1",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H2",
+            "text": "How does climate-model selection affect modeled persistence?"
+          }
+        ],
+        "renderedHeadingCount": 2,
+        "localVisibleLabels": [],
+        "topActions": [
+          "Advanced simulation"
+        ],
+        "markerCount": 5,
+        "markers": [
+          {
+            "key": "overviewUncertainty",
+            "text": "i",
+            "visualBadge": {
+              "width": 12,
+              "height": 12
+            },
+            "fontSize": 10,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 201.21875,
+              "y": 818,
+              "width": 22,
+              "height": 22
+            }
+          },
+          {
+            "key": "noWetting",
+            "text": "i",
+            "visualBadge": {
+              "width": 12,
+              "height": 12
+            },
+            "fontSize": 10,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 311.03125,
+              "y": 282.5625,
+              "width": 22,
+              "height": 22
+            }
+          },
+          {
+            "key": "uncertainty",
+            "text": "i",
+            "visualBadge": {
+              "width": 12,
+              "height": 12
+            },
+            "fontSize": 10,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 186.265625,
+              "y": 124.609375,
+              "width": 22,
+              "height": 22
+            }
+          },
+          {
+            "key": "climateModel",
+            "text": "i",
+            "visualBadge": {
+              "width": 12,
+              "height": 12
+            },
+            "fontSize": 10,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 73.125,
+              "y": 174.109375,
+              "width": 22,
+              "height": 22
+            }
+          },
+          {
+            "key": "absolute",
+            "text": "i",
+            "visualBadge": {
+              "width": 12,
+              "height": 12
+            },
+            "fontSize": 10,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 129,
+              "y": 227.109375,
+              "width": 22,
+              "height": 22
+            }
+          }
+        ],
+        "repeatedFrameLabels": [
+          {
+            "id": "v102ScientificLegend",
+            "text": "ACCESS-CM2 / ssp585 / 2037–2046"
+          },
+          {
+            "id": "v102FrameLabel",
+            "text": "ACCESS-CM2 / ssp585 / 2037–2046"
+          }
+        ],
+        "levels": {
+          "main": {
+            "text": "02\nUncertainty",
+            "fontSize": 11,
+            "fontWeight": 650,
+            "color": "rgb(37, 60, 66)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "2px",
+            "radius": "0px",
+            "rect": {
+              "x": 101.640625,
+              "y": 121.609375,
+              "width": 109.625,
+              "height": 28
+            }
+          },
+          "secondary": {
+            "text": "Climate Model",
+            "fontSize": 9,
+            "fontWeight": 550,
+            "color": "rgb(64, 92, 96)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "1px",
+            "radius": "0px",
+            "rect": {
+              "x": 8,
+              "y": 173.609375,
+              "width": 90.125,
+              "height": 23
+            }
+          },
+          "local": {
+            "text": "SSP2-4.5\nSSP5-8.5",
+            "fontSize": 8,
+            "fontWeight": 400,
+            "color": "rgb(83, 98, 95)",
+            "background": "rgb(250, 250, 245)",
+            "border": "1px",
+            "radius": "3px",
+            "rect": {
+              "x": 8,
+              "y": 200.609375,
+              "width": 76,
+              "height": 23
+            }
+          }
+        },
+        "bodyScrollWidth": 390,
+        "viewportWidth": 390
+      },
+      "390-monitoring": {
+        "mode": "monitoring",
+        "source": "models",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H2",
+            "text": "Where should we monitor?"
+          }
+        ],
+        "visibleHeadingCount": 2,
+        "renderedHeadings": [
+          {
+            "tag": "H1",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H2",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H3",
+            "text": "Documented decision formation"
+          },
+          {
+            "tag": "H3",
+            "text": "Six archived reference locations"
+          }
+        ],
+        "renderedHeadingCount": 4,
+        "localVisibleLabels": [],
+        "topActions": [
+          "Advanced simulation"
+        ],
+        "markerCount": 3,
+        "markers": [
+          {
+            "key": "monitoring",
+            "text": "i",
+            "visualBadge": {
+              "width": 12,
+              "height": 12
+            },
+            "fontSize": 10,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 274.953125,
+              "y": 124.609375,
+              "width": 22,
+              "height": 22
+            }
+          },
+          {
+            "key": "decisionFormation",
+            "text": "i",
+            "visualBadge": {
+              "width": 12,
+              "height": 12
+            },
+            "fontSize": 10,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 120,
+              "y": 174.109375,
+              "width": 22,
+              "height": 22
+            }
+          },
+          {
+            "key": "overviewMonitoring",
+            "text": "i",
+            "visualBadge": {
+              "width": 12,
+              "height": 12
+            },
+            "fontSize": 10,
+            "fontWeight": 600,
+            "color": "rgb(120, 130, 126)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "0px",
+            "radius": "50%",
+            "rect": {
+              "x": 237.78125,
+              "y": 799.640625,
+              "width": 22,
+              "height": 22
+            }
+          }
+        ],
+        "repeatedFrameLabels": [
+          {
+            "id": "v102FrameLabel",
+            "text": "Six reference candidates"
+          }
+        ],
+        "levels": {
+          "main": {
+            "text": "03\nMonitoring",
+            "fontSize": 11,
+            "fontWeight": 650,
+            "color": "rgb(37, 60, 66)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "2px",
+            "radius": "0px",
+            "rect": {
+              "x": 194.03125,
+              "y": 121.609375,
+              "width": 105.921875,
+              "height": 28
+            }
+          },
+          "secondary": null,
+          "local": {
+            "text": "Decision Formation\nClassification Sensitivity",
+            "fontSize": 8,
+            "fontWeight": 400,
+            "color": "rgb(83, 98, 95)",
+            "background": "rgb(250, 250, 245)",
+            "border": "1px",
+            "radius": "3px",
+            "rect": {
+              "x": 8,
+              "y": 173.609375,
+              "width": 149,
+              "height": 23
+            }
+          }
+        },
+        "bodyScrollWidth": 390,
+        "viewportWidth": 390
+      }
+    },
+    {
+      "0": {
+        "width": 390,
+        "source": "models",
+        "axis": null,
+        "header": {
+          "x": 0,
+          "y": 115.609375,
+          "right": 390,
+          "bottom": 267.609375,
+          "width": 390,
+          "height": 152
+        },
+        "local": {
+          "x": 8,
+          "y": 200.609375,
+          "right": 224,
+          "bottom": 249.609375,
+          "width": 216,
+          "height": 49
+        },
+        "controls": [
+          {
+            "id": "v102Source-models",
+            "box": {
+              "x": 8,
+              "y": 173.609375,
+              "right": 98.125,
+              "bottom": 196.609375,
+              "width": 90.125,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-models",
+              "className": ""
+            },
+            "name": "Climate Model"
+          },
+          {
+            "id": "v102Source-scenarios",
+            "box": {
+              "x": 105.125,
+              "y": 173.609375,
+              "right": 142.625,
+              "bottom": 196.609375,
+              "width": 37.5,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-scenarios",
+              "className": ""
+            },
+            "name": "Scenario"
+          },
+          {
+            "id": "v102Source-parameters",
+            "box": {
+              "x": 149.625,
+              "y": 173.609375,
+              "right": 197.796875,
+              "bottom": 196.609375,
+              "width": 48.171875,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-parameters",
+              "className": ""
+            },
+            "name": "Parameters"
+          },
+          {
+            "id": "v102Source-temporal",
+            "box": {
+              "x": 204.796875,
+              "y": 173.609375,
+              "right": 226.484375,
+              "bottom": 196.609375,
+              "width": 21.6875,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-temporal",
+              "className": ""
+            },
+            "name": "Time"
+          },
+          {
+            "id": "v102Source-threshold",
+            "box": {
+              "x": 233.484375,
+              "y": 173.609375,
+              "right": 275.328125,
+              "bottom": 196.609375,
+              "width": 41.84375,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-threshold",
+              "className": ""
+            },
+            "name": "Threshold"
+          },
+          {
+            "id": "v102ModelScenario",
+            "box": {
+              "x": 8,
+              "y": 200.609375,
+              "right": 84,
+              "bottom": 223.609375,
+              "width": 76,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102ModelScenario",
+              "className": ""
+            },
+            "name": "Scenario"
+          },
+          {
+            "id": "v102ModelPeriod",
+            "box": {
+              "x": 90,
+              "y": 200.609375,
+              "right": 171,
+              "bottom": 223.609375,
+              "width": 81,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102ModelPeriod",
+              "className": ""
+            },
+            "name": "Pooled period"
+          },
+          {
+            "id": "v102ExperimentView",
+            "box": {
+              "x": 8,
+              "y": 226.609375,
+              "right": 166,
+              "bottom": 249.609375,
+              "width": 158,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102ExperimentView",
+              "className": ""
+            },
+            "name": "Map"
+          }
+        ]
+      },
+      "1": {
+        "width": 390,
+        "source": "scenarios",
+        "axis": null,
+        "header": {
+          "x": 0,
+          "y": 115.609375,
+          "right": 390,
+          "bottom": 267.609375,
+          "width": 390,
+          "height": 152
+        },
+        "local": {
+          "x": 8,
+          "y": 200.609375,
+          "right": 224,
+          "bottom": 249.609375,
+          "width": 216,
+          "height": 49
+        },
+        "controls": [
+          {
+            "id": "v102Source-models",
+            "box": {
+              "x": 8,
+              "y": 173.609375,
+              "right": 68.359375,
+              "bottom": 196.609375,
+              "width": 60.359375,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-models",
+              "className": ""
+            },
+            "name": "Climate Model"
+          },
+          {
+            "id": "v102Source-scenarios",
+            "box": {
+              "x": 75.359375,
+              "y": 173.609375,
+              "right": 141.359375,
+              "bottom": 196.609375,
+              "width": 66,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-scenarios",
+              "className": ""
+            },
+            "name": "Scenario"
+          },
+          {
+            "id": "v102Source-parameters",
+            "box": {
+              "x": 148.359375,
+              "y": 173.609375,
+              "right": 196.53125,
+              "bottom": 196.609375,
+              "width": 48.171875,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-parameters",
+              "className": ""
+            },
+            "name": "Parameters"
+          },
+          {
+            "id": "v102Source-temporal",
+            "box": {
+              "x": 203.53125,
+              "y": 173.609375,
+              "right": 225.21875,
+              "bottom": 196.609375,
+              "width": 21.6875,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-temporal",
+              "className": ""
+            },
+            "name": "Time"
+          },
+          {
+            "id": "v102Source-threshold",
+            "box": {
+              "x": 232.21875,
+              "y": 173.609375,
+              "right": 274.0625,
+              "bottom": 196.609375,
+              "width": 41.84375,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-threshold",
+              "className": ""
+            },
+            "name": "Threshold"
+          },
+          {
+            "id": "v102ScenarioModel",
+            "box": {
+              "x": 8,
+              "y": 200.609375,
+              "right": 102,
+              "bottom": 223.609375,
+              "width": 94,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102ScenarioModel",
+              "className": ""
+            },
+            "name": "Climate model"
+          },
+          {
+            "id": "v102ScenarioPeriod",
+            "box": {
+              "x": 108,
+              "y": 200.609375,
+              "right": 189,
+              "bottom": 223.609375,
+              "width": 81,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102ScenarioPeriod",
+              "className": ""
+            },
+            "name": "Pooled period"
+          },
+          {
+            "id": "v102ExperimentView",
+            "box": {
+              "x": 8,
+              "y": 226.609375,
+              "right": 166,
+              "bottom": 249.609375,
+              "width": 158,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102ExperimentView",
+              "className": ""
+            },
+            "name": "Map"
+          }
+        ]
+      },
+      "2": {
+        "width": 390,
+        "source": "parameters",
+        "axis": "wetting",
+        "header": {
+          "x": 0,
+          "y": 115.609375,
+          "right": 390,
+          "bottom": 267.609375,
+          "width": 390,
+          "height": 152
+        },
+        "local": {
+          "x": 8,
+          "y": 200.609375,
+          "right": 224,
+          "bottom": 249.609375,
+          "width": 216,
+          "height": 49
+        },
+        "controls": [
+          {
+            "id": "v102Source-models",
+            "box": {
+              "x": 8,
+              "y": 173.609375,
+              "right": 68.359375,
+              "bottom": 196.609375,
+              "width": 60.359375,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-models",
+              "className": ""
+            },
+            "name": "Climate Model"
+          },
+          {
+            "id": "v102Source-scenarios",
+            "box": {
+              "x": 75.359375,
+              "y": 173.609375,
+              "right": 112.859375,
+              "bottom": 196.609375,
+              "width": 37.5,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-scenarios",
+              "className": ""
+            },
+            "name": "Scenario"
+          },
+          {
+            "id": "v102Source-parameters",
+            "box": {
+              "x": 119.859375,
+              "y": 173.609375,
+              "right": 197.6875,
+              "bottom": 196.609375,
+              "width": 77.828125,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-parameters",
+              "className": ""
+            },
+            "name": "Parameters"
+          },
+          {
+            "id": "v102Source-temporal",
+            "box": {
+              "x": 204.6875,
+              "y": 173.609375,
+              "right": 226.375,
+              "bottom": 196.609375,
+              "width": 21.6875,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-temporal",
+              "className": ""
+            },
+            "name": "Time"
+          },
+          {
+            "id": "v102Source-threshold",
+            "box": {
+              "x": 233.375,
+              "y": 173.609375,
+              "right": 275.21875,
+              "bottom": 196.609375,
+              "width": 41.84375,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-threshold",
+              "className": ""
+            },
+            "name": "Threshold"
+          },
+          {
+            "id": "v102Axis-wetting",
+            "box": {
+              "x": 8,
+              "y": 200.609375,
+              "right": 75.53125,
+              "bottom": 223.609375,
+              "width": 67.53125,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Axis-wetting",
+              "className": ""
+            },
+            "name": "Wetting α"
+          },
+          {
+            "id": "v102Axis-drying",
+            "box": {
+              "x": 77.53125,
+              "y": 200.609375,
+              "right": 117.390625,
+              "bottom": 223.609375,
+              "width": 39.859375,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Axis-drying",
+              "className": ""
+            },
+            "name": "Drying β"
+          },
+          {
+            "id": "v102ParameterYear",
+            "box": {
+              "x": 123.390625,
+              "y": 200.609375,
+              "right": 182.390625,
+              "bottom": 223.609375,
+              "width": 59,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102ParameterYear",
+              "className": ""
+            },
+            "name": "Year"
+          },
+          {
+            "id": "v102ExperimentView",
+            "box": {
+              "x": 8,
+              "y": 226.609375,
+              "right": 161,
+              "bottom": 249.609375,
+              "width": 153,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102ExperimentView",
+              "className": ""
+            },
+            "name": "Map"
+          }
+        ]
+      },
+      "3": {
+        "width": 390,
+        "source": "parameters",
+        "axis": "drying",
+        "header": {
+          "x": 0,
+          "y": 115.609375,
+          "right": 390,
+          "bottom": 267.609375,
+          "width": 390,
+          "height": 152
+        },
+        "local": {
+          "x": 8,
+          "y": 200.609375,
+          "right": 224,
+          "bottom": 249.609375,
+          "width": 216,
+          "height": 49
+        },
+        "controls": [
+          {
+            "id": "v102Source-models",
+            "box": {
+              "x": 8,
+              "y": 173.609375,
+              "right": 68.359375,
+              "bottom": 196.609375,
+              "width": 60.359375,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-models",
+              "className": ""
+            },
+            "name": "Climate Model"
+          },
+          {
+            "id": "v102Source-scenarios",
+            "box": {
+              "x": 75.359375,
+              "y": 173.609375,
+              "right": 112.859375,
+              "bottom": 196.609375,
+              "width": 37.5,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-scenarios",
+              "className": ""
+            },
+            "name": "Scenario"
+          },
+          {
+            "id": "v102Source-parameters",
+            "box": {
+              "x": 119.859375,
+              "y": 173.609375,
+              "right": 197.6875,
+              "bottom": 196.609375,
+              "width": 77.828125,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-parameters",
+              "className": ""
+            },
+            "name": "Parameters"
+          },
+          {
+            "id": "v102Source-temporal",
+            "box": {
+              "x": 204.6875,
+              "y": 173.609375,
+              "right": 226.375,
+              "bottom": 196.609375,
+              "width": 21.6875,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-temporal",
+              "className": ""
+            },
+            "name": "Time"
+          },
+          {
+            "id": "v102Source-threshold",
+            "box": {
+              "x": 233.375,
+              "y": 173.609375,
+              "right": 275.21875,
+              "bottom": 196.609375,
+              "width": 41.84375,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-threshold",
+              "className": ""
+            },
+            "name": "Threshold"
+          },
+          {
+            "id": "v102Axis-wetting",
+            "box": {
+              "x": 8,
+              "y": 200.609375,
+              "right": 52.03125,
+              "bottom": 223.609375,
+              "width": 44.03125,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Axis-wetting",
+              "className": ""
+            },
+            "name": "Wetting α"
+          },
+          {
+            "id": "v102Axis-drying",
+            "box": {
+              "x": 54.03125,
+              "y": 200.609375,
+              "right": 116.890625,
+              "bottom": 223.609375,
+              "width": 62.859375,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Axis-drying",
+              "className": ""
+            },
+            "name": "Drying β"
+          },
+          {
+            "id": "v102ParameterYear",
+            "box": {
+              "x": 122.890625,
+              "y": 200.609375,
+              "right": 181.890625,
+              "bottom": 223.609375,
+              "width": 59,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102ParameterYear",
+              "className": ""
+            },
+            "name": "Year"
+          },
+          {
+            "id": "v102ExperimentView",
+            "box": {
+              "x": 8,
+              "y": 226.609375,
+              "right": 161,
+              "bottom": 249.609375,
+              "width": 153,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102ExperimentView",
+              "className": ""
+            },
+            "name": "Map"
+          }
+        ]
+      },
+      "4": {
+        "width": 390,
+        "source": "temporal",
+        "axis": null,
+        "header": {
+          "x": 0,
+          "y": 115.609375,
+          "right": 390,
+          "bottom": 267.609375,
+          "width": 390,
+          "height": 152
+        },
+        "local": {
+          "x": 8,
+          "y": 200.609375,
+          "right": 224,
+          "bottom": 246.203125,
+          "width": 216,
+          "height": 45.59375
+        },
+        "controls": [
+          {
+            "id": "v102Source-models",
+            "box": {
+              "x": 8,
+              "y": 173.609375,
+              "right": 68.359375,
+              "bottom": 196.609375,
+              "width": 60.359375,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-models",
+              "className": ""
+            },
+            "name": "Climate Model"
+          },
+          {
+            "id": "v102Source-scenarios",
+            "box": {
+              "x": 75.359375,
+              "y": 173.609375,
+              "right": 112.859375,
+              "bottom": 196.609375,
+              "width": 37.5,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-scenarios",
+              "className": ""
+            },
+            "name": "Scenario"
+          },
+          {
+            "id": "v102Source-parameters",
+            "box": {
+              "x": 119.859375,
+              "y": 173.609375,
+              "right": 168.03125,
+              "bottom": 196.609375,
+              "width": 48.171875,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-parameters",
+              "className": ""
+            },
+            "name": "Parameters"
+          },
+          {
+            "id": "v102Source-temporal",
+            "box": {
+              "x": 175.03125,
+              "y": 173.609375,
+              "right": 233.03125,
+              "bottom": 196.609375,
+              "width": 58,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-temporal",
+              "className": ""
+            },
+            "name": "Time"
+          },
+          {
+            "id": "v102Source-threshold",
+            "box": {
+              "x": 240.03125,
+              "y": 173.609375,
+              "right": 281.875,
+              "bottom": 196.609375,
+              "width": 41.84375,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-threshold",
+              "className": ""
+            },
+            "name": "Threshold"
+          },
+          {
+            "id": "v102TemporalView",
+            "box": {
+              "x": 8,
+              "y": 200.609375,
+              "right": 145,
+              "bottom": 223.609375,
+              "width": 137,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102TemporalView",
+              "className": ""
+            },
+            "name": "Comparison"
+          }
+        ]
+      },
+      "5": {
+        "width": 390,
+        "source": "threshold",
+        "axis": null,
+        "header": {
+          "x": 0,
+          "y": 115.609375,
+          "right": 390,
+          "bottom": 267.609375,
+          "width": 390,
+          "height": 152
+        },
+        "local": {
+          "x": 8,
+          "y": 200.609375,
+          "right": 224,
+          "bottom": 249.609375,
+          "width": 216,
+          "height": 49
+        },
+        "controls": [
+          {
+            "id": "v102Source-models",
+            "box": {
+              "x": 8,
+              "y": 173.609375,
+              "right": 68.359375,
+              "bottom": 196.609375,
+              "width": 60.359375,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-models",
+              "className": ""
+            },
+            "name": "Climate Model"
+          },
+          {
+            "id": "v102Source-scenarios",
+            "box": {
+              "x": 75.359375,
+              "y": 173.609375,
+              "right": 112.859375,
+              "bottom": 196.609375,
+              "width": 37.5,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-scenarios",
+              "className": ""
+            },
+            "name": "Scenario"
+          },
+          {
+            "id": "v102Source-parameters",
+            "box": {
+              "x": 119.859375,
+              "y": 173.609375,
+              "right": 168.03125,
+              "bottom": 196.609375,
+              "width": 48.171875,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-parameters",
+              "className": ""
+            },
+            "name": "Parameters"
+          },
+          {
+            "id": "v102Source-temporal",
+            "box": {
+              "x": 175.03125,
+              "y": 173.609375,
+              "right": 196.71875,
+              "bottom": 196.609375,
+              "width": 21.6875,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-temporal",
+              "className": ""
+            },
+            "name": "Time"
+          },
+          {
+            "id": "v102Source-threshold",
+            "box": {
+              "x": 203.71875,
+              "y": 173.609375,
+              "right": 274.5625,
+              "bottom": 196.609375,
+              "width": 70.84375,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-threshold",
+              "className": ""
+            },
+            "name": "Threshold"
+          },
+          {
+            "id": "v102ThresholdYear",
+            "box": {
+              "x": 8,
+              "y": 200.609375,
+              "right": 67,
+              "bottom": 223.609375,
+              "width": 59,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102ThresholdYear",
+              "className": ""
+            },
+            "name": "Representative year"
+          },
+          {
+            "id": "v102ExperimentView",
+            "box": {
+              "x": 8,
+              "y": 226.609375,
+              "right": 163,
+              "bottom": 249.609375,
+              "width": 155,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102ExperimentView",
+              "className": ""
+            },
+            "name": "Map"
+          }
+        ]
+      },
+      "6": {
+        "width": 768,
+        "source": "models",
+        "axis": null,
+        "header": {
+          "x": 0,
+          "y": 81.796875,
+          "right": 468,
+          "bottom": 211.796875,
+          "width": 468,
+          "height": 130
+        },
+        "local": {
+          "x": 9,
+          "y": 148.796875,
+          "right": 291,
+          "bottom": 199.796875,
+          "width": 282,
+          "height": 51
+        },
+        "controls": [
+          {
+            "id": "v102Source-models",
+            "box": {
+              "x": 9,
+              "y": 121.796875,
+              "right": 97.125,
+              "bottom": 144.796875,
+              "width": 88.125,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-models",
+              "className": ""
+            },
+            "name": "Climate Model"
+          },
+          {
+            "id": "v102Source-scenarios",
+            "box": {
+              "x": 106.125,
+              "y": 121.796875,
+              "right": 147.625,
+              "bottom": 144.796875,
+              "width": 41.5,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-scenarios",
+              "className": ""
+            },
+            "name": "Scenario"
+          },
+          {
+            "id": "v102Source-parameters",
+            "box": {
+              "x": 156.625,
+              "y": 121.796875,
+              "right": 208.796875,
+              "bottom": 144.796875,
+              "width": 52.171875,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-parameters",
+              "className": ""
+            },
+            "name": "Parameters"
+          },
+          {
+            "id": "v102Source-temporal",
+            "box": {
+              "x": 217.796875,
+              "y": 121.796875,
+              "right": 243.484375,
+              "bottom": 144.796875,
+              "width": 25.6875,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-temporal",
+              "className": ""
+            },
+            "name": "Time"
+          },
+          {
+            "id": "v102Source-threshold",
+            "box": {
+              "x": 252.484375,
+              "y": 121.796875,
+              "right": 298.328125,
+              "bottom": 144.796875,
+              "width": 45.84375,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-threshold",
+              "className": ""
+            },
+            "name": "Threshold"
+          },
+          {
+            "id": "v102ModelScenario",
+            "box": {
+              "x": 9,
+              "y": 148.796875,
+              "right": 87,
+              "bottom": 172.796875,
+              "width": 78,
+              "height": 24
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102ModelScenario",
+              "className": ""
+            },
+            "name": "Scenario"
+          },
+          {
+            "id": "v102ModelPeriod",
+            "box": {
+              "x": 124.171875,
+              "y": 148.796875,
+              "right": 207.171875,
+              "bottom": 172.796875,
+              "width": 83,
+              "height": 24
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102ModelPeriod",
+              "className": ""
+            },
+            "name": "Pooled period"
+          },
+          {
+            "id": "v102ExperimentView",
+            "box": {
+              "x": 9,
+              "y": 175.796875,
+              "right": 164,
+              "bottom": 199.796875,
+              "width": 155,
+              "height": 24
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102ExperimentView",
+              "className": ""
+            },
+            "name": "Map"
+          }
+        ]
+      },
+      "7": {
+        "width": 768,
+        "source": "scenarios",
+        "axis": null,
+        "header": {
+          "x": 0,
+          "y": 81.796875,
+          "right": 468,
+          "bottom": 211.796875,
+          "width": 468,
+          "height": 130
+        },
+        "local": {
+          "x": 9,
+          "y": 148.796875,
+          "right": 291,
+          "bottom": 199.796875,
+          "width": 282,
+          "height": 51
+        },
+        "controls": [
+          {
+            "id": "v102Source-models",
+            "box": {
+              "x": 9,
+              "y": 121.796875,
+              "right": 73.359375,
+              "bottom": 144.796875,
+              "width": 64.359375,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-models",
+              "className": ""
+            },
+            "name": "Climate Model"
+          },
+          {
+            "id": "v102Source-scenarios",
+            "box": {
+              "x": 82.359375,
+              "y": 121.796875,
+              "right": 146.359375,
+              "bottom": 144.796875,
+              "width": 64,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-scenarios",
+              "className": ""
+            },
+            "name": "Scenario"
+          },
+          {
+            "id": "v102Source-parameters",
+            "box": {
+              "x": 155.359375,
+              "y": 121.796875,
+              "right": 207.53125,
+              "bottom": 144.796875,
+              "width": 52.171875,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-parameters",
+              "className": ""
+            },
+            "name": "Parameters"
+          },
+          {
+            "id": "v102Source-temporal",
+            "box": {
+              "x": 216.53125,
+              "y": 121.796875,
+              "right": 242.21875,
+              "bottom": 144.796875,
+              "width": 25.6875,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-temporal",
+              "className": ""
+            },
+            "name": "Time"
+          },
+          {
+            "id": "v102Source-threshold",
+            "box": {
+              "x": 251.21875,
+              "y": 121.796875,
+              "right": 297.0625,
+              "bottom": 144.796875,
+              "width": 45.84375,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-threshold",
+              "className": ""
+            },
+            "name": "Threshold"
+          },
+          {
+            "id": "v102ScenarioModel",
+            "box": {
+              "x": 9,
+              "y": 148.796875,
+              "right": 105,
+              "bottom": 172.796875,
+              "width": 96,
+              "height": 24
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102ScenarioModel",
+              "className": ""
+            },
+            "name": "Climate model"
+          },
+          {
+            "id": "v102ScenarioPeriod",
+            "box": {
+              "x": 142.171875,
+              "y": 148.796875,
+              "right": 225.171875,
+              "bottom": 172.796875,
+              "width": 83,
+              "height": 24
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102ScenarioPeriod",
+              "className": ""
+            },
+            "name": "Pooled period"
+          },
+          {
+            "id": "v102ExperimentView",
+            "box": {
+              "x": 9,
+              "y": 175.796875,
+              "right": 164,
+              "bottom": 199.796875,
+              "width": 155,
+              "height": 24
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102ExperimentView",
+              "className": ""
+            },
+            "name": "Map"
+          }
+        ]
+      },
+      "8": {
+        "width": 768,
+        "source": "parameters",
+        "axis": "wetting",
+        "header": {
+          "x": 0,
+          "y": 81.796875,
+          "right": 468,
+          "bottom": 211.796875,
+          "width": 468,
+          "height": 130
+        },
+        "local": {
+          "x": 9,
+          "y": 148.796875,
+          "right": 291,
+          "bottom": 199.796875,
+          "width": 282,
+          "height": 51
+        },
+        "controls": [
+          {
+            "id": "v102Source-models",
+            "box": {
+              "x": 9,
+              "y": 121.796875,
+              "right": 73.359375,
+              "bottom": 144.796875,
+              "width": 64.359375,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-models",
+              "className": ""
+            },
+            "name": "Climate Model"
+          },
+          {
+            "id": "v102Source-scenarios",
+            "box": {
+              "x": 82.359375,
+              "y": 121.796875,
+              "right": 123.859375,
+              "bottom": 144.796875,
+              "width": 41.5,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-scenarios",
+              "className": ""
+            },
+            "name": "Scenario"
+          },
+          {
+            "id": "v102Source-parameters",
+            "box": {
+              "x": 132.859375,
+              "y": 121.796875,
+              "right": 208.6875,
+              "bottom": 144.796875,
+              "width": 75.828125,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-parameters",
+              "className": ""
+            },
+            "name": "Parameters"
+          },
+          {
+            "id": "v102Source-temporal",
+            "box": {
+              "x": 217.6875,
+              "y": 121.796875,
+              "right": 243.375,
+              "bottom": 144.796875,
+              "width": 25.6875,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-temporal",
+              "className": ""
+            },
+            "name": "Time"
+          },
+          {
+            "id": "v102Source-threshold",
+            "box": {
+              "x": 252.375,
+              "y": 121.796875,
+              "right": 298.21875,
+              "bottom": 144.796875,
+              "width": 45.84375,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-threshold",
+              "className": ""
+            },
+            "name": "Threshold"
+          },
+          {
+            "id": "v102Axis-wetting",
+            "box": {
+              "x": 9,
+              "y": 148.796875,
+              "right": 73.53125,
+              "bottom": 172.796875,
+              "width": 64.53125,
+              "height": 24
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Axis-wetting",
+              "className": ""
+            },
+            "name": "Wetting α"
+          },
+          {
+            "id": "v102Axis-drying",
+            "box": {
+              "x": 75.53125,
+              "y": 148.796875,
+              "right": 117.390625,
+              "bottom": 172.796875,
+              "width": 41.859375,
+              "height": 24
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Axis-drying",
+              "className": ""
+            },
+            "name": "Drying β"
+          },
+          {
+            "id": "v102ParameterYear",
+            "box": {
+              "x": 145.890625,
+              "y": 148.796875,
+              "right": 206.890625,
+              "bottom": 172.796875,
+              "width": 61,
+              "height": 24
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102ParameterYear",
+              "className": ""
+            },
+            "name": "Year"
+          },
+          {
+            "id": "v102ExperimentView",
+            "box": {
+              "x": 9,
+              "y": 175.796875,
+              "right": 159,
+              "bottom": 199.796875,
+              "width": 150,
+              "height": 24
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102ExperimentView",
+              "className": ""
+            },
+            "name": "Map"
+          }
+        ]
+      },
+      "9": {
+        "width": 768,
+        "source": "parameters",
+        "axis": "drying",
+        "header": {
+          "x": 0,
+          "y": 81.796875,
+          "right": 468,
+          "bottom": 211.796875,
+          "width": 468,
+          "height": 130
+        },
+        "local": {
+          "x": 9,
+          "y": 148.796875,
+          "right": 291,
+          "bottom": 199.796875,
+          "width": 282,
+          "height": 51
+        },
+        "controls": [
+          {
+            "id": "v102Source-models",
+            "box": {
+              "x": 9,
+              "y": 121.796875,
+              "right": 73.359375,
+              "bottom": 144.796875,
+              "width": 64.359375,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-models",
+              "className": ""
+            },
+            "name": "Climate Model"
+          },
+          {
+            "id": "v102Source-scenarios",
+            "box": {
+              "x": 82.359375,
+              "y": 121.796875,
+              "right": 123.859375,
+              "bottom": 144.796875,
+              "width": 41.5,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-scenarios",
+              "className": ""
+            },
+            "name": "Scenario"
+          },
+          {
+            "id": "v102Source-parameters",
+            "box": {
+              "x": 132.859375,
+              "y": 121.796875,
+              "right": 208.6875,
+              "bottom": 144.796875,
+              "width": 75.828125,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-parameters",
+              "className": ""
+            },
+            "name": "Parameters"
+          },
+          {
+            "id": "v102Source-temporal",
+            "box": {
+              "x": 217.6875,
+              "y": 121.796875,
+              "right": 243.375,
+              "bottom": 144.796875,
+              "width": 25.6875,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-temporal",
+              "className": ""
+            },
+            "name": "Time"
+          },
+          {
+            "id": "v102Source-threshold",
+            "box": {
+              "x": 252.375,
+              "y": 121.796875,
+              "right": 298.21875,
+              "bottom": 144.796875,
+              "width": 45.84375,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-threshold",
+              "className": ""
+            },
+            "name": "Threshold"
+          },
+          {
+            "id": "v102Axis-wetting",
+            "box": {
+              "x": 9,
+              "y": 148.796875,
+              "right": 55.03125,
+              "bottom": 172.796875,
+              "width": 46.03125,
+              "height": 24
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Axis-wetting",
+              "className": ""
+            },
+            "name": "Wetting α"
+          },
+          {
+            "id": "v102Axis-drying",
+            "box": {
+              "x": 57.03125,
+              "y": 148.796875,
+              "right": 116.890625,
+              "bottom": 172.796875,
+              "width": 59.859375,
+              "height": 24
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Axis-drying",
+              "className": ""
+            },
+            "name": "Drying β"
+          },
+          {
+            "id": "v102ParameterYear",
+            "box": {
+              "x": 145.390625,
+              "y": 148.796875,
+              "right": 206.390625,
+              "bottom": 172.796875,
+              "width": 61,
+              "height": 24
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102ParameterYear",
+              "className": ""
+            },
+            "name": "Year"
+          },
+          {
+            "id": "v102ExperimentView",
+            "box": {
+              "x": 9,
+              "y": 175.796875,
+              "right": 159,
+              "bottom": 199.796875,
+              "width": 150,
+              "height": 24
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102ExperimentView",
+              "className": ""
+            },
+            "name": "Map"
+          }
+        ]
+      },
+      "10": {
+        "width": 768,
+        "source": "temporal",
+        "axis": null,
+        "header": {
+          "x": 0,
+          "y": 81.796875,
+          "right": 468,
+          "bottom": 211.796875,
+          "width": 468,
+          "height": 130
+        },
+        "local": {
+          "x": 9,
+          "y": 148.796875,
+          "right": 291,
+          "bottom": 186.984375,
+          "width": 282,
+          "height": 38.1875
+        },
+        "controls": [
+          {
+            "id": "v102Source-models",
+            "box": {
+              "x": 9,
+              "y": 121.796875,
+              "right": 73.359375,
+              "bottom": 144.796875,
+              "width": 64.359375,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-models",
+              "className": ""
+            },
+            "name": "Climate Model"
+          },
+          {
+            "id": "v102Source-scenarios",
+            "box": {
+              "x": 82.359375,
+              "y": 121.796875,
+              "right": 123.859375,
+              "bottom": 144.796875,
+              "width": 41.5,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-scenarios",
+              "className": ""
+            },
+            "name": "Scenario"
+          },
+          {
+            "id": "v102Source-parameters",
+            "box": {
+              "x": 132.859375,
+              "y": 121.796875,
+              "right": 185.03125,
+              "bottom": 144.796875,
+              "width": 52.171875,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-parameters",
+              "className": ""
+            },
+            "name": "Parameters"
+          },
+          {
+            "id": "v102Source-temporal",
+            "box": {
+              "x": 194.03125,
+              "y": 121.796875,
+              "right": 241.1875,
+              "bottom": 144.796875,
+              "width": 47.15625,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-temporal",
+              "className": ""
+            },
+            "name": "Time"
+          },
+          {
+            "id": "v102Source-threshold",
+            "box": {
+              "x": 250.1875,
+              "y": 121.796875,
+              "right": 296.03125,
+              "bottom": 144.796875,
+              "width": 45.84375,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-threshold",
+              "className": ""
+            },
+            "name": "Threshold"
+          },
+          {
+            "id": "v102TemporalView",
+            "box": {
+              "x": 9,
+              "y": 148.796875,
+              "right": 143,
+              "bottom": 172.796875,
+              "width": 134,
+              "height": 24
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102TemporalView",
+              "className": ""
+            },
+            "name": "Comparison"
+          }
+        ]
+      },
+      "11": {
+        "width": 768,
+        "source": "threshold",
+        "axis": null,
+        "header": {
+          "x": 0,
+          "y": 81.796875,
+          "right": 468,
+          "bottom": 211.796875,
+          "width": 468,
+          "height": 130
+        },
+        "local": {
+          "x": 9,
+          "y": 148.796875,
+          "right": 250.5,
+          "bottom": 173.796875,
+          "width": 241.5,
+          "height": 25
+        },
+        "controls": [
+          {
+            "id": "v102Source-models",
+            "box": {
+              "x": 9,
+              "y": 121.796875,
+              "right": 73.359375,
+              "bottom": 144.796875,
+              "width": 64.359375,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-models",
+              "className": ""
+            },
+            "name": "Climate Model"
+          },
+          {
+            "id": "v102Source-scenarios",
+            "box": {
+              "x": 82.359375,
+              "y": 121.796875,
+              "right": 123.859375,
+              "bottom": 144.796875,
+              "width": 41.5,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-scenarios",
+              "className": ""
+            },
+            "name": "Scenario"
+          },
+          {
+            "id": "v102Source-parameters",
+            "box": {
+              "x": 132.859375,
+              "y": 121.796875,
+              "right": 185.03125,
+              "bottom": 144.796875,
+              "width": 52.171875,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-parameters",
+              "className": ""
+            },
+            "name": "Parameters"
+          },
+          {
+            "id": "v102Source-temporal",
+            "box": {
+              "x": 194.03125,
+              "y": 121.796875,
+              "right": 219.71875,
+              "bottom": 144.796875,
+              "width": 25.6875,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-temporal",
+              "className": ""
+            },
+            "name": "Time"
+          },
+          {
+            "id": "v102Source-threshold",
+            "box": {
+              "x": 228.71875,
+              "y": 121.796875,
+              "right": 297.5625,
+              "bottom": 144.796875,
+              "width": 68.84375,
+              "height": 23
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102Source-threshold",
+              "className": ""
+            },
+            "name": "Threshold"
+          },
+          {
+            "id": "v102ThresholdYear",
+            "box": {
+              "x": 30.5,
+              "y": 149.296875,
+              "right": 91.5,
+              "bottom": 173.296875,
+              "width": 61,
+              "height": 24
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102ThresholdYear",
+              "className": ""
+            },
+            "name": "Representative year"
+          },
+          {
+            "id": "v102ExperimentView",
+            "box": {
+              "x": 98.5,
+              "y": 149.296875,
+              "right": 250.5,
+              "bottom": 173.296875,
+              "width": 152,
+              "height": 24
+            },
+            "hit": true,
+            "hitActor": {
+              "id": "v102ExperimentView",
+              "className": ""
+            },
+            "name": "Map"
+          }
+        ]
+      },
+      "name": "All uncertainty sources and both parameter axes fit narrow/tablet header with unobstructed native targets",
+      "passed": true
+    },
+    {
+      "name": "Actual context-only pointer click leaves original selected face unchanged",
+      "passed": true,
+      "originalFace": 28592,
+      "contextPoint": {
+        "x": 41.480000000000004,
+        "y": 280.0425
+      }
+    },
+    {
+      "name": "Surroundings visible in actual rendered pixels; analytical building colors preserved",
+      "passed": true,
+      "surroundingPixels": 22493,
+      "interiorBuildingPixels": 281076,
+      "changedInterior": 0,
+      "changedInteriorFraction": 0,
+      "maximumInteriorDelta": 0,
+      "canvas": {
+        "x": 0,
+        "y": 195.5625,
+        "width": 1037,
+        "height": 704,
+        "bottom": 899.5625,
+        "right": 1037,
+        "position": "static",
+        "borderRadius": "0px"
+      }
+    },
+    {
+      "name": "Surrounding context stays visible through an actual camera orbit and science values stay exact",
+      "passed": true
+    },
+    {
+      "name": "Help native hover/leave, focus/blur, actual keyboard tab, click and Escape: persistence",
+      "passed": true,
+      "key": "persistence",
+      "card": {
+        "x": 109.46875,
+        "y": 203.5625,
+        "right": 403.46875,
+        "bottom": 367.25,
+        "width": 294,
+        "height": 163.6875,
+        "text": "Persistence\n\nHow often the modeled response counts as wet over valid simulated days.\n\nIt combines weather and response history, rather than rainfall alone. The response is a dimensionless, uncalibrated indicator, not measured material moisture.",
+        "role": "tooltip",
+        "id": "v1023HelpPopover"
+      },
+      "layoutDisplacement": 0
+    },
+    {
+      "name": "Help native hover/leave, focus/blur, actual keyboard tab, click and Escape: uncertainty",
+      "passed": true,
+      "key": "uncertainty",
+      "card": {
+        "x": 211.203125,
+        "y": 203.5625,
+        "right": 505.203125,
+        "bottom": 367.25,
+        "width": 294,
+        "height": 163.6875,
+        "text": "Uncertainty\n\nHow results change across tested models, scenarios, parameters, time samples and wet-day definitions.\n\nIt identifies predictions that need verification; it does not mean the research is invalid or give a probability of error.",
+        "role": "tooltip",
+        "id": "v1023HelpPopover"
+      },
+      "layoutDisplacement": 0
+    },
+    {
+      "name": "Help native hover/leave, focus/blur, actual keyboard tab, click and Escape: monitoring",
+      "passed": true,
+      "key": "monitoring",
+      "card": {
+        "x": 308.875,
+        "y": 203.5625,
+        "right": 602.875,
+        "bottom": 350,
+        "width": 294,
+        "height": 146.4375,
+        "text": "Monitoring\n\nUses persistence and uncertainty evidence to propose field-observation locations.\n\nMeasurements can check repeated exposure and test less settled predictions. Proposed locations still require on-site verification.",
+        "role": "tooltip",
+        "id": "v1023HelpPopover"
+      },
+      "layoutDisplacement": 0
+    },
+    {
+      "name": "Collected help markers across all investigations, map views, sources and monitoring evidence",
+      "passed": true,
+      "observedKeys": [
+        "absolute",
+        "annualEvolution",
+        "candidatePlan",
+        "change",
+        "chartAnnual",
+        "chartCategory",
+        "chartPooled",
+        "chartResponses",
+        "chartTemporal",
+        "climateModel",
+        "decisionFormation",
+        "diagramMonitoring",
+        "directionDisagreement",
+        "evidenceUnavailable",
+        "exploratory",
+        "intermediate",
+        "longTermComparison",
+        "modelValidation",
+        "monitoring",
+        "noWetting",
+        "overviewMonitoring",
+        "overviewPersistence",
+        "overviewUncertainty",
+        "parameterRange",
+        "parameters",
+        "persistence",
+        "persistentExposure",
+        "pooledChange",
+        "reference",
+        "relativeRank",
+        "scenario",
+        "spatialOverlap",
+        "threshold",
+        "time",
+        "uncertainty",
+        "wetting"
+      ],
+      "requiredKeys": [
+        "persistence",
+        "uncertainty",
+        "monitoring",
+        "annualEvolution",
+        "longTermComparison",
+        "absolute",
+        "relativeRank",
+        "change",
+        "climateModel",
+        "scenario",
+        "parameters",
+        "time",
+        "threshold",
+        "persistentExposure",
+        "modelValidation",
+        "exploratory",
+        "reference",
+        "intermediate",
+        "noWetting",
+        "evidenceUnavailable",
+        "overviewPersistence",
+        "overviewUncertainty",
+        "overviewMonitoring",
+        "chartAnnual",
+        "chartPooled",
+        "chartResponses",
+        "chartTemporal",
+        "diagramMonitoring",
+        "chartCategory",
+        "candidatePlan"
+      ],
+      "actuallyFocusedKeys": [
+        "absolute",
+        "annualEvolution",
+        "candidatePlan",
+        "change",
+        "chartAnnual",
+        "chartCategory",
+        "chartPooled",
+        "chartResponses",
+        "chartTemporal",
+        "climateModel",
+        "decisionFormation",
+        "diagramMonitoring",
+        "directionDisagreement",
+        "evidenceUnavailable",
+        "exploratory",
+        "intermediate",
+        "longTermComparison",
+        "modelValidation",
+        "monitoring",
+        "noWetting",
+        "overviewMonitoring",
+        "overviewPersistence",
+        "overviewUncertainty",
+        "parameterRange",
+        "parameters",
+        "persistence",
+        "persistentExposure",
+        "pooledChange",
+        "reference",
+        "relativeRank",
+        "scenario",
+        "spatialOverlap",
+        "threshold",
+        "time",
+        "uncertainty",
+        "wetting"
+      ]
+    }
+  ],
+  "sequences": [],
+  "screenshots": [
+    {
+      "file": "validation/v10.2.5/smoke-current/hierarchy-1440-persistence.png",
+      "bytes": 466851,
+      "sha256": "cece0e9528ac65d3371bcc84e9cbe1314ae1067649f7686ca2eee1a774ab59a7"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/hierarchy-1440-uncertainty.png",
+      "bytes": 500120,
+      "sha256": "3e862c87fb36bedc19526958bf5f982d8b6f0a148178321ab523078aafae9d41"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/hierarchy-1440-monitoring.png",
+      "bytes": 499188,
+      "sha256": "c840283102cf192a51be2b8d7ba4aabde9358eb2f8c42487b7ba1f11f56cf7b7"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/hierarchy-390-persistence.png",
+      "bytes": 187382,
+      "sha256": "d18da6a3d868bd8533a9cd4d64c99ff2fc145fa15002d310593bae773941de3b"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/hierarchy-390-uncertainty.png",
+      "bytes": 208584,
+      "sha256": "3077d29fc4cec2cd4350aaacfd298eecc47ac0ff03f2770cafc58574d457b964"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/hierarchy-390-monitoring.png",
+      "bytes": 196161,
+      "sha256": "a45795c3c13332b9f96efd13ebd56cac2658667be24c1cba382b66dbbbc5b3ed"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/local-controls-390-models.png",
+      "bytes": 208584,
+      "sha256": "3077d29fc4cec2cd4350aaacfd298eecc47ac0ff03f2770cafc58574d457b964"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/local-controls-390-scenarios.png",
+      "bytes": 234860,
+      "sha256": "bbf1849f2bd40a1694293c1e550b3dadf48041003f08e3012cb657fb0c771381"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/local-controls-390-parameters-wetting.png",
+      "bytes": 195951,
+      "sha256": "db86b563979ee722867916b97b6bc5c3357363a30f3047da8f4d64ba151b43f3"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/local-controls-390-parameters-drying.png",
+      "bytes": 226337,
+      "sha256": "ed6397a01ef5d68ae9f707b1e8dca66df3ecf0edc7f30f1c3a0dae830a368846"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/local-controls-390-temporal.png",
+      "bytes": 218092,
+      "sha256": "14721d09dfa91a16ee8af1eab4a756c2b2c59219abd2d925f4a492347b2b8676"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/local-controls-390-threshold.png",
+      "bytes": 224994,
+      "sha256": "976cc44f14c91b39a3768f0f825ee8b7d4c5aee4d6d4d5c98abe2aaac9ac6047"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/local-controls-768-models.png",
+      "bytes": 387769,
+      "sha256": "821be050c92b26146236862d8c9d1834fba7e041811d689c209a4f24acb4a378"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/local-controls-768-scenarios.png",
+      "bytes": 404054,
+      "sha256": "4e90e2be12561dc249a12893a70525d7ed243957c9aa8536c479078e7975683d"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/local-controls-768-parameters-wetting.png",
+      "bytes": 375916,
+      "sha256": "f08ef9b9863a8327dd2c602b60635385e8bae748c0e55cf41110e811fe1a4e93"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/local-controls-768-parameters-drying.png",
+      "bytes": 408233,
+      "sha256": "5af380cf9ec7d69185e6448aa81d6cb058a38a5391ca420104293b92ff992e6c"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/local-controls-768-temporal.png",
+      "bytes": 395523,
+      "sha256": "4fa23eccb8251872bfe519b64da8cef0645a4345abcce9f96f1e219f898faebe"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/local-controls-768-threshold.png",
+      "bytes": 383287,
+      "sha256": "4b292d0b77e06ee42b0444e89f65362e4801c780db1479d11287d3040548eee5"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/persistence-surrounding-context.png",
+      "bytes": 196554,
+      "sha256": "a3b1705ad43dd73f9795fda878e36a35260b507461a78db078a8676fec6c8ee2"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/uncertainty-surrounding-context.png",
+      "bytes": 209626,
+      "sha256": "5b5857709ef6ba7295ef133d19d6d4f2c1d41c19b1c8722c87606d371559f5df"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/monitoring-surrounding-context.png",
+      "bytes": 196101,
+      "sha256": "9f882250e049a1274a033abfb2334047d7ab5c0b725a1a27df9b82be8be4a6d8"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/surrounding-context-orbited.png",
+      "bytes": 186213,
+      "sha256": "068a59890dbd590b2a9c3c59db9a44ff1f99146e262a24a3eb46d92a0b90a729"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/detail-chartAnnual-help-open.png",
+      "bytes": 508434,
+      "sha256": "d15d0146bd82c031cc69e0d0aeacea42dffe9f9863a699087bca9038e5e7cc9e"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/persistence-help-hidden.png",
+      "bytes": 469108,
+      "sha256": "8e2b66d3c36ea1ae8f71eb213eaa175c0762d18989d117c6c35ff07b9db74a4f"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/persistence-help-open-hover.png",
+      "bytes": 513869,
+      "sha256": "62ffff65f4f6ccdf5d33c16cf3efbf3d9a5bc944a9e95e94f70bf0d18a1168bd"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/persistence-help-open-click.png",
+      "bytes": 512078,
+      "sha256": "a5c35bfdab6abd1bb3b154468ff5143bd29a6b54cccb64d8169be0157a73f5dc"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/uncertainty-help-hidden.png",
+      "bytes": 501767,
+      "sha256": "3d86772242012ec06f661197888d9f27fcc233b48bbd6c3c7125301e90c79b55"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/uncertainty-help-open-hover.png",
+      "bytes": 548853,
+      "sha256": "04b30d0b4faf3e565e2df20af447ec112b377c3220a586fbc5e0ac2d8580241d"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/uncertainty-help-open-click.png",
+      "bytes": 547268,
+      "sha256": "d9198683bb871ec4ac66e23a60a897f70d9af1d42e5d694148036fbc456e8e02"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/detail-diagramMonitoring-help-open.png",
+      "bytes": 511825,
+      "sha256": "ac5ca79805d49dee06ba69e3e1b516c70763f78df454ca0d8c82c13e2b6f6785"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/detail-modelValidation-help-open.png",
+      "bytes": 494176,
+      "sha256": "e61c6af0876763f4a057fdc3593fe5638f23c8085d204d92c9ba50948027b8fc"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/detail-candidatePlan-help-open.png",
+      "bytes": 519803,
+      "sha256": "b99d283644e07822ace2d1db3fc39452d140874125f1a5accf7b6c93a7bf99b3"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/monitoring-help-hidden.png",
+      "bytes": 474505,
+      "sha256": "75d651a932b124582ca42de3a10ea8a0b94f47d27ccec8fc4a17278950827329"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/monitoring-help-open-hover.png",
+      "bytes": 520310,
+      "sha256": "bb4357d23466754ec4b12858e1adc0efd0cac96a703ae7012735f2f9e226644d"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/monitoring-help-open-click.png",
+      "bytes": 504175,
+      "sha256": "837fcde28981d0df9eb9876c9699882b3d6b98fe1d3e5e350166b698ca75180d"
+    },
+    {
+      "file": "validation/v10.2.5/smoke-current/monitoring-legend-closed-no-orphans.png",
+      "bytes": 521455,
+      "sha256": "00cf3f686c2e2630451fe9975b81535808a5e6ea50dfb45591ed720d2e0c8564"
+    }
+  ],
+  "videos": [],
+  "errors": [],
+  "scope": "Native installed Google Chrome; production real timers, authoritative arrays and original geometry. Only observation hooks are appended to served HTML. Before runtime overlays are pinned to merged main 1ecdd852. No data responses are substituted except documented held/error response tests.",
+  "browser": "159.0.8154.107",
+  "hierarchy": {
+    "1440-persistence": {
+      "mode": "persistence",
+      "source": "models",
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H2",
+          "text": "Where does moisture persist?"
+        }
+      ],
+      "visibleHeadingCount": 2,
+      "renderedHeadings": [
+        {
+          "tag": "H1",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H2",
+          "text": "Where does moisture persist?"
+        }
+      ],
+      "renderedHeadingCount": 2,
+      "localVisibleLabels": [],
+      "topActions": [
+        "Advanced simulation"
+      ],
+      "markerCount": 8,
+      "markers": [
+        {
+          "key": "overviewPersistence",
+          "text": "i",
+          "visualBadge": {
+            "width": 10,
+            "height": 10
+          },
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 1304.84375,
+            "y": 136.15625,
+            "width": 18,
+            "height": 18
+          }
+        },
+        {
+          "key": "noWetting",
+          "text": "i",
+          "visualBadge": {
+            "width": 10,
+            "height": 10
+          },
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 858.28125,
+            "y": 206.484375,
+            "width": 18,
+            "height": 18
+          }
+        },
+        {
+          "key": "persistence",
+          "text": "i",
+          "visualBadge": {
+            "width": 10,
+            "height": 10
+          },
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 109.46875,
+            "y": 106.5625,
+            "width": 18,
+            "height": 18
+          }
+        },
+        {
+          "key": "annualEvolution",
+          "text": "i",
+          "visualBadge": {
+            "width": 10,
+            "height": 10
+          },
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 134,
+            "y": 136.0625,
+            "width": 18,
+            "height": 18
+          }
+        },
+        {
+          "key": "absolute",
+          "text": "i",
+          "visualBadge": {
+            "width": 10,
+            "height": 10
+          },
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 259,
+            "y": 136.0625,
+            "width": 18,
+            "height": 18
+          }
+        },
+        {
+          "key": "chartAnnual",
+          "text": "i",
+          "visualBadge": {
+            "width": 10,
+            "height": 10
+          },
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 1396.984375,
+            "y": 385.296875,
+            "width": 18,
+            "height": 18
+          }
+        },
+        {
+          "key": "pooledChange",
+          "text": "i",
+          "visualBadge": {
+            "width": 10,
+            "height": 10
+          },
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 1180.046875,
+            "y": 575.921875,
+            "width": 18,
+            "height": 18
+          }
+        },
+        {
+          "key": "spatialOverlap",
+          "text": "i",
+          "visualBadge": {
+            "width": 10,
+            "height": 10
+          },
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 1208.3125,
+            "y": 626.265625,
+            "width": 18,
+            "height": 18
+          }
+        }
+      ],
+      "repeatedFrameLabels": [
+        {
+          "id": "v102ScientificLegend",
+          "text": "2046 · actual annual persistence"
+        },
+        {
+          "id": "v102FrameLabel",
+          "text": "2046 · actual annual persistence"
+        }
+      ],
+      "levels": {
+        "main": {
+          "text": "01\nPersistence",
+          "fontSize": 12,
+          "fontWeight": 650,
+          "color": "rgb(37, 60, 66)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "2px",
+          "radius": "0px",
+          "rect": {
+            "x": 14,
+            "y": 100.5625,
+            "width": 116.46875,
+            "height": 30
+          }
+        },
+        "secondary": null,
+        "local": {
+          "text": "Annual Evolution\nLong-term Comparison",
+          "fontSize": 9,
+          "fontWeight": 400,
+          "color": "rgb(83, 98, 95)",
+          "background": "rgb(250, 250, 245)",
+          "border": "1px",
+          "radius": "3px",
+          "rect": {
+            "x": 14,
+            "y": 133.0625,
+            "width": 153,
+            "height": 24
+          }
+        }
+      },
+      "bodyScrollWidth": 1440,
+      "viewportWidth": 1440
+    },
+    "1440-uncertainty": {
+      "mode": "uncertainty",
+      "source": "models",
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H2",
+          "text": "How does climate-model selection affect modeled persistence?"
+        }
+      ],
+      "visibleHeadingCount": 2,
+      "renderedHeadings": [
+        {
+          "tag": "H1",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H2",
+          "text": "How does climate-model selection affect modeled persistence?"
+        }
+      ],
+      "renderedHeadingCount": 2,
+      "localVisibleLabels": [
+        "Period"
+      ],
+      "topActions": [
+        "Advanced simulation"
+      ],
+      "markerCount": 7,
+      "markers": [
+        {
+          "key": "overviewUncertainty",
+          "text": "i",
+          "visualBadge": {
+            "width": 10,
+            "height": 10
+          },
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 1244.015625,
+            "y": 159.546875,
+            "width": 18,
+            "height": 18
+          }
+        },
+        {
+          "key": "noWetting",
+          "text": "i",
+          "visualBadge": {
+            "width": 10,
+            "height": 10
+          },
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 858.28125,
+            "y": 206.484375,
+            "width": 18,
+            "height": 18
+          }
+        },
+        {
+          "key": "uncertainty",
+          "text": "i",
+          "visualBadge": {
+            "width": 10,
+            "height": 10
+          },
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 211.203125,
+            "y": 106.5625,
+            "width": 18,
+            "height": 18
+          }
+        },
+        {
+          "key": "climateModel",
+          "text": "i",
+          "visualBadge": {
+            "width": 10,
+            "height": 10
+          },
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 88.03125,
+            "y": 135.0625,
+            "width": 18,
+            "height": 18
+          }
+        },
+        {
+          "key": "absolute",
+          "text": "i",
+          "visualBadge": {
+            "width": 10,
+            "height": 10
+          },
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 368.171875,
+            "y": 163.0625,
+            "width": 18,
+            "height": 18
+          }
+        },
+        {
+          "key": "chartResponses",
+          "text": "i",
+          "visualBadge": {
+            "width": 10,
+            "height": 10
+          },
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 1396.984375,
+            "y": 429.28125,
+            "width": 18,
+            "height": 18
+          }
+        },
+        {
+          "key": "directionDisagreement",
+          "text": "i",
+          "visualBadge": {
+            "width": 10,
+            "height": 10
+          },
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 1191.828125,
+            "y": 602.578125,
+            "width": 18,
+            "height": 18
+          }
+        }
+      ],
+      "repeatedFrameLabels": [
+        {
+          "id": "v102ScientificLegend",
+          "text": "ACCESS-CM2 / ssp585 / 2037–2046"
+        },
+        {
+          "id": "v102FrameLabel",
+          "text": "ACCESS-CM2 / ssp585 / 2037–2046"
+        }
+      ],
+      "levels": {
+        "main": {
+          "text": "02\nUncertainty",
+          "fontSize": 12,
+          "fontWeight": 650,
+          "color": "rgb(37, 60, 66)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "2px",
+          "radius": "0px",
+          "rect": {
+            "x": 117.0625,
+            "y": 100.5625,
+            "width": 115.140625,
+            "height": 30
+          }
+        },
+        "secondary": {
+          "text": "Climate Model",
+          "fontSize": 10,
+          "fontWeight": 550,
+          "color": "rgb(64, 92, 96)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "1px",
+          "radius": "0px",
+          "rect": {
+            "x": 14,
+            "y": 132.5625,
+            "width": 95.03125,
+            "height": 23
+          }
+        },
+        "local": {
+          "text": "SSP2-4.5\nSSP5-8.5",
+          "fontSize": 9,
+          "fontWeight": 400,
+          "color": "rgb(83, 98, 95)",
+          "background": "rgb(250, 250, 245)",
+          "border": "1px",
+          "radius": "3px",
+          "rect": {
+            "x": 14,
+            "y": 160.0625,
+            "width": 82,
+            "height": 24
+          }
+        }
+      },
+      "bodyScrollWidth": 1440,
+      "viewportWidth": 1440
+    },
+    "1440-monitoring": {
+      "mode": "monitoring",
+      "source": "models",
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H2",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H3",
+          "text": "Documented decision formation"
+        },
+        {
+          "tag": "H3",
+          "text": "Six archived reference locations"
+        }
+      ],
+      "visibleHeadingCount": 4,
+      "renderedHeadings": [
+        {
+          "tag": "H1",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H2",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H3",
+          "text": "Documented decision formation"
+        },
+        {
+          "tag": "H3",
+          "text": "Six archived reference locations"
+        }
+      ],
+      "renderedHeadingCount": 4,
+      "localVisibleLabels": [],
+      "topActions": [
+        "Advanced simulation"
+      ],
+      "markerCount": 9,
+      "markers": [
+        {
+          "key": "monitoring",
+          "text": "i",
+          "visualBadge": {
+            "width": 10,
+            "height": 10
+          },
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 308.875,
+            "y": 106.5625,
+            "width": 18,
+            "height": 18
+          }
+        },
+        {
+          "key": "decisionFormation",
+          "text": "i",
+          "visualBadge": {
+            "width": 10,
+            "height": 10
+          },
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 137,
+            "y": 136.0625,
+            "width": 18,
+            "height": 18
+          }
+        },
+        {
+          "key": "overviewMonitoring",
+          "text": "i",
+          "visualBadge": {
+            "width": 10,
+            "height": 10
+          },
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 1280.578125,
+            "y": 136.15625,
+            "width": 18,
+            "height": 18
+          }
+        },
+        {
+          "key": "diagramMonitoring",
+          "text": "i",
+          "visualBadge": {
+            "width": 10,
+            "height": 10
+          },
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 1396.984375,
+            "y": 388.546875,
+            "width": 18,
+            "height": 18
+          }
+        },
+        {
+          "key": "persistentExposure",
+          "text": "i",
+          "visualBadge": {
+            "width": 10,
+            "height": 10
+          },
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 1174.734375,
+            "y": 584.859375,
+            "width": 18,
+            "height": 18
+          }
+        },
+        {
+          "key": "modelValidation",
+          "text": "i",
+          "visualBadge": {
+            "width": 10,
+            "height": 10
+          },
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 1335.921875,
+            "y": 584.859375,
+            "width": 18,
+            "height": 18
+          }
+        },
+        {
+          "key": "exploratory",
+          "text": "i",
+          "visualBadge": {
+            "width": 10,
+            "height": 10
+          },
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 1311.890625,
+            "y": 664.953125,
+            "width": 18,
+            "height": 18
+          }
+        },
+        {
+          "key": "reference",
+          "text": "i",
+          "visualBadge": {
+            "width": 10,
+            "height": 10
+          },
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 1127.6875,
+            "y": 664.953125,
+            "width": 18,
+            "height": 18
+          }
+        },
+        {
+          "key": "candidatePlan",
+          "text": "i",
+          "visualBadge": {
+            "width": 10,
+            "height": 10
+          },
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 1288.046875,
+            "y": 864.59375,
+            "width": 18,
+            "height": 18
+          }
+        }
+      ],
+      "repeatedFrameLabels": [
+        {
+          "id": "v102FrameLabel",
+          "text": "Six reference candidates"
+        }
+      ],
+      "levels": {
+        "main": {
+          "text": "03\nMonitoring",
+          "fontSize": 12,
+          "fontWeight": 650,
+          "color": "rgb(37, 60, 66)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "2px",
+          "radius": "0px",
+          "rect": {
+            "x": 218.765625,
+            "y": 100.5625,
+            "width": 111.109375,
+            "height": 30
+          }
+        },
+        "secondary": null,
+        "local": {
+          "text": "Decision Formation\nClassification Sensitivity",
+          "fontSize": 9,
+          "fontWeight": 400,
+          "color": "rgb(83, 98, 95)",
+          "background": "rgb(250, 250, 245)",
+          "border": "1px",
+          "radius": "3px",
+          "rect": {
+            "x": 14,
+            "y": 133.0625,
+            "width": 156,
+            "height": 24
+          }
+        }
+      },
+      "bodyScrollWidth": 1440,
+      "viewportWidth": 1440
+    },
+    "390-persistence": {
+      "mode": "persistence",
+      "source": "models",
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H2",
+          "text": "Where does moisture persist?"
+        }
+      ],
+      "visibleHeadingCount": 2,
+      "renderedHeadings": [
+        {
+          "tag": "H1",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H2",
+          "text": "Where does moisture persist?"
+        }
+      ],
+      "renderedHeadingCount": 2,
+      "localVisibleLabels": [],
+      "topActions": [
+        "Advanced simulation"
+      ],
+      "markerCount": 5,
+      "markers": [
+        {
+          "key": "overviewPersistence",
+          "text": "i",
+          "visualBadge": {
+            "width": 12,
+            "height": 12
+          },
+          "fontSize": 10,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 262.046875,
+            "y": 799.640625,
+            "width": 22,
+            "height": 22
+          }
+        },
+        {
+          "key": "noWetting",
+          "text": "i",
+          "visualBadge": {
+            "width": 12,
+            "height": 12
+          },
+          "fontSize": 10,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 311.03125,
+            "y": 272.171875,
+            "width": 22,
+            "height": 22
+          }
+        },
+        {
+          "key": "persistence",
+          "text": "i",
+          "visualBadge": {
+            "width": 12,
+            "height": 12
+          },
+          "fontSize": 10,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 93.828125,
+            "y": 124.609375,
+            "width": 22,
+            "height": 22
+          }
+        },
+        {
+          "key": "annualEvolution",
+          "text": "i",
+          "visualBadge": {
+            "width": 12,
+            "height": 12
+          },
+          "fontSize": 10,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 117,
+            "y": 174.109375,
+            "width": 22,
+            "height": 22
+          }
+        },
+        {
+          "key": "absolute",
+          "text": "i",
+          "visualBadge": {
+            "width": 12,
+            "height": 12
+          },
+          "fontSize": 10,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 83,
+            "y": 200.109375,
+            "width": 22,
+            "height": 22
+          }
+        }
+      ],
+      "repeatedFrameLabels": [
+        {
+          "id": "v102ScientificLegend",
+          "text": "2046 · actual annual persistence"
+        },
+        {
+          "id": "v102FrameLabel",
+          "text": "2046 · actual annual persistence"
+        }
+      ],
+      "levels": {
+        "main": {
+          "text": "01\nPersistence",
+          "fontSize": 11,
+          "fontWeight": 650,
+          "color": "rgb(37, 60, 66)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "2px",
+          "radius": "0px",
+          "rect": {
+            "x": 8,
+            "y": 121.609375,
+            "width": 110.828125,
+            "height": 28
+          }
+        },
+        "secondary": null,
+        "local": {
+          "text": "Annual Evolution\nLong-term Comparison",
+          "fontSize": 8,
+          "fontWeight": 400,
+          "color": "rgb(83, 98, 95)",
+          "background": "rgb(250, 250, 245)",
+          "border": "1px",
+          "radius": "3px",
+          "rect": {
+            "x": 8,
+            "y": 173.609375,
+            "width": 146,
+            "height": 23
+          }
+        }
+      },
+      "bodyScrollWidth": 390,
+      "viewportWidth": 390
+    },
+    "390-uncertainty": {
+      "mode": "uncertainty",
+      "source": "models",
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H2",
+          "text": "How does climate-model selection affect modeled persistence?"
+        }
+      ],
+      "visibleHeadingCount": 2,
+      "renderedHeadings": [
+        {
+          "tag": "H1",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H2",
+          "text": "How does climate-model selection affect modeled persistence?"
+        }
+      ],
+      "renderedHeadingCount": 2,
+      "localVisibleLabels": [],
+      "topActions": [
+        "Advanced simulation"
+      ],
+      "markerCount": 5,
+      "markers": [
+        {
+          "key": "overviewUncertainty",
+          "text": "i",
+          "visualBadge": {
+            "width": 12,
+            "height": 12
+          },
+          "fontSize": 10,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 201.21875,
+            "y": 818,
+            "width": 22,
+            "height": 22
+          }
+        },
+        {
+          "key": "noWetting",
+          "text": "i",
+          "visualBadge": {
+            "width": 12,
+            "height": 12
+          },
+          "fontSize": 10,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 311.03125,
+            "y": 282.5625,
+            "width": 22,
+            "height": 22
+          }
+        },
+        {
+          "key": "uncertainty",
+          "text": "i",
+          "visualBadge": {
+            "width": 12,
+            "height": 12
+          },
+          "fontSize": 10,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 186.265625,
+            "y": 124.609375,
+            "width": 22,
+            "height": 22
+          }
+        },
+        {
+          "key": "climateModel",
+          "text": "i",
+          "visualBadge": {
+            "width": 12,
+            "height": 12
+          },
+          "fontSize": 10,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 73.125,
+            "y": 174.109375,
+            "width": 22,
+            "height": 22
+          }
+        },
+        {
+          "key": "absolute",
+          "text": "i",
+          "visualBadge": {
+            "width": 12,
+            "height": 12
+          },
+          "fontSize": 10,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 129,
+            "y": 227.109375,
+            "width": 22,
+            "height": 22
+          }
+        }
+      ],
+      "repeatedFrameLabels": [
+        {
+          "id": "v102ScientificLegend",
+          "text": "ACCESS-CM2 / ssp585 / 2037–2046"
+        },
+        {
+          "id": "v102FrameLabel",
+          "text": "ACCESS-CM2 / ssp585 / 2037–2046"
+        }
+      ],
+      "levels": {
+        "main": {
+          "text": "02\nUncertainty",
+          "fontSize": 11,
+          "fontWeight": 650,
+          "color": "rgb(37, 60, 66)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "2px",
+          "radius": "0px",
+          "rect": {
+            "x": 101.640625,
+            "y": 121.609375,
+            "width": 109.625,
+            "height": 28
+          }
+        },
+        "secondary": {
+          "text": "Climate Model",
+          "fontSize": 9,
+          "fontWeight": 550,
+          "color": "rgb(64, 92, 96)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "1px",
+          "radius": "0px",
+          "rect": {
+            "x": 8,
+            "y": 173.609375,
+            "width": 90.125,
+            "height": 23
+          }
+        },
+        "local": {
+          "text": "SSP2-4.5\nSSP5-8.5",
+          "fontSize": 8,
+          "fontWeight": 400,
+          "color": "rgb(83, 98, 95)",
+          "background": "rgb(250, 250, 245)",
+          "border": "1px",
+          "radius": "3px",
+          "rect": {
+            "x": 8,
+            "y": 200.609375,
+            "width": 76,
+            "height": 23
+          }
+        }
+      },
+      "bodyScrollWidth": 390,
+      "viewportWidth": 390
+    },
+    "390-monitoring": {
+      "mode": "monitoring",
+      "source": "models",
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H2",
+          "text": "Where should we monitor?"
+        }
+      ],
+      "visibleHeadingCount": 2,
+      "renderedHeadings": [
+        {
+          "tag": "H1",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H2",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H3",
+          "text": "Documented decision formation"
+        },
+        {
+          "tag": "H3",
+          "text": "Six archived reference locations"
+        }
+      ],
+      "renderedHeadingCount": 4,
+      "localVisibleLabels": [],
+      "topActions": [
+        "Advanced simulation"
+      ],
+      "markerCount": 3,
+      "markers": [
+        {
+          "key": "monitoring",
+          "text": "i",
+          "visualBadge": {
+            "width": 12,
+            "height": 12
+          },
+          "fontSize": 10,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 274.953125,
+            "y": 124.609375,
+            "width": 22,
+            "height": 22
+          }
+        },
+        {
+          "key": "decisionFormation",
+          "text": "i",
+          "visualBadge": {
+            "width": 12,
+            "height": 12
+          },
+          "fontSize": 10,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 120,
+            "y": 174.109375,
+            "width": 22,
+            "height": 22
+          }
+        },
+        {
+          "key": "overviewMonitoring",
+          "text": "i",
+          "visualBadge": {
+            "width": 12,
+            "height": 12
+          },
+          "fontSize": 10,
+          "fontWeight": 600,
+          "color": "rgb(120, 130, 126)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "radius": "50%",
+          "rect": {
+            "x": 237.78125,
+            "y": 799.640625,
+            "width": 22,
+            "height": 22
+          }
+        }
+      ],
+      "repeatedFrameLabels": [
+        {
+          "id": "v102FrameLabel",
+          "text": "Six reference candidates"
+        }
+      ],
+      "levels": {
+        "main": {
+          "text": "03\nMonitoring",
+          "fontSize": 11,
+          "fontWeight": 650,
+          "color": "rgb(37, 60, 66)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "2px",
+          "radius": "0px",
+          "rect": {
+            "x": 194.03125,
+            "y": 121.609375,
+            "width": 105.921875,
+            "height": 28
+          }
+        },
+        "secondary": null,
+        "local": {
+          "text": "Decision Formation\nClassification Sensitivity",
+          "fontSize": 8,
+          "fontWeight": 400,
+          "color": "rgb(83, 98, 95)",
+          "background": "rgb(250, 250, 245)",
+          "border": "1px",
+          "radius": "3px",
+          "rect": {
+            "x": 8,
+            "y": 173.609375,
+            "width": 149,
+            "height": 23
+          }
+        }
+      },
+      "bodyScrollWidth": 390,
+      "viewportWidth": 390
+    }
+  },
+  "localControls": [
+    {
+      "width": 390,
+      "source": "models",
+      "axis": null,
+      "header": {
+        "x": 0,
+        "y": 115.609375,
+        "right": 390,
+        "bottom": 267.609375,
+        "width": 390,
+        "height": 152
+      },
+      "local": {
+        "x": 8,
+        "y": 200.609375,
+        "right": 224,
+        "bottom": 249.609375,
+        "width": 216,
+        "height": 49
+      },
+      "controls": [
+        {
+          "id": "v102Source-models",
+          "box": {
+            "x": 8,
+            "y": 173.609375,
+            "right": 98.125,
+            "bottom": 196.609375,
+            "width": 90.125,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-models",
+            "className": ""
+          },
+          "name": "Climate Model"
+        },
+        {
+          "id": "v102Source-scenarios",
+          "box": {
+            "x": 105.125,
+            "y": 173.609375,
+            "right": 142.625,
+            "bottom": 196.609375,
+            "width": 37.5,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-scenarios",
+            "className": ""
+          },
+          "name": "Scenario"
+        },
+        {
+          "id": "v102Source-parameters",
+          "box": {
+            "x": 149.625,
+            "y": 173.609375,
+            "right": 197.796875,
+            "bottom": 196.609375,
+            "width": 48.171875,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-parameters",
+            "className": ""
+          },
+          "name": "Parameters"
+        },
+        {
+          "id": "v102Source-temporal",
+          "box": {
+            "x": 204.796875,
+            "y": 173.609375,
+            "right": 226.484375,
+            "bottom": 196.609375,
+            "width": 21.6875,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-temporal",
+            "className": ""
+          },
+          "name": "Time"
+        },
+        {
+          "id": "v102Source-threshold",
+          "box": {
+            "x": 233.484375,
+            "y": 173.609375,
+            "right": 275.328125,
+            "bottom": 196.609375,
+            "width": 41.84375,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-threshold",
+            "className": ""
+          },
+          "name": "Threshold"
+        },
+        {
+          "id": "v102ModelScenario",
+          "box": {
+            "x": 8,
+            "y": 200.609375,
+            "right": 84,
+            "bottom": 223.609375,
+            "width": 76,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ModelScenario",
+            "className": ""
+          },
+          "name": "Scenario"
+        },
+        {
+          "id": "v102ModelPeriod",
+          "box": {
+            "x": 90,
+            "y": 200.609375,
+            "right": 171,
+            "bottom": 223.609375,
+            "width": 81,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ModelPeriod",
+            "className": ""
+          },
+          "name": "Pooled period"
+        },
+        {
+          "id": "v102ExperimentView",
+          "box": {
+            "x": 8,
+            "y": 226.609375,
+            "right": 166,
+            "bottom": 249.609375,
+            "width": 158,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ExperimentView",
+            "className": ""
+          },
+          "name": "Map"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "source": "scenarios",
+      "axis": null,
+      "header": {
+        "x": 0,
+        "y": 115.609375,
+        "right": 390,
+        "bottom": 267.609375,
+        "width": 390,
+        "height": 152
+      },
+      "local": {
+        "x": 8,
+        "y": 200.609375,
+        "right": 224,
+        "bottom": 249.609375,
+        "width": 216,
+        "height": 49
+      },
+      "controls": [
+        {
+          "id": "v102Source-models",
+          "box": {
+            "x": 8,
+            "y": 173.609375,
+            "right": 68.359375,
+            "bottom": 196.609375,
+            "width": 60.359375,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-models",
+            "className": ""
+          },
+          "name": "Climate Model"
+        },
+        {
+          "id": "v102Source-scenarios",
+          "box": {
+            "x": 75.359375,
+            "y": 173.609375,
+            "right": 141.359375,
+            "bottom": 196.609375,
+            "width": 66,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-scenarios",
+            "className": ""
+          },
+          "name": "Scenario"
+        },
+        {
+          "id": "v102Source-parameters",
+          "box": {
+            "x": 148.359375,
+            "y": 173.609375,
+            "right": 196.53125,
+            "bottom": 196.609375,
+            "width": 48.171875,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-parameters",
+            "className": ""
+          },
+          "name": "Parameters"
+        },
+        {
+          "id": "v102Source-temporal",
+          "box": {
+            "x": 203.53125,
+            "y": 173.609375,
+            "right": 225.21875,
+            "bottom": 196.609375,
+            "width": 21.6875,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-temporal",
+            "className": ""
+          },
+          "name": "Time"
+        },
+        {
+          "id": "v102Source-threshold",
+          "box": {
+            "x": 232.21875,
+            "y": 173.609375,
+            "right": 274.0625,
+            "bottom": 196.609375,
+            "width": 41.84375,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-threshold",
+            "className": ""
+          },
+          "name": "Threshold"
+        },
+        {
+          "id": "v102ScenarioModel",
+          "box": {
+            "x": 8,
+            "y": 200.609375,
+            "right": 102,
+            "bottom": 223.609375,
+            "width": 94,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ScenarioModel",
+            "className": ""
+          },
+          "name": "Climate model"
+        },
+        {
+          "id": "v102ScenarioPeriod",
+          "box": {
+            "x": 108,
+            "y": 200.609375,
+            "right": 189,
+            "bottom": 223.609375,
+            "width": 81,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ScenarioPeriod",
+            "className": ""
+          },
+          "name": "Pooled period"
+        },
+        {
+          "id": "v102ExperimentView",
+          "box": {
+            "x": 8,
+            "y": 226.609375,
+            "right": 166,
+            "bottom": 249.609375,
+            "width": 158,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ExperimentView",
+            "className": ""
+          },
+          "name": "Map"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "source": "parameters",
+      "axis": "wetting",
+      "header": {
+        "x": 0,
+        "y": 115.609375,
+        "right": 390,
+        "bottom": 267.609375,
+        "width": 390,
+        "height": 152
+      },
+      "local": {
+        "x": 8,
+        "y": 200.609375,
+        "right": 224,
+        "bottom": 249.609375,
+        "width": 216,
+        "height": 49
+      },
+      "controls": [
+        {
+          "id": "v102Source-models",
+          "box": {
+            "x": 8,
+            "y": 173.609375,
+            "right": 68.359375,
+            "bottom": 196.609375,
+            "width": 60.359375,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-models",
+            "className": ""
+          },
+          "name": "Climate Model"
+        },
+        {
+          "id": "v102Source-scenarios",
+          "box": {
+            "x": 75.359375,
+            "y": 173.609375,
+            "right": 112.859375,
+            "bottom": 196.609375,
+            "width": 37.5,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-scenarios",
+            "className": ""
+          },
+          "name": "Scenario"
+        },
+        {
+          "id": "v102Source-parameters",
+          "box": {
+            "x": 119.859375,
+            "y": 173.609375,
+            "right": 197.6875,
+            "bottom": 196.609375,
+            "width": 77.828125,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-parameters",
+            "className": ""
+          },
+          "name": "Parameters"
+        },
+        {
+          "id": "v102Source-temporal",
+          "box": {
+            "x": 204.6875,
+            "y": 173.609375,
+            "right": 226.375,
+            "bottom": 196.609375,
+            "width": 21.6875,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-temporal",
+            "className": ""
+          },
+          "name": "Time"
+        },
+        {
+          "id": "v102Source-threshold",
+          "box": {
+            "x": 233.375,
+            "y": 173.609375,
+            "right": 275.21875,
+            "bottom": 196.609375,
+            "width": 41.84375,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-threshold",
+            "className": ""
+          },
+          "name": "Threshold"
+        },
+        {
+          "id": "v102Axis-wetting",
+          "box": {
+            "x": 8,
+            "y": 200.609375,
+            "right": 75.53125,
+            "bottom": 223.609375,
+            "width": 67.53125,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Axis-wetting",
+            "className": ""
+          },
+          "name": "Wetting α"
+        },
+        {
+          "id": "v102Axis-drying",
+          "box": {
+            "x": 77.53125,
+            "y": 200.609375,
+            "right": 117.390625,
+            "bottom": 223.609375,
+            "width": 39.859375,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Axis-drying",
+            "className": ""
+          },
+          "name": "Drying β"
+        },
+        {
+          "id": "v102ParameterYear",
+          "box": {
+            "x": 123.390625,
+            "y": 200.609375,
+            "right": 182.390625,
+            "bottom": 223.609375,
+            "width": 59,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ParameterYear",
+            "className": ""
+          },
+          "name": "Year"
+        },
+        {
+          "id": "v102ExperimentView",
+          "box": {
+            "x": 8,
+            "y": 226.609375,
+            "right": 161,
+            "bottom": 249.609375,
+            "width": 153,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ExperimentView",
+            "className": ""
+          },
+          "name": "Map"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "source": "parameters",
+      "axis": "drying",
+      "header": {
+        "x": 0,
+        "y": 115.609375,
+        "right": 390,
+        "bottom": 267.609375,
+        "width": 390,
+        "height": 152
+      },
+      "local": {
+        "x": 8,
+        "y": 200.609375,
+        "right": 224,
+        "bottom": 249.609375,
+        "width": 216,
+        "height": 49
+      },
+      "controls": [
+        {
+          "id": "v102Source-models",
+          "box": {
+            "x": 8,
+            "y": 173.609375,
+            "right": 68.359375,
+            "bottom": 196.609375,
+            "width": 60.359375,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-models",
+            "className": ""
+          },
+          "name": "Climate Model"
+        },
+        {
+          "id": "v102Source-scenarios",
+          "box": {
+            "x": 75.359375,
+            "y": 173.609375,
+            "right": 112.859375,
+            "bottom": 196.609375,
+            "width": 37.5,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-scenarios",
+            "className": ""
+          },
+          "name": "Scenario"
+        },
+        {
+          "id": "v102Source-parameters",
+          "box": {
+            "x": 119.859375,
+            "y": 173.609375,
+            "right": 197.6875,
+            "bottom": 196.609375,
+            "width": 77.828125,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-parameters",
+            "className": ""
+          },
+          "name": "Parameters"
+        },
+        {
+          "id": "v102Source-temporal",
+          "box": {
+            "x": 204.6875,
+            "y": 173.609375,
+            "right": 226.375,
+            "bottom": 196.609375,
+            "width": 21.6875,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-temporal",
+            "className": ""
+          },
+          "name": "Time"
+        },
+        {
+          "id": "v102Source-threshold",
+          "box": {
+            "x": 233.375,
+            "y": 173.609375,
+            "right": 275.21875,
+            "bottom": 196.609375,
+            "width": 41.84375,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-threshold",
+            "className": ""
+          },
+          "name": "Threshold"
+        },
+        {
+          "id": "v102Axis-wetting",
+          "box": {
+            "x": 8,
+            "y": 200.609375,
+            "right": 52.03125,
+            "bottom": 223.609375,
+            "width": 44.03125,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Axis-wetting",
+            "className": ""
+          },
+          "name": "Wetting α"
+        },
+        {
+          "id": "v102Axis-drying",
+          "box": {
+            "x": 54.03125,
+            "y": 200.609375,
+            "right": 116.890625,
+            "bottom": 223.609375,
+            "width": 62.859375,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Axis-drying",
+            "className": ""
+          },
+          "name": "Drying β"
+        },
+        {
+          "id": "v102ParameterYear",
+          "box": {
+            "x": 122.890625,
+            "y": 200.609375,
+            "right": 181.890625,
+            "bottom": 223.609375,
+            "width": 59,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ParameterYear",
+            "className": ""
+          },
+          "name": "Year"
+        },
+        {
+          "id": "v102ExperimentView",
+          "box": {
+            "x": 8,
+            "y": 226.609375,
+            "right": 161,
+            "bottom": 249.609375,
+            "width": 153,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ExperimentView",
+            "className": ""
+          },
+          "name": "Map"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "source": "temporal",
+      "axis": null,
+      "header": {
+        "x": 0,
+        "y": 115.609375,
+        "right": 390,
+        "bottom": 267.609375,
+        "width": 390,
+        "height": 152
+      },
+      "local": {
+        "x": 8,
+        "y": 200.609375,
+        "right": 224,
+        "bottom": 246.203125,
+        "width": 216,
+        "height": 45.59375
+      },
+      "controls": [
+        {
+          "id": "v102Source-models",
+          "box": {
+            "x": 8,
+            "y": 173.609375,
+            "right": 68.359375,
+            "bottom": 196.609375,
+            "width": 60.359375,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-models",
+            "className": ""
+          },
+          "name": "Climate Model"
+        },
+        {
+          "id": "v102Source-scenarios",
+          "box": {
+            "x": 75.359375,
+            "y": 173.609375,
+            "right": 112.859375,
+            "bottom": 196.609375,
+            "width": 37.5,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-scenarios",
+            "className": ""
+          },
+          "name": "Scenario"
+        },
+        {
+          "id": "v102Source-parameters",
+          "box": {
+            "x": 119.859375,
+            "y": 173.609375,
+            "right": 168.03125,
+            "bottom": 196.609375,
+            "width": 48.171875,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-parameters",
+            "className": ""
+          },
+          "name": "Parameters"
+        },
+        {
+          "id": "v102Source-temporal",
+          "box": {
+            "x": 175.03125,
+            "y": 173.609375,
+            "right": 233.03125,
+            "bottom": 196.609375,
+            "width": 58,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-temporal",
+            "className": ""
+          },
+          "name": "Time"
+        },
+        {
+          "id": "v102Source-threshold",
+          "box": {
+            "x": 240.03125,
+            "y": 173.609375,
+            "right": 281.875,
+            "bottom": 196.609375,
+            "width": 41.84375,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-threshold",
+            "className": ""
+          },
+          "name": "Threshold"
+        },
+        {
+          "id": "v102TemporalView",
+          "box": {
+            "x": 8,
+            "y": 200.609375,
+            "right": 145,
+            "bottom": 223.609375,
+            "width": 137,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102TemporalView",
+            "className": ""
+          },
+          "name": "Comparison"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "source": "threshold",
+      "axis": null,
+      "header": {
+        "x": 0,
+        "y": 115.609375,
+        "right": 390,
+        "bottom": 267.609375,
+        "width": 390,
+        "height": 152
+      },
+      "local": {
+        "x": 8,
+        "y": 200.609375,
+        "right": 224,
+        "bottom": 249.609375,
+        "width": 216,
+        "height": 49
+      },
+      "controls": [
+        {
+          "id": "v102Source-models",
+          "box": {
+            "x": 8,
+            "y": 173.609375,
+            "right": 68.359375,
+            "bottom": 196.609375,
+            "width": 60.359375,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-models",
+            "className": ""
+          },
+          "name": "Climate Model"
+        },
+        {
+          "id": "v102Source-scenarios",
+          "box": {
+            "x": 75.359375,
+            "y": 173.609375,
+            "right": 112.859375,
+            "bottom": 196.609375,
+            "width": 37.5,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-scenarios",
+            "className": ""
+          },
+          "name": "Scenario"
+        },
+        {
+          "id": "v102Source-parameters",
+          "box": {
+            "x": 119.859375,
+            "y": 173.609375,
+            "right": 168.03125,
+            "bottom": 196.609375,
+            "width": 48.171875,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-parameters",
+            "className": ""
+          },
+          "name": "Parameters"
+        },
+        {
+          "id": "v102Source-temporal",
+          "box": {
+            "x": 175.03125,
+            "y": 173.609375,
+            "right": 196.71875,
+            "bottom": 196.609375,
+            "width": 21.6875,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-temporal",
+            "className": ""
+          },
+          "name": "Time"
+        },
+        {
+          "id": "v102Source-threshold",
+          "box": {
+            "x": 203.71875,
+            "y": 173.609375,
+            "right": 274.5625,
+            "bottom": 196.609375,
+            "width": 70.84375,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-threshold",
+            "className": ""
+          },
+          "name": "Threshold"
+        },
+        {
+          "id": "v102ThresholdYear",
+          "box": {
+            "x": 8,
+            "y": 200.609375,
+            "right": 67,
+            "bottom": 223.609375,
+            "width": 59,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ThresholdYear",
+            "className": ""
+          },
+          "name": "Representative year"
+        },
+        {
+          "id": "v102ExperimentView",
+          "box": {
+            "x": 8,
+            "y": 226.609375,
+            "right": 163,
+            "bottom": 249.609375,
+            "width": 155,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ExperimentView",
+            "className": ""
+          },
+          "name": "Map"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "source": "models",
+      "axis": null,
+      "header": {
+        "x": 0,
+        "y": 81.796875,
+        "right": 468,
+        "bottom": 211.796875,
+        "width": 468,
+        "height": 130
+      },
+      "local": {
+        "x": 9,
+        "y": 148.796875,
+        "right": 291,
+        "bottom": 199.796875,
+        "width": 282,
+        "height": 51
+      },
+      "controls": [
+        {
+          "id": "v102Source-models",
+          "box": {
+            "x": 9,
+            "y": 121.796875,
+            "right": 97.125,
+            "bottom": 144.796875,
+            "width": 88.125,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-models",
+            "className": ""
+          },
+          "name": "Climate Model"
+        },
+        {
+          "id": "v102Source-scenarios",
+          "box": {
+            "x": 106.125,
+            "y": 121.796875,
+            "right": 147.625,
+            "bottom": 144.796875,
+            "width": 41.5,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-scenarios",
+            "className": ""
+          },
+          "name": "Scenario"
+        },
+        {
+          "id": "v102Source-parameters",
+          "box": {
+            "x": 156.625,
+            "y": 121.796875,
+            "right": 208.796875,
+            "bottom": 144.796875,
+            "width": 52.171875,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-parameters",
+            "className": ""
+          },
+          "name": "Parameters"
+        },
+        {
+          "id": "v102Source-temporal",
+          "box": {
+            "x": 217.796875,
+            "y": 121.796875,
+            "right": 243.484375,
+            "bottom": 144.796875,
+            "width": 25.6875,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-temporal",
+            "className": ""
+          },
+          "name": "Time"
+        },
+        {
+          "id": "v102Source-threshold",
+          "box": {
+            "x": 252.484375,
+            "y": 121.796875,
+            "right": 298.328125,
+            "bottom": 144.796875,
+            "width": 45.84375,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-threshold",
+            "className": ""
+          },
+          "name": "Threshold"
+        },
+        {
+          "id": "v102ModelScenario",
+          "box": {
+            "x": 9,
+            "y": 148.796875,
+            "right": 87,
+            "bottom": 172.796875,
+            "width": 78,
+            "height": 24
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ModelScenario",
+            "className": ""
+          },
+          "name": "Scenario"
+        },
+        {
+          "id": "v102ModelPeriod",
+          "box": {
+            "x": 124.171875,
+            "y": 148.796875,
+            "right": 207.171875,
+            "bottom": 172.796875,
+            "width": 83,
+            "height": 24
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ModelPeriod",
+            "className": ""
+          },
+          "name": "Pooled period"
+        },
+        {
+          "id": "v102ExperimentView",
+          "box": {
+            "x": 9,
+            "y": 175.796875,
+            "right": 164,
+            "bottom": 199.796875,
+            "width": 155,
+            "height": 24
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ExperimentView",
+            "className": ""
+          },
+          "name": "Map"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "source": "scenarios",
+      "axis": null,
+      "header": {
+        "x": 0,
+        "y": 81.796875,
+        "right": 468,
+        "bottom": 211.796875,
+        "width": 468,
+        "height": 130
+      },
+      "local": {
+        "x": 9,
+        "y": 148.796875,
+        "right": 291,
+        "bottom": 199.796875,
+        "width": 282,
+        "height": 51
+      },
+      "controls": [
+        {
+          "id": "v102Source-models",
+          "box": {
+            "x": 9,
+            "y": 121.796875,
+            "right": 73.359375,
+            "bottom": 144.796875,
+            "width": 64.359375,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-models",
+            "className": ""
+          },
+          "name": "Climate Model"
+        },
+        {
+          "id": "v102Source-scenarios",
+          "box": {
+            "x": 82.359375,
+            "y": 121.796875,
+            "right": 146.359375,
+            "bottom": 144.796875,
+            "width": 64,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-scenarios",
+            "className": ""
+          },
+          "name": "Scenario"
+        },
+        {
+          "id": "v102Source-parameters",
+          "box": {
+            "x": 155.359375,
+            "y": 121.796875,
+            "right": 207.53125,
+            "bottom": 144.796875,
+            "width": 52.171875,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-parameters",
+            "className": ""
+          },
+          "name": "Parameters"
+        },
+        {
+          "id": "v102Source-temporal",
+          "box": {
+            "x": 216.53125,
+            "y": 121.796875,
+            "right": 242.21875,
+            "bottom": 144.796875,
+            "width": 25.6875,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-temporal",
+            "className": ""
+          },
+          "name": "Time"
+        },
+        {
+          "id": "v102Source-threshold",
+          "box": {
+            "x": 251.21875,
+            "y": 121.796875,
+            "right": 297.0625,
+            "bottom": 144.796875,
+            "width": 45.84375,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-threshold",
+            "className": ""
+          },
+          "name": "Threshold"
+        },
+        {
+          "id": "v102ScenarioModel",
+          "box": {
+            "x": 9,
+            "y": 148.796875,
+            "right": 105,
+            "bottom": 172.796875,
+            "width": 96,
+            "height": 24
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ScenarioModel",
+            "className": ""
+          },
+          "name": "Climate model"
+        },
+        {
+          "id": "v102ScenarioPeriod",
+          "box": {
+            "x": 142.171875,
+            "y": 148.796875,
+            "right": 225.171875,
+            "bottom": 172.796875,
+            "width": 83,
+            "height": 24
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ScenarioPeriod",
+            "className": ""
+          },
+          "name": "Pooled period"
+        },
+        {
+          "id": "v102ExperimentView",
+          "box": {
+            "x": 9,
+            "y": 175.796875,
+            "right": 164,
+            "bottom": 199.796875,
+            "width": 155,
+            "height": 24
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ExperimentView",
+            "className": ""
+          },
+          "name": "Map"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "source": "parameters",
+      "axis": "wetting",
+      "header": {
+        "x": 0,
+        "y": 81.796875,
+        "right": 468,
+        "bottom": 211.796875,
+        "width": 468,
+        "height": 130
+      },
+      "local": {
+        "x": 9,
+        "y": 148.796875,
+        "right": 291,
+        "bottom": 199.796875,
+        "width": 282,
+        "height": 51
+      },
+      "controls": [
+        {
+          "id": "v102Source-models",
+          "box": {
+            "x": 9,
+            "y": 121.796875,
+            "right": 73.359375,
+            "bottom": 144.796875,
+            "width": 64.359375,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-models",
+            "className": ""
+          },
+          "name": "Climate Model"
+        },
+        {
+          "id": "v102Source-scenarios",
+          "box": {
+            "x": 82.359375,
+            "y": 121.796875,
+            "right": 123.859375,
+            "bottom": 144.796875,
+            "width": 41.5,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-scenarios",
+            "className": ""
+          },
+          "name": "Scenario"
+        },
+        {
+          "id": "v102Source-parameters",
+          "box": {
+            "x": 132.859375,
+            "y": 121.796875,
+            "right": 208.6875,
+            "bottom": 144.796875,
+            "width": 75.828125,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-parameters",
+            "className": ""
+          },
+          "name": "Parameters"
+        },
+        {
+          "id": "v102Source-temporal",
+          "box": {
+            "x": 217.6875,
+            "y": 121.796875,
+            "right": 243.375,
+            "bottom": 144.796875,
+            "width": 25.6875,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-temporal",
+            "className": ""
+          },
+          "name": "Time"
+        },
+        {
+          "id": "v102Source-threshold",
+          "box": {
+            "x": 252.375,
+            "y": 121.796875,
+            "right": 298.21875,
+            "bottom": 144.796875,
+            "width": 45.84375,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-threshold",
+            "className": ""
+          },
+          "name": "Threshold"
+        },
+        {
+          "id": "v102Axis-wetting",
+          "box": {
+            "x": 9,
+            "y": 148.796875,
+            "right": 73.53125,
+            "bottom": 172.796875,
+            "width": 64.53125,
+            "height": 24
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Axis-wetting",
+            "className": ""
+          },
+          "name": "Wetting α"
+        },
+        {
+          "id": "v102Axis-drying",
+          "box": {
+            "x": 75.53125,
+            "y": 148.796875,
+            "right": 117.390625,
+            "bottom": 172.796875,
+            "width": 41.859375,
+            "height": 24
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Axis-drying",
+            "className": ""
+          },
+          "name": "Drying β"
+        },
+        {
+          "id": "v102ParameterYear",
+          "box": {
+            "x": 145.890625,
+            "y": 148.796875,
+            "right": 206.890625,
+            "bottom": 172.796875,
+            "width": 61,
+            "height": 24
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ParameterYear",
+            "className": ""
+          },
+          "name": "Year"
+        },
+        {
+          "id": "v102ExperimentView",
+          "box": {
+            "x": 9,
+            "y": 175.796875,
+            "right": 159,
+            "bottom": 199.796875,
+            "width": 150,
+            "height": 24
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ExperimentView",
+            "className": ""
+          },
+          "name": "Map"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "source": "parameters",
+      "axis": "drying",
+      "header": {
+        "x": 0,
+        "y": 81.796875,
+        "right": 468,
+        "bottom": 211.796875,
+        "width": 468,
+        "height": 130
+      },
+      "local": {
+        "x": 9,
+        "y": 148.796875,
+        "right": 291,
+        "bottom": 199.796875,
+        "width": 282,
+        "height": 51
+      },
+      "controls": [
+        {
+          "id": "v102Source-models",
+          "box": {
+            "x": 9,
+            "y": 121.796875,
+            "right": 73.359375,
+            "bottom": 144.796875,
+            "width": 64.359375,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-models",
+            "className": ""
+          },
+          "name": "Climate Model"
+        },
+        {
+          "id": "v102Source-scenarios",
+          "box": {
+            "x": 82.359375,
+            "y": 121.796875,
+            "right": 123.859375,
+            "bottom": 144.796875,
+            "width": 41.5,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-scenarios",
+            "className": ""
+          },
+          "name": "Scenario"
+        },
+        {
+          "id": "v102Source-parameters",
+          "box": {
+            "x": 132.859375,
+            "y": 121.796875,
+            "right": 208.6875,
+            "bottom": 144.796875,
+            "width": 75.828125,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-parameters",
+            "className": ""
+          },
+          "name": "Parameters"
+        },
+        {
+          "id": "v102Source-temporal",
+          "box": {
+            "x": 217.6875,
+            "y": 121.796875,
+            "right": 243.375,
+            "bottom": 144.796875,
+            "width": 25.6875,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-temporal",
+            "className": ""
+          },
+          "name": "Time"
+        },
+        {
+          "id": "v102Source-threshold",
+          "box": {
+            "x": 252.375,
+            "y": 121.796875,
+            "right": 298.21875,
+            "bottom": 144.796875,
+            "width": 45.84375,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-threshold",
+            "className": ""
+          },
+          "name": "Threshold"
+        },
+        {
+          "id": "v102Axis-wetting",
+          "box": {
+            "x": 9,
+            "y": 148.796875,
+            "right": 55.03125,
+            "bottom": 172.796875,
+            "width": 46.03125,
+            "height": 24
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Axis-wetting",
+            "className": ""
+          },
+          "name": "Wetting α"
+        },
+        {
+          "id": "v102Axis-drying",
+          "box": {
+            "x": 57.03125,
+            "y": 148.796875,
+            "right": 116.890625,
+            "bottom": 172.796875,
+            "width": 59.859375,
+            "height": 24
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Axis-drying",
+            "className": ""
+          },
+          "name": "Drying β"
+        },
+        {
+          "id": "v102ParameterYear",
+          "box": {
+            "x": 145.390625,
+            "y": 148.796875,
+            "right": 206.390625,
+            "bottom": 172.796875,
+            "width": 61,
+            "height": 24
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ParameterYear",
+            "className": ""
+          },
+          "name": "Year"
+        },
+        {
+          "id": "v102ExperimentView",
+          "box": {
+            "x": 9,
+            "y": 175.796875,
+            "right": 159,
+            "bottom": 199.796875,
+            "width": 150,
+            "height": 24
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ExperimentView",
+            "className": ""
+          },
+          "name": "Map"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "source": "temporal",
+      "axis": null,
+      "header": {
+        "x": 0,
+        "y": 81.796875,
+        "right": 468,
+        "bottom": 211.796875,
+        "width": 468,
+        "height": 130
+      },
+      "local": {
+        "x": 9,
+        "y": 148.796875,
+        "right": 291,
+        "bottom": 186.984375,
+        "width": 282,
+        "height": 38.1875
+      },
+      "controls": [
+        {
+          "id": "v102Source-models",
+          "box": {
+            "x": 9,
+            "y": 121.796875,
+            "right": 73.359375,
+            "bottom": 144.796875,
+            "width": 64.359375,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-models",
+            "className": ""
+          },
+          "name": "Climate Model"
+        },
+        {
+          "id": "v102Source-scenarios",
+          "box": {
+            "x": 82.359375,
+            "y": 121.796875,
+            "right": 123.859375,
+            "bottom": 144.796875,
+            "width": 41.5,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-scenarios",
+            "className": ""
+          },
+          "name": "Scenario"
+        },
+        {
+          "id": "v102Source-parameters",
+          "box": {
+            "x": 132.859375,
+            "y": 121.796875,
+            "right": 185.03125,
+            "bottom": 144.796875,
+            "width": 52.171875,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-parameters",
+            "className": ""
+          },
+          "name": "Parameters"
+        },
+        {
+          "id": "v102Source-temporal",
+          "box": {
+            "x": 194.03125,
+            "y": 121.796875,
+            "right": 241.1875,
+            "bottom": 144.796875,
+            "width": 47.15625,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-temporal",
+            "className": ""
+          },
+          "name": "Time"
+        },
+        {
+          "id": "v102Source-threshold",
+          "box": {
+            "x": 250.1875,
+            "y": 121.796875,
+            "right": 296.03125,
+            "bottom": 144.796875,
+            "width": 45.84375,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-threshold",
+            "className": ""
+          },
+          "name": "Threshold"
+        },
+        {
+          "id": "v102TemporalView",
+          "box": {
+            "x": 9,
+            "y": 148.796875,
+            "right": 143,
+            "bottom": 172.796875,
+            "width": 134,
+            "height": 24
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102TemporalView",
+            "className": ""
+          },
+          "name": "Comparison"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "source": "threshold",
+      "axis": null,
+      "header": {
+        "x": 0,
+        "y": 81.796875,
+        "right": 468,
+        "bottom": 211.796875,
+        "width": 468,
+        "height": 130
+      },
+      "local": {
+        "x": 9,
+        "y": 148.796875,
+        "right": 250.5,
+        "bottom": 173.796875,
+        "width": 241.5,
+        "height": 25
+      },
+      "controls": [
+        {
+          "id": "v102Source-models",
+          "box": {
+            "x": 9,
+            "y": 121.796875,
+            "right": 73.359375,
+            "bottom": 144.796875,
+            "width": 64.359375,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-models",
+            "className": ""
+          },
+          "name": "Climate Model"
+        },
+        {
+          "id": "v102Source-scenarios",
+          "box": {
+            "x": 82.359375,
+            "y": 121.796875,
+            "right": 123.859375,
+            "bottom": 144.796875,
+            "width": 41.5,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-scenarios",
+            "className": ""
+          },
+          "name": "Scenario"
+        },
+        {
+          "id": "v102Source-parameters",
+          "box": {
+            "x": 132.859375,
+            "y": 121.796875,
+            "right": 185.03125,
+            "bottom": 144.796875,
+            "width": 52.171875,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-parameters",
+            "className": ""
+          },
+          "name": "Parameters"
+        },
+        {
+          "id": "v102Source-temporal",
+          "box": {
+            "x": 194.03125,
+            "y": 121.796875,
+            "right": 219.71875,
+            "bottom": 144.796875,
+            "width": 25.6875,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-temporal",
+            "className": ""
+          },
+          "name": "Time"
+        },
+        {
+          "id": "v102Source-threshold",
+          "box": {
+            "x": 228.71875,
+            "y": 121.796875,
+            "right": 297.5625,
+            "bottom": 144.796875,
+            "width": 68.84375,
+            "height": 23
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-threshold",
+            "className": ""
+          },
+          "name": "Threshold"
+        },
+        {
+          "id": "v102ThresholdYear",
+          "box": {
+            "x": 30.5,
+            "y": 149.296875,
+            "right": 91.5,
+            "bottom": 173.296875,
+            "width": 61,
+            "height": 24
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ThresholdYear",
+            "className": ""
+          },
+          "name": "Representative year"
+        },
+        {
+          "id": "v102ExperimentView",
+          "box": {
+            "x": 98.5,
+            "y": 149.296875,
+            "right": 250.5,
+            "bottom": 173.296875,
+            "width": 152,
+            "height": 24
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ExperimentView",
+            "className": ""
+          },
+          "name": "Map"
+        }
+      ]
+    }
+  ],
+  "localControlViolations": [],
+  "context": {
+    "persistence": {
+      "visible": true,
+      "groundVisible": true,
+      "objects": [
+        {
+          "type": "Mesh",
+          "visible": true,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "positionCount": 54839,
+          "material": [
+            {
+              "type": "MeshBasicMaterial",
+              "color": "e8e6df",
+              "vertexColors": false,
+              "opacity": 1,
+              "transparent": false,
+              "depthWrite": false
+            }
+          ]
+        },
+        {
+          "type": "LineSegments",
+          "visible": true,
+          "attributes": [
+            "position"
+          ],
+          "positionCount": 15728,
+          "material": [
+            {
+              "type": "LineBasicMaterial",
+              "color": "d3d0c6",
+              "vertexColors": false,
+              "opacity": 1,
+              "transparent": false,
+              "depthWrite": false
+            }
+          ]
+        }
+      ],
+      "sourceVertexCount": 54839,
+      "sourceTriangleCount": 69511,
+      "contextSnapshot": {
+        "source": "index.html#geomData.context",
+        "coordinateSystem": "Rhino Z-up",
+        "units": "feet",
+        "displayOnly": true,
+        "analytical": false,
+        "explorePresentation": true,
+        "visible": true,
+        "groundVisible": true,
+        "nonPickable": true,
+        "geometryReused": true,
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ground": {
+          "radius": 1400,
+          "z": -0.15,
+          "renderOrder": -30
+        },
+        "objects": [
+          {
+            "type": "Mesh",
+            "vertices": 54839,
+            "triangles": 68609,
+            "material": "MeshBasicMaterial",
+            "color": "#e8e6df",
+            "renderOrder": -20,
+            "depthWrite": false,
+            "transparent": false,
+            "pickExcluded": true
+          },
+          {
+            "type": "LineSegments",
+            "vertices": 15728,
+            "triangles": 0,
+            "material": "LineBasicMaterial",
+            "color": "#d3d0c6",
+            "renderOrder": -19,
+            "depthWrite": false,
+            "transparent": false,
+            "pickExcluded": true
+          }
+        ]
+      }
+    },
+    "uncertainty": {
+      "visible": true,
+      "groundVisible": true,
+      "objects": [
+        {
+          "type": "Mesh",
+          "visible": true,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "positionCount": 54839,
+          "material": [
+            {
+              "type": "MeshBasicMaterial",
+              "color": "e8e6df",
+              "vertexColors": false,
+              "opacity": 1,
+              "transparent": false,
+              "depthWrite": false
+            }
+          ]
+        },
+        {
+          "type": "LineSegments",
+          "visible": true,
+          "attributes": [
+            "position"
+          ],
+          "positionCount": 15728,
+          "material": [
+            {
+              "type": "LineBasicMaterial",
+              "color": "d3d0c6",
+              "vertexColors": false,
+              "opacity": 1,
+              "transparent": false,
+              "depthWrite": false
+            }
+          ]
+        }
+      ],
+      "sourceVertexCount": 54839,
+      "sourceTriangleCount": 69511,
+      "contextSnapshot": {
+        "source": "index.html#geomData.context",
+        "coordinateSystem": "Rhino Z-up",
+        "units": "feet",
+        "displayOnly": true,
+        "analytical": false,
+        "explorePresentation": true,
+        "visible": true,
+        "groundVisible": true,
+        "nonPickable": true,
+        "geometryReused": true,
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ground": {
+          "radius": 1400,
+          "z": -0.15,
+          "renderOrder": -30
+        },
+        "objects": [
+          {
+            "type": "Mesh",
+            "vertices": 54839,
+            "triangles": 68609,
+            "material": "MeshBasicMaterial",
+            "color": "#e8e6df",
+            "renderOrder": -20,
+            "depthWrite": false,
+            "transparent": false,
+            "pickExcluded": true
+          },
+          {
+            "type": "LineSegments",
+            "vertices": 15728,
+            "triangles": 0,
+            "material": "LineBasicMaterial",
+            "color": "#d3d0c6",
+            "renderOrder": -19,
+            "depthWrite": false,
+            "transparent": false,
+            "pickExcluded": true
+          }
+        ]
+      }
+    },
+    "monitoring": {
+      "visible": true,
+      "groundVisible": true,
+      "objects": [
+        {
+          "type": "Mesh",
+          "visible": true,
+          "attributes": [
+            "position",
+            "normal"
+          ],
+          "positionCount": 54839,
+          "material": [
+            {
+              "type": "MeshBasicMaterial",
+              "color": "e8e6df",
+              "vertexColors": false,
+              "opacity": 1,
+              "transparent": false,
+              "depthWrite": false
+            }
+          ]
+        },
+        {
+          "type": "LineSegments",
+          "visible": true,
+          "attributes": [
+            "position"
+          ],
+          "positionCount": 15728,
+          "material": [
+            {
+              "type": "LineBasicMaterial",
+              "color": "d3d0c6",
+              "vertexColors": false,
+              "opacity": 1,
+              "transparent": false,
+              "depthWrite": false
+            }
+          ]
+        }
+      ],
+      "sourceVertexCount": 54839,
+      "sourceTriangleCount": 69511,
+      "contextSnapshot": {
+        "source": "index.html#geomData.context",
+        "coordinateSystem": "Rhino Z-up",
+        "units": "feet",
+        "displayOnly": true,
+        "analytical": false,
+        "explorePresentation": true,
+        "visible": true,
+        "groundVisible": true,
+        "nonPickable": true,
+        "geometryReused": true,
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ground": {
+          "radius": 1400,
+          "z": -0.15,
+          "renderOrder": -30
+        },
+        "objects": [
+          {
+            "type": "Mesh",
+            "vertices": 54839,
+            "triangles": 68609,
+            "material": "MeshBasicMaterial",
+            "color": "#e8e6df",
+            "renderOrder": -20,
+            "depthWrite": false,
+            "transparent": false,
+            "pickExcluded": true
+          },
+          {
+            "type": "LineSegments",
+            "vertices": 15728,
+            "triangles": 0,
+            "material": "LineBasicMaterial",
+            "color": "#d3d0c6",
+            "renderOrder": -19,
+            "depthWrite": false,
+            "transparent": false,
+            "pickExcluded": true
+          }
+        ]
+      }
+    }
+  },
+  "help": {
+    "observedKeys": [
+      "absolute",
+      "annualEvolution",
+      "candidatePlan",
+      "change",
+      "chartAnnual",
+      "chartCategory",
+      "chartPooled",
+      "chartResponses",
+      "chartTemporal",
+      "climateModel",
+      "decisionFormation",
+      "diagramMonitoring",
+      "directionDisagreement",
+      "evidenceUnavailable",
+      "exploratory",
+      "intermediate",
+      "longTermComparison",
+      "modelValidation",
+      "monitoring",
+      "noWetting",
+      "overviewMonitoring",
+      "overviewPersistence",
+      "overviewUncertainty",
+      "parameterRange",
+      "parameters",
+      "persistence",
+      "persistentExposure",
+      "pooledChange",
+      "reference",
+      "relativeRank",
+      "scenario",
+      "spatialOverlap",
+      "threshold",
+      "time",
+      "uncertainty",
+      "wetting"
+    ],
+    "requiredKeys": [
+      "persistence",
+      "uncertainty",
+      "monitoring",
+      "annualEvolution",
+      "longTermComparison",
+      "absolute",
+      "relativeRank",
+      "change",
+      "climateModel",
+      "scenario",
+      "parameters",
+      "time",
+      "threshold",
+      "persistentExposure",
+      "modelValidation",
+      "exploratory",
+      "reference",
+      "intermediate",
+      "noWetting",
+      "evidenceUnavailable",
+      "overviewPersistence",
+      "overviewUncertainty",
+      "overviewMonitoring",
+      "chartAnnual",
+      "chartPooled",
+      "chartResponses",
+      "chartTemporal",
+      "diagramMonitoring",
+      "chartCategory",
+      "candidatePlan"
+    ],
+    "actuallyFocusedKeys": [
+      "absolute",
+      "annualEvolution",
+      "candidatePlan",
+      "change",
+      "chartAnnual",
+      "chartCategory",
+      "chartPooled",
+      "chartResponses",
+      "chartTemporal",
+      "climateModel",
+      "decisionFormation",
+      "diagramMonitoring",
+      "directionDisagreement",
+      "evidenceUnavailable",
+      "exploratory",
+      "intermediate",
+      "longTermComparison",
+      "modelValidation",
+      "monitoring",
+      "noWetting",
+      "overviewMonitoring",
+      "overviewPersistence",
+      "overviewUncertainty",
+      "parameterRange",
+      "parameters",
+      "persistence",
+      "persistentExposure",
+      "pooledChange",
+      "reference",
+      "relativeRank",
+      "scenario",
+      "spatialOverlap",
+      "threshold",
+      "time",
+      "uncertainty",
+      "wetting"
+    ]
+  },
+  "passed": false,
+  "failure": "locator.tap: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('button[data-help-key]:visible').first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" aria-expanded=\"false\" class=\"v1023-help-marker\" data-help-slot=\"overview\" aria-controls=\"v1023HelpPopover\" data-help-key=\"overviewPersistence\" aria-label=\"Explain What am I looking at? — Persistence\">i</button>\u001b[22m\n\u001b[2m  - attempting tap action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - performing tap action\u001b[22m\n\u001b[2m      - <p>Look for areas that remain relatively high across…</p> from <aside role=\"tooltip\" id=\"v1023HelpPopover\" class=\"v1023-help-popover\" aria-labelledby=\"v1023HelpTitle\" data-help-key=\"overviewPersistence\">…</aside> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - performing tap action\u001b[22m\n\u001b[2m      - <p>Look for areas that remain relatively high across…</p> from <aside role=\"tooltip\" id=\"v1023HelpPopover\" class=\"v1023-help-popover\" aria-labelledby=\"v1023HelpTitle\" data-help-key=\"overviewPersistence\">…</aside> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    52 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - performing tap action\u001b[22m\n\u001b[2m       - <p>Look for areas that remain relatively high across…</p> from <aside role=\"tooltip\" id=\"v1023HelpPopover\" class=\"v1023-help-popover\" aria-labelledby=\"v1023HelpTitle\" data-help-key=\"overviewPersistence\">…</aside> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying tap action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at module.exports.contextualHelp (${CHECKOUT}/tests/v1025-help.cjs:46:197)\n    at async ${CHECKOUT}/tests/v1025-native.cjs:55:585",
+  "finishedUtc": "2026-12-17T07:07:38.939Z"
+}

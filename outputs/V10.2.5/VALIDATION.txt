@@ -1,0 +1,76 @@
+V10.2.5 VALIDATION — PASS
+
+Baseline: merged V10.2.4 PR #22, main1ecdd8529137e2d957930acabe8ca05b1473c838.
+Pure UI and information-hierarchy refinement; no HTML rebuild or scientific change.
+
+EXECUTED TESTS
+104 Node tests passed, zero failures/skips; duration4236.762542ms.
+Command: node --test --test-concurrency=1 tests/v1024-independent-playback.test.cjs tests/v102-data.test.cjs tests/v102-playback.test.cjs tests/v102-research-maps.test.cjs tests/v102-research-panel.test.cjs tests/publication-preservation.test.cjs
+Durable log: validation/v10.2.5/node-regression.log.
+65 final installed-Chrome native checks passed, no page errors.
+2 supplemental Advanced/Explore checks and2 detailed matrix/2036 checks passed.
+Final main run:2026-12-17T07:13:57.348Z–07:16:10.661Z.
+
+MEASURED HIERARCHY
+Rendered open-content heading totals (includes the independently scrollable sidebar):
+Persistence3→2; Uncertainty4→2; Monitoring5→4, at both sampled widths.
+Desktop visible markers:10→8,14→7,10→9 respectively.
+390px visible markers:6→5,10→5,4→3.
+Desktop repeated full-frame labels:3→2,3→2,2→1.
+Mobile repeated full-frame labels:2/2/1 before and after; no reduction claimed there.
+The initial mobile viewport now contains the useful main question sooner:1→2 headings.
+Desktop Monitoring viewport headings remain4 because a useful candidate heading moves into view.
+Overall rendered content and actual viewport visibility are distinct measurements.
+
+Main research tabs remain strongest; source tabs are secondary and local controls quieter.
+Only Advanced simulation remains in the persistent top-right toolbar.
+Reset view is a compact visualization icon; actual orbit/reset click and keyboard actions pass without changing data or selection.
+Return to reference is hidden for normal valid experiments and shown locally for archived/custom plan/custom spatial contexts.
+Its global restoration semantics remain distinct from local Restart and Back to animated research.
+Native archived Back/Return interactions and390/768px contained bounds pass; original archived sidebar controls remain accessible.
+All12 source/axis configurations at390px and768px have contained controls and unobstructed hit targets.
+The fixed152px mobile header accommodates three clear levels; non-help dropdowns do not reserve unnecessary info space.
+
+TOOLTIPS
+All45 original explanation texts remain byte-exact.
+All30 required definitions and36 distinct entries were actually keyboard-focused.
+Refined info markers have18px desktop/22px narrow interaction boxes around smaller outlined visual circles.
+One shared card remains hidden by default, with hover/focus/click reveal and leave/blur/Escape/outside dismissal.
+Native desktop behavior, ARIA associations and actual Chrome-emulated mobile taps passed.
+The real own-trigger overlap defect was corrected; cards prioritize leaving their trigger clear and fit available vertical space.
+The active short Time tab retains its own unobstructed click center.
+Hover/click cause zero measured layout shift; hidden/closed content does not leave orphan markers.
+This is not a screen-reader speech test or formal participant usability study.
+
+SCIENTIFIC AND INTERACTION PRESERVATION
+All64 completed scientific cycle frames retain all29,468 original values exactly:
+1,885,952 independent archived-array comparisons,2,444 actual animation samples.
+All9 cycles have zero measured dock footprint, loading displacement and critical committed chart/findings-anchor displacement.
+Six local uncertainty cycles retain35 frames; annual playback21 and Monitoring5+3 remain unchanged.
+Local completion waits, restart/loop/scrub, reduced motion, rapid switching and stale response rejection pass.
+Original rank/change/absolute/pooled/comparison views, selection, six candidates, JSON/CSV exports and detailed evidence remain functional.
+Full-precision scientific values/chart attributes and all45 definitions remain intact; concise display text retains the full original interpretation in existing details.
+Seven presentation files change;5,203 baseline files compared,5,196 exact, zero missing/unexpected changes.
+The complete original index, builder, playback engine, bridge, context and candidate modules remain exact.
+Scientific planner/resolver, chart data/axes/callback helpers, geometry/registration, face IDs/areas, datasets, annual arrays, normalization, recurrence, classifiers, sites, candidates, figures, history and exports remain unchanged.
+No new research experiment, bulk scientific simulation or archived-array generation ran.
+Node/static checks execute no scientific worker; native selected-face interactions may use the original unchanged history worker.
+Grasshopper values/tolerances remain exact in source and archives and were not re-simulated for this UI-only patch.
+
+ACTUAL PIXEL AND RESPONSIVE CHECKS
+All three modes at1440x900,1280x800,768x900,390x844, each DPR1/DPR2:24 cases.
+Actual canvas/backing-store/architecture pixels pass; zero dock-covered architecture pixels in all8 viewport/DPR configurations.
+Original geometry/ID/rendered-position hash remains268f45847d28de727805904b513c910ac2a321289797bf1fff005b95edd8a028.
+Context mask detects22,493 neighboring pixels above its threshold; all281,076 compared interior Avery pixels unchanged, maximum RGB delta0.
+Original context, ground and all six projected candidate locations remain unmodified.
+Static asset loading uses the GitHub Pages repository subpath.
+
+MEDIA AND LIMITS
+18 before normal screenshots plus1 architecture raster.
+84 final main screenshots plus2 supplementary detail screenshots; no new videos required or produced.
+See MEDIA.md, after/results.json and source-guard.json for actual files/hashes.
+Headless installed Chrome with emulated viewport/DPR/touch; physical devices, actual page zoom/display transitions and screen-reader speech were not rerun.
+WebKit availability was attempted: cached engine crashed with Bus error10/exit138 before opening a page; no WebKit/Safari pass is claimed.
+The visual/hierarchy review is observational, not a formal usability study.
+Earlier diagnostics and interrupted superseded source snapshots are identified separately in ATTEMPTS.md.
+No automatic merge or deployment.

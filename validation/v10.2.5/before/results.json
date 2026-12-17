@@ -1,0 +1,3561 @@
+{
+  "schemaVersion": "avery-v10.2.5-native/1.0",
+  "stage": "before",
+  "base": "http://127.0.0.1:8788/avery-climate-memory/",
+  "beforeCommit": "1ecdd8529137e2d957930acabe8ca05b1473c838",
+  "startedUtc": "2026-12-17T06:55:36.871Z",
+  "sourceHashes": {
+    "index.html": "019b889081fc9f938589d7aeed5990aae89b481e64c456d6103b5c8ec3306761",
+    "explorer-research-panel.js": "f1f351ce79d697c746bbf5bbca6029c4930e7e9156e0c12cee3abd5351954d65",
+    "explorer-research-panel.css": "8434c7e6ad6d6e35caffb71a12165de2f8d4962cfbae34a098a6edca57c94686",
+    "explorer-research.js": "d967d96c490a61b8892f12771c77ed4c7cb00257b4442bdce39619c71f22c478",
+    "explorer-playback.js": "e82e32750efdff56c3f37f6c9ba2d9327e3e438d472155b626d11ca783b60366",
+    "explorer-playback.css": "5e731aae6f3c80351b0186a8080e3fa38f6f27e7e8a4ea049861a8a9482ec6ee",
+    "explorer-ui-v102.js": "1fa3b5ca2f8b4d6ebd4fc2d3da40faef6e66c3b581b4b27f360f6bfd44e14d47",
+    "explorer-v102.css": "1a898ab176225738e47db7358d566808bf05b74b661f68bd9ef512b49354c0aa",
+    "explorer-help.js": "d1de2f754bef622d4b17750721ead266829d7619398ed308741a11fa7c0d6a70",
+    "explorer-help.css": "24e497c22dccbb86062b3d37cbbb83bce7f7083f73c4af2a5873a7466cd55f8d",
+    "explorer-context.js": "63f7c0b3783868e4a4d6efcca5c541a3c6bce1c46bc654048fb4a08e39682dd1",
+    "explorer-candidate-labels.js": "9be52322058e75611b1ea1d73ca8c77af1948fead3f1241b52d1a2fd2f51e131",
+    "explorer-candidate-labels.css": "566c96e386b4b23dbf30e8651b84a3139009e8c3bd1f3f1ab81330f3c8fd1578"
+  },
+  "checks": [
+    {
+      "name": "All requested desktop before/after subjects captured",
+      "passed": true
+    },
+    {
+      "name": "Narrow-screen capture",
+      "passed": true
+    },
+    {
+      "name": "Measured main/secondary/local hierarchy, headings, repeated labels and info marker reduction",
+      "passed": true,
+      "1440-persistence": {
+        "mode": "persistence",
+        "source": "models",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H2",
+            "text": "Where does moisture persist?"
+          },
+          {
+            "tag": "H3",
+            "text": "Key findings"
+          }
+        ],
+        "visibleHeadingCount": 3,
+        "renderedHeadings": [
+          {
+            "tag": "H1",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H2",
+            "text": "Where does moisture persist?"
+          },
+          {
+            "tag": "H3",
+            "text": "Key findings"
+          }
+        ],
+        "renderedHeadingCount": 3,
+        "localVisibleLabels": [
+          "Investigation",
+          "Map"
+        ],
+        "topActions": [
+          "Reset view",
+          "Return to Reference",
+          "Advanced simulation"
+        ],
+        "markerCount": 10,
+        "markers": [
+          {
+            "key": "persistence",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 98.203125,
+              "y": 93.5625,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "uncertainty",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 184.421875,
+              "y": 93.5625,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "monitoring",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 267.3125,
+              "y": 93.5625,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "overviewPersistence",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 1303.84375,
+              "y": 188.609375,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "noWetting",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 857.28125,
+              "y": 208.484375,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "annualEvolution",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 184.015625,
+              "y": 136.75,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "absolute",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 297.03125,
+              "y": 136.75,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "chartAnnual",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 1399.984375,
+              "y": 433.65625,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "pooledChange",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 1190.375,
+              "y": 655.53125,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "spatialOverlap",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 1221.46875,
+              "y": 707.328125,
+              "width": 14,
+              "height": 14
+            }
+          }
+        ],
+        "repeatedFrameLabels": [
+          {
+            "id": "v102ScientificLegend",
+            "text": "2046 · actual annual persistence"
+          },
+          {
+            "id": "v102FrameLabel",
+            "text": "2046 · actual annual persistence"
+          },
+          {
+            "id": "v102ResearchCurrent",
+            "text": "2046 · actual annual persistence"
+          }
+        ],
+        "levels": {
+          "main": {
+            "text": "01\nPersistence",
+            "fontSize": 10,
+            "fontWeight": 600,
+            "color": "rgb(34, 37, 42)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "2px",
+            "radius": "0px",
+            "rect": {
+              "x": 14,
+              "y": 98.5625,
+              "width": 91.203125,
+              "height": 28.1875
+            }
+          },
+          "secondary": null,
+          "local": {
+            "text": "Annual Evolution\nLong-term Comparison",
+            "fontSize": 9,
+            "fontWeight": 400,
+            "color": "rgb(34, 37, 42)",
+            "background": "rgb(251, 250, 247)",
+            "border": "1px",
+            "radius": "3px",
+            "rect": {
+              "x": 69.015625,
+              "y": 141.75,
+              "width": 122,
+              "height": 24
+            }
+          }
+        },
+        "bodyScrollWidth": 1440,
+        "viewportWidth": 1440
+      },
+      "1440-uncertainty": {
+        "mode": "uncertainty",
+        "source": "models",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H2",
+            "text": "How does climate-model selection affect modeled persistence?"
+          },
+          {
+            "tag": "H3",
+            "text": "Climate Model experiment"
+          },
+          {
+            "tag": "H3",
+            "text": "Key findings"
+          }
+        ],
+        "visibleHeadingCount": 4,
+        "renderedHeadings": [
+          {
+            "tag": "H1",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H2",
+            "text": "How does climate-model selection affect modeled persistence?"
+          },
+          {
+            "tag": "H3",
+            "text": "Climate Model experiment"
+          },
+          {
+            "tag": "H3",
+            "text": "Key findings"
+          }
+        ],
+        "renderedHeadingCount": 4,
+        "localVisibleLabels": [
+          "Scenario",
+          "Pooled period",
+          "Map"
+        ],
+        "topActions": [
+          "Reset view",
+          "Return to Reference",
+          "Advanced simulation"
+        ],
+        "markerCount": 14,
+        "markers": [
+          {
+            "key": "persistence",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 94.140625,
+              "y": 93.5625,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "uncertainty",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 184.25,
+              "y": 93.5625,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "monitoring",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 267.140625,
+              "y": 93.5625,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "overviewUncertainty",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 1243.015625,
+              "y": 212,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "noWetting",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 857.28125,
+              "y": 208.484375,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "climateModel",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 82.125,
+              "y": 123,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "scenario",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 130.625,
+              "y": 123,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "parameters",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 189.796875,
+              "y": 123,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "time",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 222.484375,
+              "y": 123,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "threshold",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 276.328125,
+              "y": 123,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "absolute",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 419.03125,
+              "y": 150.5,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "chartResponses",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 1399.984375,
+              "y": 505.890625,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "directionDisagreement",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 1203.34375,
+              "y": 708.4375,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "directionDisagreement",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 1203.34375,
+              "y": 736.734375,
+              "width": 14,
+              "height": 14
+            }
+          }
+        ],
+        "repeatedFrameLabels": [
+          {
+            "id": "v102ScientificLegend",
+            "text": "ACCESS-CM2 / ssp585 / 2037–2046"
+          },
+          {
+            "id": "v102FrameLabel",
+            "text": "ACCESS-CM2 / ssp585 / 2037–2046"
+          },
+          {
+            "id": "v102ResearchCurrent",
+            "text": "ACCESS-CM2 / ssp585 / 2037–2046"
+          }
+        ],
+        "levels": {
+          "main": {
+            "text": "02\nUncertainty",
+            "fontSize": 10,
+            "fontWeight": 600,
+            "color": "rgb(34, 37, 42)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "2px",
+            "radius": "0px",
+            "rect": {
+              "x": 101.140625,
+              "y": 98.5625,
+              "width": 90.109375,
+              "height": 28.1875
+            }
+          },
+          "secondary": {
+            "text": "Climate Model",
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(34, 37, 42)",
+            "background": "rgb(230, 237, 235)",
+            "border": "2px",
+            "radius": "0px",
+            "rect": {
+              "x": 14,
+              "y": 128,
+              "width": 75.125,
+              "height": 24
+            }
+          },
+          "local": {
+            "text": "SSP2-4.5\nSSP5-8.5",
+            "fontSize": 9,
+            "fontWeight": 400,
+            "color": "rgb(34, 37, 42)",
+            "background": "rgb(251, 250, 247)",
+            "border": "1px",
+            "radius": "3px",
+            "rect": {
+              "x": 53.5,
+              "y": 155.5,
+              "width": 67,
+              "height": 24
+            }
+          }
+        },
+        "bodyScrollWidth": 1440,
+        "viewportWidth": 1440
+      },
+      "1440-monitoring": {
+        "mode": "monitoring",
+        "source": "models",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H2",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H3",
+            "text": "Documented decision formation"
+          },
+          {
+            "tag": "H3",
+            "text": "Reference monitoring plan"
+          }
+        ],
+        "visibleHeadingCount": 4,
+        "renderedHeadings": [
+          {
+            "tag": "H1",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H2",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H3",
+            "text": "Documented decision formation"
+          },
+          {
+            "tag": "H3",
+            "text": "Reference monitoring plan"
+          },
+          {
+            "tag": "H3",
+            "text": "Six archived reference locations"
+          }
+        ],
+        "renderedHeadingCount": 5,
+        "localVisibleLabels": [
+          "Investigation"
+        ],
+        "topActions": [
+          "Reset view",
+          "Return to Reference",
+          "Advanced simulation"
+        ],
+        "markerCount": 10,
+        "markers": [
+          {
+            "key": "persistence",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 94.140625,
+              "y": 93.5625,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "uncertainty",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 180.359375,
+              "y": 93.5625,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "monitoring",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 267.109375,
+              "y": 93.5625,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "decisionFormation",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 187.015625,
+              "y": 136.75,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "overviewMonitoring",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 1279.578125,
+              "y": 188.609375,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "diagramMonitoring",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 1399.984375,
+              "y": 462.90625,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "persistentExposure",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 1173.734375,
+              "y": 660.21875,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "modelValidation",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 1334.921875,
+              "y": 660.21875,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "exploratory",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 1310.890625,
+              "y": 740.3125,
+              "width": 14,
+              "height": 14
+            }
+          },
+          {
+            "key": "reference",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 10,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 1126.6875,
+              "y": 740.3125,
+              "width": 14,
+              "height": 14
+            }
+          }
+        ],
+        "repeatedFrameLabels": [
+          {
+            "id": "v102FrameLabel",
+            "text": "Six reference candidates"
+          },
+          {
+            "id": "v102ResearchCurrent",
+            "text": "Six reference candidates"
+          }
+        ],
+        "levels": {
+          "main": {
+            "text": "03\nMonitoring",
+            "fontSize": 10,
+            "fontWeight": 600,
+            "color": "rgb(34, 37, 42)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "2px",
+            "radius": "0px",
+            "rect": {
+              "x": 187.359375,
+              "y": 98.5625,
+              "width": 86.75,
+              "height": 28.1875
+            }
+          },
+          "secondary": null,
+          "local": {
+            "text": "Decision Formation\nClassification Sensitivity",
+            "fontSize": 9,
+            "fontWeight": 400,
+            "color": "rgb(34, 37, 42)",
+            "background": "rgb(251, 250, 247)",
+            "border": "1px",
+            "radius": "3px",
+            "rect": {
+              "x": 69.015625,
+              "y": 141.75,
+              "width": 125,
+              "height": 24
+            }
+          }
+        },
+        "bodyScrollWidth": 1440,
+        "viewportWidth": 1440
+      },
+      "390-persistence": {
+        "mode": "persistence",
+        "source": "models",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Where should we monitor?"
+          }
+        ],
+        "visibleHeadingCount": 1,
+        "renderedHeadings": [
+          {
+            "tag": "H1",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H2",
+            "text": "Where does moisture persist?"
+          },
+          {
+            "tag": "H3",
+            "text": "Key findings"
+          }
+        ],
+        "renderedHeadingCount": 3,
+        "localVisibleLabels": [
+          "Investigation",
+          "Map"
+        ],
+        "topActions": [
+          "Reset view",
+          "Return to Reference",
+          "Advanced simulation"
+        ],
+        "markerCount": 6,
+        "markers": [
+          {
+            "key": "persistence",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 11,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 80.578125,
+              "y": 116.609375,
+              "width": 15,
+              "height": 15
+            }
+          },
+          {
+            "key": "uncertainty",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 11,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 155.65625,
+              "y": 116.609375,
+              "width": 15,
+              "height": 15
+            }
+          },
+          {
+            "key": "monitoring",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 11,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 227.75,
+              "y": 116.609375,
+              "width": 15,
+              "height": 15
+            }
+          },
+          {
+            "key": "noWetting",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 11,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 310.03125,
+              "y": 276.171875,
+              "width": 15,
+              "height": 15
+            }
+          },
+          {
+            "key": "annualEvolution",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 11,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 158.34375,
+              "y": 170.796875,
+              "width": 15,
+              "height": 15
+            }
+          },
+          {
+            "key": "absolute",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 11,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 256.359375,
+              "y": 170.796875,
+              "width": 15,
+              "height": 15
+            }
+          }
+        ],
+        "repeatedFrameLabels": [
+          {
+            "id": "v102ScientificLegend",
+            "text": "2046 · actual annual persistence"
+          },
+          {
+            "id": "v102FrameLabel",
+            "text": "2046 · actual annual persistence"
+          }
+        ],
+        "levels": {
+          "main": {
+            "text": "01\nPersistence",
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(34, 37, 42)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "2px",
+            "radius": "0px",
+            "rect": {
+              "x": 8,
+              "y": 121.609375,
+              "width": 79.578125,
+              "height": 24.59375
+            }
+          },
+          "secondary": null,
+          "local": {
+            "text": "Annual Evolution\nLong-term Comparison",
+            "fontSize": 8,
+            "fontWeight": 400,
+            "color": "rgb(34, 37, 42)",
+            "background": "rgb(251, 250, 247)",
+            "border": "1px",
+            "radius": "3px",
+            "rect": {
+              "x": 57.34375,
+              "y": 175.796875,
+              "width": 108,
+              "height": 21
+            }
+          }
+        },
+        "bodyScrollWidth": 390,
+        "viewportWidth": 390
+      },
+      "390-uncertainty": {
+        "mode": "uncertainty",
+        "source": "models",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Where should we monitor?"
+          }
+        ],
+        "visibleHeadingCount": 1,
+        "renderedHeadings": [
+          {
+            "tag": "H1",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H2",
+            "text": "How does climate-model selection affect modeled persistence?"
+          },
+          {
+            "tag": "H3",
+            "text": "Climate Model experiment"
+          },
+          {
+            "tag": "H3",
+            "text": "Key findings"
+          }
+        ],
+        "renderedHeadingCount": 4,
+        "localVisibleLabels": [
+          "Scenario",
+          "Pooled period",
+          "Map"
+        ],
+        "topActions": [
+          "Reset view",
+          "Return to Reference",
+          "Advanced simulation"
+        ],
+        "markerCount": 10,
+        "markers": [
+          {
+            "key": "persistence",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 11,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 76.90625,
+              "y": 116.609375,
+              "width": 15,
+              "height": 15
+            }
+          },
+          {
+            "key": "uncertainty",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 11,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 155.484375,
+              "y": 116.609375,
+              "width": 15,
+              "height": 15
+            }
+          },
+          {
+            "key": "monitoring",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 11,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 227.578125,
+              "y": 116.609375,
+              "width": 15,
+              "height": 15
+            }
+          },
+          {
+            "key": "noWetting",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 11,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 310.03125,
+              "y": 296.5625,
+              "width": 15,
+              "height": 15
+            }
+          },
+          {
+            "key": "climateModel",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 11,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 75.59375,
+              "y": 170.796875,
+              "width": 15,
+              "height": 15
+            }
+          },
+          {
+            "key": "scenario",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 11,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 150.203125,
+              "y": 170.796875,
+              "width": 15,
+              "height": 15
+            }
+          },
+          {
+            "key": "parameters",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 11,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 224.796875,
+              "y": 170.796875,
+              "width": 15,
+              "height": 15
+            }
+          },
+          {
+            "key": "time",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 11,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 299.40625,
+              "y": 170.796875,
+              "width": 15,
+              "height": 15
+            }
+          },
+          {
+            "key": "threshold",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 11,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 372,
+              "y": 170.796875,
+              "width": 15,
+              "height": 15
+            }
+          },
+          {
+            "key": "absolute",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 11,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 361.8125,
+              "y": 193.796875,
+              "width": 15,
+              "height": 15
+            }
+          }
+        ],
+        "repeatedFrameLabels": [
+          {
+            "id": "v102ScientificLegend",
+            "text": "ACCESS-CM2 / ssp585 / 2037–2046"
+          },
+          {
+            "id": "v102FrameLabel",
+            "text": "ACCESS-CM2 / ssp585 / 2037–2046"
+          }
+        ],
+        "levels": {
+          "main": {
+            "text": "02\nUncertainty",
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(34, 37, 42)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "2px",
+            "radius": "0px",
+            "rect": {
+              "x": 83.90625,
+              "y": 121.609375,
+              "width": 78.578125,
+              "height": 24.59375
+            }
+          },
+          "secondary": {
+            "text": "Climate Model",
+            "fontSize": 8,
+            "fontWeight": 600,
+            "color": "rgb(34, 37, 42)",
+            "background": "rgb(230, 237, 235)",
+            "border": "2px",
+            "radius": "0px",
+            "rect": {
+              "x": 8,
+              "y": 175.796875,
+              "width": 74.59375,
+              "height": 21
+            }
+          },
+          "local": {
+            "text": "SSP2-4.5\nSSP5-8.5",
+            "fontSize": 8,
+            "fontWeight": 400,
+            "color": "rgb(34, 37, 42)",
+            "background": "rgb(251, 250, 247)",
+            "border": "1px",
+            "radius": "3px",
+            "rect": {
+              "x": 43.5625,
+              "y": 198.796875,
+              "width": 59,
+              "height": 21
+            }
+          }
+        },
+        "bodyScrollWidth": 390,
+        "viewportWidth": 390
+      },
+      "390-monitoring": {
+        "mode": "monitoring",
+        "source": "models",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Where should we monitor?"
+          }
+        ],
+        "visibleHeadingCount": 1,
+        "renderedHeadings": [
+          {
+            "tag": "H1",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H2",
+            "text": "Where should we monitor?"
+          },
+          {
+            "tag": "H3",
+            "text": "Documented decision formation"
+          },
+          {
+            "tag": "H3",
+            "text": "Reference monitoring plan"
+          },
+          {
+            "tag": "H3",
+            "text": "Six archived reference locations"
+          }
+        ],
+        "renderedHeadingCount": 5,
+        "localVisibleLabels": [
+          "Investigation"
+        ],
+        "topActions": [
+          "Reset view",
+          "Return to Reference",
+          "Advanced simulation"
+        ],
+        "markerCount": 4,
+        "markers": [
+          {
+            "key": "persistence",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 11,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 76.90625,
+              "y": 116.609375,
+              "width": 15,
+              "height": 15
+            }
+          },
+          {
+            "key": "uncertainty",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 11,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 151.984375,
+              "y": 116.609375,
+              "width": 15,
+              "height": 15
+            }
+          },
+          {
+            "key": "monitoring",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 11,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 227.546875,
+              "y": 116.609375,
+              "width": 15,
+              "height": 15
+            }
+          },
+          {
+            "key": "decisionFormation",
+            "text": "?",
+            "visualBadge": {
+              "width": null,
+              "height": null
+            },
+            "fontSize": 11,
+            "fontWeight": 400,
+            "color": "rgb(83, 110, 113)",
+            "background": "rgb(251, 250, 246)",
+            "border": "1px",
+            "radius": "50%",
+            "rect": {
+              "x": 161.34375,
+              "y": 170.796875,
+              "width": 15,
+              "height": 15
+            }
+          }
+        ],
+        "repeatedFrameLabels": [
+          {
+            "id": "v102FrameLabel",
+            "text": "Six reference candidates"
+          }
+        ],
+        "levels": {
+          "main": {
+            "text": "03\nMonitoring",
+            "fontSize": 9,
+            "fontWeight": 600,
+            "color": "rgb(34, 37, 42)",
+            "background": "rgba(0, 0, 0, 0)",
+            "border": "2px",
+            "radius": "0px",
+            "rect": {
+              "x": 158.984375,
+              "y": 121.609375,
+              "width": 75.5625,
+              "height": 24.59375
+            }
+          },
+          "secondary": null,
+          "local": {
+            "text": "Decision Formation\nClassification Sensitivity",
+            "fontSize": 8,
+            "fontWeight": 400,
+            "color": "rgb(34, 37, 42)",
+            "background": "rgb(251, 250, 247)",
+            "border": "1px",
+            "radius": "3px",
+            "rect": {
+              "x": 57.34375,
+              "y": 175.796875,
+              "width": 111,
+              "height": 21
+            }
+          }
+        },
+        "bodyScrollWidth": 390,
+        "viewportWidth": 390
+      }
+    }
+  ],
+  "sequences": [],
+  "screenshots": [
+    {
+      "file": "validation/v10.2.5/before/persistence-context.png",
+      "bytes": 493081,
+      "sha256": "65cd73a5844982ae834f496c24cd625309b958a21470dde7be3043bffcde0983"
+    },
+    {
+      "file": "validation/v10.2.5/before/climate-model.png",
+      "bytes": 531326,
+      "sha256": "7266b0eb2fc71e225d565a3f9ba58f95d2ff2d9690bd72af08860442da72fd30"
+    },
+    {
+      "file": "validation/v10.2.5/before/scenario.png",
+      "bytes": 515048,
+      "sha256": "b770ca920f3b62bbf4a30af5d84f4d73af0650870eca4b45838402fb8a1ac26f"
+    },
+    {
+      "file": "validation/v10.2.5/before/wetting.png",
+      "bytes": 506975,
+      "sha256": "1866bedc1b428d3485a25d3be6655a160547134c6649bf259d9204c85b32fe88"
+    },
+    {
+      "file": "validation/v10.2.5/before/drying.png",
+      "bytes": 517618,
+      "sha256": "98d82a6482bffeaccf1475e716f2f5bbcb8f4e316434c24afd67af5d50ff12f6"
+    },
+    {
+      "file": "validation/v10.2.5/before/temporal-sampling.png",
+      "bytes": 488774,
+      "sha256": "e438c122b4546b4bf62a2764c3e1dadf21ad4a7f8a667fe87c26081d1f4a9bcf"
+    },
+    {
+      "file": "validation/v10.2.5/before/wetness-threshold.png",
+      "bytes": 513045,
+      "sha256": "93a6e1988823c8d00a9473e5684b44e3002dab8378f44a37cb001d4a0019e83e"
+    },
+    {
+      "file": "validation/v10.2.5/before/monitoring-classification.png",
+      "bytes": 483547,
+      "sha256": "a9113ae0ab652f7abf1936231c4c13ec7594f4da3ec63ae801ab5fb35f90361d"
+    },
+    {
+      "file": "validation/v10.2.5/before/monitoring-final-candidates.png",
+      "bytes": 513253,
+      "sha256": "469349bbcae3082487164b640fce02475d3308e3c5deeb8b04269ead15b6d199"
+    },
+    {
+      "file": "validation/v10.2.5/before/contextual-explanations.png",
+      "bytes": 554971,
+      "sha256": "8846b35eeebda11c11498d6e4fdbd2edf93c2a6d9ed22a8fb3d6f261e4b454e6"
+    },
+    {
+      "file": "validation/v10.2.5/before/desktop.png",
+      "bytes": 512956,
+      "sha256": "010c6a47d9054efdfbf1d993d2fd47f7875a5599e755a5e12eb4bd47ddcbba01"
+    },
+    {
+      "file": "validation/v10.2.5/before/narrow-screen.png",
+      "bytes": 200819,
+      "sha256": "410ba65621ff311d3d1537cab9960f3ee40466383b1f3ef7e9eccbaa88f1715e"
+    },
+    {
+      "file": "validation/v10.2.5/before/hierarchy-1440-persistence.png",
+      "bytes": 493081,
+      "sha256": "65cd73a5844982ae834f496c24cd625309b958a21470dde7be3043bffcde0983"
+    },
+    {
+      "file": "validation/v10.2.5/before/hierarchy-1440-uncertainty.png",
+      "bytes": 531039,
+      "sha256": "bf75c4bb0930409e96357c442bb07998961209f17a436440ce7b67c77ff84f12"
+    },
+    {
+      "file": "validation/v10.2.5/before/hierarchy-1440-monitoring.png",
+      "bytes": 512930,
+      "sha256": "94bcd77b923ce4fa53643dbb3bf01660ca540ceee2efeffa854ee71610a88d88"
+    },
+    {
+      "file": "validation/v10.2.5/before/hierarchy-390-persistence.png",
+      "bytes": 188871,
+      "sha256": "f77726da88f0d1afbd8a109c1268a18058933a5761963106ac0da2d74b154232"
+    },
+    {
+      "file": "validation/v10.2.5/before/hierarchy-390-uncertainty.png",
+      "bytes": 208845,
+      "sha256": "37abf7c854810f041156c02b3456b193de25d4063b72b9bc3f8365750088b39b"
+    },
+    {
+      "file": "validation/v10.2.5/before/hierarchy-390-monitoring.png",
+      "bytes": 200819,
+      "sha256": "410ba65621ff311d3d1537cab9960f3ee40466383b1f3ef7e9eccbaa88f1715e"
+    }
+  ],
+  "videos": [],
+  "errors": [],
+  "scope": "Native installed Google Chrome; production real timers, authoritative arrays and original geometry. Only observation hooks are appended to served HTML. Before runtime overlays are pinned to merged main 1ecdd852. No data responses are substituted except documented held/error response tests.",
+  "browser": "159.0.8154.107",
+  "geometry": {
+    "sha256": "268f45847d28de727805904b513c910ac2a321289797bf1fff005b95edd8a028",
+    "originalFaceCount": 29468,
+    "vertexEntries": 318954,
+    "triangleEntries": 142146,
+    "faceIds": 47382,
+    "renderedPositionEntries": 426438
+  },
+  "rasters": {
+    "persistence": {
+      "file": "validation/v10.2.5/before/persistence-silhouette.png",
+      "widthCSS": 780,
+      "heightCSS": 553,
+      "actualPixels": 1143326,
+      "boundsPixels": [
+        257,
+        49,
+        1816,
+        1154
+      ],
+      "meshScale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "markers": {
+    "visible": true,
+    "markers": [
+      {
+        "faceId": 14474,
+        "position": [
+          -37.33785639070451,
+          -62.63306390575763,
+          32.361607869465814
+        ],
+        "color": "b7784e",
+        "renderOrder": 40
+      },
+      {
+        "faceId": 14907,
+        "position": [
+          -54.85162102053515,
+          -46.0331470737363,
+          16.932209014892244
+        ],
+        "color": "b7784e",
+        "renderOrder": 40
+      },
+      {
+        "faceId": 23094,
+        "position": [
+          51.84610568447256,
+          39.67929760032111,
+          33.91666539510058
+        ],
+        "color": "80608c",
+        "renderOrder": 40
+      },
+      {
+        "faceId": 14936,
+        "position": [
+          -57.43744964154706,
+          -50.84641468652525,
+          57.302220662434564
+        ],
+        "color": "80608c",
+        "renderOrder": 40
+      },
+      {
+        "faceId": 22904,
+        "position": [
+          29.257889197706163,
+          -2.366458145100978,
+          33.91666539510058
+        ],
+        "color": "caa66b",
+        "renderOrder": 40
+      },
+      {
+        "faceId": 20119,
+        "position": [
+          -21.64618822516313,
+          -71.9144594814502,
+          14.754086812336906
+        ],
+        "color": "648a85",
+        "renderOrder": 40
+      }
+    ]
+  },
+  "hierarchy": {
+    "1440-persistence": {
+      "mode": "persistence",
+      "source": "models",
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H2",
+          "text": "Where does moisture persist?"
+        },
+        {
+          "tag": "H3",
+          "text": "Key findings"
+        }
+      ],
+      "visibleHeadingCount": 3,
+      "renderedHeadings": [
+        {
+          "tag": "H1",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H2",
+          "text": "Where does moisture persist?"
+        },
+        {
+          "tag": "H3",
+          "text": "Key findings"
+        }
+      ],
+      "renderedHeadingCount": 3,
+      "localVisibleLabels": [
+        "Investigation",
+        "Map"
+      ],
+      "topActions": [
+        "Reset view",
+        "Return to Reference",
+        "Advanced simulation"
+      ],
+      "markerCount": 10,
+      "markers": [
+        {
+          "key": "persistence",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 98.203125,
+            "y": 93.5625,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "uncertainty",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 184.421875,
+            "y": 93.5625,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "monitoring",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 267.3125,
+            "y": 93.5625,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "overviewPersistence",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 1303.84375,
+            "y": 188.609375,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "noWetting",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 857.28125,
+            "y": 208.484375,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "annualEvolution",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 184.015625,
+            "y": 136.75,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "absolute",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 297.03125,
+            "y": 136.75,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "chartAnnual",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 1399.984375,
+            "y": 433.65625,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "pooledChange",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 1190.375,
+            "y": 655.53125,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "spatialOverlap",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 1221.46875,
+            "y": 707.328125,
+            "width": 14,
+            "height": 14
+          }
+        }
+      ],
+      "repeatedFrameLabels": [
+        {
+          "id": "v102ScientificLegend",
+          "text": "2046 · actual annual persistence"
+        },
+        {
+          "id": "v102FrameLabel",
+          "text": "2046 · actual annual persistence"
+        },
+        {
+          "id": "v102ResearchCurrent",
+          "text": "2046 · actual annual persistence"
+        }
+      ],
+      "levels": {
+        "main": {
+          "text": "01\nPersistence",
+          "fontSize": 10,
+          "fontWeight": 600,
+          "color": "rgb(34, 37, 42)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "2px",
+          "radius": "0px",
+          "rect": {
+            "x": 14,
+            "y": 98.5625,
+            "width": 91.203125,
+            "height": 28.1875
+          }
+        },
+        "secondary": null,
+        "local": {
+          "text": "Annual Evolution\nLong-term Comparison",
+          "fontSize": 9,
+          "fontWeight": 400,
+          "color": "rgb(34, 37, 42)",
+          "background": "rgb(251, 250, 247)",
+          "border": "1px",
+          "radius": "3px",
+          "rect": {
+            "x": 69.015625,
+            "y": 141.75,
+            "width": 122,
+            "height": 24
+          }
+        }
+      },
+      "bodyScrollWidth": 1440,
+      "viewportWidth": 1440
+    },
+    "1440-uncertainty": {
+      "mode": "uncertainty",
+      "source": "models",
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H2",
+          "text": "How does climate-model selection affect modeled persistence?"
+        },
+        {
+          "tag": "H3",
+          "text": "Climate Model experiment"
+        },
+        {
+          "tag": "H3",
+          "text": "Key findings"
+        }
+      ],
+      "visibleHeadingCount": 4,
+      "renderedHeadings": [
+        {
+          "tag": "H1",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H2",
+          "text": "How does climate-model selection affect modeled persistence?"
+        },
+        {
+          "tag": "H3",
+          "text": "Climate Model experiment"
+        },
+        {
+          "tag": "H3",
+          "text": "Key findings"
+        }
+      ],
+      "renderedHeadingCount": 4,
+      "localVisibleLabels": [
+        "Scenario",
+        "Pooled period",
+        "Map"
+      ],
+      "topActions": [
+        "Reset view",
+        "Return to Reference",
+        "Advanced simulation"
+      ],
+      "markerCount": 14,
+      "markers": [
+        {
+          "key": "persistence",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 94.140625,
+            "y": 93.5625,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "uncertainty",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 184.25,
+            "y": 93.5625,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "monitoring",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 267.140625,
+            "y": 93.5625,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "overviewUncertainty",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 1243.015625,
+            "y": 212,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "noWetting",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 857.28125,
+            "y": 208.484375,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "climateModel",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 82.125,
+            "y": 123,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "scenario",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 130.625,
+            "y": 123,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "parameters",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 189.796875,
+            "y": 123,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "time",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 222.484375,
+            "y": 123,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "threshold",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 276.328125,
+            "y": 123,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "absolute",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 419.03125,
+            "y": 150.5,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "chartResponses",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 1399.984375,
+            "y": 505.890625,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "directionDisagreement",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 1203.34375,
+            "y": 708.4375,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "directionDisagreement",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 1203.34375,
+            "y": 736.734375,
+            "width": 14,
+            "height": 14
+          }
+        }
+      ],
+      "repeatedFrameLabels": [
+        {
+          "id": "v102ScientificLegend",
+          "text": "ACCESS-CM2 / ssp585 / 2037–2046"
+        },
+        {
+          "id": "v102FrameLabel",
+          "text": "ACCESS-CM2 / ssp585 / 2037–2046"
+        },
+        {
+          "id": "v102ResearchCurrent",
+          "text": "ACCESS-CM2 / ssp585 / 2037–2046"
+        }
+      ],
+      "levels": {
+        "main": {
+          "text": "02\nUncertainty",
+          "fontSize": 10,
+          "fontWeight": 600,
+          "color": "rgb(34, 37, 42)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "2px",
+          "radius": "0px",
+          "rect": {
+            "x": 101.140625,
+            "y": 98.5625,
+            "width": 90.109375,
+            "height": 28.1875
+          }
+        },
+        "secondary": {
+          "text": "Climate Model",
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(34, 37, 42)",
+          "background": "rgb(230, 237, 235)",
+          "border": "2px",
+          "radius": "0px",
+          "rect": {
+            "x": 14,
+            "y": 128,
+            "width": 75.125,
+            "height": 24
+          }
+        },
+        "local": {
+          "text": "SSP2-4.5\nSSP5-8.5",
+          "fontSize": 9,
+          "fontWeight": 400,
+          "color": "rgb(34, 37, 42)",
+          "background": "rgb(251, 250, 247)",
+          "border": "1px",
+          "radius": "3px",
+          "rect": {
+            "x": 53.5,
+            "y": 155.5,
+            "width": 67,
+            "height": 24
+          }
+        }
+      },
+      "bodyScrollWidth": 1440,
+      "viewportWidth": 1440
+    },
+    "1440-monitoring": {
+      "mode": "monitoring",
+      "source": "models",
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H2",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H3",
+          "text": "Documented decision formation"
+        },
+        {
+          "tag": "H3",
+          "text": "Reference monitoring plan"
+        }
+      ],
+      "visibleHeadingCount": 4,
+      "renderedHeadings": [
+        {
+          "tag": "H1",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H2",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H3",
+          "text": "Documented decision formation"
+        },
+        {
+          "tag": "H3",
+          "text": "Reference monitoring plan"
+        },
+        {
+          "tag": "H3",
+          "text": "Six archived reference locations"
+        }
+      ],
+      "renderedHeadingCount": 5,
+      "localVisibleLabels": [
+        "Investigation"
+      ],
+      "topActions": [
+        "Reset view",
+        "Return to Reference",
+        "Advanced simulation"
+      ],
+      "markerCount": 10,
+      "markers": [
+        {
+          "key": "persistence",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 94.140625,
+            "y": 93.5625,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "uncertainty",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 180.359375,
+            "y": 93.5625,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "monitoring",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 267.109375,
+            "y": 93.5625,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "decisionFormation",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 187.015625,
+            "y": 136.75,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "overviewMonitoring",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 1279.578125,
+            "y": 188.609375,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "diagramMonitoring",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 1399.984375,
+            "y": 462.90625,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "persistentExposure",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 1173.734375,
+            "y": 660.21875,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "modelValidation",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 1334.921875,
+            "y": 660.21875,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "exploratory",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 1310.890625,
+            "y": 740.3125,
+            "width": 14,
+            "height": 14
+          }
+        },
+        {
+          "key": "reference",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 10,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 1126.6875,
+            "y": 740.3125,
+            "width": 14,
+            "height": 14
+          }
+        }
+      ],
+      "repeatedFrameLabels": [
+        {
+          "id": "v102FrameLabel",
+          "text": "Six reference candidates"
+        },
+        {
+          "id": "v102ResearchCurrent",
+          "text": "Six reference candidates"
+        }
+      ],
+      "levels": {
+        "main": {
+          "text": "03\nMonitoring",
+          "fontSize": 10,
+          "fontWeight": 600,
+          "color": "rgb(34, 37, 42)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "2px",
+          "radius": "0px",
+          "rect": {
+            "x": 187.359375,
+            "y": 98.5625,
+            "width": 86.75,
+            "height": 28.1875
+          }
+        },
+        "secondary": null,
+        "local": {
+          "text": "Decision Formation\nClassification Sensitivity",
+          "fontSize": 9,
+          "fontWeight": 400,
+          "color": "rgb(34, 37, 42)",
+          "background": "rgb(251, 250, 247)",
+          "border": "1px",
+          "radius": "3px",
+          "rect": {
+            "x": 69.015625,
+            "y": 141.75,
+            "width": 125,
+            "height": 24
+          }
+        }
+      },
+      "bodyScrollWidth": 1440,
+      "viewportWidth": 1440
+    },
+    "390-persistence": {
+      "mode": "persistence",
+      "source": "models",
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Where should we monitor?"
+        }
+      ],
+      "visibleHeadingCount": 1,
+      "renderedHeadings": [
+        {
+          "tag": "H1",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H2",
+          "text": "Where does moisture persist?"
+        },
+        {
+          "tag": "H3",
+          "text": "Key findings"
+        }
+      ],
+      "renderedHeadingCount": 3,
+      "localVisibleLabels": [
+        "Investigation",
+        "Map"
+      ],
+      "topActions": [
+        "Reset view",
+        "Return to Reference",
+        "Advanced simulation"
+      ],
+      "markerCount": 6,
+      "markers": [
+        {
+          "key": "persistence",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 11,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 80.578125,
+            "y": 116.609375,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "key": "uncertainty",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 11,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 155.65625,
+            "y": 116.609375,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "key": "monitoring",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 11,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 227.75,
+            "y": 116.609375,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "key": "noWetting",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 11,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 310.03125,
+            "y": 276.171875,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "key": "annualEvolution",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 11,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 158.34375,
+            "y": 170.796875,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "key": "absolute",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 11,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 256.359375,
+            "y": 170.796875,
+            "width": 15,
+            "height": 15
+          }
+        }
+      ],
+      "repeatedFrameLabels": [
+        {
+          "id": "v102ScientificLegend",
+          "text": "2046 · actual annual persistence"
+        },
+        {
+          "id": "v102FrameLabel",
+          "text": "2046 · actual annual persistence"
+        }
+      ],
+      "levels": {
+        "main": {
+          "text": "01\nPersistence",
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(34, 37, 42)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "2px",
+          "radius": "0px",
+          "rect": {
+            "x": 8,
+            "y": 121.609375,
+            "width": 79.578125,
+            "height": 24.59375
+          }
+        },
+        "secondary": null,
+        "local": {
+          "text": "Annual Evolution\nLong-term Comparison",
+          "fontSize": 8,
+          "fontWeight": 400,
+          "color": "rgb(34, 37, 42)",
+          "background": "rgb(251, 250, 247)",
+          "border": "1px",
+          "radius": "3px",
+          "rect": {
+            "x": 57.34375,
+            "y": 175.796875,
+            "width": 108,
+            "height": 21
+          }
+        }
+      },
+      "bodyScrollWidth": 390,
+      "viewportWidth": 390
+    },
+    "390-uncertainty": {
+      "mode": "uncertainty",
+      "source": "models",
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Where should we monitor?"
+        }
+      ],
+      "visibleHeadingCount": 1,
+      "renderedHeadings": [
+        {
+          "tag": "H1",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H2",
+          "text": "How does climate-model selection affect modeled persistence?"
+        },
+        {
+          "tag": "H3",
+          "text": "Climate Model experiment"
+        },
+        {
+          "tag": "H3",
+          "text": "Key findings"
+        }
+      ],
+      "renderedHeadingCount": 4,
+      "localVisibleLabels": [
+        "Scenario",
+        "Pooled period",
+        "Map"
+      ],
+      "topActions": [
+        "Reset view",
+        "Return to Reference",
+        "Advanced simulation"
+      ],
+      "markerCount": 10,
+      "markers": [
+        {
+          "key": "persistence",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 11,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 76.90625,
+            "y": 116.609375,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "key": "uncertainty",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 11,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 155.484375,
+            "y": 116.609375,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "key": "monitoring",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 11,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 227.578125,
+            "y": 116.609375,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "key": "noWetting",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 11,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 310.03125,
+            "y": 296.5625,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "key": "climateModel",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 11,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 75.59375,
+            "y": 170.796875,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "key": "scenario",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 11,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 150.203125,
+            "y": 170.796875,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "key": "parameters",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 11,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 224.796875,
+            "y": 170.796875,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "key": "time",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 11,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 299.40625,
+            "y": 170.796875,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "key": "threshold",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 11,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 372,
+            "y": 170.796875,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "key": "absolute",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 11,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 361.8125,
+            "y": 193.796875,
+            "width": 15,
+            "height": 15
+          }
+        }
+      ],
+      "repeatedFrameLabels": [
+        {
+          "id": "v102ScientificLegend",
+          "text": "ACCESS-CM2 / ssp585 / 2037–2046"
+        },
+        {
+          "id": "v102FrameLabel",
+          "text": "ACCESS-CM2 / ssp585 / 2037–2046"
+        }
+      ],
+      "levels": {
+        "main": {
+          "text": "02\nUncertainty",
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(34, 37, 42)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "2px",
+          "radius": "0px",
+          "rect": {
+            "x": 83.90625,
+            "y": 121.609375,
+            "width": 78.578125,
+            "height": 24.59375
+          }
+        },
+        "secondary": {
+          "text": "Climate Model",
+          "fontSize": 8,
+          "fontWeight": 600,
+          "color": "rgb(34, 37, 42)",
+          "background": "rgb(230, 237, 235)",
+          "border": "2px",
+          "radius": "0px",
+          "rect": {
+            "x": 8,
+            "y": 175.796875,
+            "width": 74.59375,
+            "height": 21
+          }
+        },
+        "local": {
+          "text": "SSP2-4.5\nSSP5-8.5",
+          "fontSize": 8,
+          "fontWeight": 400,
+          "color": "rgb(34, 37, 42)",
+          "background": "rgb(251, 250, 247)",
+          "border": "1px",
+          "radius": "3px",
+          "rect": {
+            "x": 43.5625,
+            "y": 198.796875,
+            "width": 59,
+            "height": 21
+          }
+        }
+      },
+      "bodyScrollWidth": 390,
+      "viewportWidth": 390
+    },
+    "390-monitoring": {
+      "mode": "monitoring",
+      "source": "models",
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Where should we monitor?"
+        }
+      ],
+      "visibleHeadingCount": 1,
+      "renderedHeadings": [
+        {
+          "tag": "H1",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H2",
+          "text": "Where should we monitor?"
+        },
+        {
+          "tag": "H3",
+          "text": "Documented decision formation"
+        },
+        {
+          "tag": "H3",
+          "text": "Reference monitoring plan"
+        },
+        {
+          "tag": "H3",
+          "text": "Six archived reference locations"
+        }
+      ],
+      "renderedHeadingCount": 5,
+      "localVisibleLabels": [
+        "Investigation"
+      ],
+      "topActions": [
+        "Reset view",
+        "Return to Reference",
+        "Advanced simulation"
+      ],
+      "markerCount": 4,
+      "markers": [
+        {
+          "key": "persistence",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 11,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 76.90625,
+            "y": 116.609375,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "key": "uncertainty",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 11,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 151.984375,
+            "y": 116.609375,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "key": "monitoring",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 11,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 227.546875,
+            "y": 116.609375,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "key": "decisionFormation",
+          "text": "?",
+          "visualBadge": {
+            "width": null,
+            "height": null
+          },
+          "fontSize": 11,
+          "fontWeight": 400,
+          "color": "rgb(83, 110, 113)",
+          "background": "rgb(251, 250, 246)",
+          "border": "1px",
+          "radius": "50%",
+          "rect": {
+            "x": 161.34375,
+            "y": 170.796875,
+            "width": 15,
+            "height": 15
+          }
+        }
+      ],
+      "repeatedFrameLabels": [
+        {
+          "id": "v102FrameLabel",
+          "text": "Six reference candidates"
+        }
+      ],
+      "levels": {
+        "main": {
+          "text": "03\nMonitoring",
+          "fontSize": 9,
+          "fontWeight": 600,
+          "color": "rgb(34, 37, 42)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "2px",
+          "radius": "0px",
+          "rect": {
+            "x": 158.984375,
+            "y": 121.609375,
+            "width": 75.5625,
+            "height": 24.59375
+          }
+        },
+        "secondary": null,
+        "local": {
+          "text": "Decision Formation\nClassification Sensitivity",
+          "fontSize": 8,
+          "fontWeight": 400,
+          "color": "rgb(34, 37, 42)",
+          "background": "rgb(251, 250, 247)",
+          "border": "1px",
+          "radius": "3px",
+          "rect": {
+            "x": 57.34375,
+            "y": 175.796875,
+            "width": 111,
+            "height": 21
+          }
+        }
+      },
+      "bodyScrollWidth": 390,
+      "viewportWidth": 390
+    }
+  },
+  "passed": true,
+  "finishedUtc": "2026-12-17T06:55:48.066Z"
+}

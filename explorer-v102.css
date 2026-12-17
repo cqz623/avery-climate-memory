@@ -64,3 +64,39 @@ body[data-workspace="explore"] .v102-playback-status{grid-column:1/-1}
 body[data-workspace="explore"] .v102-playback-type{max-width:110px;overflow:hidden;text-overflow:ellipsis;flex:none}
 .v102-scientific-legend .v102-map-kind{font-size:8px;font-weight:500;letter-spacing:.02em;color:#607779;margin-bottom:2px}
 @media(max-width:1099px){.v102-axis-selector button{font-size:8px;padding:3px 5px;min-height:21px}}
+
+/* V10.2.5: three navigation levels, quieter chrome and contextual actions. */
+.v1025-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+body[data-workspace="explore"] #explorerMapBar{min-height:34px;align-items:center}
+body[data-workspace="explore"] #explorerMapBar .explorer-map-tabs{gap:7px;border-bottom:0}
+body[data-workspace="explore"] #explorerMapBar .explorer-map-tabs button{font-size:12px!important;line-height:1.2;min-height:30px;padding:6px 8px!important;background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;color:#64716e;font-weight:500}
+body[data-workspace="explore"] #explorerMapBar .explorer-map-tabs button[aria-selected="true"]{color:#253c42;border-bottom-color:#3d6a74;font-weight:650;padding-right:26px!important}
+body[data-workspace="explore"] .explorer-view-actions{margin-left:auto;flex:none}
+body[data-workspace="explore"] #openAdvanced{font-size:9px!important;color:#64736b;min-height:25px;padding:3px 5px;border:0}
+body[data-workspace="explore"] .v102-research-controls{display:flex;flex-direction:column;align-items:flex-start;align-content:flex-start;gap:4px;min-height:0;max-height:none;padding:0;max-width:calc(100% - 225px)}
+body[data-workspace="explore"] .v102-source-selector{display:flex;width:auto;gap:9px;flex-wrap:nowrap;min-height:23px}
+body[data-workspace="explore"] .v102-source-selector button{flex:0 1 auto;min-width:0;min-height:23px;padding:4px 3px;font-size:10px;line-height:1.15;border:0;border-bottom:1px solid transparent;border-radius:0;background:transparent;color:#64736b;font-weight:400;white-space:nowrap}
+body[data-workspace="explore"] .v102-source-selector button[aria-selected="true"]{padding-right:23px;color:#405c60;border-bottom-color:#9aaea9;background:transparent;font-weight:550}
+.v102-local-controls{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;min-height:25px;max-width:100%}
+body[data-workspace="explore"] .v102-local-controls label{display:inline-flex;align-items:center;gap:4px;max-width:100%;font-size:9px;color:#64736b}
+body[data-workspace="explore"] .v102-local-controls select{font-size:9px;min-height:24px;max-width:190px;border:1px solid #e0e3db;border-radius:3px;background:#fafaf5;padding:3px 34px 3px 7px;color:#53625f}
+body[data-workspace="explore"] .v102-local-controls .v102-axis-selector{gap:2px}
+body[data-workspace="explore"] .v102-axis-selector button{padding:3px 6px;min-height:24px;font-size:9px;border:0;border-bottom:1px solid transparent;background:transparent;color:#64736b}
+body[data-workspace="explore"] .v102-axis-selector button[aria-selected="true"]{padding-right:23px;border-bottom-color:#a2b6ad;color:#4c6563;font-weight:500}
+body[data-workspace="explore"] .v102-scope-label{font-size:8px;color:#64736b;max-width:350px}
+.v1025-view-reset{position:absolute;top:12px;left:12px;z-index:7;width:26px;height:26px;min-height:0;padding:0;border:1px solid #dce1d9;border-radius:50%;background:rgba(251,250,246,.87);color:#64736b;font:17px/1 system-ui,sans-serif;cursor:pointer}
+.v1025-view-reset:hover{color:#354f51;border-color:#b4c3ba}.v1025-view-reset:focus-visible{outline:2px solid #557b7c;outline-offset:3px}
+.v1025-context-return{font-size:9px!important;padding:3px 5px!important;min-height:24px!important;background:transparent!important;border:0!important;color:#64736b!important;white-space:nowrap}.v1025-context-return[hidden]{display:none!important}
+body[data-workspace="advanced"] .v1025-view-reset{display:none!important}
+body[data-workspace="explore"] #explorerLegend{border:1px solid #e2e4dc;background:rgba(251,250,247,.88);box-shadow:none}
+.v102-scientific-legend>strong{font-weight:400;color:#64736b}.v102-scientific-legend .v102-map-kind{font-size:8px;font-weight:500;color:#64736b}
+body[data-workspace="explore"] #explorerEvidence>.explorer-status:not([data-state="error"]){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+body[data-workspace="explore"] .v102-playback{box-shadow:0 2px 12px rgba(32,46,48,.055);border-color:#e0e5dc}
+body[data-workspace="explore"] .v102-frame-heading strong{font-weight:500;font-size:10px}
+body[data-workspace="explore"] .v102-playback-type{color:#64736b;font-size:7px}
+@media(min-width:768px) and (max-width:1099px){body[data-workspace="explore"] .v102-research-controls{max-width:100%;gap:4px}body[data-workspace="explore"] .v102-local-controls{max-width:calc(100% - 168px);gap:3px 7px}body[data-workspace="explore"] .v102-local-controls select{max-width:170px;font-size:8px}.v102-source-selector{max-width:100%}body[data-workspace="explore"] .v102-source-selector button{font-size:9px}body[data-workspace="explore"] .v102-axis-selector button{font-size:8px}}
+@media(max-width:767px){body[data-workspace="explore"] #explorerMapBar{min-height:52px;align-content:flex-start;row-gap:1px}body[data-workspace="explore"] #explorerMapBar .explorer-map-tabs{gap:5px}body[data-workspace="explore"] #explorerMapBar .explorer-map-tabs button{font-size:11px!important;padding:6px 7px!important;min-height:28px}body[data-workspace="explore"] #explorerMapBar .explorer-map-tabs button[aria-selected="true"]{padding-right:27px!important}body[data-workspace="explore"] #openAdvanced{font-size:8px!important;padding:2px 3px;min-height:20px}body[data-workspace="explore"] .v102-research-controls{max-width:100%;gap:4px}body[data-workspace="explore"] .v102-source-selector{width:auto;max-width:100%;gap:7px;min-height:23px}body[data-workspace="explore"] .v102-source-selector button{flex:0 1 auto;font-size:9px;padding:4px 1px;min-height:23px}body[data-workspace="explore"] .v102-source-selector button[aria-selected="true"]{padding-right:27px}.v102-local-controls{gap:3px 6px;min-height:23px}body[data-workspace="explore"] .v102-local-controls{max-width:calc(100% - 158px)}body[data-workspace="explore"] .v102-local-controls label{font-size:8px;max-width:100%!important}body[data-workspace="explore"] .v102-local-controls select{font-size:8px;min-height:23px;max-width:182px;padding:3px 39px 3px 5px}body[data-workspace="explore"] .v102-axis-selector button{font-size:8px;padding:3px 5px;min-height:23px}body[data-workspace="explore"] .v102-axis-selector button[aria-selected="true"]{padding-right:27px}body[data-workspace="explore"] .v102-scope-label{font-size:7px;max-width:100%}.v1025-view-reset{width:25px;height:25px;top:10px;left:10px}}
+@media(max-width:767px){body[data-workspace="explore"] .wrap>main{grid-template-rows:152px minmax(0,1fr)}body[data-workspace="explore"] .v102-local-controls .v1025-control-caption{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+/* Reserve an info target only for selects that actually carry contextual help. */
+body[data-workspace="explore"] .v102-local-controls select:not(#v102PersistenceMode):not(#v102PersistenceView):not(#v102ExperimentView):not(#v102TemporalView):not(#v102MonitoringMode):not(#v102ClassificationView){padding-right:18px}
+@media(max-width:767px){body[data-workspace="explore"] .v102-source-selector button[aria-selected="true"]{min-width:58px}}

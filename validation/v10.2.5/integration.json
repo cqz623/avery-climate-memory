@@ -1,0 +1,145 @@
+{
+  "startedUtc": "2026-12-17T07:14:18.703Z",
+  "sourceHashes": {
+    "index.html": "019b889081fc9f938589d7aeed5990aae89b481e64c456d6103b5c8ec3306761",
+    "explorer-research-panel.js": "5308a1b34b3a3cf301709644551eb91f11eea33f1e7ab1bccfea52e4fdcd7f95",
+    "explorer-research-panel.css": "b56dbef12819f3f895af29cdf5222bf30c3e2543b15b64732d29c9fa21854a95",
+    "explorer-research.js": "3492b70f0f3b444e0386b0b9ba557a61ccf71a751989d84e316a4c8749a7ae81",
+    "explorer-playback.js": "e82e32750efdff56c3f37f6c9ba2d9327e3e438d472155b626d11ca783b60366",
+    "explorer-playback.css": "5e731aae6f3c80351b0186a8080e3fa38f6f27e7e8a4ea049861a8a9482ec6ee",
+    "explorer-ui-v102.js": "780b5875a429074b827bc1dfd8fc76dd98cf3a3ab307f23e7fb9ae4d9ba91557",
+    "explorer-v102.css": "0b9f1893aeb65a5f35a3e78db9fbe3410b242db329fb43b47d390b2ce8384d09",
+    "explorer-help.js": "414367827c226a6dfc34c94d715bc96a5afd62be5f72bdd055734f15aba650b7",
+    "explorer-help.css": "37ae4093fbd1b971878bffd7d53eb766171420fe65a6e47ea575336bfa3729c1",
+    "explorer-context.js": "63f7c0b3783868e4a4d6efcca5c541a3c6bce1c46bc654048fb4a08e39682dd1",
+    "explorer-candidate-labels.js": "9be52322058e75611b1ea1d73ca8c77af1948fead3f1241b52d1a2fd2f51e131",
+    "explorer-candidate-labels.css": "566c96e386b4b23dbf30e8651b84a3139009e8c3bd1f3f1ab81330f3c8fd1578"
+  },
+  "checks": [
+    {
+      "name": "Actual Advanced navigation restores original context material and legacy layer checkbox; hides help",
+      "passed": true,
+      "advanced": {
+        "context": {
+          "visible": false,
+          "groundVisible": false,
+          "objects": [
+            {
+              "type": "Mesh",
+              "visible": true,
+              "attributes": [
+                "position",
+                "normal"
+              ],
+              "positionCount": 54839,
+              "material": [
+                {
+                  "type": "MeshStandardMaterial",
+                  "color": "999791",
+                  "vertexColors": false,
+                  "opacity": 1,
+                  "transparent": false,
+                  "depthWrite": true
+                }
+              ]
+            },
+            {
+              "type": "LineSegments",
+              "visible": true,
+              "attributes": [
+                "position"
+              ],
+              "positionCount": 15728,
+              "material": [
+                {
+                  "type": "LineBasicMaterial",
+                  "color": "77756f",
+                  "vertexColors": false,
+                  "opacity": 0.35,
+                  "transparent": true,
+                  "depthWrite": true
+                }
+              ]
+            }
+          ],
+          "sourceVertexCount": 54839,
+          "sourceTriangleCount": 69511,
+          "contextSnapshot": {
+            "source": "index.html#geomData.context",
+            "coordinateSystem": "Rhino Z-up",
+            "units": "feet",
+            "displayOnly": true,
+            "analytical": false,
+            "explorePresentation": false,
+            "visible": false,
+            "groundVisible": false,
+            "nonPickable": false,
+            "geometryReused": true,
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "quaternion": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ground": {
+              "radius": 1400,
+              "z": -0.15,
+              "renderOrder": 0
+            },
+            "objects": [
+              {
+                "type": "Mesh",
+                "vertices": 54839,
+                "triangles": 68609,
+                "material": "MeshStandardMaterial",
+                "color": "#999791",
+                "renderOrder": 0,
+                "depthWrite": true,
+                "transparent": false,
+                "pickExcluded": false
+              },
+              {
+                "type": "LineSegments",
+                "vertices": 15728,
+                "triangles": 0,
+                "material": "LineBasicMaterial",
+                "color": "#77756f",
+                "renderOrder": 0,
+                "depthWrite": true,
+                "transparent": true,
+                "pickExcluded": false
+              }
+            ]
+          }
+        },
+        "legacyChecked": false,
+        "help": {
+          "activeKey": null,
+          "visiblePopover": false,
+          "markerCount": 0,
+          "explanationCount": 45,
+          "disposed": false
+        }
+      }
+    },
+    {
+      "name": "Actual return to Explore restores muted nonpickable context and exact original geometry, IDs and29,468 values",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "finishedUtc": "2026-12-17T07:14:25.134Z"
+}

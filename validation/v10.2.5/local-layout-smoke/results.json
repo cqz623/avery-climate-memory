@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "avery-v10.2.5-native/1.0",
+  "stage": "after",
+  "base": "http://127.0.0.1:8788/avery-climate-memory/",
+  "beforeCommit": "1ecdd8529137e2d957930acabe8ca05b1473c838",
+  "startedUtc": "2026-12-17T07:03:02.973Z",
+  "sourceHashes": {
+    "index.html": "019b889081fc9f938589d7aeed5990aae89b481e64c456d6103b5c8ec3306761",
+    "explorer-research-panel.js": "0fa9d76bda0893892de4a921512c5b2030a6d10c3dc6c4d008ddac84a090fcc8",
+    "explorer-research-panel.css": "b56dbef12819f3f895af29cdf5222bf30c3e2543b15b64732d29c9fa21854a95",
+    "explorer-research.js": "2f333bb41c313dc71a8c999ba86468118337eb72bfe05b5d4ee32fd49a78c51f",
+    "explorer-playback.js": "e82e32750efdff56c3f37f6c9ba2d9327e3e438d472155b626d11ca783b60366",
+    "explorer-playback.css": "5e731aae6f3c80351b0186a8080e3fa38f6f27e7e8a4ea049861a8a9482ec6ee",
+    "explorer-ui-v102.js": "780b5875a429074b827bc1dfd8fc76dd98cf3a3ab307f23e7fb9ae4d9ba91557",
+    "explorer-v102.css": "32412130672fdb69ae3a681d20e46c07b1f4e00f5c452067a1e842952530f633",
+    "explorer-help.js": "4d0b0577b387de8de9e07b223051d29fdbe963f8a7fe81efd145d2a64f6603a2",
+    "explorer-help.css": "37ae4093fbd1b971878bffd7d53eb766171420fe65a6e47ea575336bfa3729c1",
+    "explorer-context.js": "63f7c0b3783868e4a4d6efcca5c541a3c6bce1c46bc654048fb4a08e39682dd1",
+    "explorer-candidate-labels.js": "9be52322058e75611b1ea1d73ca8c77af1948fead3f1241b52d1a2fd2f51e131",
+    "explorer-candidate-labels.css": "566c96e386b4b23dbf30e8651b84a3139009e8c3bd1f3f1ab81330f3c8fd1578"
+  },
+  "checks": [],
+  "sequences": [],
+  "screenshots": [
+    {
+      "file": "validation/v10.2.5/local-layout-smoke/local-controls-390-models.png",
+      "bytes": 208571,
+      "sha256": "be9c25ff7fe541982bffa04a65253bc5c5cfba573c4c03723bbd883f601568fe"
+    },
+    {
+      "file": "validation/v10.2.5/local-layout-smoke/local-controls-390-scenarios.png",
+      "bytes": 234732,
+      "sha256": "93d1713c5d72f1a732f0c7e7a9d2f4790476ceefd1fbcb66db353ec8140aec08"
+    }
+  ],
+  "videos": [],
+  "errors": [],
+  "scope": "Native installed Google Chrome; production real timers, authoritative arrays and original geometry. Only observation hooks are appended to served HTML. Before runtime overlays are pinned to merged main 1ecdd852. No data responses are substituted except documented held/error response tests.",
+  "browser": "159.0.8154.107",
+  "passed": false,
+  "failure": "AssertionError [ERR_ASSERTION]: Local controls within header: 390 v102ExperimentView\n    at module.exports.localControls (${CHECKOUT}/tests/v1025-hierarchy.cjs:32:1539)\n    at async ${CHECKOUT}/tests/v1025-native.cjs:55:403",
+  "finishedUtc": "2026-12-17T07:03:05.517Z"
+}
