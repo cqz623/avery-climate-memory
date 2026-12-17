@@ -1,0 +1,26 @@
+PASS Shared publication identity and original archived images: Research Findings
+PASS Shared publication identity and original archived images: Methodology
+PASS Actual WebGL value-to-color and legend correspondence: annual-response
+PASS Actual WebGL value-to-color and legend correspondence: relative-rank
+PASS Actual WebGL value-to-color and legend correspondence: annual-signed-change
+PASS Actual WebGL value-to-color and legend correspondence: model-spread
+PASS Actual WebGL value-to-color and legend correspondence: direction-classes
+PASS Actual WebGL value-to-color and legend correspondence: scenario-signed-change
+PASS Actual WebGL value-to-color and legend correspondence: parameter-range
+PASS Actual WebGL value-to-color and legend correspondence: membership-transitions
+AssertionError [ERR_ASSERTION]: archive-scenario-span semantic palette family
++ actual - expected
+
++ 'signed-diverging'
+- 'sequential-magnitude'
+
+    at test (${CHECKOUT}/tests/v103-palettes.cjs:9:113)
+    at async module.exports.palettes (${CHECKOUT}/tests/v103-palettes.cjs:18:181)
+    at async ${CHECKOUT}/tests/v103-native.cjs:55:673 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'signed-diverging',
+  expected: 'sequential-magnitude',
+  operator: 'strictEqual',
+  diff: 'simple'
+}

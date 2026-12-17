@@ -112,3 +112,14 @@
  },{once:true});
 })();
 /* V1023_SURROUNDING_CONTEXT_END */
+
+/* V103_DISPLAY_BACKGROUND_START */
+(() => {
+ 'use strict';
+ const originalBackground=scene.background,whiteBackground=new THREE.Color(globalThis.AveryScientificPalettes.states.background);
+ const synchronize=()=>{scene.background=document.body.dataset.workspace==='explore'?whiteBackground:originalBackground;};
+ const observer=new MutationObserver(synchronize);observer.observe(document.body,{attributes:true,attributeFilter:['data-workspace']});synchronize();
+ Object.defineProperty(globalThis,'AveryPaletteRendering',{value:Object.freeze({getSnapshot:()=>({background:'#'+scene.background.getHexString(),outputEncoding:renderer.outputEncoding,toneMapping:renderer.toneMapping,analyticalMaterial:mesh?.material.type,analyticalToneMapped:mesh?.material.toneMapped})}),writable:false});
+ window.addEventListener('pagehide',()=>{observer.disconnect();scene.background=originalBackground;},{once:true});
+})();
+/* V103_DISPLAY_BACKGROUND_END */

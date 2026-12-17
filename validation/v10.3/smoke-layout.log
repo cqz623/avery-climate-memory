@@ -1,0 +1,23 @@
+RASTER {"w":1920,"h":1080,"dpr":1,"n":492789,"png":[1382,886],"bounds":[179,27,1202,754],"span":[0.7409551374819102,0.8216704288939052],"centroid":[0.4868239739044723,0.3857006629978727],"occlusion":0,"guard":2}
+PASS Actual pixels and layout 1920 DPR1
+RASTER {"w":1920,"h":1080,"dpr":2,"n":1968834,"png":[2764,1772],"bounds":[358,54,2405,1509],"span":[0.7409551374819102,0.8216704288939052],"centroid":[0.4869884400288421,0.38598449847128063],"occlusion":0,"guard":4}
+PASS Actual pixels and layout 1920 DPR2
+RASTER {"w":1440,"h":900,"dpr":1,"n":288802,"png":[1037,706],"bounds":[127,23,909,578],"span":[0.7550626808100289,0.7875354107648725],"centroid":[0.4870169214376416,0.37428129642051833],"occlusion":0,"guard":2}
+PASS Actual pixels and layout 1440 DPR1
+RASTER {"w":1440,"h":900,"dpr":2,"n":1153394,"png":[2074,1412],"bounds":[254,47,1819,1156],"span":[0.7550626808100289,0.7861189801699717],"centroid":[0.4872375409585077,0.3746469564604261],"occlusion":0,"guard":4}
+PASS Actual pixels and layout 1440 DPR2
+RASTER {"w":1280,"h":800,"dpr":1,"n":198831,"png":[922,606],"bounds":[136,21,785,480],"span":[0.7049891540130152,0.759075907590759],"centroid":[0.4882263729546924,0.3649140281048338],"occlusion":0,"guard":2}
+PASS Actual pixels and layout 1280 DPR1
+RASTER {"w":1280,"h":800,"dpr":2,"n":793765,"png":[1844,1212],"bounds":[273,43,1570,960],"span":[0.7039045553145337,0.7574257425742574],"centroid":[0.48848086400280233,0.36534354934047764],"occlusion":0,"guard":4}
+PASS Actual pixels and layout 1280 DPR2
+AssertionError [ERR_ASSERTION]: 768 persistence control text unclipped LABEL
+    at controlsFit (${CHECKOUT}/tests/v103-native.cjs:13:849)
+    at async layouts (${CHECKOUT}/tests/v103-native.cjs:38:475)
+    at async ${CHECKOUT}/tests/v103-native.cjs:55:1022 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

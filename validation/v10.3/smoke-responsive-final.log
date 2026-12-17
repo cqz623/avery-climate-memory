@@ -1,0 +1,24 @@
+PASS All uncertainty sources and both parameter axes fit narrow/tablet header with unobstructed native targets
+RASTER {"w":1920,"h":1080,"dpr":1,"n":490402,"png":[1382,886],"bounds":[180,28,1201,753],"span":[0.7395079594790159,0.8194130925507901],"centroid":[0.48676917152306914,0.38571598738964263],"occlusion":0,"guard":2}
+PASS Actual pixels and layout 1920 DPR1
+RASTER {"w":1920,"h":1080,"dpr":2,"n":1963852,"png":[2764,1772],"bounds":[359,55,2404,1508],"span":[0.7402315484804631,0.8205417607223476],"centroid":[0.4869708444359681,0.38599025410552495],"occlusion":0,"guard":4}
+PASS Actual pixels and layout 1920 DPR2
+RASTER {"w":1440,"h":900,"dpr":1,"n":286939,"png":[1037,706],"bounds":[128,24,908,577],"span":[0.7531340405014465,0.7847025495750708],"centroid":[0.4869716293797092,0.37430390466957436],"occlusion":0,"guard":2}
+PASS Actual pixels and layout 1440 DPR1
+RASTER {"w":1440,"h":900,"dpr":2,"n":1149468,"png":[2074,1412],"bounds":[255,48,1818,1155],"span":[0.7540983606557377,0.7847025495750708],"centroid":[0.48723420805571,0.37464421033162565],"occlusion":0,"guard":4}
+PASS Actual pixels and layout 1440 DPR2
+RASTER {"w":1280,"h":800,"dpr":1,"n":197268,"png":[922,606],"bounds":[137,22,784,479],"span":[0.702819956616052,0.7557755775577558],"centroid":[0.48817135454253036,0.3649274334940033],"occlusion":0,"guard":2}
+PASS Actual pixels and layout 1280 DPR1
+RASTER {"w":1280,"h":800,"dpr":2,"n":790410,"png":[1844,1212],"bounds":[274,44,1570,959],"span":[0.7033622559652929,0.7557755775577558],"centroid":[0.48849411015744293,0.3653348652700318],"occlusion":0,"guard":4}
+PASS Actual pixels and layout 1280 DPR2
+AssertionError [ERR_ASSERTION]: 768 persistence control text unclipped LABEL
+    at controlsFit (${CHECKOUT}/tests/v103-native.cjs:13:849)
+    at async layouts (${CHECKOUT}/tests/v103-native.cjs:38:475)
+    at async ${CHECKOUT}/tests/v103-native.cjs:55:1022 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

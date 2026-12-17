@@ -29,13 +29,15 @@
         // keeps foreground context from tinting or hiding the analytical map.
         // Existing positions, indices, edges and world transforms are reused.
         record.presentationMaterial = object.isLineSegments
-          ? new THREE.LineBasicMaterial({ color: '#d3d0c6', depthWrite: false, toneMapped: false })
-          : new THREE.MeshBasicMaterial({ color: '#e8e6df', side: THREE.DoubleSide, depthWrite: false, toneMapped: false });
+          ? new THREE.LineBasicMaterial({ color: globalThis.AveryScientificPalettes.states.contextEdge, depthWrite: false, toneMapped: false })
+          : new THREE.MeshBasicMaterial({ color: globalThis.AveryScientificPalettes.states.context, side: THREE.DoubleSide, depthWrite: false, toneMapped: false });
         object.material = record.presentationMaterial;
         object.renderOrder = object.isLineSegments ? -19 : -20;
         object.raycast = noPick;
       });
-      remember(ground);
+      const groundRecord=remember(ground);
+      groundRecord.presentationMaterial=new THREE.MeshBasicMaterial({color:globalThis.AveryScientificPalettes.states.background,side:THREE.DoubleSide,depthWrite:false,toneMapped:false});
+      ground.material=groundRecord.presentationMaterial;
       ground.renderOrder = -30;
       ground.raycast = noPick;
     }

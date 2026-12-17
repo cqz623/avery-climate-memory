@@ -1,0 +1,325 @@
+{
+  "schemaVersion": "avery-v10.3-accessibility-colors/1.0",
+  "scope": "Analytical checks of specified core text color combinations and scientific palette stop lightness; not a complete WCAG evaluation, browser screenshot test, assistive-technology study or participant study.",
+  "sources": [
+    {
+      "title": "W3C Understanding Contrast Minimum",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+    },
+    {
+      "title": "colorspace CVD simulation method and linear RGB discussion",
+      "url": "https://search.r-project.org/CRAN/refmans/colorspace/html/simulate_cvd.html"
+    }
+  ],
+  "textPairs": [
+    {
+      "use": "Primary carbon text / white",
+      "foreground": "#2A3135",
+      "background": "#FFFFFF",
+      "ratio": 13.214349561045603,
+      "normalTextAA": true
+    },
+    {
+      "use": "Secondary text / white",
+      "foreground": "#666666",
+      "background": "#FFFFFF",
+      "ratio": 5.74183648145415,
+      "normalTextAA": true
+    },
+    {
+      "use": "Refined tertiary text / white",
+      "foreground": "#757575",
+      "background": "#FFFFFF",
+      "ratio": 4.607518093747377,
+      "normalTextAA": true
+    },
+    {
+      "use": "Dark cyan link / white",
+      "foreground": "#007C88",
+      "background": "#FFFFFF",
+      "ratio": 4.954494887228117,
+      "normalTextAA": true
+    },
+    {
+      "use": "Carbon text / electric cyan",
+      "foreground": "#2A3135",
+      "background": "#04DDF0",
+      "ratio": 7.93238342208636,
+      "normalTextAA": true
+    },
+    {
+      "use": "Carbon text / signal pink",
+      "foreground": "#2A3135",
+      "background": "#FEB3E2",
+      "ratio": 8.029544298415553,
+      "normalTextAA": true
+    },
+    {
+      "use": "Carbon outline / pale pink thumb",
+      "foreground": "#2A3135",
+      "background": "#FEB3E2",
+      "ratio": 8.029544298415553,
+      "normalTextAA": true
+    },
+    {
+      "use": "Carbon candidate number / white",
+      "foreground": "#2A3135",
+      "background": "#FFFFFF",
+      "ratio": 13.214349561045603,
+      "normalTextAA": true
+    }
+  ],
+  "approvedStartingTertiary": {
+    "color": "#777777",
+    "whiteContrast": 4.478089453577214,
+    "normalTextAA": false,
+    "adjustment": "#757575"
+  },
+  "unsupportedSmallTextColor": {
+    "color": "#04DDF0",
+    "whiteContrast": 1.6658737806662893,
+    "note": "Use as fill/track with dark text or outline, not as small text on white."
+  },
+  "paletteStopLightness": [
+    {
+      "key": "response",
+      "id": "response-cyan",
+      "stops": [
+        {
+          "color": "#E8FAFC",
+          "lStar": 97.04683586607665
+        },
+        {
+          "color": "#A0EDF3",
+          "lStar": 89.164391594377
+        },
+        {
+          "color": "#04DDF0",
+          "lStar": 80.75545870668626
+        },
+        {
+          "color": "#0097B0",
+          "lStar": 57.33542907970539
+        },
+        {
+          "color": "#00465D",
+          "lStar": 27.215464057549767
+        }
+      ]
+    },
+    {
+      "key": "difference",
+      "id": "signed-cyan-white-magenta",
+      "stops": [
+        {
+          "color": "#007C88",
+          "lStar": 47.22652699913504
+        },
+        {
+          "color": "#04DDF0",
+          "lStar": 80.75545870668626
+        },
+        {
+          "color": "#FFFFFF",
+          "lStar": 100
+        },
+        {
+          "color": "#FEB3E2",
+          "lStar": 81.18264826500321
+        },
+        {
+          "color": "#B52275",
+          "lStar": 41.614122266623866
+        }
+      ]
+    },
+    {
+      "key": "uncertainty",
+      "id": "magnitude-pink",
+      "stops": [
+        {
+          "color": "#FDECF7",
+          "lStar": 94.98759309216055
+        },
+        {
+          "color": "#FEB3E2",
+          "lStar": 81.18264826500321
+        },
+        {
+          "color": "#EF77BD",
+          "lStar": 65.91842534545079
+        },
+        {
+          "color": "#C3388A",
+          "lStar": 47.32081238914773
+        },
+        {
+          "color": "#77134F",
+          "lStar": 26.598137044111674
+        }
+      ]
+    },
+    {
+      "key": "monitoring",
+      "id": "monitoring-purpose",
+      "stops": [
+        {
+          "color": "#C7C7C7",
+          "lStar": 80.24281925177407
+        },
+        {
+          "color": "#00B9CC",
+          "lStar": 68.79293758959683
+        },
+        {
+          "color": "#E85AA6",
+          "lStar": 59.17861433013128
+        },
+        {
+          "color": "#D9AC4C",
+          "lStar": 72.74584801086301
+        },
+        {
+          "color": "#657481",
+          "lStar": 48.06092267973344
+        },
+        {
+          "color": "#B7B4C9",
+          "lStar": 74.14294987529372
+        },
+        {
+          "color": "#50565B",
+          "lStar": 36.20741037951774
+        }
+      ]
+    },
+    {
+      "key": "membership",
+      "id": "membership-evidence",
+      "stops": [
+        {
+          "color": "#DADADA",
+          "lStar": 87.05087940008394
+        },
+        {
+          "color": "#E85AA6",
+          "lStar": 59.17861433013128
+        },
+        {
+          "color": "#50565B",
+          "lStar": 36.20741037951774
+        }
+      ]
+    },
+    {
+      "key": "membershipChange",
+      "id": "membership-transition",
+      "stops": [
+        {
+          "color": "#DADADA",
+          "lStar": 87.05087940008394
+        },
+        {
+          "color": "#E85AA6",
+          "lStar": 59.17861433013128
+        },
+        {
+          "color": "#007C88",
+          "lStar": 47.22652699913504
+        },
+        {
+          "color": "#657481",
+          "lStar": 48.06092267973344
+        }
+      ]
+    },
+    {
+      "key": "direction",
+      "id": "model-direction",
+      "stops": [
+        {
+          "color": "#007C88",
+          "lStar": 47.22652699913504
+        },
+        {
+          "color": "#FFFFFF",
+          "lStar": 100
+        },
+        {
+          "color": "#B52275",
+          "lStar": 41.614122266623866
+        },
+        {
+          "color": "#D9AC4C",
+          "lStar": 72.74584801086301
+        }
+      ]
+    },
+    {
+      "key": "disagreement",
+      "id": "membership-disagreement",
+      "stops": [
+        {
+          "color": "#DADADA",
+          "lStar": 87.05087940008394
+        },
+        {
+          "color": "#E85AA6",
+          "lStar": 59.17861433013128
+        }
+      ]
+    }
+  ],
+  "unroundedCVDInterpolation": [
+    {
+      "family": "response",
+      "kind": "protanopia",
+      "samples": 257,
+      "lightnessRises": 0,
+      "maximumLightnessStep": -0.08031852560546326
+    },
+    {
+      "family": "response",
+      "kind": "deuteranopia",
+      "samples": 257,
+      "lightnessRises": 0,
+      "maximumLightnessStep": -0.0859106601849362
+    },
+    {
+      "family": "response",
+      "kind": "tritanopia",
+      "samples": 257,
+      "lightnessRises": 0,
+      "maximumLightnessStep": -0.05124771765756009
+    },
+    {
+      "family": "uncertainty",
+      "kind": "protanopia",
+      "samples": 257,
+      "lightnessRises": 0,
+      "maximumLightnessStep": -0.2407585065220843
+    },
+    {
+      "family": "uncertainty",
+      "kind": "deuteranopia",
+      "samples": 257,
+      "lightnessRises": 0,
+      "maximumLightnessStep": -0.18303262283500032
+    },
+    {
+      "family": "uncertainty",
+      "kind": "tritanopia",
+      "samples": 257,
+      "lightnessRises": 0,
+      "maximumLightnessStep": -0.2075079426498263
+    }
+  ],
+  "limitations": [
+    "Core pairs are measured source colors; anti-aliasing, all DOM combinations and physical display conditions are not certified.",
+    "CVD simulation approximates appearance; it does not establish categorical recognition for every user.",
+    "Some monitoring categories and opposite signed directions become similar in grayscale/CVD. Preserve labels, candidate numbers, signs, units and exact selected-face evidence.",
+    "White signed numerical zero is close to white surroundings; original face geometry and neutral non-analytical treatment plus textual legend retain meaning.",
+    "Pale response values are deliberately pale on the original fixed domain. No automatic contrast fitting or numerical rescaling is performed."
+  ],
+  "passed": true
+}
