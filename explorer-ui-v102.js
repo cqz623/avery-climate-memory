@@ -71,7 +71,7 @@
     const q=state.bundle.manifest.primaryConfiguration;
     return `${q.referenceYears?.join('–') || '2026–2035'} → ${q.futureYears?.join('–') || '2037–2046'}`;
   }
-  const subtitle = p('Identifying persistent moisture patterns and monitoring priorities in historic masonry under uncertain future climate conditions.', 'explorer-subtitle');
+  const subtitle = p('Avery Hall · Historic masonry under uncertain future climate.', 'explorer-subtitle');
   heading.classList.add('explorer-shared-heading'); heading.append(subtitle);
   const navExplore = nav.querySelector('a[href="index.html"]') || nav.querySelector('a');
   const navFindings = $('researchFindingsLink'), navMethods = $('researchMethodologyLink');
@@ -83,8 +83,8 @@
   aside.append(evidence);
   const mapBar = el('div', {id:'explorerMapBar',class:'explorer-mapbar'},
     el('div', {class:'explorer-map-tabs',role:'tablist','aria-label':'Research maps'},
-      ['persistence','uncertainty','monitoring'].map(name=>button(name[0].toUpperCase()+name.slice(1),()=>switchMap(name),{
-        id:'explorerMap-'+name, role:'tab','aria-selected':name==='monitoring'?'true':'false','aria-controls':'view',tabindex:name==='monitoring'?0:-1,
+      ['persistence','uncertainty','monitoring'].map((name,index)=>button(el('span',{class:'explorer-mode-label'},el('span',{class:'explorer-mode-number','aria-hidden':'true'},String(index+1).padStart(2,'0')),name[0].toUpperCase()+name.slice(1)),()=>switchMap(name),{
+        id:'explorerMap-'+name, role:'tab','aria-label':name[0].toUpperCase()+name.slice(1),title:'Step '+(index+1)+' of 3','aria-selected':name==='monitoring'?'true':'false','aria-controls':'view',tabindex:name==='monitoring'?0:-1,
       }))),
     el('div', {class:'explorer-view-actions'}, button('Reset view',()=>bridge.resetView('iso')),
       button('Return to Reference',()=>void returnReference(),{id:'v101ReturnReference'}),

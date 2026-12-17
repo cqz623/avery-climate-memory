@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "avery-v10.2.2-native/1.0",
+  "stage": "after",
+  "base": "http://127.0.0.1:8785/avery-climate-memory/",
+  "beforeCommit": "7420b22417d532d440cff830d9944829e67e380d",
+  "startedUtc": "2026-12-17T00:45:00.704Z",
+  "sourceHashes": {
+    "index.html": "4473b28271eafd50c79b538362cb824bbea438df0fbe48cc59b84370aa72eaa1",
+    "explorer-research-panel.js": "9857594243d61a6242447c924c000198d4f68cc99256fa393ea06f2b549aaa3c",
+    "explorer-research-panel.css": "bd5c59982618f967487d42d14ab3579f9a08e42bece408fcfce232161cd53493",
+    "explorer-research.js": "69f68086177a9e38efa1b9a03650c47f3a9a9699ee7755de6ccc182d02b43954",
+    "explorer-playback.js": "54939150a96755e33d436edb30a22f8a054c5e354bd95b069890e71d5cb2bf23",
+    "explorer-playback.css": "5e731aae6f3c80351b0186a8080e3fa38f6f27e7e8a4ea049861a8a9482ec6ee",
+    "explorer-ui-v102.js": "16d2d75dfa2d3884650e2daf1732adc1d72552143f7c8afa8ebca00bd041d98c",
+    "explorer-v102.css": "f60e38c4b323d02a7905580c88a552cd55b20d1de08a16c6e5cb99a0884bf227"
+  },
+  "checks": [
+    {
+      "name": "Playback all controls: keyboard timeline, previous/next, play/pause, restart in complete cycles, three speeds, loop, chart callback",
+      "passed": true
+    },
+    {
+      "name": "Native building face selection and reconciled detail callback retain original IDs",
+      "passed": true
+    },
+    {
+      "name": "Source keyboard roving, tour exit/resume/restart, current-year parameter matrix callbacks preserved",
+      "passed": true
+    }
+  ],
+  "sequences": [],
+  "screenshots": [],
+  "videos": [],
+  "errors": [],
+  "scope": "Native installed Google Chrome; production real timers, authoritative arrays and original geometry. Only observation hooks are appended to served HTML. Before runtime overlays are pinned to merged main 7420b224. No data responses are substituted except documented held/error response tests.",
+  "browser": "159.0.8154.107",
+  "passed": false,
+  "failure": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#explorerPlan').locator(':scope > summary')\u001b[22m\n\n    at interactions (${CHECKOUT}/tests/v1022-native.cjs:25:599)\n    at async ${CHECKOUT}/tests/v1022-native.cjs:26:424",
+  "finishedUtc": "2026-12-17T00:45:34.402Z"
+}
