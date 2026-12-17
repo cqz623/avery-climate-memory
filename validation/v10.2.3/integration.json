@@ -1,0 +1,130 @@
+{
+  "startedUtc": "2026-12-17T03:01:46.558Z",
+  "checks": [
+    {
+      "name": "Actual Advanced navigation restores original context material and legacy layer checkbox; hides help",
+      "passed": true,
+      "advanced": {
+        "context": {
+          "visible": false,
+          "groundVisible": false,
+          "objects": [
+            {
+              "type": "Mesh",
+              "visible": true,
+              "attributes": [
+                "position",
+                "normal"
+              ],
+              "positionCount": 54839,
+              "material": [
+                {
+                  "type": "MeshStandardMaterial",
+                  "color": "999791",
+                  "vertexColors": false,
+                  "opacity": 1,
+                  "transparent": false,
+                  "depthWrite": true
+                }
+              ]
+            },
+            {
+              "type": "LineSegments",
+              "visible": true,
+              "attributes": [
+                "position"
+              ],
+              "positionCount": 15728,
+              "material": [
+                {
+                  "type": "LineBasicMaterial",
+                  "color": "77756f",
+                  "vertexColors": false,
+                  "opacity": 0.35,
+                  "transparent": true,
+                  "depthWrite": true
+                }
+              ]
+            }
+          ],
+          "sourceVertexCount": 54839,
+          "sourceTriangleCount": 69511,
+          "contextSnapshot": {
+            "source": "index.html#geomData.context",
+            "coordinateSystem": "Rhino Z-up",
+            "units": "feet",
+            "displayOnly": true,
+            "analytical": false,
+            "explorePresentation": false,
+            "visible": false,
+            "groundVisible": false,
+            "nonPickable": false,
+            "geometryReused": true,
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "quaternion": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ground": {
+              "radius": 1400,
+              "z": -0.15,
+              "renderOrder": 0
+            },
+            "objects": [
+              {
+                "type": "Mesh",
+                "vertices": 54839,
+                "triangles": 68609,
+                "material": "MeshStandardMaterial",
+                "color": "#999791",
+                "renderOrder": 0,
+                "depthWrite": true,
+                "transparent": false,
+                "pickExcluded": false
+              },
+              {
+                "type": "LineSegments",
+                "vertices": 15728,
+                "triangles": 0,
+                "material": "LineBasicMaterial",
+                "color": "#77756f",
+                "renderOrder": 0,
+                "depthWrite": true,
+                "transparent": true,
+                "pickExcluded": false
+              }
+            ]
+          }
+        },
+        "legacyChecked": false,
+        "help": {
+          "activeKey": null,
+          "visiblePopover": false,
+          "markerCount": 0,
+          "explanationCount": 45,
+          "disposed": false
+        }
+      }
+    },
+    {
+      "name": "Actual return to Explore restores muted nonpickable context and exact original geometry, IDs and29,468 values",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "finishedUtc": "2026-12-17T03:01:52.220Z"
+}

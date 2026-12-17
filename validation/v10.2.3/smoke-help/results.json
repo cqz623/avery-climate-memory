@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "avery-v10.2.3-native/1.0",
+  "stage": "after",
+  "base": "http://127.0.0.1:8786/avery-climate-memory/",
+  "beforeCommit": "cc592b59b9396748103f32af51a4f9918a9d813a",
+  "startedUtc": "2026-12-17T02:51:33.301Z",
+  "sourceHashes": {
+    "index.html": "73bcefc521177ba2f1bea0e3cfe521df12ccd5f9dbbba9655cab7d22df8139c8",
+    "explorer-research-panel.js": "e327a70b0572ec7f20f54b250dbd8d2654efba24ea08f878702dcfd356bf849e",
+    "explorer-research-panel.css": "bd5c59982618f967487d42d14ab3579f9a08e42bece408fcfce232161cd53493",
+    "explorer-research.js": "69f68086177a9e38efa1b9a03650c47f3a9a9699ee7755de6ccc182d02b43954",
+    "explorer-playback.js": "54939150a96755e33d436edb30a22f8a054c5e354bd95b069890e71d5cb2bf23",
+    "explorer-playback.css": "5e731aae6f3c80351b0186a8080e3fa38f6f27e7e8a4ea049861a8a9482ec6ee",
+    "explorer-ui-v102.js": "16d2d75dfa2d3884650e2daf1732adc1d72552143f7c8afa8ebca00bd041d98c",
+    "explorer-v102.css": "f60e38c4b323d02a7905580c88a552cd55b20d1de08a16c6e5cb99a0884bf227",
+    "explorer-help.js": "892758fa58ffc2c56e3343af789e3ce41260f97da9f89a7ac814e0420c484b0e",
+    "explorer-help.css": "24e497c22dccbb86062b3d37cbbb83bce7f7083f73c4af2a5873a7466cd55f8d",
+    "explorer-context.js": "b0e634ae54580303fd686093bae0a8f789e3b5b76a180193bcfd589ef6f8ee5d"
+  },
+  "checks": [],
+  "sequences": [],
+  "screenshots": [
+    {
+      "file": "validation/v10.2.3/smoke-help/persistence-help-hidden.png",
+      "bytes": 489907,
+      "sha256": "46bd18735caf411c6f300fb2ee3c1a61c4150a31c903a110450a6e14fe2e4743"
+    },
+    {
+      "file": "validation/v10.2.3/smoke-help/persistence-help-open-hover.png",
+      "bytes": 528863,
+      "sha256": "0ea422d64e1f66cec91a78bd667d22b8b258ebcc68ca492e5aa66f6486cbace6"
+    }
+  ],
+  "videos": [],
+  "errors": [],
+  "scope": "Native installed Google Chrome; production real timers, authoritative arrays and original geometry. Only observation hooks are appended to served HTML. Before runtime overlays are pinned to merged main cc592b59. No data responses are substituted except documented held/error response tests.",
+  "browser": "159.0.8154.107",
+  "passed": false,
+  "failure": "AssertionError [ERR_ASSERTION]: Clicked explanation causes no layout shift\n+ actual - expected\n... Skipped lines\n\n  [\n    {\n      id: 'explorerMap-persistence',\n      rect: [\n        14,\n...\n        1062.796875,\n+       94.609375,\n-       184.609375,\n        352.1875,\n        23.390625\n      ]\n    },\n    {\n...\n        1062.796875,\n+       171.875,\n-       261.875,\n        352.1875,\n        148.78125\n      ]\n    },\n    {\n...\n        1062.796875,\n+       320.65625,\n-       410.65625,\n        352.1875,\n        176.625\n      ]\n    },\n    {\n...\n        1062.796875,\n+       506.28125,\n-       596.28125,\n        352.1875,\n        183.59375\n      ]\n    }\n  ]\n\n    at module.exports.contextualHelp (${CHECKOUT}/tests/v1023-help.cjs:26:88)\n    at async ${CHECKOUT}/tests/v1023-native.cjs:28:406",
+  "finishedUtc": "2026-12-17T02:51:36.387Z"
+}

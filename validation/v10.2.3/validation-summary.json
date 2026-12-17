@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "avery-v10.2.3-validation-summary/1.0",
+  "baselineCommit": "cc592b59b9396748103f32af51a4f9918a9d813a",
+  "nativePassed": true,
+  "nativeChecks": 42,
+  "nativeErrors": [],
+  "supplementalAdvancedIntegration": true,
+  "nodeRegression": {
+    "passed": 79,
+    "failed": 0,
+    "log": "node-regression.log"
+  },
+  "grasshopperAndSpatialRegression": {
+    "passed": 2,
+    "failed": 0,
+    "log": "grasshopper-regression.log"
+  },
+  "reviewedDefinitions": 45,
+  "requiredKeysExercised": 30,
+  "distinctKeysActuallyFocused": 36,
+  "completePlaybackFrames": 68,
+  "nativeAnimationSamples": 2099,
+  "sequences": [
+    {
+      "name": "Annual actual21",
+      "actualFrames": 21,
+      "observedSamples": 429,
+      "maxDockFootprintChange": 0,
+      "maxLoadingDisplacement": 0,
+      "maxCommittedAnchorDisplacement": 0
+    },
+    {
+      "name": "Uncertainty full actual tour39",
+      "actualFrames": 39,
+      "observedSamples": 1217,
+      "maxDockFootprintChange": 0,
+      "maxLoadingDisplacement": 0,
+      "maxCommittedAnchorDisplacement": 0
+    },
+    {
+      "name": "Monitoring actual decision5",
+      "actualFrames": 5,
+      "observedSamples": 299,
+      "maxDockFootprintChange": 0,
+      "maxLoadingDisplacement": 0,
+      "maxCommittedAnchorDisplacement": 0
+    },
+    {
+      "name": "Monitoring actual sensitivity3",
+      "actualFrames": 3,
+      "observedSamples": 154,
+      "maxDockFootprintChange": 0,
+      "maxLoadingDisplacement": 0,
+      "maxCommittedAnchorDisplacement": 0
+    }
+  ],
+  "screenshots": 49,
+  "videos": [
+    {
+      "file": "validation/v10.2.3/after/recordings/floating-dock-real-playback.webm",
+      "bytes": 2012392,
+      "sha256": "0387c0dfebe84d6dfe14c5173d6afe5fb02145349e2875ecfcbf8f222f2d046a",
+      "actualAnnualFrames": 21,
+      "durationSeconds": 8.92,
+      "width": 1440,
+      "height": 900,
+      "method": "Real installed Chrome, real annual playback controls and timers; all21 production computed years at2\u00d7."
+    }
+  ],
+  "allFaceValuesPerFrame": 29468,
+  "geometry": {
+    "sha256": "268f45847d28de727805904b513c910ac2a321289797bf1fff005b95edd8a028",
+    "originalFaceCount": 29468,
+    "vertexEntries": 318954,
+    "triangleEntries": 142146,
+    "faceIds": 47382,
+    "renderedPositionEntries": 426438
+  },
+  "browser": "159.0.8154.107",
+  "preservation": {
+    "baselineFiles": 4797,
+    "identicalFiles": 4794,
+    "changedFiles": [
+      "index.html",
+      "tools/v102/build-site.cjs",
+      "tools/v102/explorer-bridge.js"
+    ],
+    "missingFiles": [],
+    "unexpectedChanges": []
+  },
+  "sourceGuard": "source-guard.json",
+  "authoritativeNativeReport": "after/results.json",
+  "limitations": [
+    "Headless installed Chrome on macOS; Safari/WebKit not rerun in this patch.",
+    "Touch and DPR are native Chrome emulation, not physical mobile hardware or monitor transitions.",
+    "No new formal screen-reader speech or first-time-user comprehension study.",
+    "Existing aggregate context study geometry has no new survey or street-label validation.",
+    "No automatic merge or deployment."
+  ]
+}

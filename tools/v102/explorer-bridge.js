@@ -84,3 +84,31 @@
  window.addEventListener('pagehide',()=>{state.disposed=true;cancelTransition();for(const waiter of state.waiters.splice(0))waiter.reject(abort());state.scratch=null;renderer.render=originalRender;},{once:true});
 })();
 /* V102_EXPLORER_BRIDGE_END */
+
+/* V1023_SURROUNDING_CONTEXT_START */
+// Additive context presentation; the complete V10.2 bridge above is unchanged.
+(() => {
+ 'use strict';
+ const presentation=globalThis.AveryContextPresentation.create({
+  THREE,context,ground,
+  isExplore:()=>document.body.dataset.workspace==='explore',
+  compatible:()=>!data||/feet|foot|ft/i.test(data.metadata.model_units),
+ });
+ const originalUpdateLayers=updateLayers;
+ updateLayers=function(...args){const result=originalUpdateLayers(...args);presentation.sync();return result;};
+ // Existing onchange handlers captured older functions; keep their behavior and
+ // synchronize the display layer after those handlers finish.
+ const synchronize=()=>presentation.sync();
+ const layerControls=['context','referenceLayer','analysisLayer','edges'].map($);
+ for(const control of layerControls)control.addEventListener('change',synchronize);
+ const workspaceObserver=new MutationObserver(synchronize);
+ workspaceObserver.observe(document.body,{attributes:true,attributeFilter:['data-workspace']});
+ Object.defineProperty(globalThis,'AverySurroundingContext',{value:Object.freeze({getSnapshot:presentation.getSnapshot}),writable:false});
+ presentation.sync();
+ window.addEventListener('pagehide',()=>{
+  workspaceObserver.disconnect();
+  for(const control of layerControls)control.removeEventListener('change',synchronize);
+  presentation.dispose();updateLayers=originalUpdateLayers;
+ },{once:true});
+})();
+/* V1023_SURROUNDING_CONTEXT_END */

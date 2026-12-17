@@ -1,0 +1,282 @@
+{
+  "schemaVersion": "avery-v10.2.3-native/1.0",
+  "stage": "after",
+  "base": "http://127.0.0.1:8786/avery-climate-memory/",
+  "beforeCommit": "cc592b59b9396748103f32af51a4f9918a9d813a",
+  "startedUtc": "2026-12-17T02:52:02.350Z",
+  "sourceHashes": {
+    "index.html": "73bcefc521177ba2f1bea0e3cfe521df12ccd5f9dbbba9655cab7d22df8139c8",
+    "explorer-research-panel.js": "e327a70b0572ec7f20f54b250dbd8d2654efba24ea08f878702dcfd356bf849e",
+    "explorer-research-panel.css": "bd5c59982618f967487d42d14ab3579f9a08e42bece408fcfce232161cd53493",
+    "explorer-research.js": "69f68086177a9e38efa1b9a03650c47f3a9a9699ee7755de6ccc182d02b43954",
+    "explorer-playback.js": "54939150a96755e33d436edb30a22f8a054c5e354bd95b069890e71d5cb2bf23",
+    "explorer-playback.css": "5e731aae6f3c80351b0186a8080e3fa38f6f27e7e8a4ea049861a8a9482ec6ee",
+    "explorer-ui-v102.js": "16d2d75dfa2d3884650e2daf1732adc1d72552143f7c8afa8ebca00bd041d98c",
+    "explorer-v102.css": "f60e38c4b323d02a7905580c88a552cd55b20d1de08a16c6e5cb99a0884bf227",
+    "explorer-help.js": "892758fa58ffc2c56e3343af789e3ce41260f97da9f89a7ac814e0420c484b0e",
+    "explorer-help.css": "24e497c22dccbb86062b3d37cbbb83bce7f7083f73c4af2a5873a7466cd55f8d",
+    "explorer-context.js": "b0e634ae54580303fd686093bae0a8f789e3b5b76a180193bcfd589ef6f8ee5d"
+  },
+  "checks": [
+    {
+      "name": "Help native hover/leave, focus/blur, actual keyboard tab, click and Escape: persistence",
+      "passed": true,
+      "key": "persistence",
+      "card": {
+        "x": 98.203125,
+        "y": 203.5625,
+        "right": 376.203125,
+        "bottom": 338.25,
+        "width": 278,
+        "height": 134.6875,
+        "text": "Persistence\n\nHow often the modeled response counts as wet over valid simulated days.\n\nIt combines weather and response history, rather than rainfall alone. This is a modeled indicator, not measured material moisture.",
+        "role": "tooltip",
+        "id": "v1023HelpPopover"
+      },
+      "layoutDisplacement": 0
+    },
+    {
+      "name": "Help native hover/leave, focus/blur, actual keyboard tab, click and Escape: uncertainty",
+      "passed": true,
+      "key": "uncertainty",
+      "card": {
+        "x": 184.25,
+        "y": 203.5625,
+        "right": 462.25,
+        "bottom": 354.75,
+        "width": 278,
+        "height": 151.1875,
+        "text": "Uncertainty\n\nHow results change across tested models, scenarios, parameters, time samples and wet-day definitions.\n\nIt identifies predictions that need verification; it does not mean the research is invalid or give a probability of error.",
+        "role": "tooltip",
+        "id": "v1023HelpPopover"
+      },
+      "layoutDisplacement": 0
+    },
+    {
+      "name": "Help native hover/leave, focus/blur, actual keyboard tab, click and Escape: monitoring",
+      "passed": true,
+      "key": "monitoring",
+      "card": {
+        "x": 267.109375,
+        "y": 203.5625,
+        "right": 545.109375,
+        "bottom": 338.25,
+        "width": 278,
+        "height": 134.6875,
+        "text": "Monitoring\n\nUses persistence and uncertainty evidence to propose field-observation locations.\n\nMeasurements can check repeated exposure and test less settled predictions. Proposed locations still require on-site verification.",
+        "role": "tooltip",
+        "id": "v1023HelpPopover"
+      },
+      "layoutDisplacement": 0
+    },
+    {
+      "name": "Collected help markers across all investigations, map views, sources and monitoring evidence",
+      "passed": true,
+      "observedKeys": [
+        "absolute",
+        "annualEvolution",
+        "candidatePlan",
+        "change",
+        "chartAnnual",
+        "chartCategory",
+        "chartPooled",
+        "chartResponses",
+        "chartTemporal",
+        "climateModel",
+        "decisionFormation",
+        "diagramMonitoring",
+        "directionDisagreement",
+        "evidenceUnavailable",
+        "exploratory",
+        "intermediate",
+        "longTermComparison",
+        "modelValidation",
+        "monitoring",
+        "noWetting",
+        "overviewMonitoring",
+        "overviewPersistence",
+        "overviewUncertainty",
+        "parameterMatrix",
+        "parameters",
+        "persistence",
+        "persistentExposure",
+        "pooledChange",
+        "reference",
+        "relativeRank",
+        "scenario",
+        "spatialOverlap",
+        "threshold",
+        "time",
+        "uncertainty",
+        "wetting"
+      ],
+      "requiredKeys": [
+        "persistence",
+        "uncertainty",
+        "monitoring",
+        "annualEvolution",
+        "longTermComparison",
+        "absolute",
+        "relativeRank",
+        "change",
+        "climateModel",
+        "scenario",
+        "parameters",
+        "time",
+        "threshold",
+        "persistentExposure",
+        "modelValidation",
+        "exploratory",
+        "reference",
+        "intermediate",
+        "noWetting",
+        "evidenceUnavailable",
+        "overviewPersistence",
+        "overviewUncertainty",
+        "overviewMonitoring",
+        "chartAnnual",
+        "chartPooled",
+        "chartResponses",
+        "chartTemporal",
+        "diagramMonitoring",
+        "chartCategory",
+        "candidatePlan"
+      ]
+    },
+    {
+      "name": "Actual touch opens and outside tap dismisses compact mobile explanation",
+      "passed": true
+    }
+  ],
+  "sequences": [],
+  "screenshots": [
+    {
+      "file": "validation/v10.2.3/smoke-help2/persistence-help-hidden.png",
+      "bytes": 489907,
+      "sha256": "46bd18735caf411c6f300fb2ee3c1a61c4150a31c903a110450a6e14fe2e4743"
+    },
+    {
+      "file": "validation/v10.2.3/smoke-help2/persistence-help-open-hover.png",
+      "bytes": 528863,
+      "sha256": "0ea422d64e1f66cec91a78bd667d22b8b258ebcc68ca492e5aa66f6486cbace6"
+    },
+    {
+      "file": "validation/v10.2.3/smoke-help2/persistence-help-open-click.png",
+      "bytes": 527697,
+      "sha256": "3f2d030e38ee1f22d7762e318dea3d315748ff3336fde4db6e5774cf9488feaf"
+    },
+    {
+      "file": "validation/v10.2.3/smoke-help2/uncertainty-help-hidden.png",
+      "bytes": 534550,
+      "sha256": "f87193b9107f17cc5c8ac45efe0a6f3d07aecef582c8afcb62f77d23a412bb0e"
+    },
+    {
+      "file": "validation/v10.2.3/smoke-help2/uncertainty-help-open-hover.png",
+      "bytes": 578119,
+      "sha256": "9ff4419c00414e0c52613a59a7321b4a95e1b515b7f7c2859c623a64e0668779"
+    },
+    {
+      "file": "validation/v10.2.3/smoke-help2/uncertainty-help-open-click.png",
+      "bytes": 578119,
+      "sha256": "9ff4419c00414e0c52613a59a7321b4a95e1b515b7f7c2859c623a64e0668779"
+    },
+    {
+      "file": "validation/v10.2.3/smoke-help2/monitoring-help-hidden.png",
+      "bytes": 478011,
+      "sha256": "58a516583ef3d9dffb1f6b8fbc5973f47f2526e3ed75ce0b78d611708323570e"
+    },
+    {
+      "file": "validation/v10.2.3/smoke-help2/monitoring-help-open-hover.png",
+      "bytes": 520846,
+      "sha256": "98536ef5216c3f11ed932b2b13fe662ff20eda785401cde65ba8e8b2b45190d1"
+    },
+    {
+      "file": "validation/v10.2.3/smoke-help2/monitoring-help-open-click.png",
+      "bytes": 520830,
+      "sha256": "05a74b0fd2c3fb8a9ddf09d3f61f8240de4fcd5afa72c3974693550a8a804d81"
+    },
+    {
+      "file": "validation/v10.2.3/smoke-help2/touch-help-open-390-dpr2.png",
+      "bytes": 214815,
+      "sha256": "9599e522aa25dc384a47517e447c124907f8bd60876f2fc1366fadeb81547914"
+    }
+  ],
+  "videos": [],
+  "errors": [],
+  "scope": "Native installed Google Chrome; production real timers, authoritative arrays and original geometry. Only observation hooks are appended to served HTML. Before runtime overlays are pinned to merged main cc592b59. No data responses are substituted except documented held/error response tests.",
+  "browser": "159.0.8154.107",
+  "help": {
+    "observedKeys": [
+      "absolute",
+      "annualEvolution",
+      "candidatePlan",
+      "change",
+      "chartAnnual",
+      "chartCategory",
+      "chartPooled",
+      "chartResponses",
+      "chartTemporal",
+      "climateModel",
+      "decisionFormation",
+      "diagramMonitoring",
+      "directionDisagreement",
+      "evidenceUnavailable",
+      "exploratory",
+      "intermediate",
+      "longTermComparison",
+      "modelValidation",
+      "monitoring",
+      "noWetting",
+      "overviewMonitoring",
+      "overviewPersistence",
+      "overviewUncertainty",
+      "parameterMatrix",
+      "parameters",
+      "persistence",
+      "persistentExposure",
+      "pooledChange",
+      "reference",
+      "relativeRank",
+      "scenario",
+      "spatialOverlap",
+      "threshold",
+      "time",
+      "uncertainty",
+      "wetting"
+    ],
+    "requiredKeys": [
+      "persistence",
+      "uncertainty",
+      "monitoring",
+      "annualEvolution",
+      "longTermComparison",
+      "absolute",
+      "relativeRank",
+      "change",
+      "climateModel",
+      "scenario",
+      "parameters",
+      "time",
+      "threshold",
+      "persistentExposure",
+      "modelValidation",
+      "exploratory",
+      "reference",
+      "intermediate",
+      "noWetting",
+      "evidenceUnavailable",
+      "overviewPersistence",
+      "overviewUncertainty",
+      "overviewMonitoring",
+      "chartAnnual",
+      "chartPooled",
+      "chartResponses",
+      "chartTemporal",
+      "diagramMonitoring",
+      "chartCategory",
+      "candidatePlan"
+    ]
+  },
+  "passed": true,
+  "finishedUtc": "2026-12-17T02:52:15.784Z"
+}
