@@ -1,0 +1,11 @@
+/* Hidden-by-default annotations, outside scientific panel and control flow. */
+.v1023-help-layer{position:fixed;inset:0;pointer-events:none;z-index:70}
+.v1023-help-marker{position:fixed;display:grid;place-items:center;box-sizing:border-box;width:14px;height:14px;min-width:14px;min-height:14px;margin:0;padding:0;border:1px solid #b6c4bf;border-radius:50%;background:#fbfaf6;color:#536e71;box-shadow:none;font:10px/1 Arial,sans-serif;pointer-events:auto;cursor:help}
+.v1023-help-marker:hover,.v1023-help-marker:focus-visible{background:#eaf0ed;border-color:#537b82;color:#294f5b}
+.v1023-help-marker:focus-visible{outline:2px solid #315f70;outline-offset:2px}
+.v1023-help-popover{position:fixed;box-sizing:border-box;width:278px;max-width:calc(100vw - 20px);height:auto;max-height:calc(100dvh - 20px);overflow:auto;margin:0;padding:10px 12px;background:#fbfcf8;color:#33474c;border:1px solid #c7d3cd;border-radius:5px;box-shadow:0 3px 16px rgba(32,46,48,.12);font:11px/1.5 Arial,sans-serif;pointer-events:auto;z-index:1}
+.v1023-help-popover strong{display:block;font-size:12px;font-weight:600;line-height:1.35;color:#294f5b}
+.v1023-help-popover p{margin:7px 0 0}.v1023-help-popover p:last-child{color:#617479}
+.v1023-help-popover[hidden],.v1023-help-marker[hidden]{display:none!important}
+.v1023-help-layer *{animation:none!important;transition:none!important}
+@media(max-width:767px){.v1023-help-popover{font-size:12px;width:292px}.v1023-help-marker{width:15px;height:15px;font-size:11px}}

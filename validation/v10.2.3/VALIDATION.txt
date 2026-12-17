@@ -1,0 +1,50 @@
+V10.2.3 NATIVE BROWSER VALIDATION — PASS
+
+Final source version: V4 (closed-disclosure visibility guard).
+Baseline: merged main cc592b59b9396748103f32af51a4f9918a9d813a (PR #20), immutable git-show response overlays.
+Native browser: installed Google Chrome 159.0.8154.107, headless; production scientific data, geometry, controls, real playback timers and exports. Observation-only hooks are appended to served HTML. Touch checks use Chrome's actual touch-event emulation, not physical iOS/Android hardware.
+Full run: 2026-12-17T02:58:41.312Z through 2026-12-17T02:59:57.015Z.
+
+Authoritative reports:
+- after/results.json: PASS, 42 checks, no page errors.
+- integration.json: PASS, actual Advanced/Explore restoration checks.
+- source-guard.json: PASS, all 11 tested runtime hashes equal current files; all 6 final reviewed runtime/build pins equal current files; all 49 screenshot hashes and 1 WebM hash verified.
+- review.json: final static scientific-preservation review PASS.
+- ATTEMPTS.md documents earlier diagnostic attempts and corrected harness assumptions.
+
+Explanations:
+- All 30 required concept, mode-guidance, chart, category and candidate-plan keys were discovered and actually keyboard-focused in the native UI; 36 distinct keys were actually focused overall.
+- Catalog contains 45 source-reviewed definitions. Native focus coverage is 36 keys, not a claim that all 45 optional entries were individually exercised.
+- Persistence, Uncertainty and Monitoring: hidden initially; hover opens; pointer leave dismisses; keyboard focus opens; blur to a normal control dismisses; actual Tab navigation reaches markers; click opens; Escape dismisses; exactly one tooltip at a time; ARIA description links match.
+- Compact cards remain inside viewport and do not block critical control hit targets. Hover and click cause zero measured layout displacement.
+- Actual 390px DPR2 touch opens the card; outside tap dismisses it.
+- Open/close of real legend disclosures tested. Final desktop and 390px screenshots visually inspected: no category badges from closed legend content or offscreen research labels. All responsive mode checks explicitly reject such mobile orphan badges. Paired purpose badges remain separate and do not overwrite label text. Monitoring definitions preserve the decision diagram.
+
+Scientific preservation:
+- Original Avery geometry, triangle mapping, face IDs and rendered positions exactly equal the immutable baseline; SHA256 268f45847d28de727805904b513c910ac2a321289797bf1fff005b95edd8a028.
+- Original analytical face count: 29468; rendered mesh scale remains [1,1,1].
+- Complete actual playback cycles: annual 21, uncertainty tour 39, monitoring decision 5, classification sensitivity 3 (68 committed frames; 2099 native animation samples).
+- Every completed cycle frame's 29,468 analytical values match independently decoded source expectations exactly (2003824 cycle value comparisons), with original chart values, labels, configuration, panel/map identity and year markers.
+- All Persistence absolute/rank/change and pooled views; all five uncertainty sources and their map/configuration callbacks; monitoring changes view retain exact source-derived values.
+- Zero observed dock footprint change, loading displacement and committed panel-anchor displacement during complete cycles.
+- Native previous/next, speed, play/pause, restart, loop, year chart, source keyboard navigation, tour exit/resume/restart and parameter matrix callbacks pass.
+- Native Avery picking returns original face IDs; six original candidate callbacks pass. Existing JSON/CSV exports preserve original candidate data and face IDs.
+- Held real response retains exact previous values, labels, nodes and camera; genuine missing-response error remains visible in stable dock; native Play retries successfully.
+
+Surrounding context:
+- Existing embedded study context/ground reused; default visible in all three Explore modes; muted unlit materials, no scientific vertex colors; identity transform; display-only and non-analytical.
+- Actual context-only click leaves the original analytical selection unchanged. Real camera orbit retains context and exact scientific values.
+- 350,546 actual neighboring-context pixels measured separate from ground. Comparing with/without context preserves all 281,076 interior Avery pixels exactly: 0 changed pixels; maximum RGB delta 0.
+- Actual navigation to Advanced restores original MeshStandardMaterial and original context layer-checkbox behavior; all help hides. Native checkbox check/uncheck works after opening the real layer disclosure. Returning to Explore restores muted nonpickable context and exact original geometry, IDs and all 29,468 values.
+
+Responsive rendering:
+- 1440x900, 1280x800, 768x900 and 390x844, each at DPR1 and DPR2, all tested in all three research modes (24 mode/viewport cases).
+- Single canvas, exact expected DPR backing store, no horizontal overflow, fully contained floating dock controls, stable bounds across modes, unscaled/uncropped architecture and no quarter-canvas rendering.
+- Architecture fills the limiting width or height in every configuration. Measured dock coverage of actual architecture pixels is zero in all eight viewport/DPR cases.
+
+Media:
+- 49 final screenshots, including hidden markers, open hover/click popovers, specific chart/category/plan definitions, surroundings and all responsive mode cases.
+- after/recordings/floating-dock-real-playback.webm: 8.92s, 1440x900, actual full 21-year playback, 2012392 bytes, SHA256 0387c0dfebe84d6dfe14c5173d6afe5fb02145349e2875ecfcbf8f222f2d046a.
+- Original before screenshots and isolated architecture rasters remain in before/.
+
+Cleanup: owned port8786 static server stopped; all native Chrome contexts and browsers closed by test finally blocks. No merge or deployment performed.

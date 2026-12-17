@@ -1,0 +1,144 @@
+V10.2.3 VALIDATION — PASS
+
+Baseline: merged PR #20 / V10.2.2 main,
+cc592b59b9396748103f32af51a4f9918a9d813a.
+Final runtime: V4, including the closed-disclosure visibility guard.
+
+AUTHORITATIVE EVIDENCE
+
+- validation/v10.2.3/after/results.json: PASS; 42 native browser checks;
+  no page errors. Run 2026-12-17T02:58:41.312Z–02:59:57.015Z.
+- validation/v10.2.3/integration.json: PASS; 2 supplemental actual
+  Advanced/Explore restoration checks.
+- validation/v10.2.3/review.json: finalized static preservation PASS.
+- validation/v10.2.3/source-guard.json: PASS; all 11 tested runtime files
+  match current bytes, all 6 reviewed runtime/build pins match, and all
+  49 final screenshot hashes plus the WebM hash are verified.
+- validation/v10.2.3/node-regression.log: 79 Node tests passed;
+  0 failed, cancelled, skipped or todo.
+- validation/v10.2.3/grasshopper-regression.log: 2 additional scientific
+  Node tests passed (spatial/face/climate preservation and Grasshopper
+  six-decimal targets); 0 failed, cancelled, skipped or todo.
+- validation/v10.2.3/VALIDATION.txt: detailed native validation record.
+- validation/v10.2.3/ATTEMPTS.md: earlier diagnostics and corrected
+  harness assumptions, separate from the final passing run.
+
+SOURCE PRESERVATION
+
+All 4,797 baseline tracked files and modes were compared. 4,794 are exact;
+only these 3 baseline files contain bounded presentation additions:
+
+1. index.html: 3 new external asset tags and the mirrored bridge addition.
+2. tools/v102/build-site.cjs: the same 3 asset tags.
+3. tools/v102/explorer-bridge.js: appended display-only context adapter;
+   every original bridge byte remains an exact prefix.
+
+The complete document/builder outside those exact additions remains exact.
+All existing data, scientific outputs, methodology, exports, historical
+validation and original tests remain exact. Embedded geomData, climateData
+and workerCode are unchanged. Playback, research/map resolution, data,
+panel/chart and UI integration modules remain exact. No scientific engine
+or array builder is executed by the static audit.
+
+Preserved original facts:
+- 29,468 face IDs (0–29,467), original geometry, triangle mapping and areas.
+- 6 climate datasets; 21 annual frames; 83 scientific frame descriptors.
+- 1,136 connected regions; 626 eligible regions.
+- Six candidate face IDs: 14474,14907,23094,14936,22904,20119.
+- Original 2/2/1/1 purpose quotas, eligibility and spacing rules.
+- Independent experiment normalizations, formulas, uncertainty experiments,
+  ranking ties/zero handling and monitoring classifications.
+
+Static audit rerun command:
+V1023_AUDIT_FINAL=1 node tools/v1023/audit-preservation.cjs
+
+HIDDEN EXPLANATIONS
+
+45 catalog entries were source-reviewed. All 30 required concept, mode,
+chart, category and plan keys were discovered and actually keyboard-focused;
+36 distinct keys were actually focused overall. This does not claim that
+all 45 catalog entries were individually exercised in the browser.
+
+Persistence, Uncertainty and Monitoring each passed: hidden on entry;
+hover/focus/click opens; leave/blur/Escape/outside action dismisses; real
+Tab navigation reaches markers; one tooltip at a time; matching ARIA
+description links. Cards stay compact and inside the viewport, avoid
+critical controls/charts, and cause 0 measured hover/click layout shift.
+Closed disclosures and offscreen labels do not leave orphan markers.
+Touch-event emulation at 390px DPR2 opens a card and outside tap dismisses.
+
+Copy retains the uncalibrated dimensionless modeled indicator, each
+experiment's normalization, non-causal scenario interpretation, original-
+area ranks/ties/zero, and distinct monitoring support/stability meanings.
+Nominal map classes, area statistics and mean per-face parameter ranges
+remain separate from error probabilities, confidence intervals or physical
+moisture/safety claims.
+
+SCIENTIFIC PLAYBACK AND INTERACTIONS
+
+Complete production playback cycles:
+- Annual evolution: 21 frames, 429 native animation samples.
+- Uncertainty tour: 39 frames, 1,217 samples.
+- Monitoring decision formation: 5 frames, 299 samples.
+- Classification sensitivity: 3 frames, 154 samples.
+- Total: 68 committed scientific frames, 2,099 samples.
+
+All 29,468 analytical values in every completed cycle frame exactly match
+independently decoded source expectations: 2,003,824 cycle comparisons.
+Chart values, labels, configurations, panel/map identity and year markers
+remain synchronized. All Persistence views, pooled comparisons and all
+five uncertainty sources retain exact source-derived values.
+
+Previous/next, keyboard timeline, speed, play/pause, restart, loop, year
+chart, source keyboard navigation, tour exit/resume/restart and parameter
+matrix callbacks passed. Avery selection returns original face IDs.
+All six original candidate callbacks and JSON/CSV exports passed.
+Held real responses retain previous values, labels, nodes and camera.
+A genuine missing-response error remains visible; Play retries correctly.
+Measured dock footprint change, loading displacement and committed-panel
+anchor displacement during complete cycles were all 0.
+
+SURROUNDINGS AND ADVANCED RESTORATION
+
+Existing study context and ground are reused with original geometry and
+transforms. Context is visible in all three Explore modes, muted, unlit,
+non-analytical and excluded from picking. No scientific vertex colors or
+analytical data are added to context.
+
+Actual context-only click preserves the analytical selection. Actual camera
+orbit retains context and exact scientific values. The measured raster has
+350,546 neighboring-context pixels separate from ground. All 281,076
+interior Avery pixels in the context-on/off comparison are identical:
+0 changed pixels, maximum RGB delta 0.
+
+The two supplemental native integration checks confirm that opening
+Advanced restores original materials and layer-checkbox behavior and hides
+help, then returning to Explore restores muted nonpickable context and
+exact original geometry, IDs and all 29,468 analytical values.
+
+RESPONSIVE RENDERING AND MEDIA
+
+1440x900,1280x800,768x900,390x844 at DPR1 and DPR2 were each tested in all
+three modes: 24 mode/viewport cases. Single canvas, expected backing store,
+no horizontal overflow, contained dock controls, stable bounds, unscaled
+and uncropped Avery, and no quarter-canvas rendering passed. Measured dock
+coverage of actual Avery pixels is 0 in all eight viewport/DPR cases.
+
+49 final screenshots cover hidden markers, open cards, chart/category/plan
+definitions, surroundings and responsive modes. The actual full 21-year
+playback recording is 8.92 seconds at 1440x900. See MEDIA.md and the
+hash-verified media records in source-guard.json.
+
+LIMITS AND CLEANUP
+
+Installed Google Chrome 159.0.8154.107 ran headlessly with production data,
+real controls/timers and observation-only served-HTML hooks. Deliberate
+held/error response tests are documented separately. Safari was not rerun.
+Touch checks use Chrome touch-event emulation, not physical mobile devices.
+Keyboard behavior and ARIA links were tested; no screen-reader/assistive-
+technology run was performed. Nine optional catalog definitions were
+source-reviewed without individual final native focus coverage.
+
+Owned browser jobs and the local validation server are closed. No merge
+or deployment was performed. This release supplies no new physical
+calibration, field measurements, survey or material-condition validation.
