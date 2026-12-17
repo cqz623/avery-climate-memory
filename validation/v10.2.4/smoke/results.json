@@ -1,0 +1,549 @@
+{
+  "schemaVersion": "avery-v10.2.4-native/1.0",
+  "stage": "after",
+  "base": "http://127.0.0.1:8787/avery-climate-memory/",
+  "beforeCommit": "c54ae1476b7d8b4c22225571a0dda9d2467c21ed",
+  "startedUtc": "2026-12-17T04:49:56.218Z",
+  "sourceHashes": {
+    "index.html": "019b889081fc9f938589d7aeed5990aae89b481e64c456d6103b5c8ec3306761",
+    "explorer-research-panel.js": "c3991a58a5a825dc0f40b0c6a9810705bf9b738fa29f00ff35948806bed72993",
+    "explorer-research-panel.css": "8434c7e6ad6d6e35caffb71a12165de2f8d4962cfbae34a098a6edca57c94686",
+    "explorer-research.js": "0829e9aaf6c5653d61b7445967bc09110f994e8970f9caec0c2f8705dc9a95e9",
+    "explorer-playback.js": "5165d81abb19b10bdf637c55fde626aecef178904529fd34894e774cfc35efd2",
+    "explorer-playback.css": "5e731aae6f3c80351b0186a8080e3fa38f6f27e7e8a4ea049861a8a9482ec6ee",
+    "explorer-ui-v102.js": "1fa3b5ca2f8b4d6ebd4fc2d3da40faef6e66c3b581b4b27f360f6bfd44e14d47",
+    "explorer-v102.css": "1a898ab176225738e47db7358d566808bf05b74b661f68bd9ef512b49354c0aa",
+    "explorer-help.js": "d1de2f754bef622d4b17750721ead266829d7619398ed308741a11fa7c0d6a70",
+    "explorer-help.css": "24e497c22dccbb86062b3d37cbbb83bce7f7083f73c4af2a5873a7466cd55f8d",
+    "explorer-context.js": "63f7c0b3783868e4a4d6efcca5c541a3c6bce1c46bc654048fb4a08e39682dd1",
+    "explorer-candidate-labels.js": "9be52322058e75611b1ea1d73ca8c77af1948fead3f1241b52d1a2fd2f51e131",
+    "explorer-candidate-labels.css": "566c96e386b4b23dbf30e8651b84a3139009e8c3bd1f3f1ab81330f3c8fd1578"
+  },
+  "checks": [
+    {
+      "name": "All requested desktop before/after subjects captured",
+      "passed": true
+    },
+    {
+      "name": "Narrow-screen capture",
+      "passed": true
+    },
+    {
+      "name": "Help native hover/leave, focus/blur, actual keyboard tab, click and Escape: persistence",
+      "passed": true,
+      "key": "persistence",
+      "card": {
+        "x": 98.203125,
+        "y": 203.5625,
+        "right": 376.203125,
+        "bottom": 354.75,
+        "width": 278,
+        "height": 151.1875,
+        "text": "Persistence\n\nHow often the modeled response counts as wet over valid simulated days.\n\nIt combines weather and response history, rather than rainfall alone. The response is a dimensionless, uncalibrated indicator, not measured material moisture.",
+        "role": "tooltip",
+        "id": "v1023HelpPopover"
+      },
+      "layoutDisplacement": 0
+    },
+    {
+      "name": "Help native hover/leave, focus/blur, actual keyboard tab, click and Escape: uncertainty",
+      "passed": true,
+      "key": "uncertainty",
+      "card": {
+        "x": 184.25,
+        "y": 203.5625,
+        "right": 462.25,
+        "bottom": 354.75,
+        "width": 278,
+        "height": 151.1875,
+        "text": "Uncertainty\n\nHow results change across tested models, scenarios, parameters, time samples and wet-day definitions.\n\nIt identifies predictions that need verification; it does not mean the research is invalid or give a probability of error.",
+        "role": "tooltip",
+        "id": "v1023HelpPopover"
+      },
+      "layoutDisplacement": 0
+    },
+    {
+      "name": "Help native hover/leave, focus/blur, actual keyboard tab, click and Escape: monitoring",
+      "passed": true,
+      "key": "monitoring",
+      "card": {
+        "x": 267.109375,
+        "y": 203.5625,
+        "right": 545.109375,
+        "bottom": 338.25,
+        "width": 278,
+        "height": 134.6875,
+        "text": "Monitoring\n\nUses persistence and uncertainty evidence to propose field-observation locations.\n\nMeasurements can check repeated exposure and test less settled predictions. Proposed locations still require on-site verification.",
+        "role": "tooltip",
+        "id": "v1023HelpPopover"
+      },
+      "layoutDisplacement": 0
+    },
+    {
+      "name": "Collected help markers across all investigations, map views, sources and monitoring evidence",
+      "passed": true,
+      "observedKeys": [
+        "absolute",
+        "annualEvolution",
+        "candidatePlan",
+        "change",
+        "chartAnnual",
+        "chartCategory",
+        "chartPooled",
+        "chartResponses",
+        "chartTemporal",
+        "climateModel",
+        "decisionFormation",
+        "diagramMonitoring",
+        "directionDisagreement",
+        "drying",
+        "evidenceUnavailable",
+        "exploratory",
+        "intermediate",
+        "longTermComparison",
+        "modelValidation",
+        "monitoring",
+        "noWetting",
+        "overviewMonitoring",
+        "overviewPersistence",
+        "overviewUncertainty",
+        "parameterRange",
+        "parameters",
+        "persistence",
+        "persistentExposure",
+        "pooledChange",
+        "reference",
+        "relativeRank",
+        "scenario",
+        "spatialOverlap",
+        "threshold",
+        "time",
+        "uncertainty",
+        "wetting"
+      ],
+      "requiredKeys": [
+        "persistence",
+        "uncertainty",
+        "monitoring",
+        "annualEvolution",
+        "longTermComparison",
+        "absolute",
+        "relativeRank",
+        "change",
+        "climateModel",
+        "scenario",
+        "parameters",
+        "time",
+        "threshold",
+        "persistentExposure",
+        "modelValidation",
+        "exploratory",
+        "reference",
+        "intermediate",
+        "noWetting",
+        "evidenceUnavailable",
+        "overviewPersistence",
+        "overviewUncertainty",
+        "overviewMonitoring",
+        "chartAnnual",
+        "chartPooled",
+        "chartResponses",
+        "chartTemporal",
+        "diagramMonitoring",
+        "chartCategory",
+        "candidatePlan"
+      ],
+      "actuallyFocusedKeys": [
+        "absolute",
+        "annualEvolution",
+        "candidatePlan",
+        "change",
+        "chartAnnual",
+        "chartCategory",
+        "chartPooled",
+        "chartResponses",
+        "chartTemporal",
+        "climateModel",
+        "decisionFormation",
+        "diagramMonitoring",
+        "directionDisagreement",
+        "drying",
+        "evidenceUnavailable",
+        "exploratory",
+        "intermediate",
+        "longTermComparison",
+        "modelValidation",
+        "monitoring",
+        "noWetting",
+        "overviewMonitoring",
+        "overviewPersistence",
+        "overviewUncertainty",
+        "parameterRange",
+        "parameters",
+        "persistence",
+        "persistentExposure",
+        "pooledChange",
+        "reference",
+        "relativeRank",
+        "scenario",
+        "spatialOverlap",
+        "threshold",
+        "time",
+        "uncertainty",
+        "wetting"
+      ]
+    },
+    {
+      "name": "Actual touch opens and outside tap dismisses compact mobile explanation",
+      "passed": true
+    }
+  ],
+  "sequences": [],
+  "screenshots": [
+    {
+      "file": "validation/v10.2.4/smoke/persistence-context.png",
+      "bytes": 493081,
+      "sha256": "65cd73a5844982ae834f496c24cd625309b958a21470dde7be3043bffcde0983"
+    },
+    {
+      "file": "validation/v10.2.4/smoke/climate-model.png",
+      "bytes": 531326,
+      "sha256": "7266b0eb2fc71e225d565a3f9ba58f95d2ff2d9690bd72af08860442da72fd30"
+    },
+    {
+      "file": "validation/v10.2.4/smoke/scenario.png",
+      "bytes": 515048,
+      "sha256": "b770ca920f3b62bbf4a30af5d84f4d73af0650870eca4b45838402fb8a1ac26f"
+    },
+    {
+      "file": "validation/v10.2.4/smoke/wetting.png",
+      "bytes": 506975,
+      "sha256": "1866bedc1b428d3485a25d3be6655a160547134c6649bf259d9204c85b32fe88"
+    },
+    {
+      "file": "validation/v10.2.4/smoke/drying.png",
+      "bytes": 517618,
+      "sha256": "98d82a6482bffeaccf1475e716f2f5bbcb8f4e316434c24afd67af5d50ff12f6"
+    },
+    {
+      "file": "validation/v10.2.4/smoke/temporal-sampling.png",
+      "bytes": 487453,
+      "sha256": "73072d5e01ba401c9a6ff8dca782882cba2ca93a586eb169aa0668d8e6332998"
+    },
+    {
+      "file": "validation/v10.2.4/smoke/wetness-threshold.png",
+      "bytes": 513045,
+      "sha256": "93a6e1988823c8d00a9473e5684b44e3002dab8378f44a37cb001d4a0019e83e"
+    },
+    {
+      "file": "validation/v10.2.4/smoke/monitoring-classification.png",
+      "bytes": 470747,
+      "sha256": "d29e25c93a383ca60a8bf268e1a5a0d82364ef66dd6aaced99e4bb1d68710007"
+    },
+    {
+      "file": "validation/v10.2.4/smoke/monitoring-final-candidates.png",
+      "bytes": 512927,
+      "sha256": "c62e54be285e6f7b7010aabc94a3392f4edfff72702a9c96325393fb7727bb59"
+    },
+    {
+      "file": "validation/v10.2.4/smoke/contextual-explanations.png",
+      "bytes": 554622,
+      "sha256": "67ca4461febab8c6f2c09069fd6163bf378defa94baea128d9a1aaaeb972455c"
+    },
+    {
+      "file": "validation/v10.2.4/smoke/desktop.png",
+      "bytes": 512630,
+      "sha256": "1ebf157aa2850c96f7bc8f0887294a62f04c8346b87fae055ee4f32ccbffbabe"
+    },
+    {
+      "file": "validation/v10.2.4/smoke/narrow-screen.png",
+      "bytes": 200819,
+      "sha256": "410ba65621ff311d3d1537cab9960f3ee40466383b1f3ef7e9eccbaa88f1715e"
+    },
+    {
+      "file": "validation/v10.2.4/smoke/detail-chartAnnual-help-open.png",
+      "bytes": 532279,
+      "sha256": "877416f8953d47df4b97c0e87ba40911cec59bb402dd9e311d8df9c0c33d210c"
+    },
+    {
+      "file": "validation/v10.2.4/smoke/persistence-help-hidden.png",
+      "bytes": 495403,
+      "sha256": "d1f3e3be2715f3b5c0aee75fbf62b7a8a2164985ff14366bdaac557ac07a773a"
+    },
+    {
+      "file": "validation/v10.2.4/smoke/persistence-help-open-hover.png",
+      "bytes": 539860,
+      "sha256": "677c7ffc6ea22805ccec6e2bb64197bbe8c624f0a6f8a535fc23d091b90eab63"
+    },
+    {
+      "file": "validation/v10.2.4/smoke/persistence-help-open-click.png",
+      "bytes": 532252,
+      "sha256": "2f72458b6364f16c6dfdd3eb4b96c09eae3269c03a9c7e4fec6f568ead8244f0"
+    },
+    {
+      "file": "validation/v10.2.4/smoke/uncertainty-help-hidden.png",
+      "bytes": 532777,
+      "sha256": "13a6a3fc7cecb056b5cb2f701be4b28de5b827a0e379dcfcf86d6ca9bfc9b2ac"
+    },
+    {
+      "file": "validation/v10.2.4/smoke/uncertainty-help-open-hover.png",
+      "bytes": 575916,
+      "sha256": "52e9acae5e30d77cefb7eb058c9eb51f99dded3eed26a7da22243c52bbb1afbb"
+    },
+    {
+      "file": "validation/v10.2.4/smoke/uncertainty-help-open-click.png",
+      "bytes": 574537,
+      "sha256": "f979a469b7d446e483c8851a2c3557d161606778f93c13990fafd075d63fd8f1"
+    },
+    {
+      "file": "validation/v10.2.4/smoke/detail-diagramMonitoring-help-open.png",
+      "bytes": 508907,
+      "sha256": "2119b66d9570373f6fcfbe15a7fa825ecdf35134abd558e8bbd5d5771fcef286"
+    },
+    {
+      "file": "validation/v10.2.4/smoke/detail-modelValidation-help-open.png",
+      "bytes": 496568,
+      "sha256": "cf97dda86c1692989a415ad143009235b1a185b8365c5c7901ff46f9e7881034"
+    },
+    {
+      "file": "validation/v10.2.4/smoke/detail-candidatePlan-help-open.png",
+      "bytes": 516174,
+      "sha256": "62853f64d47f94a6c2985ad21e5ba7229ae793169221115240fc0e891f157f82"
+    },
+    {
+      "file": "validation/v10.2.4/smoke/monitoring-help-hidden.png",
+      "bytes": 476896,
+      "sha256": "a9dd30c1d8e01641608173381e410da953c0c8ff0ec3671a1d7d15e6aec3f105"
+    },
+    {
+      "file": "validation/v10.2.4/smoke/monitoring-help-open-hover.png",
+      "bytes": 519189,
+      "sha256": "dd175916b4b5e070cc0bbf0e9b90cf521faec7ee3d3e6439ca27f4506dc781f1"
+    },
+    {
+      "file": "validation/v10.2.4/smoke/monitoring-help-open-click.png",
+      "bytes": 517698,
+      "sha256": "c7ec02ed700c330c0d49aa5f11508003246a78c9d7fb9ab39414f62f6e02dd36"
+    },
+    {
+      "file": "validation/v10.2.4/smoke/monitoring-legend-closed-no-orphans.png",
+      "bytes": 545206,
+      "sha256": "63959cd84a55f845f64b4be255412732de974bf44260f37e0f3e32c22d43f8b4"
+    },
+    {
+      "file": "validation/v10.2.4/smoke/touch-help-open-390-dpr2.png",
+      "bytes": 218828,
+      "sha256": "4d2e94ca6aba2b5f9ea42ed5a68ecb9d90ae9a9fad6dca1c11106769410e7e2c"
+    }
+  ],
+  "videos": [],
+  "errors": [],
+  "scope": "Native installed Google Chrome; production real timers, authoritative arrays and original geometry. Only observation hooks are appended to served HTML. Before runtime overlays are pinned to merged main c54ae147. No data responses are substituted except documented held/error response tests.",
+  "browser": "159.0.8154.107",
+  "geometry": {
+    "sha256": "268f45847d28de727805904b513c910ac2a321289797bf1fff005b95edd8a028",
+    "originalFaceCount": 29468,
+    "vertexEntries": 318954,
+    "triangleEntries": 142146,
+    "faceIds": 47382,
+    "renderedPositionEntries": 426438
+  },
+  "rasters": {
+    "persistence": {
+      "file": "validation/v10.2.4/smoke/persistence-silhouette.png",
+      "widthCSS": 780,
+      "heightCSS": 553,
+      "actualPixels": 1143326,
+      "boundsPixels": [
+        257,
+        49,
+        1816,
+        1154
+      ],
+      "meshScale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "markers": {
+    "visible": true,
+    "markers": [
+      {
+        "faceId": 14474,
+        "position": [
+          -37.33785639070451,
+          -62.63306390575763,
+          32.361607869465814
+        ],
+        "color": "b7784e",
+        "renderOrder": 40
+      },
+      {
+        "faceId": 14907,
+        "position": [
+          -54.85162102053515,
+          -46.0331470737363,
+          16.932209014892244
+        ],
+        "color": "b7784e",
+        "renderOrder": 40
+      },
+      {
+        "faceId": 23094,
+        "position": [
+          51.84610568447256,
+          39.67929760032111,
+          33.91666539510058
+        ],
+        "color": "80608c",
+        "renderOrder": 40
+      },
+      {
+        "faceId": 14936,
+        "position": [
+          -57.43744964154706,
+          -50.84641468652525,
+          57.302220662434564
+        ],
+        "color": "80608c",
+        "renderOrder": 40
+      },
+      {
+        "faceId": 22904,
+        "position": [
+          29.257889197706163,
+          -2.366458145100978,
+          33.91666539510058
+        ],
+        "color": "caa66b",
+        "renderOrder": 40
+      },
+      {
+        "faceId": 20119,
+        "position": [
+          -21.64618822516313,
+          -71.9144594814502,
+          14.754086812336906
+        ],
+        "color": "648a85",
+        "renderOrder": 40
+      }
+    ]
+  },
+  "help": {
+    "observedKeys": [
+      "absolute",
+      "annualEvolution",
+      "candidatePlan",
+      "change",
+      "chartAnnual",
+      "chartCategory",
+      "chartPooled",
+      "chartResponses",
+      "chartTemporal",
+      "climateModel",
+      "decisionFormation",
+      "diagramMonitoring",
+      "directionDisagreement",
+      "drying",
+      "evidenceUnavailable",
+      "exploratory",
+      "intermediate",
+      "longTermComparison",
+      "modelValidation",
+      "monitoring",
+      "noWetting",
+      "overviewMonitoring",
+      "overviewPersistence",
+      "overviewUncertainty",
+      "parameterRange",
+      "parameters",
+      "persistence",
+      "persistentExposure",
+      "pooledChange",
+      "reference",
+      "relativeRank",
+      "scenario",
+      "spatialOverlap",
+      "threshold",
+      "time",
+      "uncertainty",
+      "wetting"
+    ],
+    "requiredKeys": [
+      "persistence",
+      "uncertainty",
+      "monitoring",
+      "annualEvolution",
+      "longTermComparison",
+      "absolute",
+      "relativeRank",
+      "change",
+      "climateModel",
+      "scenario",
+      "parameters",
+      "time",
+      "threshold",
+      "persistentExposure",
+      "modelValidation",
+      "exploratory",
+      "reference",
+      "intermediate",
+      "noWetting",
+      "evidenceUnavailable",
+      "overviewPersistence",
+      "overviewUncertainty",
+      "overviewMonitoring",
+      "chartAnnual",
+      "chartPooled",
+      "chartResponses",
+      "chartTemporal",
+      "diagramMonitoring",
+      "chartCategory",
+      "candidatePlan"
+    ],
+    "actuallyFocusedKeys": [
+      "absolute",
+      "annualEvolution",
+      "candidatePlan",
+      "change",
+      "chartAnnual",
+      "chartCategory",
+      "chartPooled",
+      "chartResponses",
+      "chartTemporal",
+      "climateModel",
+      "decisionFormation",
+      "diagramMonitoring",
+      "directionDisagreement",
+      "drying",
+      "evidenceUnavailable",
+      "exploratory",
+      "intermediate",
+      "longTermComparison",
+      "modelValidation",
+      "monitoring",
+      "noWetting",
+      "overviewMonitoring",
+      "overviewPersistence",
+      "overviewUncertainty",
+      "parameterRange",
+      "parameters",
+      "persistence",
+      "persistentExposure",
+      "pooledChange",
+      "reference",
+      "relativeRank",
+      "scenario",
+      "spatialOverlap",
+      "threshold",
+      "time",
+      "uncertainty",
+      "wetting"
+    ]
+  },
+  "passed": true,
+  "finishedUtc": "2026-12-17T04:50:13.567Z"
+}

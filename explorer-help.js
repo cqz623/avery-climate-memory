@@ -84,7 +84,7 @@
    selected('#v102PersistenceMode',{annual:'annualEvolution',pooled:'longTermComparison'});selected('#v102PersistenceView',{absolute:'absolute',rank:'relativeRank',change:'change'});
    const source=doc.querySelector('#v102ResearchControls')?.dataset.source;
    selected('#v102ExperimentView',{response:'absolute',spread:'modelSpread',direction:'directionAgreement',membership:'membership',range:'range',difference:source==='scenarios'?'scenarioDifference':'parameterDifference'});
-   selected('#v102ParameterAxis',{wetting:'wetting',drying:'drying',matrix:'parameterMatrix'});selected('#v102TemporalView',{difference:'time',membership:'membership'});
+   for(const axis of['wetting','drying'])add('axis-'+axis,axis,'#v102Axis-'+axis,'control');selected('#v102TemporalView',{difference:'time',membership:'membership'});
    selected('#v102MonitoringMode',{decision:'decisionFormation',sensitivity:'classificationSensitivity'});selected('#v102ClassificationView',{purpose:'monitoring',changes:'classificationSensitivity'});
    const panel=doc.querySelector('#v102ResearchPanel'),mode=panel?.dataset.mode||'monitoring';add('overview','overview'+mode[0].toUpperCase()+mode.slice(1),'#v102ResearchPanel h2');
    for(const[id,key]of Object.entries({v102AnnualResearchChart:'chartAnnual',v102PooledComparisonChart:'chartPooled',v102ExperimentResponseChart:'chartResponses',v102ParameterResponseChart:'chartResponses',v102ThresholdResponseChart:'chartResponses',v102TemporalResearchChart:'chartTemporal',v102ModelDirectionChart:'directionDisagreement',v102DecisionDiagram:'diagramMonitoring',v102CategoryDistribution:'chartCategory',v102ParameterMatrix:'parameterMatrix'}))add('chart-'+id,key,'#'+id,'chart');

@@ -94,6 +94,13 @@
   const navigationNote = p('Drag to orbit · Scroll to zoom · Right-drag to pan', 'explorer-navigation-note');
   const workspaceHeader=el('div',{id:'v102WorkspaceHeader',class:'v102-workspace-header'},mapBar,viewerInstruction);
   main.prepend(workspaceHeader);workspaceHeader.append(legend);main.append(navigationNote);
+  // V10.2.4: numbered annotations project existing candidates; no source positions change.
+  const candidateLabels=window.AveryCandidateLabels.create({host:$('view'),bridge,onSelect:face=>bridge.select(face,{focus:false})});
+  function syncCandidateLabels(current){
+    const snapshot=state.researchController?.getSnapshot(),frame=current?.frame||snapshot?.player?.frame,visible=state.reference&&!state.edited&&!snapshot?.archive&&frame?.stage==='candidates';
+    const candidates=(state.bundle?.plan?.candidates||[]).map(c=>({...c,color:category(c.category)?.color||'#647174'}));
+    candidateLabels.update({candidates,visible,selectedFace:state.selected?.faceId??null});
+  }
   const overview = el('section',{id:'explorerOverview'}), selectedPanel = el('section',{id:'explorerSelected',hidden:true});
   const planPanel = el('section',{id:'explorerPlan','aria-label':'Candidate monitoring plan'});
   const resources = el('details',{id:'explorerResources'},el('summary',{},'Research scope & downloads'));
@@ -126,7 +133,7 @@
   }
   function enterAdvanced() {
     if(!state.reference)return;
-    state.advancedEntered=true;state.reference=false;state.selectionToken++;state.temporalController?.destroy();state.temporalController=null;state.researchController?.suspend();moveHeader(false);setWorkspaceURL(false);bridge.enterAdvanced();aside.scrollTop=0;
+    state.advancedEntered=true;state.reference=false;state.selectionToken++;state.temporalController?.destroy();state.temporalController=null;state.researchController?.suspend();moveHeader(false);setWorkspaceURL(false);bridge.enterAdvanced();candidateLabels.update({visible:false});aside.scrollTop=0;
   }
   async function returnReference() {
     if(state.disposed)return;
@@ -325,6 +332,7 @@
     }catch(error){if(token===state.selectionToken)reportError(error);}
   }
   function clearSelection() {
+    candidateLabels.update({selectedFace:null});
     state.selectionToken++;state.selected=null;state.interactionFace=null;state.curves=null;state.temporalController?.destroy();state.temporalController=null;
     state.spatialController?.clearSelection();state.researchController?.selectFace(null);bridge.clearSelection();overview.hidden=false;selectedPanel.hidden=true;localDetails.hidden=true;localDetails.open=false;archiveDetails.insertBefore(planPanel,resources);renderPlan();
   }
@@ -369,7 +377,7 @@
       el('p',{id:'explorerPlanMessage',class:'explorer-note',role:'status','aria-live':'polite'})];
     if(plan.unfilledSlots?.length)nodes.push(p(`${plan.unfilledSlots.length} reference purpose slots could not satisfy the declared rules; quotas were not relaxed.`));
     planPanel.replaceChildren(...nodes);
-    if(state.reference && state.spatial.inputSource==='bundled')bridge.setCandidates(state.workingPlan.map(c=>({faceId:c.faceId,color:'#26343d'})));
+    if(state.reference && state.spatial.inputSource==='bundled')bridge.setCandidates(state.workingPlan.map(c=>({faceId:c.faceId,color:category(c.category)?.color||'#26343d'})));syncCandidateLabels();
     state.researchController?.syncMarkers();
   }
   function refreshDecision() {
@@ -464,11 +472,11 @@
       onSelectFace:id=>bridge.select(id,{focus:false}),
       onOpenDetails:()=>{if(state.selected){localDetails.hidden=false;localDetails.open=true;localDetails.scrollIntoView({block:'nearest'});}},
       onError:reportError,
-      onMode:mode=>{state.map=mode;for(const tab of mapBar.querySelectorAll('[role=tab]')){const active=tab.id==='explorerMap-'+mode;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;}viewerInstruction.textContent=mode==='persistence'?'Actual annual states and pooled-period evidence.':mode==='uncertainty'?'Play five scientific experiments; manual controls exit the tour.':'Play the documented evidence-to-monitoring decision stages.';},
+      onMode:mode=>{state.map=mode;for(const tab of mapBar.querySelectorAll('[role=tab]')){const active=tab.id==='explorerMap-'+mode;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;}viewerInstruction.textContent=mode==='persistence'?'Actual annual states and pooled-period evidence.':mode==='uncertainty'?'Choose one experiment; it plays independently and stops here.':'Play the documented evidence-to-monitoring decision stages.';},
       onArchiveMode:mode=>{state.spatialController.setMode(mode);},
       onContextChange:()=>{aside.scrollTop=0;},
       onArchiveReveal:()=>{archiveDetails.open=true;requestAnimationFrame(()=>{$('v101PeriodBlend')?.focus();archiveControls.scrollIntoView({block:'nearest'});});},
-      onFrame:current=>{state.paintIdentity=current.map.config.field;legend.replaceChildren(current.archived?state.spatialController.legendElement:controller.legendElement);if(current.monitoring){const input=$('v101Cutoff');if(Number(input.value)!==current.monitoring.cutoff){state.syncLegacy=true;input.value=current.monitoring.cutoff;input.dispatchEvent(new Event('input',{bubbles:true}));state.syncLegacy=false;}}},
+      onFrame:current=>{syncCandidateLabels(current);state.paintIdentity=current.map.config.field;legend.replaceChildren(current.archived?state.spatialController.legendElement:controller.legendElement);if(current.monitoring){const input=$('v101Cutoff');if(Number(input.value)!==current.monitoring.cutoff){state.syncLegacy=true;input.value=current.monitoring.cutoff;input.dispatchEvent(new Event('input',{bubbles:true}));state.syncLegacy=false;}}},
     });
     state.researchController=controller;workspaceHeader.append(controller.controlsElement,controller.frameLabel);researchHolder.append(controller.panelElement);main.append(controller.playerElement);legend.replaceChildren(controller.legendElement);
     await controller.started;if(state.disposed||!state.reference||state.spatial.inputSource!=='bundled')return;if(!state.advancedEntered)bridge.resetView('iso');await bridge.afterRender();if(!state.disposed&&state.reference)state.researchReady=true;
@@ -483,15 +491,15 @@
       if(state.reference && snapshot.inputSource==='custom')reportError('Custom spatial inputs are active. Return to reference research to restore the validated bundled source.');
       else if(state.reference && snapshot.inputSource==='bundled')void tryReady().catch(reportError);
     },
-    onFace:onSelected,
+    onFace:face=>{onSelected(face);candidateLabels.update({selectedFace:face?.faceId??null});},
     onError:reportError,
   });
   if(state.reference)loadReference().catch(reportError);
-  window.addEventListener('pagehide',()=>{state.disposed=true;state.selectionToken++;state.temporalController?.destroy();state.researchController?.destroy();state.spatialController?.destroy();detach();},{once:true});
+  window.addEventListener('pagehide',()=>{state.disposed=true;state.selectionToken++;state.temporalController?.destroy();state.researchController?.destroy();state.spatialController?.destroy();candidateLabels.destroy();detach();},{once:true});
   // Read-only diagnostics support actual viewport/selection regression tests.
   Object.defineProperty(window,'AveryMonitoringExplorer',{value:Object.freeze({
     getSnapshot:()=>({ready:state.ready&&state.researchReady,workspace:state.reference?'reference':'advanced',map:state.map,mapField:state.paintIdentity,
       selectedFace:state.selected?.faceId??null,customPlan:state.edited,candidates:state.workingPlan.map(c=>c.faceId),
-      research:state.researchController?.getSnapshot()??null,animation:bridge.getAnimationSnapshot(),interaction:state.spatialController?.getState()??null,temporal:state.temporalController?.getSnapshot()??null,curveFace:state.curves?.faceId??null,referenceDays:state.curves?.referenceDays??null,comparisonDays:state.curves?.comparisonDays??null}),
+      candidateLabels:candidateLabels.getSnapshot(),research:state.researchController?.getSnapshot()??null,animation:bridge.getAnimationSnapshot(),interaction:state.spatialController?.getState()??null,temporal:state.temporalController?.getSnapshot()??null,curveFace:state.curves?.faceId??null,referenceDays:state.curves?.referenceDays??null,comparisonDays:state.curves?.comparisonDays??null}),
   }),writable:false,configurable:false});
 })();
