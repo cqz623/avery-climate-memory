@@ -1,0 +1,20 @@
+PASS Actual WebGL value-to-color and legend correspondence: annual-response
+PASS Actual WebGL value-to-color and legend correspondence: relative-rank
+PASS Actual WebGL value-to-color and legend correspondence: annual-signed-change
+PASS Actual WebGL value-to-color and legend correspondence: model-spread
+PASS Actual WebGL value-to-color and legend correspondence: direction-classes
+PASS Actual WebGL value-to-color and legend correspondence: scenario-signed-change
+PASS Actual WebGL value-to-color and legend correspondence: parameter-range
+PASS Actual WebGL value-to-color and legend correspondence: membership-transitions
+PASS Actual WebGL value-to-color and legend correspondence: archive-scenario-signed-change
+PASS Actual WebGL value-to-color and legend correspondence: monitoring-categories
+AssertionError [ERR_ASSERTION]: Missing scientific category remains in legend
+    at module.exports.palettes (${CHECKOUT}/tests/v103-palettes.cjs:19:169)
+    at async ${CHECKOUT}/tests/v103-native.cjs:55:673 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

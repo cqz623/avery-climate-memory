@@ -1,0 +1,11 @@
+PASS All35 requested matched scientific/interface subjects captured from real production controls
+AssertionError [ERR_ASSERTION]: Original archived scientific images load
+    at module.exports.publication (${CHECKOUT}/tests/v103-publication.cjs:3:1047)
+    at async ${CHECKOUT}/tests/v103-native.cjs:55:380 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

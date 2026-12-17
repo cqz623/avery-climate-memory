@@ -1,0 +1,1220 @@
+{
+  "scope": "Display-only palette fixtures. Not a new scientific experiment or WebGL screenshot.",
+  "baseline": "d49c139d61aba6e660a94a9035d3d10a8b92a08c",
+  "method": {
+    "interpolation": "Original uniform encoded-RGB channel interpolation, fixed original min/max clipping; no normalized scientific array changes.",
+    "lightness": "CIELAB L* from sRGB relative luminance (D65).",
+    "vision": "Machado et al. 2009 severity-100 linear-RGB matrices, sRGB decode/transform/clip/encode; grayscale from relative luminance.",
+    "matrixSource": "https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html",
+    "linearProcessingSource": "https://search.r-project.org/CRAN/refmans/colorspace/html/simulate_cvd.html",
+    "lightnessCaveat": "Rounded hex CVD previews may have adjacent equal values. Category names and candidate numbers remain necessary; this is not a user study."
+  },
+  "matrices": {
+    "protanopia": [
+      [
+        0.152286,
+        1.052583,
+        -0.204868
+      ],
+      [
+        0.114503,
+        0.786281,
+        0.099216
+      ],
+      [
+        -0.003882,
+        -0.048116,
+        1.051998
+      ]
+    ],
+    "deuteranopia": [
+      [
+        0.367322,
+        0.860646,
+        -0.227968
+      ],
+      [
+        0.280085,
+        0.672501,
+        0.047413
+      ],
+      [
+        -0.01182,
+        0.04294,
+        0.968881
+      ]
+    ],
+    "tritanopia": [
+      [
+        1.255528,
+        -0.076749,
+        -0.178779
+      ],
+      [
+        -0.078411,
+        0.930809,
+        0.147602
+      ],
+      [
+        0.004733,
+        0.691367,
+        0.3039
+      ]
+    ]
+  },
+  "palettes": {
+    "response": {
+      "id": "response-cyan",
+      "type": "sequential-response",
+      "colors": [
+        "#E8FAFC",
+        "#A0EDF3",
+        "#04DDF0",
+        "#0097B0",
+        "#00465D"
+      ],
+      "meaning": "Share of valid simulated days meeting or exceeding the existing wetness threshold; rank uses its separately labeled original relative scale.",
+      "domainPolicy": "Original min/max and units, unchanged and fixed across comparable frames; existing enhanced 0–50% option and clipping remain explicit.",
+      "zero": "Valid zero uses pale cyan. An existing structural zero mask takes precedence and remains neutral grey.",
+      "missing": "Unavailable values are not manufactured; existing loader rejection or categorical missing evidence is retained.",
+      "clipping": "Original min/max saturation; no frame-wise fitting.",
+      "vision": {
+        "normal": {
+          "colors": [
+            "#E8FAFC",
+            "#A0EDF3",
+            "#04DDF0",
+            "#0097B0",
+            "#00465D"
+          ],
+          "stopLStar": [
+            97.04683586607665,
+            89.164391594377,
+            80.75545870668626,
+            57.33542907970539,
+            27.215464057549767
+          ],
+          "sampleCount": 257,
+          "lightnessReversals": 0,
+          "minLStarStep": -0.5044763894920905,
+          "maxLStarStep": -0.08361130034296593,
+          "roundedPreviewLightnessReversals": 0,
+          "maxRoundedPreviewLStarStep": -0.00717232778407606
+        },
+        "protanopia": {
+          "colors": [
+            "#F7F8FC",
+            "#E2E6F4",
+            "#C9D4F1",
+            "#8692B1",
+            "#3A455E"
+          ],
+          "stopLStar": [
+            97.60669186183583,
+            91.36716658612431,
+            84.92257863231009,
+            60.60508981298598,
+            29.32129653037049
+          ],
+          "sampleCount": 257,
+          "lightnessReversals": 0,
+          "minLStarStep": -0.5238566099991289,
+          "maxLStarStep": -0.08031852560544905,
+          "roundedPreviewLightnessReversals": 3,
+          "maxRoundedPreviewLStarStep": 0.0475211610706765
+        },
+        "deuteranopia": {
+          "colors": [
+            "#F3F5FC",
+            "#D3DBF4",
+            "#AEC0F0",
+            "#7283B0",
+            "#2E3D5D"
+          ],
+          "stopLStar": [
+            96.56948875234076,
+            87.50617384129197,
+            77.86863112258567,
+            55.01522392478279,
+            25.888026625600922
+          ],
+          "sampleCount": 257,
+          "lightnessReversals": 0,
+          "minLStarStep": -0.49071248438152537,
+          "maxLStarStep": -0.085910660184922,
+          "roundedPreviewLightnessReversals": 0,
+          "maxRoundedPreviewLStarStep": 0
+        },
+        "tritanopia": {
+          "colors": [
+            "#E3FCFB",
+            "#80F3EF",
+            "#00E7E3",
+            "#00A09F",
+            "#004C4E"
+          ],
+          "stopLStar": [
+            97.19379916654913,
+            89.35662053095619,
+            83.28316329806505,
+            59.566484335960055,
+            28.692007884826594
+          ],
+          "sampleCount": 257,
+          "lightnessReversals": 0,
+          "minLStarStep": -0.5141911970547426,
+          "maxLStarStep": -0.05124771765756009,
+          "roundedPreviewLightnessReversals": 4,
+          "maxRoundedPreviewLStarStep": 0.294650828426839
+        },
+        "grayscale": {
+          "colors": [
+            "#F6F6F6",
+            "#E0E0E0",
+            "#C8C8C8",
+            "#8A8A8A",
+            "#404040"
+          ],
+          "stopLStar": [
+            96.88492823209958,
+            89.1772802290269,
+            80.60408285838321,
+            57.47775638823383,
+            27.093413739449048
+          ],
+          "sampleCount": 257,
+          "lightnessReversals": 0,
+          "minLStarStep": -0.5044763894920905,
+          "maxLStarStep": -0.08361130034296593,
+          "roundedPreviewLightnessReversals": 0,
+          "maxRoundedPreviewLStarStep": 0
+        }
+      }
+    },
+    "difference": {
+      "id": "signed-cyan-white-magenta",
+      "type": "signed-diverging",
+      "colors": [
+        "#007C88",
+        "#04DDF0",
+        "#FFFFFF",
+        "#FEB3E2",
+        "#B52275"
+      ],
+      "meaning": "Original comparison minus its original reference; negative teal/cyan, exact numerical zero white, positive pink/magenta.",
+      "domainPolicy": "Preserve original fixed min/max, units and subtraction order. Existing supported Explore/archive domains are symmetric.",
+      "zero": "Exact numeric zero is white; neutral non-analytical geometry remains grey.",
+      "missing": "Existing unavailable-comparison states stay unavailable, including the absent 2036 pool.",
+      "clipping": "Original saturation limits; no sign reversal or per-frame fitting.",
+      "vision": {
+        "normal": {
+          "colors": [
+            "#007C88",
+            "#04DDF0",
+            "#FFFFFF",
+            "#FEB3E2",
+            "#B52275"
+          ],
+          "stopLStar": [
+            47.22652699913504,
+            80.75545870668626,
+            100,
+            81.18264826500321,
+            41.614122266623866
+          ]
+        },
+        "protanopia": {
+          "colors": [
+            "#707789",
+            "#C9D4F1",
+            "#FFFFFF",
+            "#B6C3E4",
+            "#405177"
+          ],
+          "stopLStar": [
+            50.03090614544054,
+            84.92257863231009,
+            100,
+            78.79683446765503,
+            34.613747891800145
+          ]
+        },
+        "deuteranopia": {
+          "colors": [
+            "#606B88",
+            "#AEC0F0",
+            "#FFFFFF",
+            "#C8CEE0",
+            "#6A6C72"
+          ],
+          "stopLStar": [
+            45.33105714899798,
+            77.86863112258567,
+            100,
+            82.80896793190132,
+            45.63994972258853
+          ]
+        },
+        "tritanopia": {
+          "colors": [
+            "#008280",
+            "#00E7E3",
+            "#FFFFFF",
+            "#FFB4C3",
+            "#C30F49"
+          ],
+          "stopLStar": [
+            48.913330136078045,
+            83.28316329806505,
+            100,
+            80.65122782225447,
+            41.883439623151865
+          ]
+        },
+        "grayscale": {
+          "colors": [
+            "#707070",
+            "#C8C8C8",
+            "#FFFFFF",
+            "#CACACA",
+            "#626262"
+          ],
+          "stopLStar": [
+            47.2396186051928,
+            80.60408285838321,
+            100,
+            81.32559965257431,
+            41.55404330617627
+          ]
+        }
+      }
+    },
+    "uncertainty": {
+      "id": "magnitude-pink",
+      "type": "sequential-magnitude",
+      "colors": [
+        "#FDECF7",
+        "#FEB3E2",
+        "#EF77BD",
+        "#C3388A",
+        "#77134F"
+      ],
+      "meaning": "A specific nonnegative spread or sensitivity magnitude, not physical damage, probability or a confidence interval.",
+      "domainPolicy": "Each metric retains its own original fixed domain and units; no common scale is invented.",
+      "zero": "Valid zero magnitude is pale pink, separate from missing and non-analytical geometry.",
+      "missing": "Original evidence availability and rejection rules.",
+      "clipping": "Original metric min/max saturation.",
+      "vision": {
+        "normal": {
+          "colors": [
+            "#FDECF7",
+            "#FEB3E2",
+            "#EF77BD",
+            "#C3388A",
+            "#77134F"
+          ],
+          "stopLStar": [
+            94.98759309216055,
+            81.18264826500321,
+            65.91842534545079,
+            47.32081238914773,
+            26.598137044111674
+          ],
+          "sampleCount": 257,
+          "lightnessReversals": 0,
+          "minLStarStep": -0.33534629107759173,
+          "maxLStarStep": -0.20519471482685958,
+          "roundedPreviewLightnessReversals": 1,
+          "maxRoundedPreviewLStarStep": 0.09040993373186268
+        },
+        "protanopia": {
+          "colors": [
+            "#ECEFF7",
+            "#B6C3E4",
+            "#8194BF",
+            "#4C618C",
+            "#253450"
+          ],
+          "stopLStar": [
+            94.43248231296903,
+            78.79683446765503,
+            61.31496722396203,
+            41.18326184758594,
+            21.684150585970585
+          ],
+          "sampleCount": 257,
+          "lightnessReversals": 0,
+          "minLStarStep": -0.3226466716881333,
+          "maxLStarStep": -0.24075850652209851,
+          "roundedPreviewLightnessReversals": 3,
+          "maxRoundedPreviewLStarStep": 0.07216265726312088
+        },
+        "deuteranopia": {
+          "colors": [
+            "#F0F1F6",
+            "#C8CEE0",
+            "#A2A8BA",
+            "#757987",
+            "#43454D"
+          ],
+          "stopLStar": [
+            95.19868880673476,
+            82.80896793190132,
+            68.91885455827686,
+            50.927259348290576,
+            29.37549255377072
+          ],
+          "sampleCount": 257,
+          "lightnessReversals": 0,
+          "minLStarStep": -0.34905843816471815,
+          "maxLStarStep": -0.18303262283500032,
+          "roundedPreviewLightnessReversals": 2,
+          "maxRoundedPreviewLStarStep": 0.32613859122501765
+        },
+        "tritanopia": {
+          "colors": [
+            "#FFECEF",
+            "#FFB4C3",
+            "#FD7592",
+            "#D1325C",
+            "#800A30"
+          ],
+          "stopLStar": [
+            94.94278069880286,
+            80.65122782225447,
+            66.27511515432212,
+            47.76383176543592,
+            26.790751686107257
+          ],
+          "sampleCount": 257,
+          "lightnessReversals": 0,
+          "minLStarStep": -0.3372410068526932,
+          "maxLStarStep": -0.2075079426498263,
+          "roundedPreviewLightnessReversals": 0,
+          "maxRoundedPreviewLStarStep": 0
+        },
+        "grayscale": {
+          "colors": [
+            "#F1F1F1",
+            "#CACACA",
+            "#A0A0A0",
+            "#707070",
+            "#3F3F3F"
+          ],
+          "stopLStar": [
+            95.14503889510985,
+            81.32559965257431,
+            65.86781342007546,
+            47.2396186051928,
+            26.6510024183849
+          ],
+          "sampleCount": 257,
+          "lightnessReversals": 0,
+          "minLStarStep": -0.33534629107759883,
+          "maxLStarStep": -0.20519471482684537,
+          "roundedPreviewLightnessReversals": 0,
+          "maxRoundedPreviewLStarStep": 0
+        }
+      }
+    },
+    "monitoring": {
+      "id": "monitoring-purpose",
+      "type": "categorical",
+      "colors": [
+        "#C7C7C7",
+        "#00B9CC",
+        "#E85AA6",
+        "#D9AC4C",
+        "#657481",
+        "#B7B4C9",
+        "#50565B"
+      ],
+      "meaning": "Seven existing nominal category IDs; not an ordered risk scale.",
+      "domainPolicy": "Original category identifiers, boundaries, membership and source arrays unchanged.",
+      "zero": "Category0 means no modeled wetting mechanism, not measured dryness.",
+      "missing": "Original category6 means evidence unavailable.",
+      "clipping": "No continuous interpolation between nominal classes.",
+      "vision": {
+        "normal": {
+          "colors": [
+            "#C7C7C7",
+            "#00B9CC",
+            "#E85AA6",
+            "#D9AC4C",
+            "#657481",
+            "#B7B4C9",
+            "#50565B"
+          ],
+          "stopLStar": [
+            80.24281925177407,
+            68.79293758959683,
+            59.17861433013128,
+            72.74584801086301,
+            48.06092267973344,
+            74.14294987529372,
+            36.20741037951774
+          ]
+        },
+        "protanopia": {
+          "colors": [
+            "#C7C7C7",
+            "#A7B1CD",
+            "#6D7FA8",
+            "#C0AC41",
+            "#6F7482",
+            "#B0B7CA",
+            "#54565B"
+          ],
+          "stopLStar": [
+            80.24281925177407,
+            72.2736235055999,
+            53.22974136128272,
+            70.24114909991485,
+            48.86169953334955,
+            74.42031262408985,
+            36.54754419853805
+          ]
+        },
+        "deuteranopia": {
+          "colors": [
+            "#C7C7C7",
+            "#90A1CC",
+            "#9498A3",
+            "#CAB750",
+            "#6B7181",
+            "#B0B6C8",
+            "#53555B"
+          ],
+          "stopLStar": [
+            80.24281925177407,
+            66.35045973957659,
+            62.841110258140105,
+            74.19150653771992,
+            47.650779353371405,
+            74.0976522048258,
+            36.15954532325376
+          ]
+        },
+        "tritanopia": {
+          "colors": [
+            "#C7C7C7",
+            "#00C2BF",
+            "#F85479",
+            "#EA9E97",
+            "#5E7778",
+            "#B4B7BB",
+            "#4D5758"
+          ],
+          "stopLStar": [
+            80.24281925177407,
+            71.10824267497168,
+            59.59632892501335,
+            72.34898522927888,
+            48.17095756243931,
+            74.29080097350355,
+            36.17373378686452
+          ]
+        },
+        "grayscale": {
+          "colors": [
+            "#C7C7C7",
+            "#A8A8A8",
+            "#8E8E8E",
+            "#B2B2B2",
+            "#727272",
+            "#B6B6B6",
+            "#555555"
+          ],
+          "stopLStar": [
+            80.24281925177407,
+            68.86501825007808,
+            59.02037490885138,
+            72.574782831502,
+            48.041235931898655,
+            74.04778763454689,
+            36.14585083971984
+          ]
+        }
+      }
+    },
+    "membership": {
+      "id": "membership-evidence",
+      "type": "categorical",
+      "colors": [
+        "#DADADA",
+        "#E85AA6",
+        "#50565B"
+      ],
+      "meaning": "Original stable/changed/unavailable membership evidence.",
+      "domainPolicy": "Original exact class codes and labels.",
+      "zero": "Stable membership, not a zero material moisture value.",
+      "missing": "Existing unavailable category.",
+      "clipping": "Exact nominal entries only.",
+      "vision": {
+        "normal": {
+          "colors": [
+            "#DADADA",
+            "#E85AA6",
+            "#50565B"
+          ],
+          "stopLStar": [
+            87.05087940008394,
+            59.17861433013128,
+            36.20741037951774
+          ]
+        },
+        "protanopia": {
+          "colors": [
+            "#DADADA",
+            "#6D7FA8",
+            "#54565B"
+          ],
+          "stopLStar": [
+            87.05087940008394,
+            53.22974136128272,
+            36.54754419853805
+          ]
+        },
+        "deuteranopia": {
+          "colors": [
+            "#DADADA",
+            "#9498A3",
+            "#53555B"
+          ],
+          "stopLStar": [
+            87.05087940008394,
+            62.841110258140105,
+            36.15954532325376
+          ]
+        },
+        "tritanopia": {
+          "colors": [
+            "#DADADA",
+            "#F85479",
+            "#4D5758"
+          ],
+          "stopLStar": [
+            87.05087940008394,
+            59.59632892501335,
+            36.17373378686452
+          ]
+        },
+        "grayscale": {
+          "colors": [
+            "#DADADA",
+            "#8E8E8E",
+            "#555555"
+          ],
+          "stopLStar": [
+            87.05087940008394,
+            59.02037490885138,
+            36.14585083971984
+          ]
+        }
+      }
+    },
+    "membershipChange": {
+      "id": "membership-transition",
+      "type": "categorical",
+      "colors": [
+        "#DADADA",
+        "#E85AA6",
+        "#007C88",
+        "#657481"
+      ],
+      "meaning": "Below in both / enters / leaves / upper in both; original nominal source codes retained.",
+      "domainPolicy": "Original codes0/1/2/3 and upper-class boundaries.",
+      "zero": "Below upper class in both conditions.",
+      "missing": "Existing unavailable comparison remains absent, not below class.",
+      "clipping": "Exact nominal entries only.",
+      "vision": {
+        "normal": {
+          "colors": [
+            "#DADADA",
+            "#E85AA6",
+            "#007C88",
+            "#657481"
+          ],
+          "stopLStar": [
+            87.05087940008394,
+            59.17861433013128,
+            47.22652699913504,
+            48.06092267973344
+          ]
+        },
+        "protanopia": {
+          "colors": [
+            "#DADADA",
+            "#6D7FA8",
+            "#707789",
+            "#6F7482"
+          ],
+          "stopLStar": [
+            87.05087940008394,
+            53.22974136128272,
+            50.03090614544054,
+            48.86169953334955
+          ]
+        },
+        "deuteranopia": {
+          "colors": [
+            "#DADADA",
+            "#9498A3",
+            "#606B88",
+            "#6B7181"
+          ],
+          "stopLStar": [
+            87.05087940008394,
+            62.841110258140105,
+            45.33105714899798,
+            47.650779353371405
+          ]
+        },
+        "tritanopia": {
+          "colors": [
+            "#DADADA",
+            "#F85479",
+            "#008280",
+            "#5E7778"
+          ],
+          "stopLStar": [
+            87.05087940008394,
+            59.59632892501335,
+            48.913330136078045,
+            48.17095756243931
+          ]
+        },
+        "grayscale": {
+          "colors": [
+            "#DADADA",
+            "#8E8E8E",
+            "#707070",
+            "#727272"
+          ],
+          "stopLStar": [
+            87.05087940008394,
+            59.02037490885138,
+            47.2396186051928,
+            48.041235931898655
+          ]
+        }
+      }
+    },
+    "direction": {
+      "id": "model-direction",
+      "type": "categorical",
+      "colors": [
+        "#007C88",
+        "#FFFFFF",
+        "#B52275",
+        "#D9AC4C"
+      ],
+      "meaning": "All decrease / numerical zero / all increase / mixed directions; no probability.",
+      "domainPolicy": "Raw codes−1/0/1/2 and original remapping into0/1/2/3 preserved.",
+      "zero": "All numerically unchanged uses white.",
+      "missing": "Original data-availability rules.",
+      "clipping": "Exact nominal entries only.",
+      "vision": {
+        "normal": {
+          "colors": [
+            "#007C88",
+            "#FFFFFF",
+            "#B52275",
+            "#D9AC4C"
+          ],
+          "stopLStar": [
+            47.22652699913504,
+            100,
+            41.614122266623866,
+            72.74584801086301
+          ]
+        },
+        "protanopia": {
+          "colors": [
+            "#707789",
+            "#FFFFFF",
+            "#405177",
+            "#C0AC41"
+          ],
+          "stopLStar": [
+            50.03090614544054,
+            100,
+            34.613747891800145,
+            70.24114909991485
+          ]
+        },
+        "deuteranopia": {
+          "colors": [
+            "#606B88",
+            "#FFFFFF",
+            "#6A6C72",
+            "#CAB750"
+          ],
+          "stopLStar": [
+            45.33105714899798,
+            100,
+            45.63994972258853,
+            74.19150653771992
+          ]
+        },
+        "tritanopia": {
+          "colors": [
+            "#008280",
+            "#FFFFFF",
+            "#C30F49",
+            "#EA9E97"
+          ],
+          "stopLStar": [
+            48.913330136078045,
+            100,
+            41.883439623151865,
+            72.34898522927888
+          ]
+        },
+        "grayscale": {
+          "colors": [
+            "#707070",
+            "#FFFFFF",
+            "#626262",
+            "#B2B2B2"
+          ],
+          "stopLStar": [
+            47.2396186051928,
+            100,
+            41.55404330617627,
+            72.574782831502
+          ]
+        }
+      }
+    },
+    "disagreement": {
+      "id": "membership-disagreement",
+      "type": "categorical",
+      "colors": [
+        "#DADADA",
+        "#E85AA6"
+      ],
+      "meaning": "Same versus different upper-class membership.",
+      "domainPolicy": "Original two classes and labels.",
+      "zero": "Same tested membership.",
+      "missing": "Original data-availability rules.",
+      "clipping": "Exact nominal entries only.",
+      "vision": {
+        "normal": {
+          "colors": [
+            "#DADADA",
+            "#E85AA6"
+          ],
+          "stopLStar": [
+            87.05087940008394,
+            59.17861433013128
+          ]
+        },
+        "protanopia": {
+          "colors": [
+            "#DADADA",
+            "#6D7FA8"
+          ],
+          "stopLStar": [
+            87.05087940008394,
+            53.22974136128272
+          ]
+        },
+        "deuteranopia": {
+          "colors": [
+            "#DADADA",
+            "#9498A3"
+          ],
+          "stopLStar": [
+            87.05087940008394,
+            62.841110258140105
+          ]
+        },
+        "tritanopia": {
+          "colors": [
+            "#DADADA",
+            "#F85479"
+          ],
+          "stopLStar": [
+            87.05087940008394,
+            59.59632892501335
+          ]
+        },
+        "grayscale": {
+          "colors": [
+            "#DADADA",
+            "#8E8E8E"
+          ],
+          "stopLStar": [
+            87.05087940008394,
+            59.02037490885138
+          ]
+        }
+      }
+    }
+  },
+  "states": {
+    "validZero": "#E8FAFC",
+    "signedZero": "#FFFFFF",
+    "structural": "#C7C7C7",
+    "missing": "#50565B",
+    "nonAnalytical": "#F1F1F1",
+    "detail": "#E4E4E4",
+    "ineligible": "#E2E2E2",
+    "unchanged": "#E5E5E5",
+    "background": "#FFFFFF",
+    "context": "#F7F7F7",
+    "contextEdge": "#D5D5D5"
+  },
+  "fixtures": [
+    {
+      "palette": "response",
+      "domain": [
+        0,
+        100
+      ],
+      "label": "below domain",
+      "value": -100,
+      "rgb": [
+        232,
+        250,
+        252
+      ],
+      "hex": "#E8FAFC"
+    },
+    {
+      "palette": "response",
+      "domain": [
+        0,
+        100
+      ],
+      "label": "minimum",
+      "value": 0,
+      "rgb": [
+        232,
+        250,
+        252
+      ],
+      "hex": "#E8FAFC"
+    },
+    {
+      "palette": "response",
+      "domain": [
+        0,
+        100
+      ],
+      "label": "midpoint",
+      "value": 50,
+      "rgb": [
+        4,
+        221,
+        240
+      ],
+      "hex": "#04DDF0"
+    },
+    {
+      "palette": "response",
+      "domain": [
+        0,
+        100
+      ],
+      "label": "exact zero",
+      "value": 0,
+      "rgb": [
+        232,
+        250,
+        252
+      ],
+      "hex": "#E8FAFC"
+    },
+    {
+      "palette": "response",
+      "domain": [
+        0,
+        100
+      ],
+      "label": "maximum",
+      "value": 100,
+      "rgb": [
+        0,
+        70,
+        93
+      ],
+      "hex": "#00465D"
+    },
+    {
+      "palette": "response",
+      "domain": [
+        0,
+        100
+      ],
+      "label": "above domain",
+      "value": 200,
+      "rgb": [
+        0,
+        70,
+        93
+      ],
+      "hex": "#00465D"
+    },
+    {
+      "palette": "response",
+      "domain": [
+        0,
+        100
+      ],
+      "label": "missing fixture",
+      "value": null,
+      "rgb": [
+        80,
+        86,
+        91
+      ],
+      "hex": "#50565B"
+    },
+    {
+      "palette": "uncertainty",
+      "domain": [
+        0,
+        5
+      ],
+      "label": "below domain",
+      "value": -5,
+      "rgb": [
+        253,
+        236,
+        247
+      ],
+      "hex": "#FDECF7"
+    },
+    {
+      "palette": "uncertainty",
+      "domain": [
+        0,
+        5
+      ],
+      "label": "minimum",
+      "value": 0,
+      "rgb": [
+        253,
+        236,
+        247
+      ],
+      "hex": "#FDECF7"
+    },
+    {
+      "palette": "uncertainty",
+      "domain": [
+        0,
+        5
+      ],
+      "label": "midpoint",
+      "value": 2.5,
+      "rgb": [
+        239,
+        119,
+        189
+      ],
+      "hex": "#EF77BD"
+    },
+    {
+      "palette": "uncertainty",
+      "domain": [
+        0,
+        5
+      ],
+      "label": "exact zero",
+      "value": 0,
+      "rgb": [
+        253,
+        236,
+        247
+      ],
+      "hex": "#FDECF7"
+    },
+    {
+      "palette": "uncertainty",
+      "domain": [
+        0,
+        5
+      ],
+      "label": "maximum",
+      "value": 5,
+      "rgb": [
+        119,
+        19,
+        79
+      ],
+      "hex": "#77134F"
+    },
+    {
+      "palette": "uncertainty",
+      "domain": [
+        0,
+        5
+      ],
+      "label": "above domain",
+      "value": 10,
+      "rgb": [
+        119,
+        19,
+        79
+      ],
+      "hex": "#77134F"
+    },
+    {
+      "palette": "uncertainty",
+      "domain": [
+        0,
+        5
+      ],
+      "label": "missing fixture",
+      "value": null,
+      "rgb": [
+        80,
+        86,
+        91
+      ],
+      "hex": "#50565B"
+    },
+    {
+      "palette": "difference",
+      "domain": [
+        -100,
+        100
+      ],
+      "label": "below domain",
+      "value": -300,
+      "rgb": [
+        0,
+        124,
+        136
+      ],
+      "hex": "#007C88"
+    },
+    {
+      "palette": "difference",
+      "domain": [
+        -100,
+        100
+      ],
+      "label": "minimum",
+      "value": -100,
+      "rgb": [
+        0,
+        124,
+        136
+      ],
+      "hex": "#007C88"
+    },
+    {
+      "palette": "difference",
+      "domain": [
+        -100,
+        100
+      ],
+      "label": "midpoint",
+      "value": 0,
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "hex": "#FFFFFF"
+    },
+    {
+      "palette": "difference",
+      "domain": [
+        -100,
+        100
+      ],
+      "label": "exact zero",
+      "value": 0,
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "hex": "#FFFFFF"
+    },
+    {
+      "palette": "difference",
+      "domain": [
+        -100,
+        100
+      ],
+      "label": "maximum",
+      "value": 100,
+      "rgb": [
+        181,
+        34,
+        117
+      ],
+      "hex": "#B52275"
+    },
+    {
+      "palette": "difference",
+      "domain": [
+        -100,
+        100
+      ],
+      "label": "above domain",
+      "value": 300,
+      "rgb": [
+        181,
+        34,
+        117
+      ],
+      "hex": "#B52275"
+    },
+    {
+      "palette": "difference",
+      "domain": [
+        -100,
+        100
+      ],
+      "label": "missing fixture",
+      "value": null,
+      "rgb": [
+        80,
+        86,
+        91
+      ],
+      "hex": "#50565B"
+    },
+    {
+      "label": "existing structural mask fixture",
+      "hex": "#C7C7C7"
+    }
+  ],
+  "signedBalance": [
+    {
+      "fractionOfSignedLimit": 0.125,
+      "negative": "#C0F7FB",
+      "positive": "#FFECF8",
+      "negativeLStar": 93.63956929810752,
+      "positiveLStar": 95.14633741225988
+    },
+    {
+      "fractionOfSignedLimit": 0.25,
+      "negative": "#82EEF8",
+      "positive": "#FFD9F1",
+      "negativeLStar": 88.25743871978177,
+      "positiveLStar": 90.37315427745015
+    },
+    {
+      "fractionOfSignedLimit": 0.5,
+      "negative": "#04DDF0",
+      "positive": "#FEB3E2",
+      "negativeLStar": 80.75545870668626,
+      "positiveLStar": 81.18264826500321
+    },
+    {
+      "fractionOfSignedLimit": 1,
+      "negative": "#007C88",
+      "positive": "#B52275",
+      "negativeLStar": 47.22652699913504,
+      "positiveLStar": 41.614122266623866
+    }
+  ]
+}

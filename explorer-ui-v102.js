@@ -62,7 +62,7 @@
     const text = typeof error === 'string' ? error : error?.message || 'Reference research could not be loaded.';
     status.textContent = text; status.dataset.state = 'error';
   }
-  function category(code) { return state.bundle?.manifest.categories.find(c=>c.code===code); }
+  function category(code) { const original=state.bundle?.manifest.categories.find(c=>c.code===code);return original?{...original,color:window.AveryScientificPalettes.categoryColor(code)}:original; }
   function configurationText() {
     const q=state.bundle.manifest.primaryConfiguration;
     return `${q.model} · ${scenario(q.scenario)} · ${q.solarLabel || 'Seasonal V2.1'} · α ${fmt(q.alpha)} / β ${fmt(q.beta)} / threshold ${fmt(q.threshold)}`;
@@ -174,7 +174,7 @@
   function renderLegend(spec) {
     const content=[el('h2',{},spec.label),p(spec.context || '')];
     if(spec.categorical){
-      const categories=state.bundle.manifest.categories;
+      const categories=window.AveryScientificPalettes.monitoringCategories(state.bundle.manifest.categories);
       content.push(el('ul',{class:'explorer-category-legend'},categories.map(c=>el('li',{},
         el('span',{class:'explorer-swatch',style:`background:${c.color || spec.palette[c.code]}`}),c.label))));
     }else{

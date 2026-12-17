@@ -1,0 +1,558 @@
+{
+  "url": "https://cqz623.github.io/avery-climate-memory/",
+  "inspectedUtc": "2026-12-17T17:12:04.691Z",
+  "baselineCommit": "d49c139d61aba6e660a94a9035d3d10a8b92a08c",
+  "method": "Installed Chrome actual deployed page; GET reads only, no production modification.",
+  "browser": "159.0.8154.107",
+  "errors": [],
+  "status": 200,
+  "deployedIndexSha256": "019b889081fc9f938589d7aeed5990aae89b481e64c456d6103b5c8ec3306761",
+  "baselineIndexSha256": "019b889081fc9f938589d7aeed5990aae89b481e64c456d6103b5c8ec3306761",
+  "indexEqualsBaseline": true,
+  "snapshot": {
+    "title": "Where should we monitor? | Avery Hall Climate Memory",
+    "state": {
+      "ready": true,
+      "workspace": "reference",
+      "map": "monitoring",
+      "mapField": "v102:monitoring:persistence:decision",
+      "selectedFace": null,
+      "customPlan": false,
+      "candidates": [
+        14474,
+        14907,
+        23094,
+        14936,
+        22904,
+        20119
+      ],
+      "candidateLabels": {
+        "visible": false,
+        "visibleCount": 0,
+        "disposed": false,
+        "frameScheduled": false,
+        "host": null,
+        "candidates": [
+          {
+            "faceId": 14474,
+            "number": "01",
+            "candidateId": "V10-01",
+            "purpose": "Persistent Exposure Monitoring",
+            "color": "#b7784e",
+            "visible": false,
+            "selected": false,
+            "anchor": null,
+            "label": null,
+            "offset": null
+          },
+          {
+            "faceId": 14907,
+            "number": "02",
+            "candidateId": "V10-02",
+            "purpose": "Persistent Exposure Monitoring",
+            "color": "#b7784e",
+            "visible": false,
+            "selected": false,
+            "anchor": null,
+            "label": null,
+            "offset": null
+          },
+          {
+            "faceId": 23094,
+            "number": "03",
+            "candidateId": "V10-03",
+            "purpose": "Model Validation Monitoring",
+            "color": "#80608c",
+            "visible": false,
+            "selected": false,
+            "anchor": null,
+            "label": null,
+            "offset": null
+          },
+          {
+            "faceId": 14936,
+            "number": "04",
+            "candidateId": "V10-04",
+            "purpose": "Model Validation Monitoring",
+            "color": "#80608c",
+            "visible": false,
+            "selected": false,
+            "anchor": null,
+            "label": null,
+            "offset": null
+          },
+          {
+            "faceId": 22904,
+            "number": "05",
+            "candidateId": "V10-05",
+            "purpose": "Exploratory Monitoring",
+            "color": "#caa66b",
+            "visible": false,
+            "selected": false,
+            "anchor": null,
+            "label": null,
+            "offset": null
+          },
+          {
+            "faceId": 20119,
+            "number": "06",
+            "candidateId": "V10-06",
+            "purpose": "Reference Monitoring",
+            "color": "#648a85",
+            "visible": false,
+            "selected": false,
+            "anchor": null,
+            "label": null,
+            "offset": null
+          }
+        ]
+      },
+      "research": {
+        "mode": "monitoring",
+        "persistenceMode": "annual",
+        "persistenceView": "absolute",
+        "source": "models",
+        "modelScenario": "ssp585",
+        "modelPeriod": "future",
+        "scenarioModel": "ACCESS-CM2",
+        "scenarioPeriod": "future",
+        "parameterYear": 2046,
+        "parameterAxis": "wetting",
+        "thresholdYear": 2046,
+        "experimentView": "response",
+        "temporalView": "difference",
+        "monitoringMode": "decision",
+        "classificationChanges": false,
+        "archive": false,
+        "customPlan": false,
+        "selectedFace": null,
+        "pendingMode": null,
+        "player": {
+          "sequenceId": "monitoring:annual:absolute:models:response:difference:wetting:ssp585:future:ACCESS-CM2:future:2046:2046:decision:false:individual",
+          "sequenceLabel": "Documented monitoring decision formation",
+          "direction": "monitoring",
+          "type": "decision",
+          "frameCount": 5,
+          "index": 0,
+          "requestedIndex": 0,
+          "requested": {
+            "sequenceId": "monitoring:annual:absolute:models:response:difference:wetting:ssp585:future:ACCESS-CM2:future:2046:2046:decision:false:individual",
+            "direction": "monitoring",
+            "type": "decision",
+            "index": 0,
+            "frameId": "monitoring:annual:0:persistence",
+            "label": "Persistence evidence",
+            "sourceId": null,
+            "configuration": {
+              "method": 1,
+              "solarLabel": "Seasonal V2.1",
+              "a": 0.15,
+              "b": 0.2,
+              "th": 0.4,
+              "models": [
+                "ACCESS-CM2",
+                "MRI-ESM2-0",
+                "MIROC6"
+              ],
+              "scenarios": [
+                "ssp245",
+                "ssp585"
+              ],
+              "periods": [
+                "2026–2035",
+                "2037–2046"
+              ],
+              "cases": 6,
+              "sensitivityYears": [
+                2026,
+                2046
+              ]
+            },
+            "frame": {
+              "stage": "persistence",
+              "label": "Persistence evidence",
+              "view": "decision",
+              "durationMs": 1900,
+              "configuration": {
+                "method": 1,
+                "solarLabel": "Seasonal V2.1",
+                "a": 0.15,
+                "b": 0.2,
+                "th": 0.4,
+                "models": [
+                  "ACCESS-CM2",
+                  "MRI-ESM2-0",
+                  "MIROC6"
+                ],
+                "scenarios": [
+                  "ssp245",
+                  "ssp585"
+                ],
+                "periods": [
+                  "2026–2035",
+                  "2037–2046"
+                ],
+                "cases": 6,
+                "sensitivityYears": [
+                  2026,
+                  2046
+                ]
+              },
+              "id": "monitoring:annual:0:persistence"
+            }
+          },
+          "displayed": {
+            "sequenceId": "monitoring:annual:absolute:models:response:difference:wetting:ssp585:future:ACCESS-CM2:future:2046:2046:decision:false:individual",
+            "direction": "monitoring",
+            "type": "decision",
+            "index": 0,
+            "frameId": "monitoring:annual:0:persistence",
+            "label": "Persistence evidence",
+            "sourceId": null,
+            "configuration": {
+              "method": 1,
+              "solarLabel": "Seasonal V2.1",
+              "a": 0.15,
+              "b": 0.2,
+              "th": 0.4,
+              "models": [
+                "ACCESS-CM2",
+                "MRI-ESM2-0",
+                "MIROC6"
+              ],
+              "scenarios": [
+                "ssp245",
+                "ssp585"
+              ],
+              "periods": [
+                "2026–2035",
+                "2037–2046"
+              ],
+              "cases": 6,
+              "sensitivityYears": [
+                2026,
+                2046
+              ]
+            },
+            "frame": {
+              "stage": "persistence",
+              "label": "Persistence evidence",
+              "view": "decision",
+              "durationMs": 1900,
+              "configuration": {
+                "method": 1,
+                "solarLabel": "Seasonal V2.1",
+                "a": 0.15,
+                "b": 0.2,
+                "th": 0.4,
+                "models": [
+                  "ACCESS-CM2",
+                  "MRI-ESM2-0",
+                  "MIROC6"
+                ],
+                "scenarios": [
+                  "ssp245",
+                  "ssp585"
+                ],
+                "periods": [
+                  "2026–2035",
+                  "2037–2046"
+                ],
+                "cases": 6,
+                "sensitivityYears": [
+                  2026,
+                  2046
+                ]
+              },
+              "id": "monitoring:annual:0:persistence"
+            },
+            "committedAt": 1484.5999999046326,
+            "loadToCommitMs": 14.5,
+            "renderedAt": 1485.0999999046326,
+            "loadToRenderMs": 15
+          },
+          "lastCompleted": {
+            "sequenceId": "monitoring:annual:absolute:models:response:difference:wetting:ssp585:future:ACCESS-CM2:future:2046:2046:decision:false:individual",
+            "direction": "monitoring",
+            "type": "decision",
+            "index": 0,
+            "frameId": "monitoring:annual:0:persistence",
+            "label": "Persistence evidence",
+            "sourceId": null,
+            "configuration": {
+              "method": 1,
+              "solarLabel": "Seasonal V2.1",
+              "a": 0.15,
+              "b": 0.2,
+              "th": 0.4,
+              "models": [
+                "ACCESS-CM2",
+                "MRI-ESM2-0",
+                "MIROC6"
+              ],
+              "scenarios": [
+                "ssp245",
+                "ssp585"
+              ],
+              "periods": [
+                "2026–2035",
+                "2037–2046"
+              ],
+              "cases": 6,
+              "sensitivityYears": [
+                2026,
+                2046
+              ]
+            },
+            "frame": {
+              "stage": "persistence",
+              "label": "Persistence evidence",
+              "view": "decision",
+              "durationMs": 1900,
+              "configuration": {
+                "method": 1,
+                "solarLabel": "Seasonal V2.1",
+                "a": 0.15,
+                "b": 0.2,
+                "th": 0.4,
+                "models": [
+                  "ACCESS-CM2",
+                  "MRI-ESM2-0",
+                  "MIROC6"
+                ],
+                "scenarios": [
+                  "ssp245",
+                  "ssp585"
+                ],
+                "periods": [
+                  "2026–2035",
+                  "2037–2046"
+                ],
+                "cases": 6,
+                "sensitivityYears": [
+                  2026,
+                  2046
+                ]
+              },
+              "id": "monitoring:annual:0:persistence"
+            },
+            "committedAt": 1484.5999999046326,
+            "loadToCommitMs": 14.5,
+            "renderedAt": 1485.0999999046326,
+            "loadToRenderMs": 15
+          },
+          "frame": {
+            "stage": "persistence",
+            "label": "Persistence evidence",
+            "view": "decision",
+            "durationMs": 1900,
+            "configuration": {
+              "method": 1,
+              "solarLabel": "Seasonal V2.1",
+              "a": 0.15,
+              "b": 0.2,
+              "th": 0.4,
+              "models": [
+                "ACCESS-CM2",
+                "MRI-ESM2-0",
+                "MIROC6"
+              ],
+              "scenarios": [
+                "ssp245",
+                "ssp585"
+              ],
+              "periods": [
+                "2026–2035",
+                "2037–2046"
+              ],
+              "cases": 6,
+              "sensitivityYears": [
+                2026,
+                2046
+              ]
+            },
+            "id": "monitoring:annual:0:persistence"
+          },
+          "status": "ready",
+          "error": null,
+          "playing": false,
+          "autoplayPending": false,
+          "speed": 1,
+          "loop": false,
+          "hidden": false,
+          "suspended": false,
+          "reducedMotion": true,
+          "tour": null,
+          "cacheEntries": 3,
+          "disposed": false
+        },
+        "requestedFrame": "monitoring:annual:0:persistence",
+        "displayedFrame": "monitoring:annual:0:persistence",
+        "scientificFrame": "persistence",
+        "displayedConfiguration": {
+          "method": 1,
+          "solarLabel": "Seasonal V2.1",
+          "a": 0.15,
+          "b": 0.2,
+          "th": 0.4,
+          "models": [
+            "ACCESS-CM2",
+            "MRI-ESM2-0",
+            "MIROC6"
+          ],
+          "scenarios": [
+            "ssp245",
+            "ssp585"
+          ],
+          "periods": [
+            "2026–2035",
+            "2037–2046"
+          ],
+          "cases": 6,
+          "sensitivityYears": [
+            2026,
+            2046
+          ]
+        },
+        "field": "v102:monitoring:persistence:decision",
+        "scale": {
+          "min": 0,
+          "max": 6,
+          "units": "of 6 climate cases",
+          "categorical": false
+        },
+        "selectedValue": null,
+        "panel": {
+          "mode": "monitoring",
+          "source": "models",
+          "frameId": "monitoring:annual:0:persistence",
+          "configuration": {
+            "method": 1,
+            "solarLabel": "Seasonal V2.1",
+            "a": 0.15,
+            "b": 0.2,
+            "th": 0.4,
+            "models": [
+              "ACCESS-CM2",
+              "MRI-ESM2-0",
+              "MIROC6"
+            ],
+            "scenarios": [
+              "ssp245",
+              "ssp585"
+            ],
+            "periods": [
+              "2026–2035",
+              "2037–2046"
+            ],
+            "cases": 6,
+            "sensitivityYears": [
+              2026,
+              2046
+            ]
+          },
+          "archive": false,
+          "variant": "decision",
+          "loading": false,
+          "year": null,
+          "selected": null,
+          "currentMean": null,
+          "annualPoints": 21,
+          "temporal": null,
+          "disposed": false
+        },
+        "data": {
+          "requests": [],
+          "bytes": 0,
+          "decodedBytes": 0,
+          "downloads": 0,
+          "derivedFrames": 0,
+          "cacheEntries": 0,
+          "preloadFailures": 0,
+          "staleRequests": 0,
+          "cacheIds": [],
+          "pendingIds": []
+        }
+      },
+      "animation": {
+        "transitioning": false,
+        "targetFrame": null,
+        "paintedFrame": "monitoring:annual:0:persistence",
+        "paintedAt": 1485.0999999046326,
+        "renderCount": 32,
+        "candidatesVisible": false,
+        "faceCount": 29468,
+        "field": "v102:monitoring:persistence:decision",
+        "scale": {
+          "min": 0,
+          "max": 6,
+          "units": "of 6 climate cases"
+        },
+        "canvas": {
+          "cssWidth": 1037,
+          "cssHeight": 704,
+          "width": 2074,
+          "height": 1408,
+          "dpr": 2,
+          "drawingBuffer": [
+            2074,
+            1408
+          ],
+          "viewport": [
+            0,
+            0,
+            2074,
+            1408
+          ],
+          "scissorTest": false
+        }
+      },
+      "interaction": {
+        "mode": "monitoring",
+        "blend": 1,
+        "measure": "absolute",
+        "difference": false,
+        "cutoff": 20,
+        "changesOnly": false,
+        "source": "models",
+        "sourceView": "magnitude",
+        "enhanced": false
+      },
+      "temporal": null,
+      "curveFace": null,
+      "referenceDays": null,
+      "comparisonDays": null
+    },
+    "canvasCount": 1
+  },
+  "screenshot": {
+    "file": "validation/v10.3/deployed/current-deployed-desktop.png",
+    "bytes": 470025,
+    "sha256": "7ce16f84bc36321ced10c15d50386f8e80e0899ff4033be9f4925eb76bfc2255"
+  },
+  "runtime": [
+    {
+      "file": "explorer-help.js",
+      "status": 200,
+      "deployedSha256": "414367827c226a6dfc34c94d715bc96a5afd62be5f72bdd055734f15aba650b7",
+      "baselineSha256": "414367827c226a6dfc34c94d715bc96a5afd62be5f72bdd055734f15aba650b7",
+      "equalsBaseline": true
+    },
+    {
+      "file": "explorer-research-panel.js",
+      "status": 200,
+      "deployedSha256": "5308a1b34b3a3cf301709644551eb91f11eea33f1e7ab1bccfea52e4fdcd7f95",
+      "baselineSha256": "5308a1b34b3a3cf301709644551eb91f11eea33f1e7ab1bccfea52e4fdcd7f95",
+      "equalsBaseline": true
+    },
+    {
+      "file": "explorer-v102.css",
+      "status": 200,
+      "deployedSha256": "0b9f1893aeb65a5f35a3e78db9fbe3410b242db329fb43b47d390b2ce8384d09",
+      "baselineSha256": "0b9f1893aeb65a5f35a3e78db9fbe3410b242db329fb43b47d390b2ce8384d09",
+      "equalsBaseline": true
+    }
+  ],
+  "passed": true,
+  "finishedUtc": "2026-12-17T17:12:07.020Z"
+}

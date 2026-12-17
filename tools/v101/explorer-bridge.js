@@ -18,7 +18,7 @@
   if(!isReference())return;
   if(mesh){if(mesh.userData.v101ToneMapped===undefined)mesh.userData.v101ToneMapped=mesh.material.toneMapped;mesh.material.toneMapped=false;}
   for(let i=0;i<reference.children.length;i++){const obj=reference.children[i];if(!obj.isMesh||state.materials.has(obj))continue;
-   const analytical=new THREE.MeshBasicMaterial({color:i?'#b8b9b4':'#e0e0da',side:THREE.DoubleSide,toneMapped:false});state.materials.set(obj,{original:obj.material,analytical});obj.material=analytical;
+   const analytical=new THREE.MeshBasicMaterial({color:i?globalThis.AveryScientificPalettes.states.detail:globalThis.AveryScientificPalettes.states.nonAnalytical,side:THREE.DoubleSide,toneMapped:false});state.materials.set(obj,{original:obj.material,analytical});obj.material=analytical;
   }
  }
  function fitArchitecture(type='iso'){
@@ -87,7 +87,7 @@
  };
  load=function(...args){cancelDaily('Spatial inputs changed');if(state.active)state.active.reject(abort('Scientific worker replaced'));state.active=null;state.cache.clear();state.forcing?.clear();state.forcing=null;state.forcingData=null;restoreStyles();const value=prior.load(...args);observeFailure();applyStyles();return value;};
  function showReference(vector,config){const result=base.showReference(vector,config);state.vector=vector;state.config=config;applyStyles();
-  if(config.zeroMask&&data&&mesh){const gray=new THREE.Color('#c4c5c0'),g=data.geometry,attr=mesh.geometry.attributes.color;
+  if(config.zeroMask&&data&&mesh){const gray=new THREE.Color(globalThis.AveryScientificPalettes.states.structural),g=data.geometry,attr=mesh.geometry.attributes.color;
    for(let t=0;t<g.triangle_face_ids.length;t++)if(config.zeroMask[g.triangle_face_ids[t]])for(let k=0;k<9;k+=3){const j=t*9+k;attr.array[j]=gray.r;attr.array[j+1]=gray.g;attr.array[j+2]=gray.b;}attr.needsUpdate=true;
   }return result;
  }

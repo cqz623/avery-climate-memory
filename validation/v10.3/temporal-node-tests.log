@@ -1,0 +1,19 @@
+✔ Gregorian dates retain leap days, century rules and UTC day identity (2.262166ms)
+✔ inclusive window statistics clip wet spells at both actual date boundaries (0.202583ms)
+✔ single-day windows never import a neighboring long wet spell (0.075ms)
+✔ initially wet analysis day is a clipped segment rather than an inferred new event (0.41425ms)
+✔ full-year dry and continuously wet cases retain zero and complete day coverage (0.180917ms)
+✔ full-precision threshold equality qualifies without an invented physical tolerance (0.079416ms)
+✔ Float32 boundary ambiguity prevents false exact window persistence and duration claims (0.116708ms)
+✔ threshold spans retain actual gaps and explicit ambiguous intervals (0.344083ms)
+✔ missing data, invalid date windows and invalid threshold inputs are rejected (0.19575ms)
+✔ annual records preserve authoritative wet-day counts, leap-year coverage and bridge-year scope (0.1785ms)
+✔ actual archived Float32 histories reproduce original annual wet days, events and longest runs (43.639708ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 84.623959
