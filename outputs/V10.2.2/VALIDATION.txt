@@ -1,0 +1,43 @@
+V10.2.2 — final native Chrome validation
+
+PASS — final frozen V3 presentation source.
+Completed UTC: 2026-12-17T00:48:31.253Z
+Browser: installed Google Chrome 159.0.8154.107 (native executable, headless).
+Authoritative report: after/results.json
+Baseline: merged main 7420b22417d532d440cff830d9944829e67e380d.
+
+31 checks passed; zero browser page errors.
+68 actual completed frames: annual 21 + uncertainty tour 39 + monitoring decision 5 + classification sensitivity 3.
+2,096 sampled animation frames. Dock footprint change = 0 CSSpx; loading-induced displacement = 0 CSSpx; committed research-panel anchor displacement = 0 CSSpx in all four sequences.
+Every completed frame's entire 29,468-face vector exactly matches the independently decoded original scientific sources. Frame labels, current frame positions, chart markers, annual/model-direction/parameter-matrix/category/decision values remain synchronized with the committed scientific frame. All five individual uncertainty sources and all map-view/configuration callbacks also passed.
+
+Dock geometry: 680×88 CSSpx at 1440×900 DPR1/2 and 1280×800 DPR2 ; 440×88 at 768×900 DPR1 ; 362×104 at 390×844 DPR2.
+All visible buttons, input controls, select controls and labels are inside the dock and their text is unclipped, including mobile Speed and Loop and active-tour controls.
+Dock bounds remain identical across Persistence, Uncertainty and Monitoring at each tested viewport. One native canvas, correct DPR drawing-buffer dimensions, no horizontal overflow and no cropped architecture.
+Actual building silhouette occlusion by dock: 0 pixels / 0% at all five tested viewport/DPR combinations.
+Desktop original architecture raster: before 749×537 CSSpx; after 780×553 CSSpx in all three modes. Mesh scale remains [1,1,1].
+
+Native control coverage: play/pause, previous/next, restart, keyboard timeline, all three playback speeds, loop wrap, chart click/keyboard, five-source keyboard navigation, tour exit/resume/restart, updated-year parameter-matrix callbacks, actual building face selection, selected-location details and original candidate selection.
+Existing JSON export candidates and primary configuration equal original monitoring-plan.json exactly. CSV includes all six original face IDs and exactly six candidate rows.
+Held real annual response: previous exact map vector, labels, legend, configuration, nodes and camera retained; zero loading displacement.
+Genuine unavailable annual response: visible error in fixed dock, last scientific evidence retained, native Play successfully retries.
+
+Media: 21 principal after PNG screenshots, plus separate actual architecture silhouettes; three immutable before/after desktop mode pairs included.
+Real playback WebM: after/recordings/floating-dock-real-playback.webm
+Duration: 9.32 s ; 1440×900 ; 21 actual annual frames at 2× ; 1,929,191 bytes.
+SHA-256: e67ebb988415dea09fdd6693a9e5384ee74aba64719ba01f403d11cc233b882d
+Recording decoded and measured in Chrome. No mocked arrays, fabricated frames or synthetic playback.
+
+Final source guard: SHA-256 of all eight served runtime source files exactly matches after/results.json sourceHashes at completion. Observation hooks are appended only to test HTML responses; production runtime files and scientific responses are not modified by this harness. Native source checks reuse tools/v1021/source-expectations.cjs. Separate root preservation audit and targeted component checks cover unchanged scientific source files and existing component behavior.
+
+Reproduce:
+python3 tools/v1022/serve.py --port 8785
+NODE_PATH=../test-tools/node_modules node tests/v1022-native.cjs before
+NODE_PATH=../test-tools/node_modules node tests/v1022-native.cjs after
+
+Attempt history retained under diagnostics/: V1 runtime acceptance passed through layout but stopped on a test-only nested-summary selector; a focused follow-up exposed the plan being a section within selected-location disclosures. The harness now opens its real ancestor disclosures with native clicks. Focused preservation checks passed. A V2 partial run was cancelled after root supplied final V3 text. The final full V3 run passed all checks on one source snapshot and supersedes every diagnostic attempt. No production change was required by either harness selector correction.
+
+The source-routing test disables browser HTTP caching; this is a scientific synchronization/layout check, not an HTTP-cache or scientific-engine performance benchmark. No large legacy test suite or scientific engine rerun was invoked.
+
+Root-run existing Node checks:79 passed/0failed; targeted original Grasshopper and spatial checks:2passed/0failed. Logs:../../validation/v10.2.2/node-existing.log and node-scientific-reference.log.
+Independent final audit:4,695 original files/4,689 exact/six reviewed presentation changes,12 exact code guards. See ../../validation/v10.2.2/review.json.

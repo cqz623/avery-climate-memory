@@ -38,7 +38,8 @@
   });
  }
  // The V10.2 header and player have their own layout rows. Fit only the actual
- // available canvas, leaving the compact in-canvas legend clear. No scene scale.
+ // expanded canvas and the floating dock inset, leaving the architecture clear.
+ // Recovered footer space preserves architectural size; no geometry is scaled.
  function fitArchitecture(type='iso'){
   if(!mesh||!inExplorer())return oldFit(type);
   // Clear pending orbit/pan/zoom deltas before applying an explicit view fit.
@@ -50,7 +51,8 @@
   const dir=type==='current'?camera.position.clone().sub(controls.target):type==='top'?new THREE.Vector3(0,-.001,1):type==='elevation'?new THREE.Vector3(Math.sin(azimuth),Math.cos(azimuth),.02):new THREE.Vector3(Math.sin(azimuth)*Math.cos(elevation),Math.cos(azimuth)*Math.cos(elevation),Math.sin(elevation));
   if(dir.lengthSq()<1e-12)dir.set(1,-1,1);dir.normalize();controls.target.copy(center);
   const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;
-  const top=12,bottom=12,right=new THREE.Vector3().crossVectors(camera.up,dir).normalize(),up=new THREE.Vector3().crossVectors(dir,right).normalize();
+  const dock=document.getElementById('v102Playback')?.getBoundingClientRect(),hostBounds=host.getBoundingClientRect();
+  const top=12,bottom=dock?.height?Math.min(Math.max(12,h-48),Math.max(12,hostBounds.bottom-dock.top+12)):12,right=new THREE.Vector3().crossVectors(camera.up,dir).normalize(),up=new THREE.Vector3().crossVectors(dir,right).normalize();
   const f=1/Math.tan(camera.fov*Math.PI/360),xLimit=.82,yLimit=Math.max(.25,(h-top-bottom)/h)*.96;
   camera.aspect=w/h;scene.updateMatrixWorld(true);const objects=[...(mesh.visible?[mesh]:[]),...(referenceGroupVisible()?reference.children:[])];
   const count=objects.reduce((sum,obj)=>sum+(obj.geometry?.attributes.position?.count||0),0);
