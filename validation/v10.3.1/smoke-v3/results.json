@@ -1,0 +1,4743 @@
+{
+  "schemaVersion": "avery-v10.3.1-native/1.0",
+  "stage": "after",
+  "base": "http://127.0.0.1:8791/avery-climate-memory/",
+  "beforeCommit": "ccbe02fbe4b9591488b12265e43d18cc3bea8add",
+  "startedUtc": "2026-12-18T00:34:49.393Z",
+  "sourceHashes": {
+    "index.html": "6fc807fcd87ca7669e5bd052dee1b426ef3e349b2d85441fe070d74285832476",
+    "explorer-research-panel.js": "c402e2cd142faeafbfa63c0e1adcd5db02e11a63d00f4e0b671569525507bf02",
+    "explorer-research-panel.css": "b56dbef12819f3f895af29cdf5222bf30c3e2543b15b64732d29c9fa21854a95",
+    "explorer-research.js": "631d8f499512ad741932c78a89ed88dd0ccf92ae16db6947b70a1b5067d75c83",
+    "explorer-playback.js": "c3de4e9e06e958cb7fd270787f2149c4c90e827abf5c886211429915e7468050",
+    "explorer-playback.css": "5e731aae6f3c80351b0186a8080e3fa38f6f27e7e8a4ea049861a8a9482ec6ee",
+    "explorer-ui-v102.js": "d1218321e35631ab8a15ef958977a4fca91e6e5548ebc6842350f559c33f2b8e",
+    "explorer-v102.css": "0b9f1893aeb65a5f35a3e78db9fbe3410b242db329fb43b47d390b2ce8384d09",
+    "explorer-help.js": "414367827c226a6dfc34c94d715bc96a5afd62be5f72bdd055734f15aba650b7",
+    "explorer-help.css": "37ae4093fbd1b971878bffd7d53eb766171420fe65a6e47ea575336bfa3729c1",
+    "explorer-context.js": "b114d0cd9c7cc9182b2be3c55c478427d46ff893909230bd1a922f926f990f0d",
+    "explorer-temporal.js": "c1df6d5e341c57d812abb3dc8bbb3c951d6f26613b685f060a86cd6db32e1ca7",
+    "explorer-spatial.js": "b5a9ce4256b5d36f9d36e9d4b428be2d73ee0e4eddd05dd962be02232cec43a6",
+    "explorer-candidate-labels.js": "9be52322058e75611b1ea1d73ca8c77af1948fead3f1241b52d1a2fd2f51e131",
+    "explorer-candidate-labels.css": "566c96e386b4b23dbf30e8651b84a3139009e8c3bd1f3f1ab81330f3c8fd1578",
+    "publication.css": "d4e919a9cc67217fb7f001ec1463f96f9e6777f8510676ffe83d0795a0b69473",
+    "publication.js": "7b22dbae140d4970acfc8288f512c1be9dfc1314aa7a4ab618b4f0e7a1d3438c",
+    "findings.css": "5c079ff5fa3227517a170de6b50e3d87349f170b8e008d215e1f9f7398a243f1",
+    "methodology.css": "ece55a9b7b94f38c1aa7674a45df733549d2a68c752d79758631a8a956a24732",
+    "findings.html": "74383ec9610f753a135dd3f83cfde14678d13bc0358a127fd20395c10045fbb5",
+    "methodology.html": "5ed237d75cb0939dce3373c7d5e6bc78deaa3eb36eab36151157f8f6578e4e5c",
+    "scientific-palettes.js": "60808a9bbe6e8459eced3fedec6413d84c1d15b0835bb6a8364b440366f4ba35",
+    "research-instrument.css": "ed187713abdcdf3e54c9a4834ddc55f904597229db19e165dc55bb68ac9bbe37",
+    "layout-refinement.css": "e8975c4124a886938df1d3311ec9342eab542813d89213d3ed143a1ba6ba9bc4"
+  },
+  "checks": [
+    {
+      "name": "Archived enhanced0–50% legend retains exact domain, clipping disclosure, structural distinction and values",
+      "passed": true,
+      "cases": 2
+    },
+    {
+      "name": "Actual full-page and close-up composition; three-level timeline, semantic groups and viewport legend",
+      "passed": true,
+      "cases": 6
+    }
+  ],
+  "sequences": [],
+  "screenshots": [
+    {
+      "file": "validation/v10.3.1/smoke-v3/archive-enhanced-legend-closed-1440.png",
+      "bytes": 504636,
+      "sha256": "92ef12d230ecd6fb9459c2aee4fe893613b362759a362c3092e08dfd31ee3d97"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/archive-enhanced-legend-open-1440.png",
+      "bytes": 548109,
+      "sha256": "746b07f3b33665a3f01753d23c3190b7ecdd75ba9a41a9709727f22e296699a0"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/archive-enhanced-legend-closed-1024.png",
+      "bytes": 164429,
+      "sha256": "777a7453f42dda385f8c2d266be00cb8d0047ef32f4ca4014f62cbbfce1f94c6"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/archive-enhanced-legend-open-1024.png",
+      "bytes": 174762,
+      "sha256": "c17de0999ff84163f8486ad79c80095310dbe4cb775cd29f04ad1f87563f2163"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/full-page-1440-persistence.png",
+      "sha256": "b4eb56b161c1515248ca9659440b318df75444c430161a876f3e7202d6b0e4fc",
+      "bytes": 450469
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/upper-controls-1440-persistence.png",
+      "sha256": "c250e298d3a441a550eab2995c6c8021a0da0443e05ef7a39f9214901038f190",
+      "bytes": 30350
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/playback-closeup-1440-persistence.png",
+      "sha256": "14a4df4f9f23e4446f0999f9349997a59ed9eb56cccb203d0c349df8bacb8faf",
+      "bytes": 18230
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/full-page-1440-uncertainty.png",
+      "sha256": "17d590055e6c40c76bbf77e37b63d9b0c119b2ab2c509aaea55abc34964ef9b5",
+      "bytes": 483252
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/upper-controls-1440-uncertainty.png",
+      "sha256": "e87b93d5c7e3cb596f2252612f5fa672d6541d2ca687ae42d4951f410ec54196",
+      "bytes": 42962
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/playback-closeup-1440-uncertainty.png",
+      "sha256": "8a5577ec80bf57dae78615a30051268c51760087672bb78c93fe0f1ceaeaeac8",
+      "bytes": 19868
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/full-page-1440-monitoring.png",
+      "sha256": "665ecb422efe2e2160966a30fbdc56e9024e856601e40c77cf9ac6404a698476",
+      "bytes": 465579
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/upper-controls-1440-monitoring.png",
+      "sha256": "7141b4a8d07e5fce0fc2f8754cca71efd2582e8ee0c3027df8b161d4b0936c04",
+      "bytes": 26863
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/playback-closeup-1440-monitoring.png",
+      "sha256": "b300647ed4cb452a9efb91cf93e7112d22c2436a2425608228935ad7051db9b2",
+      "bytes": 16909
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/full-page-390-persistence.png",
+      "sha256": "9dbf66f8724c6481f33f9fb15d6dd42f22feebbded6c6b936fe2b6fee6ac55e9",
+      "bytes": 320718
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/upper-controls-390-persistence.png",
+      "sha256": "d062016df7ab9b2b4175812effdaae07a909f1a1963d4b9bef717d253ade8642",
+      "bytes": 26686
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/playback-closeup-390-persistence.png",
+      "sha256": "609848ff3e2caf920840606dd82fe8dce0f7f0cf038941d8d60b120558d35269",
+      "bytes": 16278
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/full-page-390-uncertainty.png",
+      "sha256": "84e4be0d7be005dd479c0f9c639fcfafd02c932f26f88f668e48c5d7c6ff46e3",
+      "bytes": 349428
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/upper-controls-390-uncertainty.png",
+      "sha256": "b6518fe4e8f2601c0df051e58a6a3b418ae49c46f43513881c3ad552712a2899",
+      "bytes": 42647
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/playback-closeup-390-uncertainty.png",
+      "sha256": "cc4c9e9c6e05ee84bc30726d4e3d1bd8978380c93bbd6f4d7c5099fa66c262e5",
+      "bytes": 16688
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/full-page-390-monitoring.png",
+      "sha256": "70156de961c68f6a6aa0e2193f3bf84393914160e110bbab548b1b8e1816e531",
+      "bytes": 448090
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/upper-controls-390-monitoring.png",
+      "sha256": "9f85b8f45568f39d0debebc3a85990001fe53595aa3a447fd2140598f1c73bba",
+      "bytes": 23672
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/playback-closeup-390-monitoring.png",
+      "sha256": "32fb1cc5ef696a21f9d6d58103b3b69139e141f0c71de734536ded7adcbc7f82",
+      "bytes": 14680
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/touch-slider-endpoints.png",
+      "bytes": 170360,
+      "sha256": "729868d9dd87d716ce5530052a67a1744283837e52090848f2df246768acbb0d"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/local-controls-390-models.png",
+      "bytes": 170935,
+      "sha256": "a7f913450099ad064dba7ea9e83ee8631e2ce77a6107b15ad0626d961a28155d"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/local-controls-390-scenarios.png",
+      "bytes": 190920,
+      "sha256": "ebc559873d6e296228f944a30e9d8744371fd34dad660ca69f892051df16e7bd"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/local-controls-390-parameters-wetting.png",
+      "bytes": 160615,
+      "sha256": "2aa32490bad3395635a800881fdacfc93891492e331bd4a8666a6dd13fdba808"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/local-controls-390-parameters-drying.png",
+      "bytes": 165616,
+      "sha256": "75a8ce3e2662a327eec57456de97a7af9fc0db09f6026e1792e8de327ad8a77e"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/local-controls-390-temporal.png",
+      "bytes": 169735,
+      "sha256": "b82fe56d972f2e84449d3509855740693adb3926e6497e8f248674081c1f04cd"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/local-controls-390-threshold.png",
+      "bytes": 183308,
+      "sha256": "90483420955bb6b5873c1ede00aad8e4485342fde39e64d89209af61dac9569b"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3/local-controls-768-models.png",
+      "bytes": 374090,
+      "sha256": "f04bded3aa0bc316a83fdf3d714814ccd4fefa8ec59f1e65d5b840b3331f6997"
+    }
+  ],
+  "videos": [],
+  "errors": [],
+  "groups": [
+    "refinement",
+    "archive-legend",
+    "local-layout",
+    "layout"
+  ],
+  "viewportFilter": null,
+  "scope": "Native installed Google Chrome; production real timers, authoritative arrays and original geometry. Only observation hooks are appended to served HTML. Before runtime overlays are pinned to V10.3 implementation23360c8. No data responses are substituted except documented held/error response tests.",
+  "browser": "159.0.8154.112",
+  "archiveLegend": [
+    {
+      "width": 1440,
+      "dpr": 2,
+      "config": {
+        "min": 0,
+        "max": 50,
+        "units": "% of simulated days",
+        "palette": [
+          "#E8FAFC",
+          "#A0EDF3",
+          "#04DDF0",
+          "#0097B0",
+          "#00465D"
+        ]
+      },
+      "closed": {
+        "x": 872.796875,
+        "y": 171,
+        "right": 1024.796875,
+        "bottom": 264.03125,
+        "width": 152,
+        "height": 93.03125,
+        "scrollWidth": 150,
+        "clientWidth": 150,
+        "view": {
+          "x": 0,
+          "y": 163,
+          "right": 1036.796875,
+          "bottom": 900
+        },
+        "text": "Future 2037–2046 · modeled persistence · enhanced contrast0–50%0%50Future 2037–2046 · modeled persistence · enhanced contrast0–50%Units: % of simulated daysSource & interpretationNo modeled wetting mechanism; not field-verified drynessNeutral roof, trim and other reference/context geometry carries no analytical persistence value. It is distinct from zero response on an original analysis face.ACCESS-CM2 / SSP5-8.5 / Seasonal V2.1 / α0.15 β0.20 θ0.40; reference2026–2035 → future2037–2046; independently fixed2021–2031 normalizationActual pooled qualifying-day persistence; fixed shared absolute scale. Enhanced display saturates 0.0063% of original area; selected endpoint values remain exact. Display palette response-cyan; color alone does not establish physical risk.Enhanced0–50% display · 0.0063% original area outside range. Exact endpoint values retained."
+      },
+      "openText": "Future 2037–2046 · modeled persistence · enhanced contrast0–50%\n0\n%\n50\n\nFuture 2037–2046 · modeled persistence · enhanced contrast0–50%\n\nUnits: % of simulated days\n\nSource & interpretation\n\nNo modeled wetting mechanism; not field-verified dryness\n\nNeutral roof, trim and other reference/context geometry carries no analytical persistence value. It is distinct from zero response on an original analysis face.\n\nACCESS-CM2 / SSP5-8.5 / Seasonal V2.1 / α0.15 β0.20 θ0.40; reference2026–2035 → future2037–2046; independently fixed2021–2031 normalization\n\nActual pooled qualifying-day persistence; fixed shared absolute scale. Enhanced display saturates 0.0063% of original area; selected endpoint values remain exact. Display palette response-cyan; color alone does not establish physical risk.\n\nEnhanced0–50% display · 0.0063% original area outside range. Exact endpoint values retained."
+    },
+    {
+      "width": 1024,
+      "dpr": 1,
+      "config": {
+        "min": 0,
+        "max": 50,
+        "units": "% of simulated days",
+        "palette": [
+          "#E8FAFC",
+          "#A0EDF3",
+          "#04DDF0",
+          "#0097B0",
+          "#00465D"
+        ]
+      },
+      "closed": {
+        "x": 618,
+        "y": 167,
+        "right": 720,
+        "bottom": 249.34375,
+        "width": 102,
+        "height": 82.34375,
+        "scrollWidth": 100,
+        "clientWidth": 100,
+        "view": {
+          "x": 0,
+          "y": 163,
+          "right": 724,
+          "bottom": 768
+        },
+        "text": "Future 2037–2046 · modeled persistence · enhanced contrast0–50%0%50Future 2037–2046 · modeled persistence · enhanced contrast0–50%Units: % of simulated daysSource & interpretationNo modeled wetting mechanism; not field-verified drynessNeutral roof, trim and other reference/context geometry carries no analytical persistence value. It is distinct from zero response on an original analysis face.ACCESS-CM2 / SSP5-8.5 / Seasonal V2.1 / α0.15 β0.20 θ0.40; reference2026–2035 → future2037–2046; independently fixed2021–2031 normalizationActual pooled qualifying-day persistence; fixed shared absolute scale. Enhanced display saturates 0.0063% of original area; selected endpoint values remain exact. Display palette response-cyan; color alone does not establish physical risk.Enhanced0–50% display · 0.0063% original area outside range. Exact endpoint values retained."
+      },
+      "openText": "Future 2037–2046 · modeled persistence · enhanced contrast0–50%\n0\n%\n50\n\nFuture 2037–2046 · modeled persistence · enhanced contrast0–50%\n\nUnits: % of simulated days\n\nSource & interpretation\n\nNo modeled wetting mechanism; not field-verified dryness\n\nNeutral roof, trim and other reference/context geometry carries no analytical persistence value. It is distinct from zero response on an original analysis face.\n\nACCESS-CM2 / SSP5-8.5 / Seasonal V2.1 / α0.15 β0.20 θ0.40; reference2026–2035 → future2037–2046; independently fixed2021–2031 normalization\n\nActual pooled qualifying-day persistence; fixed shared absolute scale. Enhanced display saturates 0.0063% of original area; selected endpoint values remain exact. Display palette response-cyan; color alone does not establish physical risk.\n\nEnhanced0–50% display · 0.0063% original area outside range. Exact endpoint values retained."
+    }
+  ],
+  "touchSliderEndpoints": {
+    "width": 390,
+    "dpr": 2,
+    "indices": [
+      20,
+      0
+    ],
+    "actualTouch": true,
+    "passed": true
+  },
+  "refinement": [
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "persistence",
+      "rects": {
+        "header": {
+          "x": 0,
+          "y": 74,
+          "right": 1036.796875,
+          "bottom": 184,
+          "width": 1036.796875,
+          "height": 110,
+          "display": "flex",
+          "fontSize": 14,
+          "gap": 8,
+          "radius": "0px"
+        },
+        "primary": {
+          "x": 16,
+          "y": 82,
+          "right": 469.546875,
+          "bottom": 120,
+          "width": 453.546875,
+          "height": 38,
+          "display": "flex",
+          "fontSize": 14,
+          "gap": 12,
+          "radius": "0px"
+        },
+        "advanced": {
+          "x": 902.09375,
+          "y": 85,
+          "right": 1020.796875,
+          "bottom": 117,
+          "width": 118.703125,
+          "height": 32,
+          "display": "block",
+          "fontSize": 11,
+          "gap": null,
+          "radius": "6px"
+        },
+        "local": {
+          "x": 16,
+          "y": 128,
+          "right": 367,
+          "bottom": 175,
+          "width": 351,
+          "height": 47,
+          "display": "flex",
+          "fontSize": 9,
+          "gap": 8,
+          "radius": "0px"
+        },
+        "legend": {
+          "x": 872.796875,
+          "y": 192,
+          "right": 1024.796875,
+          "bottom": 252.34375,
+          "width": 152,
+          "height": 60.34375,
+          "display": "block",
+          "fontSize": 9,
+          "gap": null,
+          "radius": "6px"
+        },
+        "view": {
+          "x": 0,
+          "y": 184,
+          "right": 1036.796875,
+          "bottom": 900,
+          "width": 1036.796875,
+          "height": 716,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "canvas": {
+          "x": 0,
+          "y": 184,
+          "right": 1037,
+          "bottom": 900,
+          "width": 1037,
+          "height": 716,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "dock": {
+          "x": 178.390625,
+          "y": 772,
+          "right": 858.390625,
+          "bottom": 880,
+          "width": 680,
+          "height": 108,
+          "display": "grid",
+          "fontSize": 10,
+          "gap": 4,
+          "radius": "14px"
+        },
+        "heading": {
+          "x": 197.390625,
+          "y": 782,
+          "right": 839.390625,
+          "bottom": 806,
+          "width": 642,
+          "height": 24,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 12,
+          "radius": "0px"
+        },
+        "timeline": {
+          "x": 197.390625,
+          "y": 809,
+          "right": 839.390625,
+          "bottom": 833,
+          "width": 642,
+          "height": 24,
+          "display": "block",
+          "fontSize": 10,
+          "gap": null,
+          "radius": "0px"
+        },
+        "controls": {
+          "x": 197.390625,
+          "y": 837,
+          "right": 839.390625,
+          "bottom": 869,
+          "width": 642,
+          "height": 32,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 16,
+          "radius": "0px"
+        },
+        "transport": {
+          "x": 197.390625,
+          "y": 837,
+          "right": 345.390625,
+          "bottom": 869,
+          "width": 148,
+          "height": 32,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 6,
+          "radius": "0px"
+        },
+        "settings": {
+          "x": 704.40625,
+          "y": 837,
+          "right": 839.390625,
+          "bottom": 869,
+          "width": 134.984375,
+          "height": 32,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 12,
+          "radius": "0px"
+        },
+        "sidebar": {
+          "x": 1036.796875,
+          "y": 74,
+          "right": 1439.984375,
+          "bottom": 900,
+          "width": 403.1875,
+          "height": 826,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        }
+      },
+      "controls": [
+        {
+          "id": "explorerMap-persistence",
+          "tag": "BUTTON",
+          "box": {
+            "x": 16,
+            "y": 82,
+            "right": 163.65625,
+            "bottom": 120,
+            "width": 147.65625,
+            "height": 38,
+            "display": "block",
+            "fontSize": 14,
+            "gap": null,
+            "radius": "8px"
+          },
+          "name": "Persistence",
+          "hit": true,
+          "scrollWidth": 146,
+          "clientWidth": 146
+        },
+        {
+          "id": "explorerMap-uncertainty",
+          "tag": "BUTTON",
+          "box": {
+            "x": 175.65625,
+            "y": 82,
+            "right": 318.9375,
+            "bottom": 120,
+            "width": 143.28125,
+            "height": 38,
+            "display": "block",
+            "fontSize": 14,
+            "gap": null,
+            "radius": "8px"
+          },
+          "name": "Uncertainty",
+          "hit": true,
+          "scrollWidth": 141,
+          "clientWidth": 141
+        },
+        {
+          "id": "explorerMap-monitoring",
+          "tag": "BUTTON",
+          "box": {
+            "x": 330.9375,
+            "y": 82,
+            "right": 469.546875,
+            "bottom": 120,
+            "width": 138.609375,
+            "height": 38,
+            "display": "block",
+            "fontSize": 14,
+            "gap": null,
+            "radius": "8px"
+          },
+          "name": "Monitoring",
+          "hit": true,
+          "scrollWidth": 137,
+          "clientWidth": 137
+        },
+        {
+          "id": "openAdvanced",
+          "tag": "BUTTON",
+          "box": {
+            "x": 902.09375,
+            "y": 85,
+            "right": 1020.796875,
+            "bottom": 117,
+            "width": 118.703125,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Advanced simulation",
+          "hit": true,
+          "scrollWidth": 117,
+          "clientWidth": 117
+        },
+        {
+          "id": "v102PersistenceMode",
+          "tag": "SELECT",
+          "box": {
+            "x": 16,
+            "y": 143,
+            "right": 207,
+            "bottom": 175,
+            "width": 191,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Investigation",
+          "hit": true,
+          "scrollWidth": 189,
+          "clientWidth": 189
+        },
+        {
+          "id": "v102PersistenceView",
+          "tag": "SELECT",
+          "box": {
+            "x": 223,
+            "y": 143,
+            "right": 367,
+            "bottom": 175,
+            "width": 144,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Map",
+          "hit": true,
+          "scrollWidth": 142,
+          "clientWidth": 142
+        },
+        {
+          "id": "v102Timeline",
+          "tag": "INPUT",
+          "box": {
+            "x": 197.390625,
+            "y": 809,
+            "right": 839.390625,
+            "bottom": 833,
+            "width": 642,
+            "height": 24,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Research frame",
+          "hit": true,
+          "scrollWidth": 642,
+          "clientWidth": 642
+        },
+        {
+          "id": "v102PlayPause",
+          "tag": "BUTTON",
+          "box": {
+            "x": 197.390625,
+            "y": 837,
+            "right": 231.390625,
+            "bottom": 869,
+            "width": 34,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "7px"
+          },
+          "name": "Play playback",
+          "hit": true,
+          "scrollWidth": 32,
+          "clientWidth": 32
+        },
+        {
+          "id": "v102Previous",
+          "tag": "BUTTON",
+          "box": {
+            "x": 237.390625,
+            "y": 837,
+            "right": 269.390625,
+            "bottom": 869,
+            "width": 32,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Previous frame",
+          "hit": true,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Next",
+          "tag": "BUTTON",
+          "box": {
+            "x": 275.390625,
+            "y": 837,
+            "right": 307.390625,
+            "bottom": 869,
+            "width": 32,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Next frame",
+          "hit": true,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Restart",
+          "tag": "BUTTON",
+          "box": {
+            "x": 313.390625,
+            "y": 837,
+            "right": 345.390625,
+            "bottom": 869,
+            "width": 32,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Restart",
+          "hit": true,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Speed",
+          "tag": "SELECT",
+          "box": {
+            "x": 710.40625,
+            "y": 838,
+            "right": 770.40625,
+            "bottom": 868,
+            "width": 60,
+            "height": 30,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Playback speed",
+          "hit": true,
+          "scrollWidth": 58,
+          "clientWidth": 58
+        },
+        {
+          "id": "v102Loop",
+          "tag": "INPUT",
+          "box": {
+            "x": 782.40625,
+            "y": 845,
+            "right": 810.40625,
+            "bottom": 861,
+            "width": 28,
+            "height": 16,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "10px"
+          },
+          "name": "Loop",
+          "hit": true,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        }
+      ],
+      "stages": [
+        {
+          "id": "explorerMap-persistence",
+          "box": {
+            "x": 16,
+            "y": 82,
+            "right": 163.65625,
+            "bottom": 120,
+            "width": 147.65625,
+            "height": 38,
+            "display": "block",
+            "fontSize": 14,
+            "gap": null,
+            "radius": "8px"
+          },
+          "number": {
+            "x": 29,
+            "y": 97.75,
+            "right": 39.84375,
+            "bottom": 106.75,
+            "width": 10.84375,
+            "height": 9,
+            "display": "block",
+            "fontSize": 9,
+            "gap": null,
+            "radius": "0px"
+          }
+        },
+        {
+          "id": "explorerMap-uncertainty",
+          "box": {
+            "x": 175.65625,
+            "y": 82,
+            "right": 318.9375,
+            "bottom": 120,
+            "width": 143.28125,
+            "height": 38,
+            "display": "block",
+            "fontSize": 14,
+            "gap": null,
+            "radius": "8px"
+          },
+          "number": {
+            "x": 188.65625,
+            "y": 97.75,
+            "right": 199.5,
+            "bottom": 106.75,
+            "width": 10.84375,
+            "height": 9,
+            "display": "block",
+            "fontSize": 9,
+            "gap": null,
+            "radius": "0px"
+          }
+        },
+        {
+          "id": "explorerMap-monitoring",
+          "box": {
+            "x": 330.9375,
+            "y": 82,
+            "right": 469.546875,
+            "bottom": 120,
+            "width": 138.609375,
+            "height": 38,
+            "display": "block",
+            "fontSize": 14,
+            "gap": null,
+            "radius": "8px"
+          },
+          "number": {
+            "x": 343.9375,
+            "y": 97.75,
+            "right": 354.78125,
+            "bottom": 106.75,
+            "width": 10.84375,
+            "height": 9,
+            "display": "block",
+            "fontSize": 9,
+            "gap": null,
+            "radius": "0px"
+          }
+        }
+      ],
+      "legendInView": true,
+      "toolbarHeight": 110,
+      "sidebarOverflow": "auto",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "uncertainty",
+      "rects": {
+        "header": {
+          "x": 0,
+          "y": 74,
+          "right": 1036.796875,
+          "bottom": 184,
+          "width": 1036.796875,
+          "height": 110,
+          "display": "flex",
+          "fontSize": 14,
+          "gap": 8,
+          "radius": "0px"
+        },
+        "primary": {
+          "x": 16,
+          "y": 82,
+          "right": 469.59375,
+          "bottom": 120,
+          "width": 453.59375,
+          "height": 38,
+          "display": "flex",
+          "fontSize": 14,
+          "gap": 12,
+          "radius": "0px"
+        },
+        "advanced": {
+          "x": 902.09375,
+          "y": 85,
+          "right": 1020.796875,
+          "bottom": 117,
+          "width": 118.703125,
+          "height": 32,
+          "display": "block",
+          "fontSize": 11,
+          "gap": null,
+          "radius": "6px"
+        },
+        "local": {
+          "x": 360.515625,
+          "y": 128,
+          "right": 809.515625,
+          "bottom": 175,
+          "width": 449,
+          "height": 47,
+          "display": "flex",
+          "fontSize": 9,
+          "gap": 8,
+          "radius": "0px"
+        },
+        "legend": {
+          "x": 872.796875,
+          "y": 192,
+          "right": 1024.796875,
+          "bottom": 262.6875,
+          "width": 152,
+          "height": 70.6875,
+          "display": "block",
+          "fontSize": 9,
+          "gap": null,
+          "radius": "6px"
+        },
+        "view": {
+          "x": 0,
+          "y": 184,
+          "right": 1036.796875,
+          "bottom": 900,
+          "width": 1036.796875,
+          "height": 716,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "canvas": {
+          "x": 0,
+          "y": 184,
+          "right": 1037,
+          "bottom": 900,
+          "width": 1037,
+          "height": 716,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "dock": {
+          "x": 178.390625,
+          "y": 772,
+          "right": 858.390625,
+          "bottom": 880,
+          "width": 680,
+          "height": 108,
+          "display": "grid",
+          "fontSize": 10,
+          "gap": 4,
+          "radius": "14px"
+        },
+        "heading": {
+          "x": 197.390625,
+          "y": 782,
+          "right": 839.390625,
+          "bottom": 806,
+          "width": 642,
+          "height": 24,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 12,
+          "radius": "0px"
+        },
+        "timeline": {
+          "x": 197.390625,
+          "y": 809,
+          "right": 839.390625,
+          "bottom": 833,
+          "width": 642,
+          "height": 24,
+          "display": "block",
+          "fontSize": 10,
+          "gap": null,
+          "radius": "0px"
+        },
+        "controls": {
+          "x": 197.390625,
+          "y": 837,
+          "right": 839.390625,
+          "bottom": 869,
+          "width": 642,
+          "height": 32,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 16,
+          "radius": "0px"
+        },
+        "transport": {
+          "x": 197.390625,
+          "y": 837,
+          "right": 345.390625,
+          "bottom": 869,
+          "width": 148,
+          "height": 32,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 6,
+          "radius": "0px"
+        },
+        "settings": {
+          "x": 704.40625,
+          "y": 837,
+          "right": 839.390625,
+          "bottom": 869,
+          "width": 134.984375,
+          "height": 32,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 12,
+          "radius": "0px"
+        },
+        "sidebar": {
+          "x": 1036.796875,
+          "y": 74,
+          "right": 1439.984375,
+          "bottom": 900,
+          "width": 403.1875,
+          "height": 826,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        }
+      },
+      "controls": [
+        {
+          "id": "explorerMap-persistence",
+          "tag": "BUTTON",
+          "box": {
+            "x": 16,
+            "y": 82,
+            "right": 160.859375,
+            "bottom": 120,
+            "width": 144.859375,
+            "height": 38,
+            "display": "block",
+            "fontSize": 14,
+            "gap": null,
+            "radius": "8px"
+          },
+          "name": "Persistence",
+          "hit": true,
+          "scrollWidth": 143,
+          "clientWidth": 143
+        },
+        {
+          "id": "explorerMap-uncertainty",
+          "tag": "BUTTON",
+          "box": {
+            "x": 172.859375,
+            "y": 82,
+            "right": 318.984375,
+            "bottom": 120,
+            "width": 146.125,
+            "height": 38,
+            "display": "block",
+            "fontSize": 14,
+            "gap": null,
+            "radius": "8px"
+          },
+          "name": "Uncertainty",
+          "hit": true,
+          "scrollWidth": 144,
+          "clientWidth": 144
+        },
+        {
+          "id": "explorerMap-monitoring",
+          "tag": "BUTTON",
+          "box": {
+            "x": 330.984375,
+            "y": 82,
+            "right": 469.59375,
+            "bottom": 120,
+            "width": 138.609375,
+            "height": 38,
+            "display": "block",
+            "fontSize": 14,
+            "gap": null,
+            "radius": "8px"
+          },
+          "name": "Monitoring",
+          "hit": true,
+          "scrollWidth": 137,
+          "clientWidth": 137
+        },
+        {
+          "id": "openAdvanced",
+          "tag": "BUTTON",
+          "box": {
+            "x": 902.09375,
+            "y": 85,
+            "right": 1020.796875,
+            "bottom": 117,
+            "width": 118.703125,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Advanced simulation",
+          "hit": true,
+          "scrollWidth": 117,
+          "clientWidth": 117
+        },
+        {
+          "id": "v102Source-models",
+          "tag": "BUTTON",
+          "box": {
+            "x": 16,
+            "y": 143,
+            "right": 123.9375,
+            "bottom": 175,
+            "width": 107.9375,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Climate Model",
+          "hit": true,
+          "scrollWidth": 108,
+          "clientWidth": 108
+        },
+        {
+          "id": "v102Source-scenarios",
+          "tag": "BUTTON",
+          "box": {
+            "x": 131.9375,
+            "y": 143,
+            "right": 179.328125,
+            "bottom": 175,
+            "width": 47.390625,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Scenario",
+          "hit": true,
+          "scrollWidth": 47,
+          "clientWidth": 47
+        },
+        {
+          "id": "v102Source-parameters",
+          "tag": "BUTTON",
+          "box": {
+            "x": 187.328125,
+            "y": 143,
+            "right": 247.765625,
+            "bottom": 175,
+            "width": 60.4375,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Parameters",
+          "hit": true,
+          "scrollWidth": 60,
+          "clientWidth": 60
+        },
+        {
+          "id": "v102Source-temporal",
+          "tag": "BUTTON",
+          "box": {
+            "x": 255.765625,
+            "y": 143,
+            "right": 283.8125,
+            "bottom": 175,
+            "width": 28.046875,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Time",
+          "hit": true,
+          "scrollWidth": 28,
+          "clientWidth": 28
+        },
+        {
+          "id": "v102Source-threshold",
+          "tag": "BUTTON",
+          "box": {
+            "x": 291.8125,
+            "y": 143,
+            "right": 344.515625,
+            "bottom": 175,
+            "width": 52.703125,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Threshold",
+          "hit": true,
+          "scrollWidth": 53,
+          "clientWidth": 53
+        },
+        {
+          "id": "v102ModelScenario",
+          "tag": "SELECT",
+          "box": {
+            "x": 360.515625,
+            "y": 143,
+            "right": 461.515625,
+            "bottom": 175,
+            "width": 101,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Scenario",
+          "hit": true,
+          "scrollWidth": 99,
+          "clientWidth": 99
+        },
+        {
+          "id": "v102ModelPeriod",
+          "tag": "SELECT",
+          "box": {
+            "x": 477.515625,
+            "y": 143,
+            "right": 585.515625,
+            "bottom": 175,
+            "width": 108,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Pooled period",
+          "hit": true,
+          "scrollWidth": 106,
+          "clientWidth": 106
+        },
+        {
+          "id": "v102ExperimentView",
+          "tag": "SELECT",
+          "box": {
+            "x": 601.515625,
+            "y": 143,
+            "right": 809.515625,
+            "bottom": 175,
+            "width": 208,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Map",
+          "hit": true,
+          "scrollWidth": 206,
+          "clientWidth": 206
+        },
+        {
+          "id": "v102Timeline",
+          "tag": "INPUT",
+          "box": {
+            "x": 197.390625,
+            "y": 809,
+            "right": 839.390625,
+            "bottom": 833,
+            "width": 642,
+            "height": 24,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Research frame",
+          "hit": true,
+          "scrollWidth": 642,
+          "clientWidth": 642
+        },
+        {
+          "id": "v102PlayPause",
+          "tag": "BUTTON",
+          "box": {
+            "x": 197.390625,
+            "y": 837,
+            "right": 231.390625,
+            "bottom": 869,
+            "width": 34,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "7px"
+          },
+          "name": "Play playback",
+          "hit": true,
+          "scrollWidth": 32,
+          "clientWidth": 32
+        },
+        {
+          "id": "v102Previous",
+          "tag": "BUTTON",
+          "box": {
+            "x": 237.390625,
+            "y": 837,
+            "right": 269.390625,
+            "bottom": 869,
+            "width": 32,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Previous frame",
+          "hit": true,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Next",
+          "tag": "BUTTON",
+          "box": {
+            "x": 275.390625,
+            "y": 837,
+            "right": 307.390625,
+            "bottom": 869,
+            "width": 32,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Next frame",
+          "hit": true,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Restart",
+          "tag": "BUTTON",
+          "box": {
+            "x": 313.390625,
+            "y": 837,
+            "right": 345.390625,
+            "bottom": 869,
+            "width": 32,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Restart",
+          "hit": true,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Speed",
+          "tag": "SELECT",
+          "box": {
+            "x": 710.40625,
+            "y": 838,
+            "right": 770.40625,
+            "bottom": 868,
+            "width": 60,
+            "height": 30,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Playback speed",
+          "hit": true,
+          "scrollWidth": 58,
+          "clientWidth": 58
+        },
+        {
+          "id": "v102Loop",
+          "tag": "INPUT",
+          "box": {
+            "x": 782.40625,
+            "y": 845,
+            "right": 810.40625,
+            "bottom": 861,
+            "width": 28,
+            "height": 16,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "10px"
+          },
+          "name": "Loop",
+          "hit": true,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        }
+      ],
+      "stages": [
+        {
+          "id": "explorerMap-persistence",
+          "box": {
+            "x": 16,
+            "y": 82,
+            "right": 160.859375,
+            "bottom": 120,
+            "width": 144.859375,
+            "height": 38,
+            "display": "block",
+            "fontSize": 14,
+            "gap": null,
+            "radius": "8px"
+          },
+          "number": {
+            "x": 29,
+            "y": 97.75,
+            "right": 39.84375,
+            "bottom": 106.75,
+            "width": 10.84375,
+            "height": 9,
+            "display": "block",
+            "fontSize": 9,
+            "gap": null,
+            "radius": "0px"
+          }
+        },
+        {
+          "id": "explorerMap-uncertainty",
+          "box": {
+            "x": 172.859375,
+            "y": 82,
+            "right": 318.984375,
+            "bottom": 120,
+            "width": 146.125,
+            "height": 38,
+            "display": "block",
+            "fontSize": 14,
+            "gap": null,
+            "radius": "8px"
+          },
+          "number": {
+            "x": 185.859375,
+            "y": 97.75,
+            "right": 196.703125,
+            "bottom": 106.75,
+            "width": 10.84375,
+            "height": 9,
+            "display": "block",
+            "fontSize": 9,
+            "gap": null,
+            "radius": "0px"
+          }
+        },
+        {
+          "id": "explorerMap-monitoring",
+          "box": {
+            "x": 330.984375,
+            "y": 82,
+            "right": 469.59375,
+            "bottom": 120,
+            "width": 138.609375,
+            "height": 38,
+            "display": "block",
+            "fontSize": 14,
+            "gap": null,
+            "radius": "8px"
+          },
+          "number": {
+            "x": 343.984375,
+            "y": 97.75,
+            "right": 354.828125,
+            "bottom": 106.75,
+            "width": 10.84375,
+            "height": 9,
+            "display": "block",
+            "fontSize": 9,
+            "gap": null,
+            "radius": "0px"
+          }
+        }
+      ],
+      "legendInView": true,
+      "toolbarHeight": 110,
+      "sidebarOverflow": "auto",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "monitoring",
+      "rects": {
+        "header": {
+          "x": 0,
+          "y": 74,
+          "right": 1036.796875,
+          "bottom": 184,
+          "width": 1036.796875,
+          "height": 110,
+          "display": "flex",
+          "fontSize": 14,
+          "gap": 8,
+          "radius": "0px"
+        },
+        "primary": {
+          "x": 16,
+          "y": 82,
+          "right": 469.546875,
+          "bottom": 120,
+          "width": 453.546875,
+          "height": 38,
+          "display": "flex",
+          "fontSize": 14,
+          "gap": 12,
+          "radius": "0px"
+        },
+        "advanced": {
+          "x": 902.09375,
+          "y": 85,
+          "right": 1020.796875,
+          "bottom": 117,
+          "width": 118.703125,
+          "height": 32,
+          "display": "block",
+          "fontSize": 11,
+          "gap": null,
+          "radius": "6px"
+        },
+        "local": {
+          "x": 16,
+          "y": 128,
+          "right": 211,
+          "bottom": 175,
+          "width": 195,
+          "height": 47,
+          "display": "flex",
+          "fontSize": 9,
+          "gap": 8,
+          "radius": "0px"
+        },
+        "legend": {
+          "x": 872.796875,
+          "y": 192,
+          "right": 1024.796875,
+          "bottom": 248.6875,
+          "width": 152,
+          "height": 56.6875,
+          "display": "block",
+          "fontSize": 9,
+          "gap": null,
+          "radius": "6px"
+        },
+        "view": {
+          "x": 0,
+          "y": 184,
+          "right": 1036.796875,
+          "bottom": 900,
+          "width": 1036.796875,
+          "height": 716,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "canvas": {
+          "x": 0,
+          "y": 184,
+          "right": 1037,
+          "bottom": 900,
+          "width": 1037,
+          "height": 716,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "dock": {
+          "x": 178.390625,
+          "y": 772,
+          "right": 858.390625,
+          "bottom": 880,
+          "width": 680,
+          "height": 108,
+          "display": "grid",
+          "fontSize": 10,
+          "gap": 4,
+          "radius": "14px"
+        },
+        "heading": {
+          "x": 197.390625,
+          "y": 782,
+          "right": 839.390625,
+          "bottom": 806,
+          "width": 642,
+          "height": 24,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 12,
+          "radius": "0px"
+        },
+        "timeline": {
+          "x": 197.390625,
+          "y": 809,
+          "right": 839.390625,
+          "bottom": 833,
+          "width": 642,
+          "height": 24,
+          "display": "block",
+          "fontSize": 10,
+          "gap": null,
+          "radius": "0px"
+        },
+        "controls": {
+          "x": 197.390625,
+          "y": 837,
+          "right": 839.390625,
+          "bottom": 869,
+          "width": 642,
+          "height": 32,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 16,
+          "radius": "0px"
+        },
+        "transport": {
+          "x": 197.390625,
+          "y": 837,
+          "right": 345.390625,
+          "bottom": 869,
+          "width": 148,
+          "height": 32,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 6,
+          "radius": "0px"
+        },
+        "settings": {
+          "x": 704.40625,
+          "y": 837,
+          "right": 839.390625,
+          "bottom": 869,
+          "width": 134.984375,
+          "height": 32,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 12,
+          "radius": "0px"
+        },
+        "sidebar": {
+          "x": 1036.796875,
+          "y": 74,
+          "right": 1439.984375,
+          "bottom": 900,
+          "width": 403.1875,
+          "height": 826,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        }
+      },
+      "controls": [
+        {
+          "id": "explorerMap-persistence",
+          "tag": "BUTTON",
+          "box": {
+            "x": 16,
+            "y": 82,
+            "right": 160.859375,
+            "bottom": 120,
+            "width": 144.859375,
+            "height": 38,
+            "display": "block",
+            "fontSize": 14,
+            "gap": null,
+            "radius": "8px"
+          },
+          "name": "Persistence",
+          "hit": true,
+          "scrollWidth": 143,
+          "clientWidth": 143
+        },
+        {
+          "id": "explorerMap-uncertainty",
+          "tag": "BUTTON",
+          "box": {
+            "x": 172.859375,
+            "y": 82,
+            "right": 316.140625,
+            "bottom": 120,
+            "width": 143.28125,
+            "height": 38,
+            "display": "block",
+            "fontSize": 14,
+            "gap": null,
+            "radius": "8px"
+          },
+          "name": "Uncertainty",
+          "hit": true,
+          "scrollWidth": 141,
+          "clientWidth": 141
+        },
+        {
+          "id": "explorerMap-monitoring",
+          "tag": "BUTTON",
+          "box": {
+            "x": 328.140625,
+            "y": 82,
+            "right": 469.546875,
+            "bottom": 120,
+            "width": 141.40625,
+            "height": 38,
+            "display": "block",
+            "fontSize": 14,
+            "gap": null,
+            "radius": "8px"
+          },
+          "name": "Monitoring",
+          "hit": true,
+          "scrollWidth": 139,
+          "clientWidth": 139
+        },
+        {
+          "id": "openAdvanced",
+          "tag": "BUTTON",
+          "box": {
+            "x": 902.09375,
+            "y": 85,
+            "right": 1020.796875,
+            "bottom": 117,
+            "width": 118.703125,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Advanced simulation",
+          "hit": true,
+          "scrollWidth": 117,
+          "clientWidth": 117
+        },
+        {
+          "id": "v102MonitoringMode",
+          "tag": "SELECT",
+          "box": {
+            "x": 16,
+            "y": 143,
+            "right": 211,
+            "bottom": 175,
+            "width": 195,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Investigation",
+          "hit": true,
+          "scrollWidth": 193,
+          "clientWidth": 193
+        },
+        {
+          "id": "v102Timeline",
+          "tag": "INPUT",
+          "box": {
+            "x": 197.390625,
+            "y": 809,
+            "right": 839.390625,
+            "bottom": 833,
+            "width": 642,
+            "height": 24,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Research frame",
+          "hit": true,
+          "scrollWidth": 642,
+          "clientWidth": 642
+        },
+        {
+          "id": "v102PlayPause",
+          "tag": "BUTTON",
+          "box": {
+            "x": 197.390625,
+            "y": 837,
+            "right": 231.390625,
+            "bottom": 869,
+            "width": 34,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "7px"
+          },
+          "name": "Play playback",
+          "hit": true,
+          "scrollWidth": 32,
+          "clientWidth": 32
+        },
+        {
+          "id": "v102Previous",
+          "tag": "BUTTON",
+          "box": {
+            "x": 237.390625,
+            "y": 837,
+            "right": 269.390625,
+            "bottom": 869,
+            "width": 32,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Previous frame",
+          "hit": true,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Next",
+          "tag": "BUTTON",
+          "box": {
+            "x": 275.390625,
+            "y": 837,
+            "right": 307.390625,
+            "bottom": 869,
+            "width": 32,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Next frame",
+          "hit": true,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Restart",
+          "tag": "BUTTON",
+          "box": {
+            "x": 313.390625,
+            "y": 837,
+            "right": 345.390625,
+            "bottom": 869,
+            "width": 32,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Restart",
+          "hit": true,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Speed",
+          "tag": "SELECT",
+          "box": {
+            "x": 710.40625,
+            "y": 838,
+            "right": 770.40625,
+            "bottom": 868,
+            "width": 60,
+            "height": 30,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Playback speed",
+          "hit": true,
+          "scrollWidth": 58,
+          "clientWidth": 58
+        },
+        {
+          "id": "v102Loop",
+          "tag": "INPUT",
+          "box": {
+            "x": 782.40625,
+            "y": 845,
+            "right": 810.40625,
+            "bottom": 861,
+            "width": 28,
+            "height": 16,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "10px"
+          },
+          "name": "Loop",
+          "hit": true,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        }
+      ],
+      "stages": [
+        {
+          "id": "explorerMap-persistence",
+          "box": {
+            "x": 16,
+            "y": 82,
+            "right": 160.859375,
+            "bottom": 120,
+            "width": 144.859375,
+            "height": 38,
+            "display": "block",
+            "fontSize": 14,
+            "gap": null,
+            "radius": "8px"
+          },
+          "number": {
+            "x": 29,
+            "y": 97.75,
+            "right": 39.84375,
+            "bottom": 106.75,
+            "width": 10.84375,
+            "height": 9,
+            "display": "block",
+            "fontSize": 9,
+            "gap": null,
+            "radius": "0px"
+          }
+        },
+        {
+          "id": "explorerMap-uncertainty",
+          "box": {
+            "x": 172.859375,
+            "y": 82,
+            "right": 316.140625,
+            "bottom": 120,
+            "width": 143.28125,
+            "height": 38,
+            "display": "block",
+            "fontSize": 14,
+            "gap": null,
+            "radius": "8px"
+          },
+          "number": {
+            "x": 185.859375,
+            "y": 97.75,
+            "right": 196.703125,
+            "bottom": 106.75,
+            "width": 10.84375,
+            "height": 9,
+            "display": "block",
+            "fontSize": 9,
+            "gap": null,
+            "radius": "0px"
+          }
+        },
+        {
+          "id": "explorerMap-monitoring",
+          "box": {
+            "x": 328.140625,
+            "y": 82,
+            "right": 469.546875,
+            "bottom": 120,
+            "width": 141.40625,
+            "height": 38,
+            "display": "block",
+            "fontSize": 14,
+            "gap": null,
+            "radius": "8px"
+          },
+          "number": {
+            "x": 341.140625,
+            "y": 97.75,
+            "right": 351.984375,
+            "bottom": 106.75,
+            "width": 10.84375,
+            "height": 9,
+            "display": "block",
+            "fontSize": 9,
+            "gap": null,
+            "radius": "0px"
+          }
+        }
+      ],
+      "legendInView": true,
+      "toolbarHeight": 110,
+      "sidebarOverflow": "auto",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "persistence",
+      "rects": {
+        "header": {
+          "x": 0,
+          "y": 140.984375,
+          "right": 390,
+          "bottom": 290.984375,
+          "width": 390,
+          "height": 150,
+          "display": "flex",
+          "fontSize": 14,
+          "gap": 8,
+          "radius": "0px"
+        },
+        "primary": {
+          "x": 12,
+          "y": 188.984375,
+          "right": 378,
+          "bottom": 226.984375,
+          "width": 366,
+          "height": 38,
+          "display": "flex",
+          "fontSize": 14,
+          "gap": 10,
+          "radius": "0px"
+        },
+        "advanced": {
+          "x": 259.296875,
+          "y": 148.984375,
+          "right": 378,
+          "bottom": 180.984375,
+          "width": 118.703125,
+          "height": 32,
+          "display": "block",
+          "fontSize": 11,
+          "gap": null,
+          "radius": "6px"
+        },
+        "local": {
+          "x": 12,
+          "y": 234.984375,
+          "right": 359,
+          "bottom": 281.984375,
+          "width": 347,
+          "height": 47,
+          "display": "flex",
+          "fontSize": 9,
+          "gap": 8,
+          "radius": "0px"
+        },
+        "legend": {
+          "x": 226,
+          "y": 298.984375,
+          "right": 378,
+          "bottom": 359.328125,
+          "width": 152,
+          "height": 60.34375,
+          "display": "block",
+          "fontSize": 9,
+          "gap": null,
+          "radius": "6px"
+        },
+        "view": {
+          "x": 0,
+          "y": 290.984375,
+          "right": 390,
+          "bottom": 790.984375,
+          "width": 390,
+          "height": 500,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "canvas": {
+          "x": 0,
+          "y": 290.984375,
+          "right": 390,
+          "bottom": 790.984375,
+          "width": 390,
+          "height": 500,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "dock": {
+          "x": 12,
+          "y": 666.984375,
+          "right": 378,
+          "bottom": 774.984375,
+          "width": 366,
+          "height": 108,
+          "display": "grid",
+          "fontSize": 10,
+          "gap": 4,
+          "radius": "14px"
+        },
+        "heading": {
+          "x": 25,
+          "y": 676.984375,
+          "right": 365,
+          "bottom": 700.984375,
+          "width": 340,
+          "height": 24,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 12,
+          "radius": "0px"
+        },
+        "timeline": {
+          "x": 25,
+          "y": 703.984375,
+          "right": 365,
+          "bottom": 727.984375,
+          "width": 340,
+          "height": 24,
+          "display": "block",
+          "fontSize": 10,
+          "gap": null,
+          "radius": "0px"
+        },
+        "controls": {
+          "x": 25,
+          "y": 731.984375,
+          "right": 365,
+          "bottom": 763.984375,
+          "width": 340,
+          "height": 32,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 8,
+          "radius": "0px"
+        },
+        "transport": {
+          "x": 25,
+          "y": 731.984375,
+          "right": 167,
+          "bottom": 763.984375,
+          "width": 142,
+          "height": 32,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 4,
+          "radius": "0px"
+        },
+        "settings": {
+          "x": 238.3125,
+          "y": 731.984375,
+          "right": 365,
+          "bottom": 763.984375,
+          "width": 126.6875,
+          "height": 32,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 8,
+          "radius": "0px"
+        },
+        "sidebar": {
+          "x": 0,
+          "y": 790.984375,
+          "right": 390,
+          "bottom": 1714.078125,
+          "width": 390,
+          "height": 923.09375,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        }
+      },
+      "controls": [
+        {
+          "id": "explorerMap-persistence",
+          "tag": "BUTTON",
+          "box": {
+            "x": 12,
+            "y": 188.984375,
+            "right": 131.203125,
+            "bottom": 226.984375,
+            "width": 119.203125,
+            "height": 38,
+            "display": "block",
+            "fontSize": 12,
+            "gap": null,
+            "radius": "8px"
+          },
+          "name": "Persistence",
+          "hit": true,
+          "scrollWidth": 117,
+          "clientWidth": 117
+        },
+        {
+          "id": "explorerMap-uncertainty",
+          "tag": "BUTTON",
+          "box": {
+            "x": 141.203125,
+            "y": 188.984375,
+            "right": 256.640625,
+            "bottom": 226.984375,
+            "width": 115.4375,
+            "height": 38,
+            "display": "block",
+            "fontSize": 12,
+            "gap": null,
+            "radius": "8px"
+          },
+          "name": "Uncertainty",
+          "hit": true,
+          "scrollWidth": 113,
+          "clientWidth": 113
+        },
+        {
+          "id": "explorerMap-monitoring",
+          "tag": "BUTTON",
+          "box": {
+            "x": 266.640625,
+            "y": 188.984375,
+            "right": 378.078125,
+            "bottom": 226.984375,
+            "width": 111.4375,
+            "height": 38,
+            "display": "block",
+            "fontSize": 12,
+            "gap": null,
+            "radius": "8px"
+          },
+          "name": "Monitoring",
+          "hit": true,
+          "scrollWidth": 109,
+          "clientWidth": 109
+        },
+        {
+          "id": "openAdvanced",
+          "tag": "BUTTON",
+          "box": {
+            "x": 259.296875,
+            "y": 148.984375,
+            "right": 378,
+            "bottom": 180.984375,
+            "width": 118.703125,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Advanced simulation",
+          "hit": true,
+          "scrollWidth": 117,
+          "clientWidth": 117
+        },
+        {
+          "id": "v102PersistenceMode",
+          "tag": "SELECT",
+          "box": {
+            "x": 12,
+            "y": 249.984375,
+            "right": 203,
+            "bottom": 281.984375,
+            "width": 191,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Investigation",
+          "hit": true,
+          "scrollWidth": 189,
+          "clientWidth": 189
+        },
+        {
+          "id": "v102PersistenceView",
+          "tag": "SELECT",
+          "box": {
+            "x": 215,
+            "y": 249.984375,
+            "right": 359,
+            "bottom": 281.984375,
+            "width": 144,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Map",
+          "hit": true,
+          "scrollWidth": 142,
+          "clientWidth": 142
+        },
+        {
+          "id": "v102Timeline",
+          "tag": "INPUT",
+          "box": {
+            "x": 25,
+            "y": 703.984375,
+            "right": 365,
+            "bottom": 727.984375,
+            "width": 340,
+            "height": 24,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Research frame",
+          "hit": true,
+          "scrollWidth": 340,
+          "clientWidth": 340
+        },
+        {
+          "id": "v102PlayPause",
+          "tag": "BUTTON",
+          "box": {
+            "x": 25,
+            "y": 731.984375,
+            "right": 59,
+            "bottom": 763.984375,
+            "width": 34,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "7px"
+          },
+          "name": "Play playback",
+          "hit": true,
+          "scrollWidth": 32,
+          "clientWidth": 32
+        },
+        {
+          "id": "v102Previous",
+          "tag": "BUTTON",
+          "box": {
+            "x": 63,
+            "y": 731.984375,
+            "right": 95,
+            "bottom": 763.984375,
+            "width": 32,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Previous frame",
+          "hit": true,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Next",
+          "tag": "BUTTON",
+          "box": {
+            "x": 99,
+            "y": 731.984375,
+            "right": 131,
+            "bottom": 763.984375,
+            "width": 32,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Next frame",
+          "hit": true,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Restart",
+          "tag": "BUTTON",
+          "box": {
+            "x": 135,
+            "y": 731.984375,
+            "right": 167,
+            "bottom": 763.984375,
+            "width": 32,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Restart",
+          "hit": true,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Speed",
+          "tag": "SELECT",
+          "box": {
+            "x": 243.3125,
+            "y": 732.984375,
+            "right": 303.3125,
+            "bottom": 762.984375,
+            "width": 60,
+            "height": 30,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Playback speed",
+          "hit": true,
+          "scrollWidth": 58,
+          "clientWidth": 58
+        },
+        {
+          "id": "v102Loop",
+          "tag": "INPUT",
+          "box": {
+            "x": 311.3125,
+            "y": 739.984375,
+            "right": 339.3125,
+            "bottom": 755.984375,
+            "width": 28,
+            "height": 16,
+            "display": "block",
+            "fontSize": 9,
+            "gap": null,
+            "radius": "10px"
+          },
+          "name": "Loop",
+          "hit": true,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        }
+      ],
+      "stages": [
+        {
+          "id": "explorerMap-persistence",
+          "box": {
+            "x": 12,
+            "y": 188.984375,
+            "right": 131.203125,
+            "bottom": 226.984375,
+            "width": 119.203125,
+            "height": 38,
+            "display": "block",
+            "fontSize": 12,
+            "gap": null,
+            "radius": "8px"
+          },
+          "number": {
+            "x": 19,
+            "y": 204.984375,
+            "right": 28.640625,
+            "bottom": 212.984375,
+            "width": 9.640625,
+            "height": 8,
+            "display": "block",
+            "fontSize": 8,
+            "gap": null,
+            "radius": "0px"
+          }
+        },
+        {
+          "id": "explorerMap-uncertainty",
+          "box": {
+            "x": 141.203125,
+            "y": 188.984375,
+            "right": 256.640625,
+            "bottom": 226.984375,
+            "width": 115.4375,
+            "height": 38,
+            "display": "block",
+            "fontSize": 12,
+            "gap": null,
+            "radius": "8px"
+          },
+          "number": {
+            "x": 148.203125,
+            "y": 204.984375,
+            "right": 157.84375,
+            "bottom": 212.984375,
+            "width": 9.640625,
+            "height": 8,
+            "display": "block",
+            "fontSize": 8,
+            "gap": null,
+            "radius": "0px"
+          }
+        },
+        {
+          "id": "explorerMap-monitoring",
+          "box": {
+            "x": 266.640625,
+            "y": 188.984375,
+            "right": 378.078125,
+            "bottom": 226.984375,
+            "width": 111.4375,
+            "height": 38,
+            "display": "block",
+            "fontSize": 12,
+            "gap": null,
+            "radius": "8px"
+          },
+          "number": {
+            "x": 273.640625,
+            "y": 204.984375,
+            "right": 283.28125,
+            "bottom": 212.984375,
+            "width": 9.640625,
+            "height": 8,
+            "display": "block",
+            "fontSize": 8,
+            "gap": null,
+            "radius": "0px"
+          }
+        }
+      ],
+      "legendInView": true,
+      "toolbarHeight": 150,
+      "sidebarOverflow": "visible",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "uncertainty",
+      "rects": {
+        "header": {
+          "x": 0,
+          "y": 140.984375,
+          "right": 390,
+          "bottom": 385.984375,
+          "width": 390,
+          "height": 245,
+          "display": "flex",
+          "fontSize": 14,
+          "gap": 8,
+          "radius": "0px"
+        },
+        "primary": {
+          "x": 12,
+          "y": 188.984375,
+          "right": 378,
+          "bottom": 226.984375,
+          "width": 366,
+          "height": 38,
+          "display": "flex",
+          "fontSize": 14,
+          "gap": 10,
+          "radius": "0px"
+        },
+        "advanced": {
+          "x": 259.296875,
+          "y": 148.984375,
+          "right": 378,
+          "bottom": 180.984375,
+          "width": 118.703125,
+          "height": 32,
+          "display": "block",
+          "fontSize": 11,
+          "gap": null,
+          "radius": "6px"
+        },
+        "local": {
+          "x": 12,
+          "y": 274.984375,
+          "right": 378,
+          "bottom": 376.984375,
+          "width": 366,
+          "height": 102,
+          "display": "flex",
+          "fontSize": 9,
+          "gap": 8,
+          "radius": "0px"
+        },
+        "legend": {
+          "x": 226,
+          "y": 393.984375,
+          "right": 378,
+          "bottom": 464.671875,
+          "width": 152,
+          "height": 70.6875,
+          "display": "block",
+          "fontSize": 9,
+          "gap": null,
+          "radius": "6px"
+        },
+        "view": {
+          "x": 0,
+          "y": 385.984375,
+          "right": 390,
+          "bottom": 885.984375,
+          "width": 390,
+          "height": 500,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "canvas": {
+          "x": 0,
+          "y": 385.984375,
+          "right": 390,
+          "bottom": 885.984375,
+          "width": 390,
+          "height": 500,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "dock": {
+          "x": 12,
+          "y": 761.984375,
+          "right": 378,
+          "bottom": 869.984375,
+          "width": 366,
+          "height": 108,
+          "display": "grid",
+          "fontSize": 10,
+          "gap": 4,
+          "radius": "14px"
+        },
+        "heading": {
+          "x": 25,
+          "y": 771.984375,
+          "right": 365,
+          "bottom": 795.984375,
+          "width": 340,
+          "height": 24,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 12,
+          "radius": "0px"
+        },
+        "timeline": {
+          "x": 25,
+          "y": 798.984375,
+          "right": 365,
+          "bottom": 822.984375,
+          "width": 340,
+          "height": 24,
+          "display": "block",
+          "fontSize": 10,
+          "gap": null,
+          "radius": "0px"
+        },
+        "controls": {
+          "x": 25,
+          "y": 826.984375,
+          "right": 365,
+          "bottom": 858.984375,
+          "width": 340,
+          "height": 32,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 8,
+          "radius": "0px"
+        },
+        "transport": {
+          "x": 25,
+          "y": 826.984375,
+          "right": 167,
+          "bottom": 858.984375,
+          "width": 142,
+          "height": 32,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 4,
+          "radius": "0px"
+        },
+        "settings": {
+          "x": 238.3125,
+          "y": 826.984375,
+          "right": 365,
+          "bottom": 858.984375,
+          "width": 126.6875,
+          "height": 32,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 8,
+          "radius": "0px"
+        },
+        "sidebar": {
+          "x": 0,
+          "y": 885.984375,
+          "right": 390,
+          "bottom": 1826.078125,
+          "width": 390,
+          "height": 940.09375,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        }
+      },
+      "controls": [
+        {
+          "id": "explorerMap-persistence",
+          "tag": "BUTTON",
+          "box": {
+            "x": 12,
+            "y": 188.984375,
+            "right": 128.796875,
+            "bottom": 226.984375,
+            "width": 116.796875,
+            "height": 38,
+            "display": "block",
+            "fontSize": 12,
+            "gap": null,
+            "radius": "8px"
+          },
+          "name": "Persistence",
+          "hit": true,
+          "scrollWidth": 115,
+          "clientWidth": 115
+        },
+        {
+          "id": "explorerMap-uncertainty",
+          "tag": "BUTTON",
+          "box": {
+            "x": 138.796875,
+            "y": 188.984375,
+            "right": 256.671875,
+            "bottom": 226.984375,
+            "width": 117.875,
+            "height": 38,
+            "display": "block",
+            "fontSize": 12,
+            "gap": null,
+            "radius": "8px"
+          },
+          "name": "Uncertainty",
+          "hit": true,
+          "scrollWidth": 116,
+          "clientWidth": 116
+        },
+        {
+          "id": "explorerMap-monitoring",
+          "tag": "BUTTON",
+          "box": {
+            "x": 266.671875,
+            "y": 188.984375,
+            "right": 378.109375,
+            "bottom": 226.984375,
+            "width": 111.4375,
+            "height": 38,
+            "display": "block",
+            "fontSize": 12,
+            "gap": null,
+            "radius": "8px"
+          },
+          "name": "Monitoring",
+          "hit": true,
+          "scrollWidth": 109,
+          "clientWidth": 109
+        },
+        {
+          "id": "openAdvanced",
+          "tag": "BUTTON",
+          "box": {
+            "x": 259.296875,
+            "y": 148.984375,
+            "right": 378,
+            "bottom": 180.984375,
+            "width": 118.703125,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Advanced simulation",
+          "hit": true,
+          "scrollWidth": 117,
+          "clientWidth": 117
+        },
+        {
+          "id": "v102Source-models",
+          "tag": "BUTTON",
+          "box": {
+            "x": 12,
+            "y": 234.984375,
+            "right": 119.9375,
+            "bottom": 266.984375,
+            "width": 107.9375,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Climate Model",
+          "hit": true,
+          "scrollWidth": 108,
+          "clientWidth": 108
+        },
+        {
+          "id": "v102Source-scenarios",
+          "tag": "BUTTON",
+          "box": {
+            "x": 126.9375,
+            "y": 234.984375,
+            "right": 174.328125,
+            "bottom": 266.984375,
+            "width": 47.390625,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Scenario",
+          "hit": true,
+          "scrollWidth": 47,
+          "clientWidth": 47
+        },
+        {
+          "id": "v102Source-parameters",
+          "tag": "BUTTON",
+          "box": {
+            "x": 181.328125,
+            "y": 234.984375,
+            "right": 241.765625,
+            "bottom": 266.984375,
+            "width": 60.4375,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Parameters",
+          "hit": true,
+          "scrollWidth": 60,
+          "clientWidth": 60
+        },
+        {
+          "id": "v102Source-temporal",
+          "tag": "BUTTON",
+          "box": {
+            "x": 248.765625,
+            "y": 234.984375,
+            "right": 276.8125,
+            "bottom": 266.984375,
+            "width": 28.046875,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Time",
+          "hit": true,
+          "scrollWidth": 28,
+          "clientWidth": 28
+        },
+        {
+          "id": "v102Source-threshold",
+          "tag": "BUTTON",
+          "box": {
+            "x": 283.8125,
+            "y": 234.984375,
+            "right": 336.515625,
+            "bottom": 266.984375,
+            "width": 52.703125,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Threshold",
+          "hit": true,
+          "scrollWidth": 53,
+          "clientWidth": 53
+        },
+        {
+          "id": "v102ModelScenario",
+          "tag": "SELECT",
+          "box": {
+            "x": 12,
+            "y": 289.984375,
+            "right": 113,
+            "bottom": 321.984375,
+            "width": 101,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Scenario",
+          "hit": true,
+          "scrollWidth": 99,
+          "clientWidth": 99
+        },
+        {
+          "id": "v102ModelPeriod",
+          "tag": "SELECT",
+          "box": {
+            "x": 125,
+            "y": 289.984375,
+            "right": 233,
+            "bottom": 321.984375,
+            "width": 108,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Pooled period",
+          "hit": true,
+          "scrollWidth": 106,
+          "clientWidth": 106
+        },
+        {
+          "id": "v102ExperimentView",
+          "tag": "SELECT",
+          "box": {
+            "x": 12,
+            "y": 344.984375,
+            "right": 220,
+            "bottom": 376.984375,
+            "width": 208,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Map",
+          "hit": true,
+          "scrollWidth": 206,
+          "clientWidth": 206
+        },
+        {
+          "id": "v102Timeline",
+          "tag": "INPUT",
+          "box": {
+            "x": 25,
+            "y": 798.984375,
+            "right": 365,
+            "bottom": 822.984375,
+            "width": 340,
+            "height": 24,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Research frame",
+          "hit": true,
+          "scrollWidth": 340,
+          "clientWidth": 340
+        },
+        {
+          "id": "v102PlayPause",
+          "tag": "BUTTON",
+          "box": {
+            "x": 25,
+            "y": 826.984375,
+            "right": 59,
+            "bottom": 858.984375,
+            "width": 34,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "7px"
+          },
+          "name": "Play playback",
+          "hit": true,
+          "scrollWidth": 32,
+          "clientWidth": 32
+        },
+        {
+          "id": "v102Previous",
+          "tag": "BUTTON",
+          "box": {
+            "x": 63,
+            "y": 826.984375,
+            "right": 95,
+            "bottom": 858.984375,
+            "width": 32,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Previous frame",
+          "hit": true,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Next",
+          "tag": "BUTTON",
+          "box": {
+            "x": 99,
+            "y": 826.984375,
+            "right": 131,
+            "bottom": 858.984375,
+            "width": 32,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Next frame",
+          "hit": true,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Restart",
+          "tag": "BUTTON",
+          "box": {
+            "x": 135,
+            "y": 826.984375,
+            "right": 167,
+            "bottom": 858.984375,
+            "width": 32,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Restart",
+          "hit": true,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Speed",
+          "tag": "SELECT",
+          "box": {
+            "x": 243.3125,
+            "y": 827.984375,
+            "right": 303.3125,
+            "bottom": 857.984375,
+            "width": 60,
+            "height": 30,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Playback speed",
+          "hit": true,
+          "scrollWidth": 58,
+          "clientWidth": 58
+        },
+        {
+          "id": "v102Loop",
+          "tag": "INPUT",
+          "box": {
+            "x": 311.3125,
+            "y": 834.984375,
+            "right": 339.3125,
+            "bottom": 850.984375,
+            "width": 28,
+            "height": 16,
+            "display": "block",
+            "fontSize": 9,
+            "gap": null,
+            "radius": "10px"
+          },
+          "name": "Loop",
+          "hit": true,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        }
+      ],
+      "stages": [
+        {
+          "id": "explorerMap-persistence",
+          "box": {
+            "x": 12,
+            "y": 188.984375,
+            "right": 128.796875,
+            "bottom": 226.984375,
+            "width": 116.796875,
+            "height": 38,
+            "display": "block",
+            "fontSize": 12,
+            "gap": null,
+            "radius": "8px"
+          },
+          "number": {
+            "x": 19,
+            "y": 204.984375,
+            "right": 28.640625,
+            "bottom": 212.984375,
+            "width": 9.640625,
+            "height": 8,
+            "display": "block",
+            "fontSize": 8,
+            "gap": null,
+            "radius": "0px"
+          }
+        },
+        {
+          "id": "explorerMap-uncertainty",
+          "box": {
+            "x": 138.796875,
+            "y": 188.984375,
+            "right": 256.671875,
+            "bottom": 226.984375,
+            "width": 117.875,
+            "height": 38,
+            "display": "block",
+            "fontSize": 12,
+            "gap": null,
+            "radius": "8px"
+          },
+          "number": {
+            "x": 145.796875,
+            "y": 204.984375,
+            "right": 155.4375,
+            "bottom": 212.984375,
+            "width": 9.640625,
+            "height": 8,
+            "display": "block",
+            "fontSize": 8,
+            "gap": null,
+            "radius": "0px"
+          }
+        },
+        {
+          "id": "explorerMap-monitoring",
+          "box": {
+            "x": 266.671875,
+            "y": 188.984375,
+            "right": 378.109375,
+            "bottom": 226.984375,
+            "width": 111.4375,
+            "height": 38,
+            "display": "block",
+            "fontSize": 12,
+            "gap": null,
+            "radius": "8px"
+          },
+          "number": {
+            "x": 273.671875,
+            "y": 204.984375,
+            "right": 283.3125,
+            "bottom": 212.984375,
+            "width": 9.640625,
+            "height": 8,
+            "display": "block",
+            "fontSize": 8,
+            "gap": null,
+            "radius": "0px"
+          }
+        }
+      ],
+      "legendInView": true,
+      "toolbarHeight": 245,
+      "sidebarOverflow": "visible",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "monitoring",
+      "rects": {
+        "header": {
+          "x": 0,
+          "y": 140.984375,
+          "right": 390,
+          "bottom": 290.984375,
+          "width": 390,
+          "height": 150,
+          "display": "flex",
+          "fontSize": 14,
+          "gap": 8,
+          "radius": "0px"
+        },
+        "primary": {
+          "x": 12,
+          "y": 188.984375,
+          "right": 378,
+          "bottom": 226.984375,
+          "width": 366,
+          "height": 38,
+          "display": "flex",
+          "fontSize": 14,
+          "gap": 10,
+          "radius": "0px"
+        },
+        "advanced": {
+          "x": 259.296875,
+          "y": 148.984375,
+          "right": 378,
+          "bottom": 180.984375,
+          "width": 118.703125,
+          "height": 32,
+          "display": "block",
+          "fontSize": 11,
+          "gap": null,
+          "radius": "6px"
+        },
+        "local": {
+          "x": 12,
+          "y": 234.984375,
+          "right": 207,
+          "bottom": 281.984375,
+          "width": 195,
+          "height": 47,
+          "display": "flex",
+          "fontSize": 9,
+          "gap": 8,
+          "radius": "0px"
+        },
+        "legend": {
+          "x": 226,
+          "y": 298.984375,
+          "right": 378,
+          "bottom": 355.671875,
+          "width": 152,
+          "height": 56.6875,
+          "display": "block",
+          "fontSize": 9,
+          "gap": null,
+          "radius": "6px"
+        },
+        "view": {
+          "x": 0,
+          "y": 290.984375,
+          "right": 390,
+          "bottom": 790.984375,
+          "width": 390,
+          "height": 500,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "canvas": {
+          "x": 0,
+          "y": 290.984375,
+          "right": 390,
+          "bottom": 790.984375,
+          "width": 390,
+          "height": 500,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "dock": {
+          "x": 12,
+          "y": 666.984375,
+          "right": 378,
+          "bottom": 774.984375,
+          "width": 366,
+          "height": 108,
+          "display": "grid",
+          "fontSize": 10,
+          "gap": 4,
+          "radius": "14px"
+        },
+        "heading": {
+          "x": 25,
+          "y": 676.984375,
+          "right": 365,
+          "bottom": 700.984375,
+          "width": 340,
+          "height": 24,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 12,
+          "radius": "0px"
+        },
+        "timeline": {
+          "x": 25,
+          "y": 703.984375,
+          "right": 365,
+          "bottom": 727.984375,
+          "width": 340,
+          "height": 24,
+          "display": "block",
+          "fontSize": 10,
+          "gap": null,
+          "radius": "0px"
+        },
+        "controls": {
+          "x": 25,
+          "y": 731.984375,
+          "right": 365,
+          "bottom": 763.984375,
+          "width": 340,
+          "height": 32,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 8,
+          "radius": "0px"
+        },
+        "transport": {
+          "x": 25,
+          "y": 731.984375,
+          "right": 167,
+          "bottom": 763.984375,
+          "width": 142,
+          "height": 32,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 4,
+          "radius": "0px"
+        },
+        "settings": {
+          "x": 238.3125,
+          "y": 731.984375,
+          "right": 365,
+          "bottom": 763.984375,
+          "width": 126.6875,
+          "height": 32,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 8,
+          "radius": "0px"
+        },
+        "sidebar": {
+          "x": 0,
+          "y": 790.984375,
+          "right": 390,
+          "bottom": 2090.28125,
+          "width": 390,
+          "height": 1299.296875,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        }
+      },
+      "controls": [
+        {
+          "id": "explorerMap-persistence",
+          "tag": "BUTTON",
+          "box": {
+            "x": 12,
+            "y": 188.984375,
+            "right": 128.796875,
+            "bottom": 226.984375,
+            "width": 116.796875,
+            "height": 38,
+            "display": "block",
+            "fontSize": 12,
+            "gap": null,
+            "radius": "8px"
+          },
+          "name": "Persistence",
+          "hit": true,
+          "scrollWidth": 115,
+          "clientWidth": 115
+        },
+        {
+          "id": "explorerMap-uncertainty",
+          "tag": "BUTTON",
+          "box": {
+            "x": 138.796875,
+            "y": 188.984375,
+            "right": 254.234375,
+            "bottom": 226.984375,
+            "width": 115.4375,
+            "height": 38,
+            "display": "block",
+            "fontSize": 12,
+            "gap": null,
+            "radius": "8px"
+          },
+          "name": "Uncertainty",
+          "hit": true,
+          "scrollWidth": 113,
+          "clientWidth": 113
+        },
+        {
+          "id": "explorerMap-monitoring",
+          "tag": "BUTTON",
+          "box": {
+            "x": 264.234375,
+            "y": 188.984375,
+            "right": 378.078125,
+            "bottom": 226.984375,
+            "width": 113.84375,
+            "height": 38,
+            "display": "block",
+            "fontSize": 12,
+            "gap": null,
+            "radius": "8px"
+          },
+          "name": "Monitoring",
+          "hit": true,
+          "scrollWidth": 112,
+          "clientWidth": 112
+        },
+        {
+          "id": "openAdvanced",
+          "tag": "BUTTON",
+          "box": {
+            "x": 259.296875,
+            "y": 148.984375,
+            "right": 378,
+            "bottom": 180.984375,
+            "width": 118.703125,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Advanced simulation",
+          "hit": true,
+          "scrollWidth": 117,
+          "clientWidth": 117
+        },
+        {
+          "id": "v102MonitoringMode",
+          "tag": "SELECT",
+          "box": {
+            "x": 12,
+            "y": 249.984375,
+            "right": 207,
+            "bottom": 281.984375,
+            "width": 195,
+            "height": 32,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Investigation",
+          "hit": true,
+          "scrollWidth": 193,
+          "clientWidth": 193
+        },
+        {
+          "id": "v102Timeline",
+          "tag": "INPUT",
+          "box": {
+            "x": 25,
+            "y": 703.984375,
+            "right": 365,
+            "bottom": 727.984375,
+            "width": 340,
+            "height": 24,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Research frame",
+          "hit": true,
+          "scrollWidth": 340,
+          "clientWidth": 340
+        },
+        {
+          "id": "v102PlayPause",
+          "tag": "BUTTON",
+          "box": {
+            "x": 25,
+            "y": 731.984375,
+            "right": 59,
+            "bottom": 763.984375,
+            "width": 34,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "7px"
+          },
+          "name": "Play playback",
+          "hit": true,
+          "scrollWidth": 32,
+          "clientWidth": 32
+        },
+        {
+          "id": "v102Previous",
+          "tag": "BUTTON",
+          "box": {
+            "x": 63,
+            "y": 731.984375,
+            "right": 95,
+            "bottom": 763.984375,
+            "width": 32,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Previous frame",
+          "hit": true,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Next",
+          "tag": "BUTTON",
+          "box": {
+            "x": 99,
+            "y": 731.984375,
+            "right": 131,
+            "bottom": 763.984375,
+            "width": 32,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Next frame",
+          "hit": true,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Restart",
+          "tag": "BUTTON",
+          "box": {
+            "x": 135,
+            "y": 731.984375,
+            "right": 167,
+            "bottom": 763.984375,
+            "width": 32,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Restart",
+          "hit": true,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Speed",
+          "tag": "SELECT",
+          "box": {
+            "x": 243.3125,
+            "y": 732.984375,
+            "right": 303.3125,
+            "bottom": 762.984375,
+            "width": 60,
+            "height": 30,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "6px"
+          },
+          "name": "Playback speed",
+          "hit": true,
+          "scrollWidth": 58,
+          "clientWidth": 58
+        },
+        {
+          "id": "v102Loop",
+          "tag": "INPUT",
+          "box": {
+            "x": 311.3125,
+            "y": 739.984375,
+            "right": 339.3125,
+            "bottom": 755.984375,
+            "width": 28,
+            "height": 16,
+            "display": "block",
+            "fontSize": 9,
+            "gap": null,
+            "radius": "10px"
+          },
+          "name": "Loop",
+          "hit": true,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        }
+      ],
+      "stages": [
+        {
+          "id": "explorerMap-persistence",
+          "box": {
+            "x": 12,
+            "y": 188.984375,
+            "right": 128.796875,
+            "bottom": 226.984375,
+            "width": 116.796875,
+            "height": 38,
+            "display": "block",
+            "fontSize": 12,
+            "gap": null,
+            "radius": "8px"
+          },
+          "number": {
+            "x": 19,
+            "y": 204.984375,
+            "right": 28.640625,
+            "bottom": 212.984375,
+            "width": 9.640625,
+            "height": 8,
+            "display": "block",
+            "fontSize": 8,
+            "gap": null,
+            "radius": "0px"
+          }
+        },
+        {
+          "id": "explorerMap-uncertainty",
+          "box": {
+            "x": 138.796875,
+            "y": 188.984375,
+            "right": 254.234375,
+            "bottom": 226.984375,
+            "width": 115.4375,
+            "height": 38,
+            "display": "block",
+            "fontSize": 12,
+            "gap": null,
+            "radius": "8px"
+          },
+          "number": {
+            "x": 145.796875,
+            "y": 204.984375,
+            "right": 155.4375,
+            "bottom": 212.984375,
+            "width": 9.640625,
+            "height": 8,
+            "display": "block",
+            "fontSize": 8,
+            "gap": null,
+            "radius": "0px"
+          }
+        },
+        {
+          "id": "explorerMap-monitoring",
+          "box": {
+            "x": 264.234375,
+            "y": 188.984375,
+            "right": 378.078125,
+            "bottom": 226.984375,
+            "width": 113.84375,
+            "height": 38,
+            "display": "block",
+            "fontSize": 12,
+            "gap": null,
+            "radius": "8px"
+          },
+          "number": {
+            "x": 271.234375,
+            "y": 204.984375,
+            "right": 280.875,
+            "bottom": 212.984375,
+            "width": 9.640625,
+            "height": 8,
+            "display": "block",
+            "fontSize": 8,
+            "gap": null,
+            "radius": "0px"
+          }
+        }
+      ],
+      "legendInView": true,
+      "toolbarHeight": 150,
+      "sidebarOverflow": "visible",
+      "overflow": false
+    }
+  ],
+  "localControls": [
+    {
+      "width": 390,
+      "source": "models",
+      "axis": null,
+      "cameraDelta": 0,
+      "header": {
+        "x": 0,
+        "y": 140.984375,
+        "right": 390,
+        "bottom": 385.984375,
+        "width": 390,
+        "height": 245
+      },
+      "local": {
+        "x": 12,
+        "y": 274.984375,
+        "right": 378,
+        "bottom": 376.984375,
+        "width": 366,
+        "height": 102
+      },
+      "controls": [
+        {
+          "id": "v102Source-models",
+          "box": {
+            "x": 12,
+            "y": 234.984375,
+            "right": 119.9375,
+            "bottom": 266.984375,
+            "width": 107.9375,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-models",
+            "className": ""
+          },
+          "name": "Climate Model"
+        },
+        {
+          "id": "v102Source-scenarios",
+          "box": {
+            "x": 126.9375,
+            "y": 234.984375,
+            "right": 174.328125,
+            "bottom": 266.984375,
+            "width": 47.390625,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-scenarios",
+            "className": ""
+          },
+          "name": "Scenario"
+        },
+        {
+          "id": "v102Source-parameters",
+          "box": {
+            "x": 181.328125,
+            "y": 234.984375,
+            "right": 241.765625,
+            "bottom": 266.984375,
+            "width": 60.4375,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-parameters",
+            "className": ""
+          },
+          "name": "Parameters"
+        },
+        {
+          "id": "v102Source-temporal",
+          "box": {
+            "x": 248.765625,
+            "y": 234.984375,
+            "right": 276.8125,
+            "bottom": 266.984375,
+            "width": 28.046875,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-temporal",
+            "className": ""
+          },
+          "name": "Time"
+        },
+        {
+          "id": "v102Source-threshold",
+          "box": {
+            "x": 283.8125,
+            "y": 234.984375,
+            "right": 336.515625,
+            "bottom": 266.984375,
+            "width": 52.703125,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-threshold",
+            "className": ""
+          },
+          "name": "Threshold"
+        },
+        {
+          "id": "v102ModelScenario",
+          "box": {
+            "x": 12,
+            "y": 289.984375,
+            "right": 113,
+            "bottom": 321.984375,
+            "width": 101,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ModelScenario",
+            "className": ""
+          },
+          "name": "Scenario"
+        },
+        {
+          "id": "v102ModelPeriod",
+          "box": {
+            "x": 125,
+            "y": 289.984375,
+            "right": 233,
+            "bottom": 321.984375,
+            "width": 108,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ModelPeriod",
+            "className": ""
+          },
+          "name": "Pooled period"
+        },
+        {
+          "id": "v102ExperimentView",
+          "box": {
+            "x": 12,
+            "y": 344.984375,
+            "right": 220,
+            "bottom": 376.984375,
+            "width": 208,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ExperimentView",
+            "className": ""
+          },
+          "name": "Map"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "source": "scenarios",
+      "axis": null,
+      "cameraDelta": 1.4779288903810084e-12,
+      "header": {
+        "x": 0,
+        "y": 140.984375,
+        "right": 390,
+        "bottom": 385.984375,
+        "width": 390,
+        "height": 245
+      },
+      "local": {
+        "x": 12,
+        "y": 274.984375,
+        "right": 378,
+        "bottom": 376.984375,
+        "width": 366,
+        "height": 102
+      },
+      "controls": [
+        {
+          "id": "v102Source-models",
+          "box": {
+            "x": 12,
+            "y": 234.984375,
+            "right": 87.328125,
+            "bottom": 266.984375,
+            "width": 75.328125,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-models",
+            "className": ""
+          },
+          "name": "Climate Model"
+        },
+        {
+          "id": "v102Source-scenarios",
+          "box": {
+            "x": 94.328125,
+            "y": 234.984375,
+            "right": 172.78125,
+            "bottom": 266.984375,
+            "width": 78.453125,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-scenarios",
+            "className": ""
+          },
+          "name": "Scenario"
+        },
+        {
+          "id": "v102Source-parameters",
+          "box": {
+            "x": 179.78125,
+            "y": 234.984375,
+            "right": 240.21875,
+            "bottom": 266.984375,
+            "width": 60.4375,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-parameters",
+            "className": ""
+          },
+          "name": "Parameters"
+        },
+        {
+          "id": "v102Source-temporal",
+          "box": {
+            "x": 247.21875,
+            "y": 234.984375,
+            "right": 275.265625,
+            "bottom": 266.984375,
+            "width": 28.046875,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-temporal",
+            "className": ""
+          },
+          "name": "Time"
+        },
+        {
+          "id": "v102Source-threshold",
+          "box": {
+            "x": 282.265625,
+            "y": 234.984375,
+            "right": 334.96875,
+            "bottom": 266.984375,
+            "width": 52.703125,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-threshold",
+            "className": ""
+          },
+          "name": "Threshold"
+        },
+        {
+          "id": "v102ScenarioModel",
+          "box": {
+            "x": 12,
+            "y": 289.984375,
+            "right": 127,
+            "bottom": 321.984375,
+            "width": 115,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ScenarioModel",
+            "className": ""
+          },
+          "name": "Climate model"
+        },
+        {
+          "id": "v102ScenarioPeriod",
+          "box": {
+            "x": 139,
+            "y": 289.984375,
+            "right": 247,
+            "bottom": 321.984375,
+            "width": 108,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ScenarioPeriod",
+            "className": ""
+          },
+          "name": "Pooled period"
+        },
+        {
+          "id": "v102ExperimentView",
+          "box": {
+            "x": 12,
+            "y": 344.984375,
+            "right": 220,
+            "bottom": 376.984375,
+            "width": 208,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ExperimentView",
+            "className": ""
+          },
+          "name": "Map"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "source": "parameters",
+      "axis": "wetting",
+      "cameraDelta": 3.240074875066057e-12,
+      "header": {
+        "x": 0,
+        "y": 140.984375,
+        "right": 390,
+        "bottom": 385.984375,
+        "width": 390,
+        "height": 245
+      },
+      "local": {
+        "x": 12,
+        "y": 274.984375,
+        "right": 378,
+        "bottom": 376.984375,
+        "width": 366,
+        "height": 102
+      },
+      "controls": [
+        {
+          "id": "v102Source-models",
+          "box": {
+            "x": 12,
+            "y": 234.984375,
+            "right": 87.328125,
+            "bottom": 266.984375,
+            "width": 75.328125,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-models",
+            "className": ""
+          },
+          "name": "Climate Model"
+        },
+        {
+          "id": "v102Source-scenarios",
+          "box": {
+            "x": 94.328125,
+            "y": 234.984375,
+            "right": 141.71875,
+            "bottom": 266.984375,
+            "width": 47.390625,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-scenarios",
+            "className": ""
+          },
+          "name": "Scenario"
+        },
+        {
+          "id": "v102Source-parameters",
+          "box": {
+            "x": 148.71875,
+            "y": 234.984375,
+            "right": 241.625,
+            "bottom": 266.984375,
+            "width": 92.90625,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-parameters",
+            "className": ""
+          },
+          "name": "Parameters"
+        },
+        {
+          "id": "v102Source-temporal",
+          "box": {
+            "x": 248.625,
+            "y": 234.984375,
+            "right": 276.671875,
+            "bottom": 266.984375,
+            "width": 28.046875,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-temporal",
+            "className": ""
+          },
+          "name": "Time"
+        },
+        {
+          "id": "v102Source-threshold",
+          "box": {
+            "x": 283.671875,
+            "y": 234.984375,
+            "right": 336.375,
+            "bottom": 266.984375,
+            "width": 52.703125,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-threshold",
+            "className": ""
+          },
+          "name": "Threshold"
+        },
+        {
+          "id": "v102Axis-wetting",
+          "box": {
+            "x": 12,
+            "y": 289.984375,
+            "right": 100.84375,
+            "bottom": 321.984375,
+            "width": 88.84375,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Axis-wetting",
+            "className": ""
+          },
+          "name": "Wetting α"
+        },
+        {
+          "id": "v102Axis-drying",
+          "box": {
+            "x": 102.84375,
+            "y": 289.984375,
+            "right": 161.890625,
+            "bottom": 321.984375,
+            "width": 59.046875,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Axis-drying",
+            "className": ""
+          },
+          "name": "Drying β"
+        },
+        {
+          "id": "v102ParameterYear",
+          "box": {
+            "x": 173.890625,
+            "y": 289.984375,
+            "right": 241.890625,
+            "bottom": 321.984375,
+            "width": 68,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ParameterYear",
+            "className": ""
+          },
+          "name": "Year"
+        },
+        {
+          "id": "v102ExperimentView",
+          "box": {
+            "x": 12,
+            "y": 344.984375,
+            "right": 213,
+            "bottom": 376.984375,
+            "width": 201,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ExperimentView",
+            "className": ""
+          },
+          "name": "Map"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "source": "parameters",
+      "axis": "drying",
+      "cameraDelta": 4.035882739117369e-12,
+      "header": {
+        "x": 0,
+        "y": 140.984375,
+        "right": 390,
+        "bottom": 385.984375,
+        "width": 390,
+        "height": 245
+      },
+      "local": {
+        "x": 12,
+        "y": 274.984375,
+        "right": 378,
+        "bottom": 376.984375,
+        "width": 366,
+        "height": 102
+      },
+      "controls": [
+        {
+          "id": "v102Source-models",
+          "box": {
+            "x": 12,
+            "y": 234.984375,
+            "right": 87.328125,
+            "bottom": 266.984375,
+            "width": 75.328125,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-models",
+            "className": ""
+          },
+          "name": "Climate Model"
+        },
+        {
+          "id": "v102Source-scenarios",
+          "box": {
+            "x": 94.328125,
+            "y": 234.984375,
+            "right": 141.71875,
+            "bottom": 266.984375,
+            "width": 47.390625,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-scenarios",
+            "className": ""
+          },
+          "name": "Scenario"
+        },
+        {
+          "id": "v102Source-parameters",
+          "box": {
+            "x": 148.71875,
+            "y": 234.984375,
+            "right": 241.625,
+            "bottom": 266.984375,
+            "width": 92.90625,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-parameters",
+            "className": ""
+          },
+          "name": "Parameters"
+        },
+        {
+          "id": "v102Source-temporal",
+          "box": {
+            "x": 248.625,
+            "y": 234.984375,
+            "right": 276.671875,
+            "bottom": 266.984375,
+            "width": 28.046875,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-temporal",
+            "className": ""
+          },
+          "name": "Time"
+        },
+        {
+          "id": "v102Source-threshold",
+          "box": {
+            "x": 283.671875,
+            "y": 234.984375,
+            "right": 336.375,
+            "bottom": 266.984375,
+            "width": 52.703125,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-threshold",
+            "className": ""
+          },
+          "name": "Threshold"
+        },
+        {
+          "id": "v102Axis-wetting",
+          "box": {
+            "x": 12,
+            "y": 289.984375,
+            "right": 76.796875,
+            "bottom": 321.984375,
+            "width": 64.796875,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Axis-wetting",
+            "className": ""
+          },
+          "name": "Wetting α"
+        },
+        {
+          "id": "v102Axis-drying",
+          "box": {
+            "x": 78.796875,
+            "y": 289.984375,
+            "right": 161.234375,
+            "bottom": 321.984375,
+            "width": 82.4375,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Axis-drying",
+            "className": ""
+          },
+          "name": "Drying β"
+        },
+        {
+          "id": "v102ParameterYear",
+          "box": {
+            "x": 173.234375,
+            "y": 289.984375,
+            "right": 241.234375,
+            "bottom": 321.984375,
+            "width": 68,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ParameterYear",
+            "className": ""
+          },
+          "name": "Year"
+        },
+        {
+          "id": "v102ExperimentView",
+          "box": {
+            "x": 12,
+            "y": 344.984375,
+            "right": 213,
+            "bottom": 376.984375,
+            "width": 201,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ExperimentView",
+            "className": ""
+          },
+          "name": "Map"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "source": "temporal",
+      "axis": null,
+      "cameraDelta": 5.059064278611913e-12,
+      "header": {
+        "x": 0,
+        "y": 140.984375,
+        "right": 390,
+        "bottom": 330.984375,
+        "width": 390,
+        "height": 190
+      },
+      "local": {
+        "x": 12,
+        "y": 274.984375,
+        "right": 191,
+        "bottom": 321.984375,
+        "width": 179,
+        "height": 47
+      },
+      "controls": [
+        {
+          "id": "v102Source-models",
+          "box": {
+            "x": 12,
+            "y": 234.984375,
+            "right": 87.328125,
+            "bottom": 266.984375,
+            "width": 75.328125,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-models",
+            "className": ""
+          },
+          "name": "Climate Model"
+        },
+        {
+          "id": "v102Source-scenarios",
+          "box": {
+            "x": 94.328125,
+            "y": 234.984375,
+            "right": 141.71875,
+            "bottom": 266.984375,
+            "width": 47.390625,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-scenarios",
+            "className": ""
+          },
+          "name": "Scenario"
+        },
+        {
+          "id": "v102Source-parameters",
+          "box": {
+            "x": 148.71875,
+            "y": 234.984375,
+            "right": 209.15625,
+            "bottom": 266.984375,
+            "width": 60.4375,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-parameters",
+            "className": ""
+          },
+          "name": "Parameters"
+        },
+        {
+          "id": "v102Source-temporal",
+          "box": {
+            "x": 216.15625,
+            "y": 234.984375,
+            "right": 278.15625,
+            "bottom": 266.984375,
+            "width": 62,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-temporal",
+            "className": ""
+          },
+          "name": "Time"
+        },
+        {
+          "id": "v102Source-threshold",
+          "box": {
+            "x": 285.15625,
+            "y": 234.984375,
+            "right": 337.859375,
+            "bottom": 266.984375,
+            "width": 52.703125,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-threshold",
+            "className": ""
+          },
+          "name": "Threshold"
+        },
+        {
+          "id": "v102TemporalView",
+          "box": {
+            "x": 12,
+            "y": 289.984375,
+            "right": 191,
+            "bottom": 321.984375,
+            "width": 179,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102TemporalView",
+            "className": ""
+          },
+          "name": "Comparison"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "source": "threshold",
+      "axis": null,
+      "cameraDelta": 5.059064278611913e-12,
+      "header": {
+        "x": 0,
+        "y": 140.984375,
+        "right": 390,
+        "bottom": 330.984375,
+        "width": 390,
+        "height": 190
+      },
+      "local": {
+        "x": 12,
+        "y": 274.984375,
+        "right": 296,
+        "bottom": 321.984375,
+        "width": 284,
+        "height": 47
+      },
+      "controls": [
+        {
+          "id": "v102Source-models",
+          "box": {
+            "x": 12,
+            "y": 234.984375,
+            "right": 87.328125,
+            "bottom": 266.984375,
+            "width": 75.328125,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-models",
+            "className": ""
+          },
+          "name": "Climate Model"
+        },
+        {
+          "id": "v102Source-scenarios",
+          "box": {
+            "x": 94.328125,
+            "y": 234.984375,
+            "right": 141.71875,
+            "bottom": 266.984375,
+            "width": 47.390625,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-scenarios",
+            "className": ""
+          },
+          "name": "Scenario"
+        },
+        {
+          "id": "v102Source-parameters",
+          "box": {
+            "x": 148.71875,
+            "y": 234.984375,
+            "right": 209.15625,
+            "bottom": 266.984375,
+            "width": 60.4375,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-parameters",
+            "className": ""
+          },
+          "name": "Parameters"
+        },
+        {
+          "id": "v102Source-temporal",
+          "box": {
+            "x": 216.15625,
+            "y": 234.984375,
+            "right": 244.203125,
+            "bottom": 266.984375,
+            "width": 28.046875,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-temporal",
+            "className": ""
+          },
+          "name": "Time"
+        },
+        {
+          "id": "v102Source-threshold",
+          "box": {
+            "x": 251.203125,
+            "y": 234.984375,
+            "right": 335.5625,
+            "bottom": 266.984375,
+            "width": 84.359375,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-threshold",
+            "className": ""
+          },
+          "name": "Threshold"
+        },
+        {
+          "id": "v102ThresholdYear",
+          "box": {
+            "x": 12,
+            "y": 289.984375,
+            "right": 80,
+            "bottom": 321.984375,
+            "width": 68,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ThresholdYear",
+            "className": ""
+          },
+          "name": "Representative year"
+        },
+        {
+          "id": "v102ExperimentView",
+          "box": {
+            "x": 92,
+            "y": 289.984375,
+            "right": 296,
+            "bottom": 321.984375,
+            "width": 204,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ExperimentView",
+            "className": ""
+          },
+          "name": "Map"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "source": "models",
+      "axis": null,
+      "cameraDelta": 0,
+      "header": {
+        "x": 0,
+        "y": 74,
+        "right": 468,
+        "bottom": 264,
+        "width": 468,
+        "height": 190
+      },
+      "local": {
+        "x": 12,
+        "y": 208,
+        "right": 453,
+        "bottom": 255,
+        "width": 441,
+        "height": 47
+      },
+      "controls": [
+        {
+          "id": "v102Source-models",
+          "box": {
+            "x": 12,
+            "y": 168,
+            "right": 119.9375,
+            "bottom": 200,
+            "width": 107.9375,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-models",
+            "className": ""
+          },
+          "name": "Climate Model"
+        },
+        {
+          "id": "v102Source-scenarios",
+          "box": {
+            "x": 127.9375,
+            "y": 168,
+            "right": 175.328125,
+            "bottom": 200,
+            "width": 47.390625,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-scenarios",
+            "className": ""
+          },
+          "name": "Scenario"
+        },
+        {
+          "id": "v102Source-parameters",
+          "box": {
+            "x": 183.328125,
+            "y": 168,
+            "right": 243.765625,
+            "bottom": 200,
+            "width": 60.4375,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-parameters",
+            "className": ""
+          },
+          "name": "Parameters"
+        },
+        {
+          "id": "v102Source-temporal",
+          "box": {
+            "x": 251.765625,
+            "y": 168,
+            "right": 279.8125,
+            "bottom": 200,
+            "width": 28.046875,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-temporal",
+            "className": ""
+          },
+          "name": "Time"
+        },
+        {
+          "id": "v102Source-threshold",
+          "box": {
+            "x": 287.8125,
+            "y": 168,
+            "right": 340.515625,
+            "bottom": 200,
+            "width": 52.703125,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102Source-threshold",
+            "className": ""
+          },
+          "name": "Threshold"
+        },
+        {
+          "id": "v102ModelScenario",
+          "box": {
+            "x": 12,
+            "y": 223,
+            "right": 113,
+            "bottom": 255,
+            "width": 101,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ModelScenario",
+            "className": ""
+          },
+          "name": "Scenario"
+        },
+        {
+          "id": "v102ModelPeriod",
+          "box": {
+            "x": 125,
+            "y": 223,
+            "right": 233,
+            "bottom": 255,
+            "width": 108,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ModelPeriod",
+            "className": ""
+          },
+          "name": "Pooled period"
+        },
+        {
+          "id": "v102ExperimentView",
+          "box": {
+            "x": 245,
+            "y": 223,
+            "right": 453,
+            "bottom": 255,
+            "width": 208,
+            "height": 32
+          },
+          "hit": true,
+          "hitActor": {
+            "id": "v102ExperimentView",
+            "className": ""
+          },
+          "name": "Map"
+        }
+      ]
+    }
+  ],
+  "passed": false,
+  "failure": "AssertionError [ERR_ASSERTION]: Independent source selection preserves camera at 768 scenarios null\n    at module.exports.localControls (${CHECKOUT}/tests/v1031-hierarchy.cjs:34:791)\n    at async ${CHECKOUT}/tests/v1031-native.cjs:55:842",
+  "finishedUtc": "2026-12-18T00:35:09.323Z"
+}

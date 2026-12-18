@@ -1,0 +1,651 @@
+{
+  "schemaVersion": "avery-v10.3.1-independent-raster-review/1.0",
+  "scope": "Actual original and redesigned PNG black-material architecture masks reviewed independently of DOM rectangles, projected coordinates and palette albedo. Temporary masks are diagnostic screenshots, not scientific map illustrations. No image is modified.",
+  "predicate": "R<24 && G<24 && B<24 && alpha>0; identical predicate for both retained originals and redesigned masks. Dimensions divide exact PNG black bounds by explicitly emulated DPR.",
+  "afterStage": "after",
+  "sourceHashes": {
+    "index.html": "6fc807fcd87ca7669e5bd052dee1b426ef3e349b2d85441fe070d74285832476",
+    "explorer-research-panel.js": "c402e2cd142faeafbfa63c0e1adcd5db02e11a63d00f4e0b671569525507bf02",
+    "explorer-research-panel.css": "b56dbef12819f3f895af29cdf5222bf30c3e2543b15b64732d29c9fa21854a95",
+    "explorer-research.js": "82d5ee4532fd24d01b5ffdc3ca900af08404c523f8fa1be6371834f93c65c7d1",
+    "explorer-playback.js": "c3de4e9e06e958cb7fd270787f2149c4c90e827abf5c886211429915e7468050",
+    "explorer-playback.css": "5e731aae6f3c80351b0186a8080e3fa38f6f27e7e8a4ea049861a8a9482ec6ee",
+    "explorer-ui-v102.js": "d1218321e35631ab8a15ef958977a4fca91e6e5548ebc6842350f559c33f2b8e",
+    "explorer-v102.css": "0b9f1893aeb65a5f35a3e78db9fbe3410b242db329fb43b47d390b2ce8384d09",
+    "explorer-help.js": "414367827c226a6dfc34c94d715bc96a5afd62be5f72bdd055734f15aba650b7",
+    "explorer-help.css": "37ae4093fbd1b971878bffd7d53eb766171420fe65a6e47ea575336bfa3729c1",
+    "explorer-context.js": "b114d0cd9c7cc9182b2be3c55c478427d46ff893909230bd1a922f926f990f0d",
+    "explorer-temporal.js": "c1df6d5e341c57d812abb3dc8bbb3c951d6f26613b685f060a86cd6db32e1ca7",
+    "explorer-spatial.js": "7e278e8302eff8541e0bcf115fc4602cf358469e99a1106bb05ecf249fee8b1e",
+    "explorer-candidate-labels.js": "9be52322058e75611b1ea1d73ca8c77af1948fead3f1241b52d1a2fd2f51e131",
+    "explorer-candidate-labels.css": "566c96e386b4b23dbf30e8651b84a3139009e8c3bd1f3f1ab81330f3c8fd1578",
+    "publication.css": "d4e919a9cc67217fb7f001ec1463f96f9e6777f8510676ffe83d0795a0b69473",
+    "publication.js": "7b22dbae140d4970acfc8288f512c1be9dfc1314aa7a4ab618b4f0e7a1d3438c",
+    "findings.css": "5c079ff5fa3227517a170de6b50e3d87349f170b8e008d215e1f9f7398a243f1",
+    "methodology.css": "ece55a9b7b94f38c1aa7674a45df733549d2a68c752d79758631a8a956a24732",
+    "findings.html": "74383ec9610f753a135dd3f83cfde14678d13bc0358a127fd20395c10045fbb5",
+    "methodology.html": "5ed237d75cb0939dce3373c7d5e6bc78deaa3eb36eab36151157f8f6578e4e5c",
+    "scientific-palettes.js": "60808a9bbe6e8459eced3fedec6413d84c1d15b0835bb6a8364b440366f4ba35",
+    "research-instrument.css": "ed187713abdcdf3e54c9a4834ddc55f904597229db19e165dc55bb68ac9bbe37",
+    "layout-refinement.css": "874d3d1df372d7dca9a823da707795a4508abcc270fef9f28bd231a1724e1286"
+  },
+  "allSourcesMatch": true,
+  "cssSourceMatches": true,
+  "physicalDeviceClaim": false,
+  "interpretation": "Actual before/after dimensions are reported without claiming identical screenshot geometry. Native tests separately establish uncropped, dominant building and zero legend/dock obstruction; the reviewer assesses intended composition against the requested larger timeline.",
+  "records": [
+    {
+      "viewportWidth": 1920,
+      "dpr": 1,
+      "before": {
+        "file": "validation/v10.3.1/before/layout-1920-dpr1-silhouette.png",
+        "sha256": "307e054c701d4c6e81bf457cc9f5a5b3a61c6418a3a46c21ebe84adbcad6f761",
+        "pngSize": [
+          1382,
+          886
+        ],
+        "boundsPixels": [
+          180,
+          28,
+          1201,
+          753
+        ],
+        "buildingCSS": [
+          1022,
+          726
+        ],
+        "blackPixels": 490381
+      },
+      "after": {
+        "file": "validation/v10.3.1/after/layout-1920-dpr1-silhouette.png",
+        "sha256": "e00ed793144d65bc34293b59aefa1f6cf63040777f63e673c2289d704b608c0e",
+        "pngSize": [
+          1382,
+          896
+        ],
+        "boundsPixels": [
+          188,
+          27,
+          1193,
+          740
+        ],
+        "buildingCSS": [
+          1006,
+          714
+        ],
+        "blackPixels": 474792
+      },
+      "changeCSS": [
+        -16,
+        -12
+      ],
+      "ratio": [
+        0.9843444227005871,
+        0.9834710743801653
+      ],
+      "passed": true
+    },
+    {
+      "viewportWidth": 1920,
+      "dpr": 2,
+      "before": {
+        "file": "validation/v10.3.1/before/layout-1920-dpr2-silhouette.png",
+        "sha256": "b172ac77c866b16ef198e8ba16a78addcc81bc6bae53f5447b31f69f11cc7505",
+        "pngSize": [
+          2764,
+          1772
+        ],
+        "boundsPixels": [
+          359,
+          55,
+          2404,
+          1508
+        ],
+        "buildingCSS": [
+          1023,
+          727
+        ],
+        "blackPixels": 1963787
+      },
+      "after": {
+        "file": "validation/v10.3.1/after/layout-1920-dpr2-silhouette.png",
+        "sha256": "a59cf8e18c2377ebde02e9535647d46ee76882e8183c455ea87a7149bf64fbb9",
+        "pngSize": [
+          2764,
+          1792
+        ],
+        "boundsPixels": [
+          376,
+          54,
+          2387,
+          1481
+        ],
+        "buildingCSS": [
+          1006,
+          714
+        ],
+        "blackPixels": 1901461
+      },
+      "changeCSS": [
+        -17,
+        -13
+      ],
+      "ratio": [
+        0.9833822091886608,
+        0.9821182943603851
+      ],
+      "passed": true
+    },
+    {
+      "viewportWidth": 1440,
+      "dpr": 1,
+      "before": {
+        "file": "validation/v10.3.1/before/layout-1440-dpr1-silhouette.png",
+        "sha256": "c2e7f0f6bf6f6607b0353327b74c483517b88b2757853099fb05a1961aecb986",
+        "pngSize": [
+          1037,
+          706
+        ],
+        "boundsPixels": [
+          128,
+          24,
+          908,
+          577
+        ],
+        "buildingCSS": [
+          781,
+          554
+        ],
+        "blackPixels": 286923
+      },
+      "after": {
+        "file": "validation/v10.3.1/after/layout-1440-dpr1-silhouette.png",
+        "sha256": "124d2278faabd23e87be2e7fb0dfab153d8710ae3ad71e304775ead440fe6088",
+        "pngSize": [
+          1037,
+          716
+        ],
+        "boundsPixels": [
+          136,
+          24,
+          900,
+          563
+        ],
+        "buildingCSS": [
+          765,
+          540
+        ],
+        "blackPixels": 274772
+      },
+      "changeCSS": [
+        -16,
+        -14
+      ],
+      "ratio": [
+        0.9795134443021767,
+        0.9747292418772563
+      ],
+      "passed": true
+    },
+    {
+      "viewportWidth": 1440,
+      "dpr": 2,
+      "before": {
+        "file": "validation/v10.3.1/before/layout-1440-dpr2-silhouette.png",
+        "sha256": "47b0834c30da973cc893c09e9f196b9c0a1dc9c8b94c9d052d83723eed08bdc5",
+        "pngSize": [
+          2074,
+          1412
+        ],
+        "boundsPixels": [
+          255,
+          48,
+          1818,
+          1155
+        ],
+        "buildingCSS": [
+          782,
+          554
+        ],
+        "blackPixels": 1149415
+      },
+      "after": {
+        "file": "validation/v10.3.1/after/layout-1440-dpr2-silhouette.png",
+        "sha256": "e14fc571649f7cf560d02a6652d5156a7382ec4bd2b380a8f285b5061dd54f86",
+        "pngSize": [
+          2074,
+          1432
+        ],
+        "boundsPixels": [
+          272,
+          47,
+          1801,
+          1128
+        ],
+        "buildingCSS": [
+          765,
+          541
+        ],
+        "blackPixels": 1100853
+      },
+      "changeCSS": [
+        -17,
+        -13
+      ],
+      "ratio": [
+        0.9782608695652174,
+        0.9765342960288809
+      ],
+      "passed": true
+    },
+    {
+      "viewportWidth": 1280,
+      "dpr": 1,
+      "before": {
+        "file": "validation/v10.3.1/before/layout-1280-dpr1-silhouette.png",
+        "sha256": "262057cb87d2e9b464a8c5864de4f505d21bf2d217de7bd663fb088da796ddf1",
+        "pngSize": [
+          922,
+          606
+        ],
+        "boundsPixels": [
+          137,
+          22,
+          784,
+          479
+        ],
+        "buildingCSS": [
+          648,
+          458
+        ],
+        "blackPixels": 197208
+      },
+      "after": {
+        "file": "validation/v10.3.1/after/layout-1280-dpr1-silhouette.png",
+        "sha256": "89537e645732f3b9b0ca031265e7fdfa49913fbb9f9ce60176e5a2ab8f034984",
+        "pngSize": [
+          922,
+          616
+        ],
+        "boundsPixels": [
+          146,
+          22,
+          775,
+          465
+        ],
+        "buildingCSS": [
+          630,
+          444
+        ],
+        "blackPixels": 187049
+      },
+      "changeCSS": [
+        -18,
+        -14
+      ],
+      "ratio": [
+        0.9722222222222222,
+        0.9694323144104804
+      ],
+      "passed": true
+    },
+    {
+      "viewportWidth": 1280,
+      "dpr": 2,
+      "before": {
+        "file": "validation/v10.3.1/before/layout-1280-dpr2-silhouette.png",
+        "sha256": "7c4d729c2fa7433612f99a0ec0f9245db7bb562102a63956456023815135ed9d",
+        "pngSize": [
+          1844,
+          1212
+        ],
+        "boundsPixels": [
+          274,
+          44,
+          1570,
+          959
+        ],
+        "buildingCSS": [
+          648.5,
+          458
+        ],
+        "blackPixels": 790380
+      },
+      "after": {
+        "file": "validation/v10.3.1/after/layout-1280-dpr2-silhouette.png",
+        "sha256": "b23d45a0711ab50dc334bb1c99740d4e77aeac61aa8ccd802ef3cd2274df53e0",
+        "pngSize": [
+          1844,
+          1232
+        ],
+        "boundsPixels": [
+          291,
+          43,
+          1552,
+          932
+        ],
+        "buildingCSS": [
+          631,
+          445
+        ],
+        "blackPixels": 749789
+      },
+      "changeCSS": [
+        -17.5,
+        -13
+      ],
+      "ratio": [
+        0.9730146491904395,
+        0.9716157205240175
+      ],
+      "passed": true
+    },
+    {
+      "viewportWidth": 1024,
+      "dpr": 1,
+      "before": {
+        "file": "validation/v10.3.1/before/layout-1024-dpr1-silhouette.png",
+        "sha256": "c3f66e94ce0e2b84d30d8d5b2ccddc562b9d4378d6fc2121d6024d23755941e7",
+        "pngSize": [
+          724,
+          520
+        ],
+        "boundsPixels": [
+          96,
+          20,
+          627,
+          395
+        ],
+        "buildingCSS": [
+          532,
+          376
+        ],
+        "blackPixels": 133339
+      },
+      "after": {
+        "file": "validation/v10.3.1/after/layout-1024-dpr1-silhouette.png",
+        "sha256": "bb93f32be136a0844bbe7425955a349a7c5e0e26d6af79cc3fccb09ea342e35d",
+        "pngSize": [
+          724,
+          584
+        ],
+        "boundsPixels": [
+          68,
+          21,
+          654,
+          434
+        ],
+        "buildingCSS": [
+          587,
+          414
+        ],
+        "blackPixels": 162575
+      },
+      "changeCSS": [
+        55,
+        38
+      ],
+      "ratio": [
+        1.1033834586466165,
+        1.101063829787234
+      ],
+      "passed": true
+    },
+    {
+      "viewportWidth": 1024,
+      "dpr": 2,
+      "before": {
+        "file": "validation/v10.3.1/before/layout-1024-dpr2-silhouette.png",
+        "sha256": "3d11d6e41b923593b63d5e028a89cd7e30580f2042cd54550c29eba01224e3cd",
+        "pngSize": [
+          1448,
+          1040
+        ],
+        "boundsPixels": [
+          191,
+          40,
+          1256,
+          791
+        ],
+        "buildingCSS": [
+          533,
+          376
+        ],
+        "blackPixels": 534541
+      },
+      "after": {
+        "file": "validation/v10.3.1/after/layout-1024-dpr2-silhouette.png",
+        "sha256": "7c2be2f888718ecc13145e8b107cb685fca3c5084ab72ed8c963d8c0b78611a0",
+        "pngSize": [
+          1448,
+          1168
+        ],
+        "boundsPixels": [
+          136,
+          42,
+          1311,
+          869
+        ],
+        "buildingCSS": [
+          588,
+          414
+        ],
+        "blackPixels": 651607
+      },
+      "changeCSS": [
+        55,
+        38
+      ],
+      "ratio": [
+        1.103189493433396,
+        1.101063829787234
+      ],
+      "passed": true
+    },
+    {
+      "viewportWidth": 768,
+      "dpr": 1,
+      "before": {
+        "file": "validation/v10.3.1/before/layout-768-dpr1-silhouette.png",
+        "sha256": "a9c6fe2628dabeed5f1cdd29a627d1e1f6cf0cc03edaf0e7d6b51dd16cec1b15",
+        "pngSize": [
+          468,
+          652
+        ],
+        "boundsPixels": [
+          43,
+          141,
+          424,
+          406
+        ],
+        "buildingCSS": [
+          382,
+          266
+        ],
+        "blackPixels": 69917
+      },
+      "after": {
+        "file": "validation/v10.3.1/after/layout-768-dpr1-silhouette.png",
+        "sha256": "cbd4e09594d462b86a97f711c89273a3329ae4158d1544a806d3e0fe559767f3",
+        "pngSize": [
+          468,
+          676
+        ],
+        "boundsPixels": [
+          43,
+          141,
+          424,
+          406
+        ],
+        "buildingCSS": [
+          382,
+          266
+        ],
+        "blackPixels": 69994
+      },
+      "changeCSS": [
+        0,
+        0
+      ],
+      "ratio": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "viewportWidth": 768,
+      "dpr": 2,
+      "before": {
+        "file": "validation/v10.3.1/before/layout-768-dpr2-silhouette.png",
+        "sha256": "5b0c39fe58ef29e136d0dbd348a136def2a4102f2d1541fadd8f7e208724111f",
+        "pngSize": [
+          936,
+          1304
+        ],
+        "boundsPixels": [
+          85,
+          282,
+          850,
+          813
+        ],
+        "buildingCSS": [
+          383,
+          266
+        ],
+        "blackPixels": 280606
+      },
+      "after": {
+        "file": "validation/v10.3.1/after/layout-768-dpr2-silhouette.png",
+        "sha256": "106e8252aa6b83e82a0f67784ba4e3aa1ac9636e233f2c7517e9a0796a404a42",
+        "pngSize": [
+          936,
+          1352
+        ],
+        "boundsPixels": [
+          85,
+          282,
+          850,
+          813
+        ],
+        "buildingCSS": [
+          383,
+          266
+        ],
+        "blackPixels": 280896
+      },
+      "changeCSS": [
+        0,
+        0
+      ],
+      "ratio": [
+        1,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "viewportWidth": 390,
+      "dpr": 1,
+      "before": {
+        "file": "validation/v10.3.1/before/layout-390-dpr1-silhouette.png",
+        "sha256": "55a4a1418885224a9ae7b0a811ad9b1e57e3eb9027237a444bcc539e727bf18e",
+        "pngSize": [
+          390,
+          458
+        ],
+        "boundsPixels": [
+          36,
+          60,
+          353,
+          280
+        ],
+        "buildingCSS": [
+          318,
+          221
+        ],
+        "blackPixels": 48201
+      },
+      "after": {
+        "file": "validation/v10.3.1/after/layout-390-dpr1-silhouette.png",
+        "sha256": "f2360aa98f13be064a31d8c4f0eafd21e9f3e8467bf98618b257e6481a141a9e",
+        "pngSize": [
+          390,
+          501
+        ],
+        "boundsPixels": [
+          36,
+          78,
+          353,
+          299
+        ],
+        "buildingCSS": [
+          318,
+          222
+        ],
+        "blackPixels": 48335
+      },
+      "changeCSS": [
+        0,
+        1
+      ],
+      "ratio": [
+        1,
+        1.004524886877828
+      ],
+      "passed": true
+    },
+    {
+      "viewportWidth": 390,
+      "dpr": 2,
+      "before": {
+        "file": "validation/v10.3.1/before/layout-390-dpr2-silhouette.png",
+        "sha256": "eaa2c37c44bef992a0b45d0f4d0d6a31820c783553e9036ffc86519604002906",
+        "pngSize": [
+          780,
+          916
+        ],
+        "boundsPixels": [
+          71,
+          119,
+          708,
+          562
+        ],
+        "buildingCSS": [
+          319,
+          222
+        ],
+        "blackPixels": 193594
+      },
+      "after": {
+        "file": "validation/v10.3.1/after/layout-390-dpr2-silhouette.png",
+        "sha256": "949af80458953ec55a29cbe0cf47c5c1fd40bf020517dcc789ab02ac50d9c723",
+        "pngSize": [
+          780,
+          1002
+        ],
+        "boundsPixels": [
+          71,
+          156,
+          708,
+          599
+        ],
+        "buildingCSS": [
+          319,
+          222
+        ],
+        "blackPixels": 194131
+      },
+      "changeCSS": [
+        0,
+        0
+      ],
+      "ratio": [
+        1,
+        1
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true
+}

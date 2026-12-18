@@ -1,0 +1,2451 @@
+{
+  "schemaVersion": "avery-v10.3.1-native/1.0",
+  "stage": "after",
+  "base": "http://127.0.0.1:8791/avery-climate-memory/",
+  "beforeCommit": "ccbe02fbe4b9591488b12265e43d18cc3bea8add",
+  "startedUtc": "2026-12-18T00:36:53.820Z",
+  "sourceHashes": {
+    "index.html": "6fc807fcd87ca7669e5bd052dee1b426ef3e349b2d85441fe070d74285832476",
+    "explorer-research-panel.js": "c402e2cd142faeafbfa63c0e1adcd5db02e11a63d00f4e0b671569525507bf02",
+    "explorer-research-panel.css": "b56dbef12819f3f895af29cdf5222bf30c3e2543b15b64732d29c9fa21854a95",
+    "explorer-research.js": "631d8f499512ad741932c78a89ed88dd0ccf92ae16db6947b70a1b5067d75c83",
+    "explorer-playback.js": "c3de4e9e06e958cb7fd270787f2149c4c90e827abf5c886211429915e7468050",
+    "explorer-playback.css": "5e731aae6f3c80351b0186a8080e3fa38f6f27e7e8a4ea049861a8a9482ec6ee",
+    "explorer-ui-v102.js": "d1218321e35631ab8a15ef958977a4fca91e6e5548ebc6842350f559c33f2b8e",
+    "explorer-v102.css": "0b9f1893aeb65a5f35a3e78db9fbe3410b242db329fb43b47d390b2ce8384d09",
+    "explorer-help.js": "414367827c226a6dfc34c94d715bc96a5afd62be5f72bdd055734f15aba650b7",
+    "explorer-help.css": "37ae4093fbd1b971878bffd7d53eb766171420fe65a6e47ea575336bfa3729c1",
+    "explorer-context.js": "b114d0cd9c7cc9182b2be3c55c478427d46ff893909230bd1a922f926f990f0d",
+    "explorer-temporal.js": "c1df6d5e341c57d812abb3dc8bbb3c951d6f26613b685f060a86cd6db32e1ca7",
+    "explorer-spatial.js": "b5a9ce4256b5d36f9d36e9d4b428be2d73ee0e4eddd05dd962be02232cec43a6",
+    "explorer-candidate-labels.js": "9be52322058e75611b1ea1d73ca8c77af1948fead3f1241b52d1a2fd2f51e131",
+    "explorer-candidate-labels.css": "566c96e386b4b23dbf30e8651b84a3139009e8c3bd1f3f1ab81330f3c8fd1578",
+    "publication.css": "d4e919a9cc67217fb7f001ec1463f96f9e6777f8510676ffe83d0795a0b69473",
+    "publication.js": "7b22dbae140d4970acfc8288f512c1be9dfc1314aa7a4ab618b4f0e7a1d3438c",
+    "findings.css": "5c079ff5fa3227517a170de6b50e3d87349f170b8e008d215e1f9f7398a243f1",
+    "methodology.css": "ece55a9b7b94f38c1aa7674a45df733549d2a68c752d79758631a8a956a24732",
+    "findings.html": "74383ec9610f753a135dd3f83cfde14678d13bc0358a127fd20395c10045fbb5",
+    "methodology.html": "5ed237d75cb0939dce3373c7d5e6bc78deaa3eb36eab36151157f8f6578e4e5c",
+    "scientific-palettes.js": "60808a9bbe6e8459eced3fedec6413d84c1d15b0835bb6a8364b440366f4ba35",
+    "research-instrument.css": "ed187713abdcdf3e54c9a4834ddc55f904597229db19e165dc55bb68ac9bbe37",
+    "layout-refinement.css": "e8975c4124a886938df1d3311ec9342eab542813d89213d3ed143a1ba6ba9bc4"
+  },
+  "checks": [
+    {
+      "name": "Actual pixels and layout 1920 DPR1",
+      "passed": true,
+      "span": [
+        0.7279305354558611,
+        0.796875
+      ],
+      "centroid": [
+        0.4873393199066812,
+        0.3755260775768695
+      ],
+      "actualBuildingPixels": 474812,
+      "dockCoveredPixels": 0,
+      "legendCoveredPixels": 0,
+      "buildingBoundsPixels": [
+        188,
+        27,
+        1193,
+        740
+      ],
+      "buildingCSS": [
+        1006,
+        714
+      ],
+      "occlusionFraction": 0,
+      "layout": {
+        "canvas": {
+          "x": 0,
+          "y": 184,
+          "width": 1382,
+          "height": 896,
+          "bottom": 1080,
+          "right": 1382,
+          "position": "static",
+          "borderRadius": "0px"
+        },
+        "view": {
+          "x": 0,
+          "y": 184,
+          "width": 1382.390625,
+          "height": 896,
+          "bottom": 1080,
+          "right": 1382.390625,
+          "position": "relative",
+          "borderRadius": "0px"
+        },
+        "main": {
+          "x": 0,
+          "y": 74,
+          "width": 1382.390625,
+          "height": 1006,
+          "bottom": 1080,
+          "right": 1382.390625,
+          "position": "relative",
+          "borderRadius": "0px"
+        },
+        "aside": {
+          "x": 1382.390625,
+          "y": 74,
+          "width": 537.609375,
+          "height": 1006,
+          "bottom": 1080,
+          "right": 1920,
+          "position": "static",
+          "borderRadius": "0px"
+        },
+        "dock": {
+          "x": 351.1875,
+          "y": 952,
+          "width": 680,
+          "height": 108,
+          "bottom": 1060,
+          "right": 1031.1875,
+          "position": "absolute",
+          "borderRadius": "14px"
+        },
+        "legend": {
+          "x": 1218.390625,
+          "y": 192,
+          "width": 152,
+          "height": 56.6875,
+          "bottom": 248.6875,
+          "right": 1370.390625,
+          "position": "absolute",
+          "borderRadius": "6px"
+        },
+        "toolbar": {
+          "x": 0,
+          "y": 74,
+          "width": 1382.390625,
+          "height": 110,
+          "bottom": 184,
+          "right": 1382.390625,
+          "position": "relative",
+          "borderRadius": "0px"
+        },
+        "scroll": [
+          1920,
+          1080
+        ],
+        "window": [
+          1920,
+          1080
+        ],
+        "canvasCount": 1
+      },
+      "silhouette": "validation/v10.3.1/smoke-v3-masks/layout-1920-dpr1-silhouette.png"
+    },
+    {
+      "name": "Actual pixels and layout 1920 DPR2",
+      "passed": true,
+      "span": [
+        0.7279305354558611,
+        0.796875
+      ],
+      "centroid": [
+        0.48754588522363584,
+        0.37579248467931897
+      ],
+      "actualBuildingPixels": 1901538,
+      "dockCoveredPixels": 0,
+      "legendCoveredPixels": 0,
+      "buildingBoundsPixels": [
+        376,
+        54,
+        2387,
+        1481
+      ],
+      "buildingCSS": [
+        1006,
+        714
+      ],
+      "occlusionFraction": 0,
+      "layout": {
+        "canvas": {
+          "x": 0,
+          "y": 184,
+          "width": 1382,
+          "height": 896,
+          "bottom": 1080,
+          "right": 1382,
+          "position": "static",
+          "borderRadius": "0px"
+        },
+        "view": {
+          "x": 0,
+          "y": 184,
+          "width": 1382.390625,
+          "height": 896,
+          "bottom": 1080,
+          "right": 1382.390625,
+          "position": "relative",
+          "borderRadius": "0px"
+        },
+        "main": {
+          "x": 0,
+          "y": 74,
+          "width": 1382.390625,
+          "height": 1006,
+          "bottom": 1080,
+          "right": 1382.390625,
+          "position": "relative",
+          "borderRadius": "0px"
+        },
+        "aside": {
+          "x": 1382.390625,
+          "y": 74,
+          "width": 537.609375,
+          "height": 1006,
+          "bottom": 1080,
+          "right": 1920,
+          "position": "static",
+          "borderRadius": "0px"
+        },
+        "dock": {
+          "x": 351.1875,
+          "y": 952,
+          "width": 680,
+          "height": 108,
+          "bottom": 1060,
+          "right": 1031.1875,
+          "position": "absolute",
+          "borderRadius": "14px"
+        },
+        "legend": {
+          "x": 1218.390625,
+          "y": 192,
+          "width": 152,
+          "height": 56.6875,
+          "bottom": 248.6875,
+          "right": 1370.390625,
+          "position": "absolute",
+          "borderRadius": "6px"
+        },
+        "toolbar": {
+          "x": 0,
+          "y": 74,
+          "width": 1382.390625,
+          "height": 110,
+          "bottom": 184,
+          "right": 1382.390625,
+          "position": "relative",
+          "borderRadius": "0px"
+        },
+        "scroll": [
+          1920,
+          1080
+        ],
+        "window": [
+          1920,
+          1080
+        ],
+        "canvasCount": 1
+      },
+      "silhouette": "validation/v10.3.1/smoke-v3-masks/layout-1920-dpr2-silhouette.png"
+    },
+    {
+      "name": "Actual pixels and layout 1440 DPR1",
+      "passed": true,
+      "span": [
+        0.7377049180327869,
+        0.7541899441340782
+      ],
+      "centroid": [
+        0.4876942596096401,
+        0.36160759147931604
+      ],
+      "actualBuildingPixels": 274795,
+      "dockCoveredPixels": 0,
+      "legendCoveredPixels": 0,
+      "buildingBoundsPixels": [
+        136,
+        24,
+        900,
+        563
+      ],
+      "buildingCSS": [
+        765,
+        540
+      ],
+      "occlusionFraction": 0,
+      "layout": {
+        "canvas": {
+          "x": 0,
+          "y": 184,
+          "width": 1037,
+          "height": 716,
+          "bottom": 900,
+          "right": 1037,
+          "position": "static",
+          "borderRadius": "0px"
+        },
+        "view": {
+          "x": 0,
+          "y": 184,
+          "width": 1036.796875,
+          "height": 716,
+          "bottom": 900,
+          "right": 1036.796875,
+          "position": "relative",
+          "borderRadius": "0px"
+        },
+        "main": {
+          "x": 0,
+          "y": 74,
+          "width": 1036.796875,
+          "height": 826,
+          "bottom": 900,
+          "right": 1036.796875,
+          "position": "relative",
+          "borderRadius": "0px"
+        },
+        "aside": {
+          "x": 1036.796875,
+          "y": 74,
+          "width": 403.1875,
+          "height": 826,
+          "bottom": 900,
+          "right": 1439.984375,
+          "position": "static",
+          "borderRadius": "0px"
+        },
+        "dock": {
+          "x": 178.390625,
+          "y": 772,
+          "width": 680,
+          "height": 108,
+          "bottom": 880,
+          "right": 858.390625,
+          "position": "absolute",
+          "borderRadius": "14px"
+        },
+        "legend": {
+          "x": 872.796875,
+          "y": 192,
+          "width": 152,
+          "height": 56.6875,
+          "bottom": 248.6875,
+          "right": 1024.796875,
+          "position": "absolute",
+          "borderRadius": "6px"
+        },
+        "toolbar": {
+          "x": 0,
+          "y": 74,
+          "width": 1036.796875,
+          "height": 110,
+          "bottom": 184,
+          "right": 1036.796875,
+          "position": "relative",
+          "borderRadius": "0px"
+        },
+        "scroll": [
+          1440,
+          900
+        ],
+        "window": [
+          1440,
+          900
+        ],
+        "canvasCount": 1
+      },
+      "silhouette": "validation/v10.3.1/smoke-v3-masks/layout-1440-dpr1-silhouette.png"
+    },
+    {
+      "name": "Actual pixels and layout 1440 DPR2",
+      "passed": true,
+      "span": [
+        0.7377049180327869,
+        0.755586592178771
+      ],
+      "centroid": [
+        0.487969215489515,
+        0.36194807011055713
+      ],
+      "actualBuildingPixels": 1100930,
+      "dockCoveredPixels": 0,
+      "legendCoveredPixels": 0,
+      "buildingBoundsPixels": [
+        272,
+        47,
+        1801,
+        1128
+      ],
+      "buildingCSS": [
+        765,
+        541
+      ],
+      "occlusionFraction": 0,
+      "layout": {
+        "canvas": {
+          "x": 0,
+          "y": 184,
+          "width": 1037,
+          "height": 716,
+          "bottom": 900,
+          "right": 1037,
+          "position": "static",
+          "borderRadius": "0px"
+        },
+        "view": {
+          "x": 0,
+          "y": 184,
+          "width": 1036.796875,
+          "height": 716,
+          "bottom": 900,
+          "right": 1036.796875,
+          "position": "relative",
+          "borderRadius": "0px"
+        },
+        "main": {
+          "x": 0,
+          "y": 74,
+          "width": 1036.796875,
+          "height": 826,
+          "bottom": 900,
+          "right": 1036.796875,
+          "position": "relative",
+          "borderRadius": "0px"
+        },
+        "aside": {
+          "x": 1036.796875,
+          "y": 74,
+          "width": 403.1875,
+          "height": 826,
+          "bottom": 900,
+          "right": 1439.984375,
+          "position": "static",
+          "borderRadius": "0px"
+        },
+        "dock": {
+          "x": 178.390625,
+          "y": 772,
+          "width": 680,
+          "height": 108,
+          "bottom": 880,
+          "right": 858.390625,
+          "position": "absolute",
+          "borderRadius": "14px"
+        },
+        "legend": {
+          "x": 872.796875,
+          "y": 192,
+          "width": 152,
+          "height": 56.6875,
+          "bottom": 248.6875,
+          "right": 1024.796875,
+          "position": "absolute",
+          "borderRadius": "6px"
+        },
+        "toolbar": {
+          "x": 0,
+          "y": 74,
+          "width": 1036.796875,
+          "height": 110,
+          "bottom": 184,
+          "right": 1036.796875,
+          "position": "relative",
+          "borderRadius": "0px"
+        },
+        "scroll": [
+          1440,
+          900
+        ],
+        "window": [
+          1440,
+          900
+        ],
+        "canvasCount": 1
+      },
+      "silhouette": "validation/v10.3.1/smoke-v3-masks/layout-1440-dpr2-silhouette.png"
+    }
+  ],
+  "sequences": [],
+  "screenshots": [
+    {
+      "file": "validation/v10.3.1/smoke-v3-masks/layout-1920-dpr1-persistence.png",
+      "bytes": 233207,
+      "sha256": "fdd603156c978ce01f6e2b14d3354c6698fb910c5393543c45a7f8478e995156"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3-masks/layout-1920-dpr1-uncertainty.png",
+      "bytes": 246515,
+      "sha256": "3df5dd303b0eb3ec9a72b47ae3cfaf6e058ca2fa6277af9137035a5a28099ed9"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3-masks/layout-1920-dpr1-monitoring.png",
+      "bytes": 247126,
+      "sha256": "8bbdf50945ab63835373bfabca4a4b0e29d1fac5fba3653bbacb162728add4e2"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3-masks/layout-1920-dpr2-persistence.png",
+      "bytes": 550391,
+      "sha256": "4985e658f1253f35e507bc51d33d0da46258275f5a4f99a24f6ca6225d70ea71"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3-masks/layout-1920-dpr2-uncertainty.png",
+      "bytes": 581248,
+      "sha256": "e078c92a499c2f726458ca6d0739dc406f2243b4b5ff6cbd6e913a5d4decc249"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3-masks/layout-1920-dpr2-monitoring.png",
+      "bytes": 599124,
+      "sha256": "34bd421aa9221f8be12398275b97e0acabb5d80b418b095309b06c63a565edaf"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3-masks/layout-1440-dpr1-persistence.png",
+      "bytes": 192467,
+      "sha256": "23c9192d5fa931485cf39315e6a93f61569c5757d024e0db0b6810ae1e7dbaad"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3-masks/layout-1440-dpr1-uncertainty.png",
+      "bytes": 205494,
+      "sha256": "db99d1820e8cc8a7ff0e6f97b55907116204ae5bb494c5dfb4f4801baa32602e"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3-masks/layout-1440-dpr1-monitoring.png",
+      "bytes": 195033,
+      "sha256": "eaa83f2df4c45797b6c14310aebb4ad1dd2f25d40f539ae0412b25ffbd6c5b3c"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3-masks/layout-1440-dpr2-persistence.png",
+      "bytes": 450469,
+      "sha256": "b4eb56b161c1515248ca9659440b318df75444c430161a876f3e7202d6b0e4fc"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3-masks/layout-1440-dpr2-uncertainty.png",
+      "bytes": 483252,
+      "sha256": "d5592ae96ffa57fca299e18b715a010000848af0d99de0ea564b70d77053336c"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3-masks/layout-1440-dpr2-monitoring.png",
+      "bytes": 465601,
+      "sha256": "b746373b577d356f4a25498dcb1a2eb0b9ecb1552d91f4b27d776eb78dd8718d"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3-masks/layout-1280-dpr1-persistence.png",
+      "bytes": 172667,
+      "sha256": "2d62a4ca85c6e06b41d5ca918b11b8cf04f1ec9056b80ea6e09eb38c3e00e782"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-v3-masks/layout-1280-dpr1-uncertainty.png",
+      "bytes": 177012,
+      "sha256": "516fe257a6c2ac5d7c36149f44e34925a77d9e273cd4da14f3da9a302e86d6a8"
+    }
+  ],
+  "videos": [],
+  "errors": [],
+  "groups": [
+    "layout"
+  ],
+  "viewportFilter": null,
+  "scope": "Native installed Google Chrome; production real timers, authoritative arrays and original geometry. Only observation hooks are appended to served HTML. Before runtime overlays are pinned to V10.3 implementation23360c8. No data responses are substituted except documented held/error response tests.",
+  "browser": "159.0.8154.112",
+  "controlMeasurements": [
+    {
+      "name": "1920 persistence",
+      "dock": {
+        "x": 351.1875,
+        "y": 952,
+        "right": 1031.1875,
+        "bottom": 1060
+      },
+      "controls": [
+        {
+          "id": "v102Timeline",
+          "text": "",
+          "accessibleName": "Research frame",
+          "x": 370.1875,
+          "y": 989,
+          "right": 1012.1875,
+          "bottom": 1013,
+          "width": 642,
+          "scrollWidth": 642,
+          "clientWidth": 642
+        },
+        {
+          "id": "v102PlayPause",
+          "text": "Play",
+          "accessibleName": "Play playback",
+          "x": 370.1875,
+          "y": 1017,
+          "right": 404.1875,
+          "bottom": 1049,
+          "width": 34,
+          "scrollWidth": 32,
+          "clientWidth": 32
+        },
+        {
+          "id": "v102Previous",
+          "text": "Previous frame",
+          "accessibleName": "Previous frame",
+          "x": 410.1875,
+          "y": 1017,
+          "right": 442.1875,
+          "bottom": 1049,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Next",
+          "text": "Next frame",
+          "accessibleName": "Next frame",
+          "x": 448.1875,
+          "y": 1017,
+          "right": 480.1875,
+          "bottom": 1049,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Restart",
+          "text": "Restart",
+          "accessibleName": "Restart",
+          "x": 486.1875,
+          "y": 1017,
+          "right": 518.1875,
+          "bottom": 1049,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "LABEL",
+          "text": "Speed 0.5×1×2×",
+          "accessibleName": "Speed 0.5×1×2×",
+          "x": 877.203125,
+          "y": 1017,
+          "right": 943.203125,
+          "bottom": 1049,
+          "width": 66,
+          "scrollWidth": 66,
+          "clientWidth": 66
+        },
+        {
+          "id": "v102Speed",
+          "text": "0.5×1×2×",
+          "accessibleName": "Playback speed",
+          "x": 883.203125,
+          "y": 1018,
+          "right": 943.203125,
+          "bottom": 1048,
+          "width": 60,
+          "scrollWidth": 58,
+          "clientWidth": 58
+        },
+        {
+          "id": "v102-loop",
+          "text": "Loop",
+          "accessibleName": "Loop",
+          "x": 955.203125,
+          "y": 1017,
+          "right": 1012.1875,
+          "bottom": 1049,
+          "width": 56.984375,
+          "scrollWidth": 57,
+          "clientWidth": 57
+        },
+        {
+          "id": "v102Loop",
+          "text": "",
+          "accessibleName": "Loop",
+          "x": 955.203125,
+          "y": 1025,
+          "right": 983.203125,
+          "bottom": 1041,
+          "width": 28,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        }
+      ]
+    },
+    {
+      "name": "1920 uncertainty",
+      "dock": {
+        "x": 351.1875,
+        "y": 952,
+        "right": 1031.1875,
+        "bottom": 1060
+      },
+      "controls": [
+        {
+          "id": "v102Timeline",
+          "text": "",
+          "accessibleName": "Research frame",
+          "x": 370.1875,
+          "y": 989,
+          "right": 1012.1875,
+          "bottom": 1013,
+          "width": 642,
+          "scrollWidth": 642,
+          "clientWidth": 642
+        },
+        {
+          "id": "v102PlayPause",
+          "text": "Play",
+          "accessibleName": "Play playback",
+          "x": 370.1875,
+          "y": 1017,
+          "right": 404.1875,
+          "bottom": 1049,
+          "width": 34,
+          "scrollWidth": 32,
+          "clientWidth": 32
+        },
+        {
+          "id": "v102Previous",
+          "text": "Previous frame",
+          "accessibleName": "Previous frame",
+          "x": 410.1875,
+          "y": 1017,
+          "right": 442.1875,
+          "bottom": 1049,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Next",
+          "text": "Next frame",
+          "accessibleName": "Next frame",
+          "x": 448.1875,
+          "y": 1017,
+          "right": 480.1875,
+          "bottom": 1049,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Restart",
+          "text": "Restart",
+          "accessibleName": "Restart",
+          "x": 486.1875,
+          "y": 1017,
+          "right": 518.1875,
+          "bottom": 1049,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "LABEL",
+          "text": "Speed 0.5×1×2×",
+          "accessibleName": "Speed 0.5×1×2×",
+          "x": 877.203125,
+          "y": 1017,
+          "right": 943.203125,
+          "bottom": 1049,
+          "width": 66,
+          "scrollWidth": 66,
+          "clientWidth": 66
+        },
+        {
+          "id": "v102Speed",
+          "text": "0.5×1×2×",
+          "accessibleName": "Playback speed",
+          "x": 883.203125,
+          "y": 1018,
+          "right": 943.203125,
+          "bottom": 1048,
+          "width": 60,
+          "scrollWidth": 58,
+          "clientWidth": 58
+        },
+        {
+          "id": "v102-loop",
+          "text": "Loop",
+          "accessibleName": "Loop",
+          "x": 955.203125,
+          "y": 1017,
+          "right": 1012.1875,
+          "bottom": 1049,
+          "width": 56.984375,
+          "scrollWidth": 57,
+          "clientWidth": 57
+        },
+        {
+          "id": "v102Loop",
+          "text": "",
+          "accessibleName": "Loop",
+          "x": 955.203125,
+          "y": 1025,
+          "right": 983.203125,
+          "bottom": 1041,
+          "width": 28,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        }
+      ]
+    },
+    {
+      "name": "1920 monitoring",
+      "dock": {
+        "x": 351.1875,
+        "y": 952,
+        "right": 1031.1875,
+        "bottom": 1060
+      },
+      "controls": [
+        {
+          "id": "v102Timeline",
+          "text": "",
+          "accessibleName": "Research frame",
+          "x": 370.1875,
+          "y": 989,
+          "right": 1012.1875,
+          "bottom": 1013,
+          "width": 642,
+          "scrollWidth": 642,
+          "clientWidth": 642
+        },
+        {
+          "id": "v102PlayPause",
+          "text": "Play",
+          "accessibleName": "Play playback",
+          "x": 370.1875,
+          "y": 1017,
+          "right": 404.1875,
+          "bottom": 1049,
+          "width": 34,
+          "scrollWidth": 32,
+          "clientWidth": 32
+        },
+        {
+          "id": "v102Previous",
+          "text": "Previous frame",
+          "accessibleName": "Previous frame",
+          "x": 410.1875,
+          "y": 1017,
+          "right": 442.1875,
+          "bottom": 1049,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Next",
+          "text": "Next frame",
+          "accessibleName": "Next frame",
+          "x": 448.1875,
+          "y": 1017,
+          "right": 480.1875,
+          "bottom": 1049,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Restart",
+          "text": "Restart",
+          "accessibleName": "Restart",
+          "x": 486.1875,
+          "y": 1017,
+          "right": 518.1875,
+          "bottom": 1049,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "LABEL",
+          "text": "Speed 0.5×1×2×",
+          "accessibleName": "Speed 0.5×1×2×",
+          "x": 877.203125,
+          "y": 1017,
+          "right": 943.203125,
+          "bottom": 1049,
+          "width": 66,
+          "scrollWidth": 66,
+          "clientWidth": 66
+        },
+        {
+          "id": "v102Speed",
+          "text": "0.5×1×2×",
+          "accessibleName": "Playback speed",
+          "x": 883.203125,
+          "y": 1018,
+          "right": 943.203125,
+          "bottom": 1048,
+          "width": 60,
+          "scrollWidth": 58,
+          "clientWidth": 58
+        },
+        {
+          "id": "v102-loop",
+          "text": "Loop",
+          "accessibleName": "Loop",
+          "x": 955.203125,
+          "y": 1017,
+          "right": 1012.1875,
+          "bottom": 1049,
+          "width": 56.984375,
+          "scrollWidth": 57,
+          "clientWidth": 57
+        },
+        {
+          "id": "v102Loop",
+          "text": "",
+          "accessibleName": "Loop",
+          "x": 955.203125,
+          "y": 1025,
+          "right": 983.203125,
+          "bottom": 1041,
+          "width": 28,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        }
+      ]
+    },
+    {
+      "name": "1920 persistence",
+      "dock": {
+        "x": 351.1875,
+        "y": 952,
+        "right": 1031.1875,
+        "bottom": 1060
+      },
+      "controls": [
+        {
+          "id": "v102Timeline",
+          "text": "",
+          "accessibleName": "Research frame",
+          "x": 370.1875,
+          "y": 989,
+          "right": 1012.1875,
+          "bottom": 1013,
+          "width": 642,
+          "scrollWidth": 642,
+          "clientWidth": 642
+        },
+        {
+          "id": "v102PlayPause",
+          "text": "Play",
+          "accessibleName": "Play playback",
+          "x": 370.1875,
+          "y": 1017,
+          "right": 404.1875,
+          "bottom": 1049,
+          "width": 34,
+          "scrollWidth": 32,
+          "clientWidth": 32
+        },
+        {
+          "id": "v102Previous",
+          "text": "Previous frame",
+          "accessibleName": "Previous frame",
+          "x": 410.1875,
+          "y": 1017,
+          "right": 442.1875,
+          "bottom": 1049,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Next",
+          "text": "Next frame",
+          "accessibleName": "Next frame",
+          "x": 448.1875,
+          "y": 1017,
+          "right": 480.1875,
+          "bottom": 1049,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Restart",
+          "text": "Restart",
+          "accessibleName": "Restart",
+          "x": 486.1875,
+          "y": 1017,
+          "right": 518.1875,
+          "bottom": 1049,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "LABEL",
+          "text": "Speed 0.5×1×2×",
+          "accessibleName": "Speed 0.5×1×2×",
+          "x": 877.203125,
+          "y": 1017,
+          "right": 943.203125,
+          "bottom": 1049,
+          "width": 66,
+          "scrollWidth": 66,
+          "clientWidth": 66
+        },
+        {
+          "id": "v102Speed",
+          "text": "0.5×1×2×",
+          "accessibleName": "Playback speed",
+          "x": 883.203125,
+          "y": 1018,
+          "right": 943.203125,
+          "bottom": 1048,
+          "width": 60,
+          "scrollWidth": 58,
+          "clientWidth": 58
+        },
+        {
+          "id": "v102-loop",
+          "text": "Loop",
+          "accessibleName": "Loop",
+          "x": 955.203125,
+          "y": 1017,
+          "right": 1012.1875,
+          "bottom": 1049,
+          "width": 56.984375,
+          "scrollWidth": 57,
+          "clientWidth": 57
+        },
+        {
+          "id": "v102Loop",
+          "text": "",
+          "accessibleName": "Loop",
+          "x": 955.203125,
+          "y": 1025,
+          "right": 983.203125,
+          "bottom": 1041,
+          "width": 28,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        }
+      ]
+    },
+    {
+      "name": "1920 uncertainty",
+      "dock": {
+        "x": 351.1875,
+        "y": 952,
+        "right": 1031.1875,
+        "bottom": 1060
+      },
+      "controls": [
+        {
+          "id": "v102Timeline",
+          "text": "",
+          "accessibleName": "Research frame",
+          "x": 370.1875,
+          "y": 989,
+          "right": 1012.1875,
+          "bottom": 1013,
+          "width": 642,
+          "scrollWidth": 642,
+          "clientWidth": 642
+        },
+        {
+          "id": "v102PlayPause",
+          "text": "Play",
+          "accessibleName": "Play playback",
+          "x": 370.1875,
+          "y": 1017,
+          "right": 404.1875,
+          "bottom": 1049,
+          "width": 34,
+          "scrollWidth": 32,
+          "clientWidth": 32
+        },
+        {
+          "id": "v102Previous",
+          "text": "Previous frame",
+          "accessibleName": "Previous frame",
+          "x": 410.1875,
+          "y": 1017,
+          "right": 442.1875,
+          "bottom": 1049,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Next",
+          "text": "Next frame",
+          "accessibleName": "Next frame",
+          "x": 448.1875,
+          "y": 1017,
+          "right": 480.1875,
+          "bottom": 1049,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Restart",
+          "text": "Restart",
+          "accessibleName": "Restart",
+          "x": 486.1875,
+          "y": 1017,
+          "right": 518.1875,
+          "bottom": 1049,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "LABEL",
+          "text": "Speed 0.5×1×2×",
+          "accessibleName": "Speed 0.5×1×2×",
+          "x": 877.203125,
+          "y": 1017,
+          "right": 943.203125,
+          "bottom": 1049,
+          "width": 66,
+          "scrollWidth": 66,
+          "clientWidth": 66
+        },
+        {
+          "id": "v102Speed",
+          "text": "0.5×1×2×",
+          "accessibleName": "Playback speed",
+          "x": 883.203125,
+          "y": 1018,
+          "right": 943.203125,
+          "bottom": 1048,
+          "width": 60,
+          "scrollWidth": 58,
+          "clientWidth": 58
+        },
+        {
+          "id": "v102-loop",
+          "text": "Loop",
+          "accessibleName": "Loop",
+          "x": 955.203125,
+          "y": 1017,
+          "right": 1012.1875,
+          "bottom": 1049,
+          "width": 56.984375,
+          "scrollWidth": 57,
+          "clientWidth": 57
+        },
+        {
+          "id": "v102Loop",
+          "text": "",
+          "accessibleName": "Loop",
+          "x": 955.203125,
+          "y": 1025,
+          "right": 983.203125,
+          "bottom": 1041,
+          "width": 28,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        }
+      ]
+    },
+    {
+      "name": "1920 monitoring",
+      "dock": {
+        "x": 351.1875,
+        "y": 952,
+        "right": 1031.1875,
+        "bottom": 1060
+      },
+      "controls": [
+        {
+          "id": "v102Timeline",
+          "text": "",
+          "accessibleName": "Research frame",
+          "x": 370.1875,
+          "y": 989,
+          "right": 1012.1875,
+          "bottom": 1013,
+          "width": 642,
+          "scrollWidth": 642,
+          "clientWidth": 642
+        },
+        {
+          "id": "v102PlayPause",
+          "text": "Play",
+          "accessibleName": "Play playback",
+          "x": 370.1875,
+          "y": 1017,
+          "right": 404.1875,
+          "bottom": 1049,
+          "width": 34,
+          "scrollWidth": 32,
+          "clientWidth": 32
+        },
+        {
+          "id": "v102Previous",
+          "text": "Previous frame",
+          "accessibleName": "Previous frame",
+          "x": 410.1875,
+          "y": 1017,
+          "right": 442.1875,
+          "bottom": 1049,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Next",
+          "text": "Next frame",
+          "accessibleName": "Next frame",
+          "x": 448.1875,
+          "y": 1017,
+          "right": 480.1875,
+          "bottom": 1049,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Restart",
+          "text": "Restart",
+          "accessibleName": "Restart",
+          "x": 486.1875,
+          "y": 1017,
+          "right": 518.1875,
+          "bottom": 1049,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "LABEL",
+          "text": "Speed 0.5×1×2×",
+          "accessibleName": "Speed 0.5×1×2×",
+          "x": 877.203125,
+          "y": 1017,
+          "right": 943.203125,
+          "bottom": 1049,
+          "width": 66,
+          "scrollWidth": 66,
+          "clientWidth": 66
+        },
+        {
+          "id": "v102Speed",
+          "text": "0.5×1×2×",
+          "accessibleName": "Playback speed",
+          "x": 883.203125,
+          "y": 1018,
+          "right": 943.203125,
+          "bottom": 1048,
+          "width": 60,
+          "scrollWidth": 58,
+          "clientWidth": 58
+        },
+        {
+          "id": "v102-loop",
+          "text": "Loop",
+          "accessibleName": "Loop",
+          "x": 955.203125,
+          "y": 1017,
+          "right": 1012.1875,
+          "bottom": 1049,
+          "width": 56.984375,
+          "scrollWidth": 57,
+          "clientWidth": 57
+        },
+        {
+          "id": "v102Loop",
+          "text": "",
+          "accessibleName": "Loop",
+          "x": 955.203125,
+          "y": 1025,
+          "right": 983.203125,
+          "bottom": 1041,
+          "width": 28,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        }
+      ]
+    },
+    {
+      "name": "1440 persistence",
+      "dock": {
+        "x": 178.390625,
+        "y": 772,
+        "right": 858.390625,
+        "bottom": 880
+      },
+      "controls": [
+        {
+          "id": "v102Timeline",
+          "text": "",
+          "accessibleName": "Research frame",
+          "x": 197.390625,
+          "y": 809,
+          "right": 839.390625,
+          "bottom": 833,
+          "width": 642,
+          "scrollWidth": 642,
+          "clientWidth": 642
+        },
+        {
+          "id": "v102PlayPause",
+          "text": "Play",
+          "accessibleName": "Play playback",
+          "x": 197.390625,
+          "y": 837,
+          "right": 231.390625,
+          "bottom": 869,
+          "width": 34,
+          "scrollWidth": 32,
+          "clientWidth": 32
+        },
+        {
+          "id": "v102Previous",
+          "text": "Previous frame",
+          "accessibleName": "Previous frame",
+          "x": 237.390625,
+          "y": 837,
+          "right": 269.390625,
+          "bottom": 869,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Next",
+          "text": "Next frame",
+          "accessibleName": "Next frame",
+          "x": 275.390625,
+          "y": 837,
+          "right": 307.390625,
+          "bottom": 869,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Restart",
+          "text": "Restart",
+          "accessibleName": "Restart",
+          "x": 313.390625,
+          "y": 837,
+          "right": 345.390625,
+          "bottom": 869,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "LABEL",
+          "text": "Speed 0.5×1×2×",
+          "accessibleName": "Speed 0.5×1×2×",
+          "x": 704.40625,
+          "y": 837,
+          "right": 770.40625,
+          "bottom": 869,
+          "width": 66,
+          "scrollWidth": 66,
+          "clientWidth": 66
+        },
+        {
+          "id": "v102Speed",
+          "text": "0.5×1×2×",
+          "accessibleName": "Playback speed",
+          "x": 710.40625,
+          "y": 838,
+          "right": 770.40625,
+          "bottom": 868,
+          "width": 60,
+          "scrollWidth": 58,
+          "clientWidth": 58
+        },
+        {
+          "id": "v102-loop",
+          "text": "Loop",
+          "accessibleName": "Loop",
+          "x": 782.40625,
+          "y": 837,
+          "right": 839.390625,
+          "bottom": 869,
+          "width": 56.984375,
+          "scrollWidth": 57,
+          "clientWidth": 57
+        },
+        {
+          "id": "v102Loop",
+          "text": "",
+          "accessibleName": "Loop",
+          "x": 782.40625,
+          "y": 845,
+          "right": 810.40625,
+          "bottom": 861,
+          "width": 28,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        }
+      ]
+    },
+    {
+      "name": "1440 uncertainty",
+      "dock": {
+        "x": 178.390625,
+        "y": 772,
+        "right": 858.390625,
+        "bottom": 880
+      },
+      "controls": [
+        {
+          "id": "v102Timeline",
+          "text": "",
+          "accessibleName": "Research frame",
+          "x": 197.390625,
+          "y": 809,
+          "right": 839.390625,
+          "bottom": 833,
+          "width": 642,
+          "scrollWidth": 642,
+          "clientWidth": 642
+        },
+        {
+          "id": "v102PlayPause",
+          "text": "Play",
+          "accessibleName": "Play playback",
+          "x": 197.390625,
+          "y": 837,
+          "right": 231.390625,
+          "bottom": 869,
+          "width": 34,
+          "scrollWidth": 32,
+          "clientWidth": 32
+        },
+        {
+          "id": "v102Previous",
+          "text": "Previous frame",
+          "accessibleName": "Previous frame",
+          "x": 237.390625,
+          "y": 837,
+          "right": 269.390625,
+          "bottom": 869,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Next",
+          "text": "Next frame",
+          "accessibleName": "Next frame",
+          "x": 275.390625,
+          "y": 837,
+          "right": 307.390625,
+          "bottom": 869,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Restart",
+          "text": "Restart",
+          "accessibleName": "Restart",
+          "x": 313.390625,
+          "y": 837,
+          "right": 345.390625,
+          "bottom": 869,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "LABEL",
+          "text": "Speed 0.5×1×2×",
+          "accessibleName": "Speed 0.5×1×2×",
+          "x": 704.40625,
+          "y": 837,
+          "right": 770.40625,
+          "bottom": 869,
+          "width": 66,
+          "scrollWidth": 66,
+          "clientWidth": 66
+        },
+        {
+          "id": "v102Speed",
+          "text": "0.5×1×2×",
+          "accessibleName": "Playback speed",
+          "x": 710.40625,
+          "y": 838,
+          "right": 770.40625,
+          "bottom": 868,
+          "width": 60,
+          "scrollWidth": 58,
+          "clientWidth": 58
+        },
+        {
+          "id": "v102-loop",
+          "text": "Loop",
+          "accessibleName": "Loop",
+          "x": 782.40625,
+          "y": 837,
+          "right": 839.390625,
+          "bottom": 869,
+          "width": 56.984375,
+          "scrollWidth": 57,
+          "clientWidth": 57
+        },
+        {
+          "id": "v102Loop",
+          "text": "",
+          "accessibleName": "Loop",
+          "x": 782.40625,
+          "y": 845,
+          "right": 810.40625,
+          "bottom": 861,
+          "width": 28,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        }
+      ]
+    },
+    {
+      "name": "1440 monitoring",
+      "dock": {
+        "x": 178.390625,
+        "y": 772,
+        "right": 858.390625,
+        "bottom": 880
+      },
+      "controls": [
+        {
+          "id": "v102Timeline",
+          "text": "",
+          "accessibleName": "Research frame",
+          "x": 197.390625,
+          "y": 809,
+          "right": 839.390625,
+          "bottom": 833,
+          "width": 642,
+          "scrollWidth": 642,
+          "clientWidth": 642
+        },
+        {
+          "id": "v102PlayPause",
+          "text": "Play",
+          "accessibleName": "Play playback",
+          "x": 197.390625,
+          "y": 837,
+          "right": 231.390625,
+          "bottom": 869,
+          "width": 34,
+          "scrollWidth": 32,
+          "clientWidth": 32
+        },
+        {
+          "id": "v102Previous",
+          "text": "Previous frame",
+          "accessibleName": "Previous frame",
+          "x": 237.390625,
+          "y": 837,
+          "right": 269.390625,
+          "bottom": 869,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Next",
+          "text": "Next frame",
+          "accessibleName": "Next frame",
+          "x": 275.390625,
+          "y": 837,
+          "right": 307.390625,
+          "bottom": 869,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Restart",
+          "text": "Restart",
+          "accessibleName": "Restart",
+          "x": 313.390625,
+          "y": 837,
+          "right": 345.390625,
+          "bottom": 869,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "LABEL",
+          "text": "Speed 0.5×1×2×",
+          "accessibleName": "Speed 0.5×1×2×",
+          "x": 704.40625,
+          "y": 837,
+          "right": 770.40625,
+          "bottom": 869,
+          "width": 66,
+          "scrollWidth": 66,
+          "clientWidth": 66
+        },
+        {
+          "id": "v102Speed",
+          "text": "0.5×1×2×",
+          "accessibleName": "Playback speed",
+          "x": 710.40625,
+          "y": 838,
+          "right": 770.40625,
+          "bottom": 868,
+          "width": 60,
+          "scrollWidth": 58,
+          "clientWidth": 58
+        },
+        {
+          "id": "v102-loop",
+          "text": "Loop",
+          "accessibleName": "Loop",
+          "x": 782.40625,
+          "y": 837,
+          "right": 839.390625,
+          "bottom": 869,
+          "width": 56.984375,
+          "scrollWidth": 57,
+          "clientWidth": 57
+        },
+        {
+          "id": "v102Loop",
+          "text": "",
+          "accessibleName": "Loop",
+          "x": 782.40625,
+          "y": 845,
+          "right": 810.40625,
+          "bottom": 861,
+          "width": 28,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        }
+      ]
+    },
+    {
+      "name": "1440 persistence",
+      "dock": {
+        "x": 178.390625,
+        "y": 772,
+        "right": 858.390625,
+        "bottom": 880
+      },
+      "controls": [
+        {
+          "id": "v102Timeline",
+          "text": "",
+          "accessibleName": "Research frame",
+          "x": 197.390625,
+          "y": 809,
+          "right": 839.390625,
+          "bottom": 833,
+          "width": 642,
+          "scrollWidth": 642,
+          "clientWidth": 642
+        },
+        {
+          "id": "v102PlayPause",
+          "text": "Play",
+          "accessibleName": "Play playback",
+          "x": 197.390625,
+          "y": 837,
+          "right": 231.390625,
+          "bottom": 869,
+          "width": 34,
+          "scrollWidth": 32,
+          "clientWidth": 32
+        },
+        {
+          "id": "v102Previous",
+          "text": "Previous frame",
+          "accessibleName": "Previous frame",
+          "x": 237.390625,
+          "y": 837,
+          "right": 269.390625,
+          "bottom": 869,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Next",
+          "text": "Next frame",
+          "accessibleName": "Next frame",
+          "x": 275.390625,
+          "y": 837,
+          "right": 307.390625,
+          "bottom": 869,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Restart",
+          "text": "Restart",
+          "accessibleName": "Restart",
+          "x": 313.390625,
+          "y": 837,
+          "right": 345.390625,
+          "bottom": 869,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "LABEL",
+          "text": "Speed 0.5×1×2×",
+          "accessibleName": "Speed 0.5×1×2×",
+          "x": 704.40625,
+          "y": 837,
+          "right": 770.40625,
+          "bottom": 869,
+          "width": 66,
+          "scrollWidth": 66,
+          "clientWidth": 66
+        },
+        {
+          "id": "v102Speed",
+          "text": "0.5×1×2×",
+          "accessibleName": "Playback speed",
+          "x": 710.40625,
+          "y": 838,
+          "right": 770.40625,
+          "bottom": 868,
+          "width": 60,
+          "scrollWidth": 58,
+          "clientWidth": 58
+        },
+        {
+          "id": "v102-loop",
+          "text": "Loop",
+          "accessibleName": "Loop",
+          "x": 782.40625,
+          "y": 837,
+          "right": 839.390625,
+          "bottom": 869,
+          "width": 56.984375,
+          "scrollWidth": 57,
+          "clientWidth": 57
+        },
+        {
+          "id": "v102Loop",
+          "text": "",
+          "accessibleName": "Loop",
+          "x": 782.40625,
+          "y": 845,
+          "right": 810.40625,
+          "bottom": 861,
+          "width": 28,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        }
+      ]
+    },
+    {
+      "name": "1440 uncertainty",
+      "dock": {
+        "x": 178.390625,
+        "y": 772,
+        "right": 858.390625,
+        "bottom": 880
+      },
+      "controls": [
+        {
+          "id": "v102Timeline",
+          "text": "",
+          "accessibleName": "Research frame",
+          "x": 197.390625,
+          "y": 809,
+          "right": 839.390625,
+          "bottom": 833,
+          "width": 642,
+          "scrollWidth": 642,
+          "clientWidth": 642
+        },
+        {
+          "id": "v102PlayPause",
+          "text": "Play",
+          "accessibleName": "Play playback",
+          "x": 197.390625,
+          "y": 837,
+          "right": 231.390625,
+          "bottom": 869,
+          "width": 34,
+          "scrollWidth": 32,
+          "clientWidth": 32
+        },
+        {
+          "id": "v102Previous",
+          "text": "Previous frame",
+          "accessibleName": "Previous frame",
+          "x": 237.390625,
+          "y": 837,
+          "right": 269.390625,
+          "bottom": 869,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Next",
+          "text": "Next frame",
+          "accessibleName": "Next frame",
+          "x": 275.390625,
+          "y": 837,
+          "right": 307.390625,
+          "bottom": 869,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Restart",
+          "text": "Restart",
+          "accessibleName": "Restart",
+          "x": 313.390625,
+          "y": 837,
+          "right": 345.390625,
+          "bottom": 869,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "LABEL",
+          "text": "Speed 0.5×1×2×",
+          "accessibleName": "Speed 0.5×1×2×",
+          "x": 704.40625,
+          "y": 837,
+          "right": 770.40625,
+          "bottom": 869,
+          "width": 66,
+          "scrollWidth": 66,
+          "clientWidth": 66
+        },
+        {
+          "id": "v102Speed",
+          "text": "0.5×1×2×",
+          "accessibleName": "Playback speed",
+          "x": 710.40625,
+          "y": 838,
+          "right": 770.40625,
+          "bottom": 868,
+          "width": 60,
+          "scrollWidth": 58,
+          "clientWidth": 58
+        },
+        {
+          "id": "v102-loop",
+          "text": "Loop",
+          "accessibleName": "Loop",
+          "x": 782.40625,
+          "y": 837,
+          "right": 839.390625,
+          "bottom": 869,
+          "width": 56.984375,
+          "scrollWidth": 57,
+          "clientWidth": 57
+        },
+        {
+          "id": "v102Loop",
+          "text": "",
+          "accessibleName": "Loop",
+          "x": 782.40625,
+          "y": 845,
+          "right": 810.40625,
+          "bottom": 861,
+          "width": 28,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        }
+      ]
+    },
+    {
+      "name": "1440 monitoring",
+      "dock": {
+        "x": 178.390625,
+        "y": 772,
+        "right": 858.390625,
+        "bottom": 880
+      },
+      "controls": [
+        {
+          "id": "v102Timeline",
+          "text": "",
+          "accessibleName": "Research frame",
+          "x": 197.390625,
+          "y": 809,
+          "right": 839.390625,
+          "bottom": 833,
+          "width": 642,
+          "scrollWidth": 642,
+          "clientWidth": 642
+        },
+        {
+          "id": "v102PlayPause",
+          "text": "Play",
+          "accessibleName": "Play playback",
+          "x": 197.390625,
+          "y": 837,
+          "right": 231.390625,
+          "bottom": 869,
+          "width": 34,
+          "scrollWidth": 32,
+          "clientWidth": 32
+        },
+        {
+          "id": "v102Previous",
+          "text": "Previous frame",
+          "accessibleName": "Previous frame",
+          "x": 237.390625,
+          "y": 837,
+          "right": 269.390625,
+          "bottom": 869,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Next",
+          "text": "Next frame",
+          "accessibleName": "Next frame",
+          "x": 275.390625,
+          "y": 837,
+          "right": 307.390625,
+          "bottom": 869,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Restart",
+          "text": "Restart",
+          "accessibleName": "Restart",
+          "x": 313.390625,
+          "y": 837,
+          "right": 345.390625,
+          "bottom": 869,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "LABEL",
+          "text": "Speed 0.5×1×2×",
+          "accessibleName": "Speed 0.5×1×2×",
+          "x": 704.40625,
+          "y": 837,
+          "right": 770.40625,
+          "bottom": 869,
+          "width": 66,
+          "scrollWidth": 66,
+          "clientWidth": 66
+        },
+        {
+          "id": "v102Speed",
+          "text": "0.5×1×2×",
+          "accessibleName": "Playback speed",
+          "x": 710.40625,
+          "y": 838,
+          "right": 770.40625,
+          "bottom": 868,
+          "width": 60,
+          "scrollWidth": 58,
+          "clientWidth": 58
+        },
+        {
+          "id": "v102-loop",
+          "text": "Loop",
+          "accessibleName": "Loop",
+          "x": 782.40625,
+          "y": 837,
+          "right": 839.390625,
+          "bottom": 869,
+          "width": 56.984375,
+          "scrollWidth": 57,
+          "clientWidth": 57
+        },
+        {
+          "id": "v102Loop",
+          "text": "",
+          "accessibleName": "Loop",
+          "x": 782.40625,
+          "y": 845,
+          "right": 810.40625,
+          "bottom": 861,
+          "width": 28,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        }
+      ]
+    },
+    {
+      "name": "1280 persistence",
+      "dock": {
+        "x": 120.796875,
+        "y": 672,
+        "right": 800.796875,
+        "bottom": 780
+      },
+      "controls": [
+        {
+          "id": "v102Timeline",
+          "text": "",
+          "accessibleName": "Research frame",
+          "x": 139.796875,
+          "y": 709,
+          "right": 781.796875,
+          "bottom": 733,
+          "width": 642,
+          "scrollWidth": 642,
+          "clientWidth": 642
+        },
+        {
+          "id": "v102PlayPause",
+          "text": "Play",
+          "accessibleName": "Play playback",
+          "x": 139.796875,
+          "y": 737,
+          "right": 173.796875,
+          "bottom": 769,
+          "width": 34,
+          "scrollWidth": 32,
+          "clientWidth": 32
+        },
+        {
+          "id": "v102Previous",
+          "text": "Previous frame",
+          "accessibleName": "Previous frame",
+          "x": 179.796875,
+          "y": 737,
+          "right": 211.796875,
+          "bottom": 769,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Next",
+          "text": "Next frame",
+          "accessibleName": "Next frame",
+          "x": 217.796875,
+          "y": 737,
+          "right": 249.796875,
+          "bottom": 769,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Restart",
+          "text": "Restart",
+          "accessibleName": "Restart",
+          "x": 255.796875,
+          "y": 737,
+          "right": 287.796875,
+          "bottom": 769,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "LABEL",
+          "text": "Speed 0.5×1×2×",
+          "accessibleName": "Speed 0.5×1×2×",
+          "x": 646.8125,
+          "y": 737,
+          "right": 712.8125,
+          "bottom": 769,
+          "width": 66,
+          "scrollWidth": 66,
+          "clientWidth": 66
+        },
+        {
+          "id": "v102Speed",
+          "text": "0.5×1×2×",
+          "accessibleName": "Playback speed",
+          "x": 652.8125,
+          "y": 738,
+          "right": 712.8125,
+          "bottom": 768,
+          "width": 60,
+          "scrollWidth": 58,
+          "clientWidth": 58
+        },
+        {
+          "id": "v102-loop",
+          "text": "Loop",
+          "accessibleName": "Loop",
+          "x": 724.8125,
+          "y": 737,
+          "right": 781.796875,
+          "bottom": 769,
+          "width": 56.984375,
+          "scrollWidth": 57,
+          "clientWidth": 57
+        },
+        {
+          "id": "v102Loop",
+          "text": "",
+          "accessibleName": "Loop",
+          "x": 724.8125,
+          "y": 745,
+          "right": 752.8125,
+          "bottom": 761,
+          "width": 28,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        }
+      ]
+    },
+    {
+      "name": "1280 uncertainty",
+      "dock": {
+        "x": 120.796875,
+        "y": 672,
+        "right": 800.796875,
+        "bottom": 780
+      },
+      "controls": [
+        {
+          "id": "v102Timeline",
+          "text": "",
+          "accessibleName": "Research frame",
+          "x": 139.796875,
+          "y": 709,
+          "right": 781.796875,
+          "bottom": 733,
+          "width": 642,
+          "scrollWidth": 642,
+          "clientWidth": 642
+        },
+        {
+          "id": "v102PlayPause",
+          "text": "Play",
+          "accessibleName": "Play playback",
+          "x": 139.796875,
+          "y": 737,
+          "right": 173.796875,
+          "bottom": 769,
+          "width": 34,
+          "scrollWidth": 32,
+          "clientWidth": 32
+        },
+        {
+          "id": "v102Previous",
+          "text": "Previous frame",
+          "accessibleName": "Previous frame",
+          "x": 179.796875,
+          "y": 737,
+          "right": 211.796875,
+          "bottom": 769,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Next",
+          "text": "Next frame",
+          "accessibleName": "Next frame",
+          "x": 217.796875,
+          "y": 737,
+          "right": 249.796875,
+          "bottom": 769,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Restart",
+          "text": "Restart",
+          "accessibleName": "Restart",
+          "x": 255.796875,
+          "y": 737,
+          "right": 287.796875,
+          "bottom": 769,
+          "width": 32,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "LABEL",
+          "text": "Speed 0.5×1×2×",
+          "accessibleName": "Speed 0.5×1×2×",
+          "x": 646.8125,
+          "y": 737,
+          "right": 712.8125,
+          "bottom": 769,
+          "width": 66,
+          "scrollWidth": 66,
+          "clientWidth": 66
+        },
+        {
+          "id": "v102Speed",
+          "text": "0.5×1×2×",
+          "accessibleName": "Playback speed",
+          "x": 652.8125,
+          "y": 738,
+          "right": 712.8125,
+          "bottom": 768,
+          "width": 60,
+          "scrollWidth": 58,
+          "clientWidth": 58
+        },
+        {
+          "id": "v102-loop",
+          "text": "Loop",
+          "accessibleName": "Loop",
+          "x": 724.8125,
+          "y": 737,
+          "right": 781.796875,
+          "bottom": 769,
+          "width": 56.984375,
+          "scrollWidth": 57,
+          "clientWidth": 57
+        },
+        {
+          "id": "v102Loop",
+          "text": "",
+          "accessibleName": "Loop",
+          "x": 724.8125,
+          "y": 745,
+          "right": 752.8125,
+          "bottom": 761,
+          "width": 28,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        }
+      ]
+    }
+  ],
+  "stageRasterCollisions": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "mode": "persistence",
+      "file": "validation/v10.3.1/smoke-v3-masks/layout-1920-dpr1-persistence-silhouette.png",
+      "legendCoveredPixels": 0,
+      "dockCoveredPixels": 0,
+      "widthCSS": 1006,
+      "heightCSS": 714,
+      "actualPixels": 475019,
+      "boundsPixels": [
+        188,
+        27,
+        1193,
+        740
+      ],
+      "meshScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "mode": "uncertainty",
+      "file": "validation/v10.3.1/smoke-v3-masks/layout-1920-dpr1-uncertainty-silhouette.png",
+      "legendCoveredPixels": 0,
+      "dockCoveredPixels": 0,
+      "widthCSS": 1006,
+      "heightCSS": 714,
+      "actualPixels": 475019,
+      "boundsPixels": [
+        188,
+        27,
+        1193,
+        740
+      ],
+      "meshScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 2,
+      "mode": "persistence",
+      "file": "validation/v10.3.1/smoke-v3-masks/layout-1920-dpr2-persistence-silhouette.png",
+      "legendCoveredPixels": 0,
+      "dockCoveredPixels": 0,
+      "widthCSS": 1006,
+      "heightCSS": 714,
+      "actualPixels": 1902266,
+      "boundsPixels": [
+        376,
+        54,
+        2387,
+        1481
+      ],
+      "meshScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 2,
+      "mode": "uncertainty",
+      "file": "validation/v10.3.1/smoke-v3-masks/layout-1920-dpr2-uncertainty-silhouette.png",
+      "legendCoveredPixels": 0,
+      "dockCoveredPixels": 0,
+      "widthCSS": 1006,
+      "heightCSS": 714,
+      "actualPixels": 1902266,
+      "boundsPixels": [
+        376,
+        54,
+        2387,
+        1481
+      ],
+      "meshScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "mode": "persistence",
+      "file": "validation/v10.3.1/smoke-v3-masks/layout-1440-dpr1-persistence-silhouette.png",
+      "legendCoveredPixels": 0,
+      "dockCoveredPixels": 0,
+      "widthCSS": 765,
+      "heightCSS": 540,
+      "actualPixels": 275002,
+      "boundsPixels": [
+        136,
+        24,
+        900,
+        563
+      ],
+      "meshScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "mode": "uncertainty",
+      "file": "validation/v10.3.1/smoke-v3-masks/layout-1440-dpr1-uncertainty-silhouette.png",
+      "legendCoveredPixels": 0,
+      "dockCoveredPixels": 0,
+      "widthCSS": 765,
+      "heightCSS": 540,
+      "actualPixels": 275002,
+      "boundsPixels": [
+        136,
+        24,
+        900,
+        563
+      ],
+      "meshScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "mode": "persistence",
+      "file": "validation/v10.3.1/smoke-v3-masks/layout-1440-dpr2-persistence-silhouette.png",
+      "legendCoveredPixels": 0,
+      "dockCoveredPixels": 0,
+      "widthCSS": 765,
+      "heightCSS": 541,
+      "actualPixels": 1101662,
+      "boundsPixels": [
+        272,
+        47,
+        1801,
+        1128
+      ],
+      "meshScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "mode": "uncertainty",
+      "file": "validation/v10.3.1/smoke-v3-masks/layout-1440-dpr2-uncertainty-silhouette.png",
+      "legendCoveredPixels": 0,
+      "dockCoveredPixels": 0,
+      "widthCSS": 765,
+      "heightCSS": 541,
+      "actualPixels": 1101662,
+      "boundsPixels": [
+        272,
+        47,
+        1801,
+        1128
+      ],
+      "meshScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "dpr": 1,
+      "mode": "persistence",
+      "file": "validation/v10.3.1/smoke-v3-masks/layout-1280-dpr1-persistence-silhouette.png",
+      "legendCoveredPixels": 0,
+      "dockCoveredPixels": 0,
+      "widthCSS": 630,
+      "heightCSS": 444,
+      "actualPixels": 187289,
+      "boundsPixels": [
+        146,
+        22,
+        775,
+        465
+      ],
+      "meshScale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "dpr": 1,
+      "mode": "uncertainty",
+      "file": "validation/v10.3.1/smoke-v3-masks/layout-1280-dpr1-uncertainty-silhouette.png",
+      "legendCoveredPixels": 21,
+      "dockCoveredPixels": 0,
+      "widthCSS": 630,
+      "heightCSS": 444,
+      "actualPixels": 187289,
+      "boundsPixels": [
+        146,
+        22,
+        775,
+        465
+      ],
+      "meshScale": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "passed": false,
+  "failure": "AssertionError [ERR_ASSERTION]: Closed uncertainty legend does not cover actual architecture pixels at 1280 DPR1\n\n21 !== 0\n\n    at layouts (${CHECKOUT}/tests/v1031-native.cjs:38:2688)\n    at async ${CHECKOUT}/tests/v1031-native.cjs:55:1280",
+  "finishedUtc": "2026-12-18T00:37:09.121Z"
+}

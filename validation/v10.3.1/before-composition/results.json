@@ -1,0 +1,3352 @@
+{
+  "schemaVersion": "avery-v10.3.1-native/1.0",
+  "stage": "before",
+  "base": "http://127.0.0.1:8791/avery-climate-memory/",
+  "beforeCommit": "ccbe02fbe4b9591488b12265e43d18cc3bea8add",
+  "startedUtc": "2026-12-18T00:01:46.797Z",
+  "sourceHashes": {
+    "index.html": "9feec6cd5e6edae2ac5bc8df1ffe4a96d719695129350998097973fbd76f61e0",
+    "explorer-research-panel.js": "c402e2cd142faeafbfa63c0e1adcd5db02e11a63d00f4e0b671569525507bf02",
+    "explorer-research-panel.css": "b56dbef12819f3f895af29cdf5222bf30c3e2543b15b64732d29c9fa21854a95",
+    "explorer-research.js": "05d4b1515fa9f16063d8fb5e1b0b808055a5a0f6fc6af48e22dcbe211177009a",
+    "explorer-playback.js": "05e07c6b1befe5319553ff9c103a83835e3d6808dfe51a9a51bc6c0bfa92c605",
+    "explorer-playback.css": "5e731aae6f3c80351b0186a8080e3fa38f6f27e7e8a4ea049861a8a9482ec6ee",
+    "explorer-ui-v102.js": "f4187cc055c8254d4cbc712fae0770125d9df2558663c4c5e834658f2141f919",
+    "explorer-v102.css": "0b9f1893aeb65a5f35a3e78db9fbe3410b242db329fb43b47d390b2ce8384d09",
+    "explorer-help.js": "414367827c226a6dfc34c94d715bc96a5afd62be5f72bdd055734f15aba650b7",
+    "explorer-help.css": "37ae4093fbd1b971878bffd7d53eb766171420fe65a6e47ea575336bfa3729c1",
+    "explorer-context.js": "b114d0cd9c7cc9182b2be3c55c478427d46ff893909230bd1a922f926f990f0d",
+    "explorer-temporal.js": "c1df6d5e341c57d812abb3dc8bbb3c951d6f26613b685f060a86cd6db32e1ca7",
+    "explorer-spatial.js": "f1dc7f5a6175a8ae3259ae2b6d717651dcf110df29c1efcb546c9f29ae2670b2",
+    "explorer-candidate-labels.js": "9be52322058e75611b1ea1d73ca8c77af1948fead3f1241b52d1a2fd2f51e131",
+    "explorer-candidate-labels.css": "566c96e386b4b23dbf30e8651b84a3139009e8c3bd1f3f1ab81330f3c8fd1578",
+    "publication.css": "d4e919a9cc67217fb7f001ec1463f96f9e6777f8510676ffe83d0795a0b69473",
+    "publication.js": "7b22dbae140d4970acfc8288f512c1be9dfc1314aa7a4ab618b4f0e7a1d3438c",
+    "findings.css": "5c079ff5fa3227517a170de6b50e3d87349f170b8e008d215e1f9f7398a243f1",
+    "methodology.css": "ece55a9b7b94f38c1aa7674a45df733549d2a68c752d79758631a8a956a24732",
+    "findings.html": "74383ec9610f753a135dd3f83cfde14678d13bc0358a127fd20395c10045fbb5",
+    "methodology.html": "5ed237d75cb0939dce3373c7d5e6bc78deaa3eb36eab36151157f8f6578e4e5c",
+    "scientific-palettes.js": "60808a9bbe6e8459eced3fedec6413d84c1d15b0835bb6a8364b440366f4ba35",
+    "research-instrument.css": "ed187713abdcdf3e54c9a4834ddc55f904597229db19e165dc55bb68ac9bbe37"
+  },
+  "checks": [
+    {
+      "name": "Actual full-page and close-up composition; three-level timeline, semantic groups and viewport legend",
+      "passed": true,
+      "cases": 6
+    }
+  ],
+  "sequences": [],
+  "screenshots": [
+    {
+      "file": "validation/v10.3.1/before-composition/full-page-1440-persistence.png",
+      "sha256": "8b5b2d8cf355b6092d94e282ef8f3f6ebadf4c13051e03d882777728fb4ec411",
+      "bytes": 477171
+    },
+    {
+      "file": "validation/v10.3.1/before-composition/upper-controls-1440-persistence.png",
+      "sha256": "2ebe83daff21eed5bff534372542ea0f97cbcd60f980c9dfacac32ef52de2d3e",
+      "bytes": 42340
+    },
+    {
+      "file": "validation/v10.3.1/before-composition/playback-closeup-1440-persistence.png",
+      "sha256": "552db60ed0aeaf879bc2862f9590fa192f37d587f3cb14bceeb153fab83417d7",
+      "bytes": 33707
+    },
+    {
+      "file": "validation/v10.3.1/before-composition/full-page-1440-uncertainty.png",
+      "sha256": "444305e251a11cd37069f72219379ec548413b7398c9a95fe314700aa98b0a27",
+      "bytes": 514063
+    },
+    {
+      "file": "validation/v10.3.1/before-composition/upper-controls-1440-uncertainty.png",
+      "sha256": "e6cf342559b6baea9d71d8866ac58a1c73cb4c8fca903fd9c8b5d01284006f61",
+      "bytes": 62728
+    },
+    {
+      "file": "validation/v10.3.1/before-composition/playback-closeup-1440-uncertainty.png",
+      "sha256": "b8a5af551721867a7677aff1bafdcba72b54fd4393e5180066bf2992728af898",
+      "bytes": 35377
+    },
+    {
+      "file": "validation/v10.3.1/before-composition/full-page-1440-monitoring.png",
+      "sha256": "9ad5c524401ae28f9818cc1b26a6911ae2369abf99a845e9429ff5ecd981021a",
+      "bytes": 490967
+    },
+    {
+      "file": "validation/v10.3.1/before-composition/upper-controls-1440-monitoring.png",
+      "sha256": "ab0c354637c7a01208186f05a6f3796f0b6a1b7f9ed6df8116db5122b533573b",
+      "bytes": 46367
+    },
+    {
+      "file": "validation/v10.3.1/before-composition/playback-closeup-1440-monitoring.png",
+      "sha256": "b8217a215294b8f243cfb5a622eb3279776b169fb174ace04c45be4aeabf131e",
+      "bytes": 32555
+    },
+    {
+      "file": "validation/v10.3.1/before-composition/full-page-390-persistence.png",
+      "sha256": "a1c428f4ef25f26bba9c9deeee794656c07695e1a4473e2016d0b8e8f19cc414",
+      "bytes": 341622
+    },
+    {
+      "file": "validation/v10.3.1/before-composition/upper-controls-390-persistence.png",
+      "sha256": "ae1faeb8834da001667f672e955f8b88e32258dd9b72f45a5ee3a32b649754f9",
+      "bytes": 46487
+    },
+    {
+      "file": "validation/v10.3.1/before-composition/playback-closeup-390-persistence.png",
+      "sha256": "f362524990dbf449e4c7e4dc5149e6b5503c042ef0becb0fe4584959b3bae754",
+      "bytes": 27081
+    },
+    {
+      "file": "validation/v10.3.1/before-composition/full-page-390-uncertainty.png",
+      "sha256": "e4c788bb64f469472a1742920973aeb1ae73752da158b8d39813e5a174c0df7f",
+      "bytes": 366164
+    },
+    {
+      "file": "validation/v10.3.1/before-composition/upper-controls-390-uncertainty.png",
+      "sha256": "808d2b1f115776126e9a2655a2f77addedbd47e953dd7877cfc536c98ed4034a",
+      "bytes": 54933
+    },
+    {
+      "file": "validation/v10.3.1/before-composition/playback-closeup-390-uncertainty.png",
+      "sha256": "d7f6e6477f2f9894da83d4d2f2107f72bd82ec01e02e264f2ad6b5217e1cdfd7",
+      "bytes": 27448
+    },
+    {
+      "file": "validation/v10.3.1/before-composition/full-page-390-monitoring.png",
+      "sha256": "8556c7d02de134a11e0a6d3d691ffb9f48fa89023e31676afbcaa4fc8b498099",
+      "bytes": 478023
+    },
+    {
+      "file": "validation/v10.3.1/before-composition/upper-controls-390-monitoring.png",
+      "sha256": "1a0d7f9955fc56242918b12b078e8a9c20432dc3568c2f0889643e4b7b1ac4a7",
+      "bytes": 45860
+    },
+    {
+      "file": "validation/v10.3.1/before-composition/playback-closeup-390-monitoring.png",
+      "sha256": "adb9e7d61982000304851ce0d2d211d6bd944794b83a2f3deaeb60bedef679a4",
+      "bytes": 25365
+    }
+  ],
+  "videos": [],
+  "errors": [],
+  "scope": "Native installed Google Chrome; production real timers, authoritative arrays and original geometry. Only observation hooks are appended to served HTML. Before runtime overlays are pinned to V10.3 implementation23360c8. No data responses are substituted except documented held/error response tests.",
+  "browser": "159.0.8154.112",
+  "refinement": [
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "persistence",
+      "rects": {
+        "header": {
+          "x": 0,
+          "y": 90,
+          "right": 1036.796875,
+          "bottom": 194,
+          "width": 1036.796875,
+          "height": 104,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "primary": {
+          "x": 14,
+          "y": 97,
+          "right": 407.078125,
+          "bottom": 131,
+          "width": 393.078125,
+          "height": 34,
+          "display": "flex",
+          "fontSize": 14,
+          "gap": 5,
+          "radius": "0px"
+        },
+        "advanced": {
+          "x": 904.09375,
+          "y": 101.296875,
+          "right": 1022.796875,
+          "bottom": 126.6875,
+          "width": 118.703125,
+          "height": 25.390625,
+          "display": "block",
+          "fontSize": 11,
+          "gap": null,
+          "radius": "18px"
+        },
+        "local": {
+          "x": 14,
+          "y": 131,
+          "right": 325,
+          "bottom": 158,
+          "width": 311,
+          "height": 27,
+          "display": "flex",
+          "fontSize": 9,
+          "gap": 4,
+          "radius": "0px"
+        },
+        "legend": {
+          "x": 817.796875,
+          "y": 135,
+          "right": 1022.796875,
+          "bottom": 238.375,
+          "width": 205,
+          "height": 103.375,
+          "display": "block",
+          "fontSize": 9,
+          "gap": null,
+          "radius": "2px"
+        },
+        "view": {
+          "x": 0,
+          "y": 194,
+          "right": 1036.796875,
+          "bottom": 900,
+          "width": 1036.796875,
+          "height": 706,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "canvas": {
+          "x": 0,
+          "y": 194,
+          "right": 1037,
+          "bottom": 900,
+          "width": 1037,
+          "height": 706,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "dock": {
+          "x": 178.390625,
+          "y": 796,
+          "right": 858.390625,
+          "bottom": 884,
+          "width": 680,
+          "height": 88,
+          "display": "grid",
+          "fontSize": 10,
+          "gap": 3,
+          "radius": "44px"
+        },
+        "heading": {
+          "x": 193.390625,
+          "y": 805,
+          "right": 843.390625,
+          "bottom": 823,
+          "width": 650,
+          "height": 18,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 8,
+          "radius": "0px"
+        },
+        "timeline": {
+          "x": 301.390625,
+          "y": 829,
+          "right": 675.390625,
+          "bottom": 857,
+          "width": 374,
+          "height": 28,
+          "display": "block",
+          "fontSize": 10,
+          "gap": null,
+          "radius": "0px"
+        },
+        "controls": {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0,
+          "display": "contents",
+          "fontSize": 10,
+          "gap": 5,
+          "radius": "0px"
+        },
+        "transport": null,
+        "settings": null,
+        "sidebar": {
+          "x": 1036.796875,
+          "y": 90,
+          "right": 1439.984375,
+          "bottom": 900,
+          "width": 403.1875,
+          "height": 810,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        }
+      },
+      "controls": [
+        {
+          "id": "explorerMap-persistence",
+          "tag": "BUTTON",
+          "box": {
+            "x": 14,
+            "y": 97.75,
+            "right": 158.484375,
+            "bottom": 130.25,
+            "width": 144.484375,
+            "height": 32.5,
+            "display": "block",
+            "fontSize": 15,
+            "gap": null,
+            "radius": "22px"
+          },
+          "name": "Persistence",
+          "hit": true,
+          "scrollWidth": 142,
+          "clientWidth": 142
+        },
+        {
+          "id": "explorerMap-uncertainty",
+          "tag": "BUTTON",
+          "box": {
+            "x": 163.484375,
+            "y": 97.75,
+            "right": 285.28125,
+            "bottom": 130.25,
+            "width": 121.796875,
+            "height": 32.5,
+            "display": "block",
+            "fontSize": 15,
+            "gap": null,
+            "radius": "22px"
+          },
+          "name": "Uncertainty",
+          "hit": true,
+          "scrollWidth": 120,
+          "clientWidth": 120
+        },
+        {
+          "id": "explorerMap-monitoring",
+          "tag": "BUTTON",
+          "box": {
+            "x": 290.28125,
+            "y": 97.75,
+            "right": 407.078125,
+            "bottom": 130.25,
+            "width": 116.796875,
+            "height": 32.5,
+            "display": "block",
+            "fontSize": 15,
+            "gap": null,
+            "radius": "22px"
+          },
+          "name": "Monitoring",
+          "hit": true,
+          "scrollWidth": 115,
+          "clientWidth": 115
+        },
+        {
+          "id": "openAdvanced",
+          "tag": "BUTTON",
+          "box": {
+            "x": 904.09375,
+            "y": 101.296875,
+            "right": 1022.796875,
+            "bottom": 126.6875,
+            "width": 118.703125,
+            "height": 25.390625,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "18px"
+          },
+          "name": "Advanced simulation",
+          "hit": true,
+          "scrollWidth": 117,
+          "clientWidth": 117
+        },
+        {
+          "id": "v102PersistenceMode",
+          "tag": "SELECT",
+          "box": {
+            "x": 14,
+            "y": 131,
+            "right": 189,
+            "bottom": 158,
+            "width": 175,
+            "height": 27,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "15px"
+          },
+          "name": "Investigation",
+          "hit": true,
+          "scrollWidth": 173,
+          "clientWidth": 173
+        },
+        {
+          "id": "v102PersistenceView",
+          "tag": "SELECT",
+          "box": {
+            "x": 197,
+            "y": 131,
+            "right": 325,
+            "bottom": 158,
+            "width": 128,
+            "height": 27,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "15px"
+          },
+          "name": "Map",
+          "hit": true,
+          "scrollWidth": 126,
+          "clientWidth": 126
+        },
+        {
+          "id": "v102Timeline",
+          "tag": "INPUT",
+          "box": {
+            "x": 301.390625,
+            "y": 829,
+            "right": 675.390625,
+            "bottom": 857,
+            "width": 374,
+            "height": 28,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Research frame",
+          "hit": true,
+          "scrollWidth": 374,
+          "clientWidth": 374
+        },
+        {
+          "id": "v102PlayPause",
+          "tag": "BUTTON",
+          "box": {
+            "x": 193.390625,
+            "y": 826,
+            "right": 227.390625,
+            "bottom": 860,
+            "width": 34,
+            "height": 34,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "50%"
+          },
+          "name": "Play playback",
+          "hit": true,
+          "scrollWidth": 32,
+          "clientWidth": 32
+        },
+        {
+          "id": "v102Previous",
+          "tag": "BUTTON",
+          "box": {
+            "x": 233.390625,
+            "y": 829,
+            "right": 263.390625,
+            "bottom": 857,
+            "width": 30,
+            "height": 28,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "50%"
+          },
+          "name": "Previous frame",
+          "hit": true,
+          "scrollWidth": 28,
+          "clientWidth": 28
+        },
+        {
+          "id": "v102Next",
+          "tag": "BUTTON",
+          "box": {
+            "x": 267.390625,
+            "y": 829,
+            "right": 297.390625,
+            "bottom": 857,
+            "width": 30,
+            "height": 28,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "50%"
+          },
+          "name": "Next frame",
+          "hit": true,
+          "scrollWidth": 28,
+          "clientWidth": 28
+        },
+        {
+          "id": "v102Restart",
+          "tag": "BUTTON",
+          "box": {
+            "x": 681.390625,
+            "y": 829,
+            "right": 709.390625,
+            "bottom": 857,
+            "width": 28,
+            "height": 28,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "50%"
+          },
+          "name": "Restart",
+          "hit": true,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        },
+        {
+          "id": "v102Speed",
+          "tag": "SELECT",
+          "box": {
+            "x": 719.390625,
+            "y": 829,
+            "right": 777.390625,
+            "bottom": 857,
+            "width": 58,
+            "height": 28,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "15px"
+          },
+          "name": "Playback speed",
+          "hit": true,
+          "scrollWidth": 56,
+          "clientWidth": 56
+        },
+        {
+          "id": "v102Loop",
+          "tag": "INPUT",
+          "box": {
+            "x": 783.390625,
+            "y": 834,
+            "right": 813.390625,
+            "bottom": 852,
+            "width": 30,
+            "height": 18,
+            "display": "block",
+            "fontSize": 9,
+            "gap": null,
+            "radius": "10px"
+          },
+          "name": "Loop",
+          "hit": true,
+          "scrollWidth": 28,
+          "clientWidth": 28
+        }
+      ],
+      "stages": [
+        {
+          "id": "explorerMap-persistence",
+          "box": {
+            "x": 14,
+            "y": 97.75,
+            "right": 158.484375,
+            "bottom": 130.25,
+            "width": 144.484375,
+            "height": 32.5,
+            "display": "block",
+            "fontSize": 15,
+            "gap": null,
+            "radius": "22px"
+          },
+          "number": {
+            "x": 26,
+            "y": 111.75,
+            "right": 38.046875,
+            "bottom": 121.75,
+            "width": 12.046875,
+            "height": 10,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          }
+        },
+        {
+          "id": "explorerMap-uncertainty",
+          "box": {
+            "x": 163.484375,
+            "y": 97.75,
+            "right": 285.28125,
+            "bottom": 130.25,
+            "width": 121.796875,
+            "height": 32.5,
+            "display": "block",
+            "fontSize": 15,
+            "gap": null,
+            "radius": "22px"
+          },
+          "number": {
+            "x": 175.484375,
+            "y": 111.75,
+            "right": 187.53125,
+            "bottom": 121.75,
+            "width": 12.046875,
+            "height": 10,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          }
+        },
+        {
+          "id": "explorerMap-monitoring",
+          "box": {
+            "x": 290.28125,
+            "y": 97.75,
+            "right": 407.078125,
+            "bottom": 130.25,
+            "width": 116.796875,
+            "height": 32.5,
+            "display": "block",
+            "fontSize": 15,
+            "gap": null,
+            "radius": "22px"
+          },
+          "number": {
+            "x": 302.28125,
+            "y": 111.75,
+            "right": 314.328125,
+            "bottom": 121.75,
+            "width": 12.046875,
+            "height": 10,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          }
+        }
+      ],
+      "legendInView": false,
+      "toolbarHeight": 104,
+      "sidebarOverflow": "auto",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "uncertainty",
+      "rects": {
+        "header": {
+          "x": 0,
+          "y": 90,
+          "right": 1036.796875,
+          "bottom": 194,
+          "width": 1036.796875,
+          "height": 104,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "primary": {
+          "x": 14,
+          "y": 97,
+          "right": 407.125,
+          "bottom": 131,
+          "width": 393.125,
+          "height": 34,
+          "display": "flex",
+          "fontSize": 14,
+          "gap": 5,
+          "radius": "0px"
+        },
+        "advanced": {
+          "x": 904.09375,
+          "y": 101.296875,
+          "right": 1022.796875,
+          "bottom": 126.6875,
+          "width": 118.703125,
+          "height": 25.390625,
+          "display": "block",
+          "fontSize": 11,
+          "gap": null,
+          "radius": "18px"
+        },
+        "local": {
+          "x": 14,
+          "y": 161,
+          "right": 460.984375,
+          "bottom": 188,
+          "width": 446.984375,
+          "height": 27,
+          "display": "flex",
+          "fontSize": 9,
+          "gap": 4,
+          "radius": "0px"
+        },
+        "legend": {
+          "x": 817.796875,
+          "y": 135,
+          "right": 1022.796875,
+          "bottom": 238.375,
+          "width": 205,
+          "height": 103.375,
+          "display": "block",
+          "fontSize": 9,
+          "gap": null,
+          "radius": "2px"
+        },
+        "view": {
+          "x": 0,
+          "y": 194,
+          "right": 1036.796875,
+          "bottom": 900,
+          "width": 1036.796875,
+          "height": 706,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "canvas": {
+          "x": 0,
+          "y": 194,
+          "right": 1037,
+          "bottom": 900,
+          "width": 1037,
+          "height": 706,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "dock": {
+          "x": 178.390625,
+          "y": 796,
+          "right": 858.390625,
+          "bottom": 884,
+          "width": 680,
+          "height": 88,
+          "display": "grid",
+          "fontSize": 10,
+          "gap": 3,
+          "radius": "44px"
+        },
+        "heading": {
+          "x": 193.390625,
+          "y": 805,
+          "right": 843.390625,
+          "bottom": 823,
+          "width": 650,
+          "height": 18,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 8,
+          "radius": "0px"
+        },
+        "timeline": {
+          "x": 301.390625,
+          "y": 829,
+          "right": 675.390625,
+          "bottom": 857,
+          "width": 374,
+          "height": 28,
+          "display": "block",
+          "fontSize": 10,
+          "gap": null,
+          "radius": "0px"
+        },
+        "controls": {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0,
+          "display": "contents",
+          "fontSize": 10,
+          "gap": 5,
+          "radius": "0px"
+        },
+        "transport": null,
+        "settings": null,
+        "sidebar": {
+          "x": 1036.796875,
+          "y": 90,
+          "right": 1439.984375,
+          "bottom": 900,
+          "width": 403.1875,
+          "height": 810,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        }
+      },
+      "controls": [
+        {
+          "id": "explorerMap-persistence",
+          "tag": "BUTTON",
+          "box": {
+            "x": 14,
+            "y": 97.75,
+            "right": 137.484375,
+            "bottom": 130.25,
+            "width": 123.484375,
+            "height": 32.5,
+            "display": "block",
+            "fontSize": 15,
+            "gap": null,
+            "radius": "22px"
+          },
+          "name": "Persistence",
+          "hit": true,
+          "scrollWidth": 121,
+          "clientWidth": 121
+        },
+        {
+          "id": "explorerMap-uncertainty",
+          "tag": "BUTTON",
+          "box": {
+            "x": 142.484375,
+            "y": 97.75,
+            "right": 285.328125,
+            "bottom": 130.25,
+            "width": 142.84375,
+            "height": 32.5,
+            "display": "block",
+            "fontSize": 15,
+            "gap": null,
+            "radius": "22px"
+          },
+          "name": "Uncertainty",
+          "hit": true,
+          "scrollWidth": 141,
+          "clientWidth": 141
+        },
+        {
+          "id": "explorerMap-monitoring",
+          "tag": "BUTTON",
+          "box": {
+            "x": 290.328125,
+            "y": 97.75,
+            "right": 407.125,
+            "bottom": 130.25,
+            "width": 116.796875,
+            "height": 32.5,
+            "display": "block",
+            "fontSize": 15,
+            "gap": null,
+            "radius": "22px"
+          },
+          "name": "Monitoring",
+          "hit": true,
+          "scrollWidth": 115,
+          "clientWidth": 115
+        },
+        {
+          "id": "openAdvanced",
+          "tag": "BUTTON",
+          "box": {
+            "x": 904.09375,
+            "y": 101.296875,
+            "right": 1022.796875,
+            "bottom": 126.6875,
+            "width": 118.703125,
+            "height": 25.390625,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "18px"
+          },
+          "name": "Advanced simulation",
+          "hit": true,
+          "scrollWidth": 117,
+          "clientWidth": 117
+        },
+        {
+          "id": "v102Source-models",
+          "tag": "BUTTON",
+          "box": {
+            "x": 14,
+            "y": 131,
+            "right": 128.734375,
+            "bottom": 157,
+            "width": 114.734375,
+            "height": 26,
+            "display": "block",
+            "fontSize": 13,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Climate Model",
+          "hit": true,
+          "scrollWidth": 115,
+          "clientWidth": 115
+        },
+        {
+          "id": "v102Source-scenarios",
+          "tag": "BUTTON",
+          "box": {
+            "x": 138.734375,
+            "y": 131,
+            "right": 194.015625,
+            "bottom": 157,
+            "width": 55.28125,
+            "height": 26,
+            "display": "block",
+            "fontSize": 13,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Scenario",
+          "hit": true,
+          "scrollWidth": 55,
+          "clientWidth": 55
+        },
+        {
+          "id": "v102Source-parameters",
+          "tag": "BUTTON",
+          "box": {
+            "x": 204.015625,
+            "y": 131,
+            "right": 274.71875,
+            "bottom": 157,
+            "width": 70.703125,
+            "height": 26,
+            "display": "block",
+            "fontSize": 13,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Parameters",
+          "hit": true,
+          "scrollWidth": 71,
+          "clientWidth": 71
+        },
+        {
+          "id": "v102Source-temporal",
+          "tag": "BUTTON",
+          "box": {
+            "x": 284.71875,
+            "y": 131,
+            "right": 317.140625,
+            "bottom": 157,
+            "width": 32.421875,
+            "height": 26,
+            "display": "block",
+            "fontSize": 13,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Time",
+          "hit": true,
+          "scrollWidth": 32,
+          "clientWidth": 32
+        },
+        {
+          "id": "v102Source-threshold",
+          "tag": "BUTTON",
+          "box": {
+            "x": 327.140625,
+            "y": 131,
+            "right": 388.703125,
+            "bottom": 157,
+            "width": 61.5625,
+            "height": 26,
+            "display": "block",
+            "fontSize": 13,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Threshold",
+          "hit": true,
+          "scrollWidth": 62,
+          "clientWidth": 62
+        },
+        {
+          "id": "v102ModelScenario",
+          "tag": "SELECT",
+          "box": {
+            "x": 14,
+            "y": 161,
+            "right": 112,
+            "bottom": 188,
+            "width": 98,
+            "height": 27,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "15px"
+          },
+          "name": "Scenario",
+          "hit": true,
+          "scrollWidth": 96,
+          "clientWidth": 96
+        },
+        {
+          "id": "v102ModelPeriod",
+          "tag": "SELECT",
+          "box": {
+            "x": 155.984375,
+            "y": 161,
+            "right": 260.984375,
+            "bottom": 188,
+            "width": 105,
+            "height": 27,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "15px"
+          },
+          "name": "Pooled period",
+          "hit": true,
+          "scrollWidth": 103,
+          "clientWidth": 103
+        },
+        {
+          "id": "v102ExperimentView",
+          "tag": "SELECT",
+          "box": {
+            "x": 268.984375,
+            "y": 161,
+            "right": 460.984375,
+            "bottom": 188,
+            "width": 192,
+            "height": 27,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "15px"
+          },
+          "name": "Map",
+          "hit": true,
+          "scrollWidth": 190,
+          "clientWidth": 190
+        },
+        {
+          "id": "v102Timeline",
+          "tag": "INPUT",
+          "box": {
+            "x": 301.390625,
+            "y": 829,
+            "right": 675.390625,
+            "bottom": 857,
+            "width": 374,
+            "height": 28,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Research frame",
+          "hit": true,
+          "scrollWidth": 374,
+          "clientWidth": 374
+        },
+        {
+          "id": "v102PlayPause",
+          "tag": "BUTTON",
+          "box": {
+            "x": 193.390625,
+            "y": 826,
+            "right": 227.390625,
+            "bottom": 860,
+            "width": 34,
+            "height": 34,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "50%"
+          },
+          "name": "Play playback",
+          "hit": true,
+          "scrollWidth": 32,
+          "clientWidth": 32
+        },
+        {
+          "id": "v102Previous",
+          "tag": "BUTTON",
+          "box": {
+            "x": 233.390625,
+            "y": 829,
+            "right": 263.390625,
+            "bottom": 857,
+            "width": 30,
+            "height": 28,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "50%"
+          },
+          "name": "Previous frame",
+          "hit": true,
+          "scrollWidth": 28,
+          "clientWidth": 28
+        },
+        {
+          "id": "v102Next",
+          "tag": "BUTTON",
+          "box": {
+            "x": 267.390625,
+            "y": 829,
+            "right": 297.390625,
+            "bottom": 857,
+            "width": 30,
+            "height": 28,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "50%"
+          },
+          "name": "Next frame",
+          "hit": true,
+          "scrollWidth": 28,
+          "clientWidth": 28
+        },
+        {
+          "id": "v102Restart",
+          "tag": "BUTTON",
+          "box": {
+            "x": 681.390625,
+            "y": 829,
+            "right": 709.390625,
+            "bottom": 857,
+            "width": 28,
+            "height": 28,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "50%"
+          },
+          "name": "Restart",
+          "hit": true,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        },
+        {
+          "id": "v102Speed",
+          "tag": "SELECT",
+          "box": {
+            "x": 719.390625,
+            "y": 829,
+            "right": 777.390625,
+            "bottom": 857,
+            "width": 58,
+            "height": 28,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "15px"
+          },
+          "name": "Playback speed",
+          "hit": true,
+          "scrollWidth": 56,
+          "clientWidth": 56
+        },
+        {
+          "id": "v102Loop",
+          "tag": "INPUT",
+          "box": {
+            "x": 783.390625,
+            "y": 834,
+            "right": 813.390625,
+            "bottom": 852,
+            "width": 30,
+            "height": 18,
+            "display": "block",
+            "fontSize": 9,
+            "gap": null,
+            "radius": "10px"
+          },
+          "name": "Loop",
+          "hit": true,
+          "scrollWidth": 28,
+          "clientWidth": 28
+        }
+      ],
+      "stages": [
+        {
+          "id": "explorerMap-persistence",
+          "box": {
+            "x": 14,
+            "y": 97.75,
+            "right": 137.484375,
+            "bottom": 130.25,
+            "width": 123.484375,
+            "height": 32.5,
+            "display": "block",
+            "fontSize": 15,
+            "gap": null,
+            "radius": "22px"
+          },
+          "number": {
+            "x": 26,
+            "y": 111.75,
+            "right": 38.046875,
+            "bottom": 121.75,
+            "width": 12.046875,
+            "height": 10,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          }
+        },
+        {
+          "id": "explorerMap-uncertainty",
+          "box": {
+            "x": 142.484375,
+            "y": 97.75,
+            "right": 285.328125,
+            "bottom": 130.25,
+            "width": 142.84375,
+            "height": 32.5,
+            "display": "block",
+            "fontSize": 15,
+            "gap": null,
+            "radius": "22px"
+          },
+          "number": {
+            "x": 154.484375,
+            "y": 111.75,
+            "right": 166.53125,
+            "bottom": 121.75,
+            "width": 12.046875,
+            "height": 10,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          }
+        },
+        {
+          "id": "explorerMap-monitoring",
+          "box": {
+            "x": 290.328125,
+            "y": 97.75,
+            "right": 407.125,
+            "bottom": 130.25,
+            "width": 116.796875,
+            "height": 32.5,
+            "display": "block",
+            "fontSize": 15,
+            "gap": null,
+            "radius": "22px"
+          },
+          "number": {
+            "x": 302.328125,
+            "y": 111.75,
+            "right": 314.375,
+            "bottom": 121.75,
+            "width": 12.046875,
+            "height": 10,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          }
+        }
+      ],
+      "legendInView": false,
+      "toolbarHeight": 104,
+      "sidebarOverflow": "auto",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mode": "monitoring",
+      "rects": {
+        "header": {
+          "x": 0,
+          "y": 90,
+          "right": 1036.796875,
+          "bottom": 194,
+          "width": 1036.796875,
+          "height": 104,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "primary": {
+          "x": 14,
+          "y": 97,
+          "right": 407.078125,
+          "bottom": 131,
+          "width": 393.078125,
+          "height": 34,
+          "display": "flex",
+          "fontSize": 14,
+          "gap": 5,
+          "radius": "0px"
+        },
+        "advanced": {
+          "x": 904.09375,
+          "y": 101.296875,
+          "right": 1022.796875,
+          "bottom": 126.6875,
+          "width": 118.703125,
+          "height": 25.390625,
+          "display": "block",
+          "fontSize": 11,
+          "gap": null,
+          "radius": "18px"
+        },
+        "local": {
+          "x": 14,
+          "y": 131,
+          "right": 484.515625,
+          "bottom": 158,
+          "width": 470.515625,
+          "height": 27,
+          "display": "flex",
+          "fontSize": 9,
+          "gap": 4,
+          "radius": "0px"
+        },
+        "legend": {
+          "x": 817.796875,
+          "y": 135,
+          "right": 1022.796875,
+          "bottom": 212.6875,
+          "width": 205,
+          "height": 77.6875,
+          "display": "block",
+          "fontSize": 9,
+          "gap": null,
+          "radius": "2px"
+        },
+        "view": {
+          "x": 0,
+          "y": 194,
+          "right": 1036.796875,
+          "bottom": 900,
+          "width": 1036.796875,
+          "height": 706,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "canvas": {
+          "x": 0,
+          "y": 194,
+          "right": 1037,
+          "bottom": 900,
+          "width": 1037,
+          "height": 706,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "dock": {
+          "x": 178.390625,
+          "y": 796,
+          "right": 858.390625,
+          "bottom": 884,
+          "width": 680,
+          "height": 88,
+          "display": "grid",
+          "fontSize": 10,
+          "gap": 3,
+          "radius": "44px"
+        },
+        "heading": {
+          "x": 193.390625,
+          "y": 805,
+          "right": 843.390625,
+          "bottom": 823,
+          "width": 650,
+          "height": 18,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 8,
+          "radius": "0px"
+        },
+        "timeline": {
+          "x": 301.390625,
+          "y": 829,
+          "right": 675.390625,
+          "bottom": 857,
+          "width": 374,
+          "height": 28,
+          "display": "block",
+          "fontSize": 10,
+          "gap": null,
+          "radius": "0px"
+        },
+        "controls": {
+          "x": 0,
+          "y": 0,
+          "right": 0,
+          "bottom": 0,
+          "width": 0,
+          "height": 0,
+          "display": "contents",
+          "fontSize": 10,
+          "gap": 5,
+          "radius": "0px"
+        },
+        "transport": null,
+        "settings": null,
+        "sidebar": {
+          "x": 1036.796875,
+          "y": 90,
+          "right": 1439.984375,
+          "bottom": 900,
+          "width": 403.1875,
+          "height": 810,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        }
+      },
+      "controls": [
+        {
+          "id": "explorerMap-persistence",
+          "tag": "BUTTON",
+          "box": {
+            "x": 14,
+            "y": 97.75,
+            "right": 137.484375,
+            "bottom": 130.25,
+            "width": 123.484375,
+            "height": 32.5,
+            "display": "block",
+            "fontSize": 15,
+            "gap": null,
+            "radius": "22px"
+          },
+          "name": "Persistence",
+          "hit": true,
+          "scrollWidth": 121,
+          "clientWidth": 121
+        },
+        {
+          "id": "explorerMap-uncertainty",
+          "tag": "BUTTON",
+          "box": {
+            "x": 142.484375,
+            "y": 97.75,
+            "right": 264.28125,
+            "bottom": 130.25,
+            "width": 121.796875,
+            "height": 32.5,
+            "display": "block",
+            "fontSize": 15,
+            "gap": null,
+            "radius": "22px"
+          },
+          "name": "Uncertainty",
+          "hit": true,
+          "scrollWidth": 120,
+          "clientWidth": 120
+        },
+        {
+          "id": "explorerMap-monitoring",
+          "tag": "BUTTON",
+          "box": {
+            "x": 269.28125,
+            "y": 97.75,
+            "right": 407.078125,
+            "bottom": 130.25,
+            "width": 137.796875,
+            "height": 32.5,
+            "display": "block",
+            "fontSize": 15,
+            "gap": null,
+            "radius": "22px"
+          },
+          "name": "Monitoring",
+          "hit": true,
+          "scrollWidth": 136,
+          "clientWidth": 136
+        },
+        {
+          "id": "openAdvanced",
+          "tag": "BUTTON",
+          "box": {
+            "x": 904.09375,
+            "y": 101.296875,
+            "right": 1022.796875,
+            "bottom": 126.6875,
+            "width": 118.703125,
+            "height": 25.390625,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "18px"
+          },
+          "name": "Advanced simulation",
+          "hit": true,
+          "scrollWidth": 117,
+          "clientWidth": 117
+        },
+        {
+          "id": "v102MonitoringMode",
+          "tag": "SELECT",
+          "box": {
+            "x": 14,
+            "y": 131,
+            "right": 193,
+            "bottom": 158,
+            "width": 179,
+            "height": 27,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "15px"
+          },
+          "name": "Investigation",
+          "hit": true,
+          "scrollWidth": 177,
+          "clientWidth": 177
+        },
+        {
+          "id": "v102Timeline",
+          "tag": "INPUT",
+          "box": {
+            "x": 301.390625,
+            "y": 829,
+            "right": 675.390625,
+            "bottom": 857,
+            "width": 374,
+            "height": 28,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Research frame",
+          "hit": true,
+          "scrollWidth": 374,
+          "clientWidth": 374
+        },
+        {
+          "id": "v102PlayPause",
+          "tag": "BUTTON",
+          "box": {
+            "x": 193.390625,
+            "y": 826,
+            "right": 227.390625,
+            "bottom": 860,
+            "width": 34,
+            "height": 34,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "50%"
+          },
+          "name": "Play playback",
+          "hit": true,
+          "scrollWidth": 32,
+          "clientWidth": 32
+        },
+        {
+          "id": "v102Previous",
+          "tag": "BUTTON",
+          "box": {
+            "x": 233.390625,
+            "y": 829,
+            "right": 263.390625,
+            "bottom": 857,
+            "width": 30,
+            "height": 28,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "50%"
+          },
+          "name": "Previous frame",
+          "hit": true,
+          "scrollWidth": 28,
+          "clientWidth": 28
+        },
+        {
+          "id": "v102Next",
+          "tag": "BUTTON",
+          "box": {
+            "x": 267.390625,
+            "y": 829,
+            "right": 297.390625,
+            "bottom": 857,
+            "width": 30,
+            "height": 28,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "50%"
+          },
+          "name": "Next frame",
+          "hit": true,
+          "scrollWidth": 28,
+          "clientWidth": 28
+        },
+        {
+          "id": "v102Restart",
+          "tag": "BUTTON",
+          "box": {
+            "x": 681.390625,
+            "y": 829,
+            "right": 709.390625,
+            "bottom": 857,
+            "width": 28,
+            "height": 28,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "50%"
+          },
+          "name": "Restart",
+          "hit": true,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        },
+        {
+          "id": "v102Speed",
+          "tag": "SELECT",
+          "box": {
+            "x": 719.390625,
+            "y": 829,
+            "right": 777.390625,
+            "bottom": 857,
+            "width": 58,
+            "height": 28,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "15px"
+          },
+          "name": "Playback speed",
+          "hit": true,
+          "scrollWidth": 56,
+          "clientWidth": 56
+        },
+        {
+          "id": "v102Loop",
+          "tag": "INPUT",
+          "box": {
+            "x": 783.390625,
+            "y": 834,
+            "right": 813.390625,
+            "bottom": 852,
+            "width": 30,
+            "height": 18,
+            "display": "block",
+            "fontSize": 9,
+            "gap": null,
+            "radius": "10px"
+          },
+          "name": "Loop",
+          "hit": true,
+          "scrollWidth": 28,
+          "clientWidth": 28
+        }
+      ],
+      "stages": [
+        {
+          "id": "explorerMap-persistence",
+          "box": {
+            "x": 14,
+            "y": 97.75,
+            "right": 137.484375,
+            "bottom": 130.25,
+            "width": 123.484375,
+            "height": 32.5,
+            "display": "block",
+            "fontSize": 15,
+            "gap": null,
+            "radius": "22px"
+          },
+          "number": {
+            "x": 26,
+            "y": 111.75,
+            "right": 38.046875,
+            "bottom": 121.75,
+            "width": 12.046875,
+            "height": 10,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          }
+        },
+        {
+          "id": "explorerMap-uncertainty",
+          "box": {
+            "x": 142.484375,
+            "y": 97.75,
+            "right": 264.28125,
+            "bottom": 130.25,
+            "width": 121.796875,
+            "height": 32.5,
+            "display": "block",
+            "fontSize": 15,
+            "gap": null,
+            "radius": "22px"
+          },
+          "number": {
+            "x": 154.484375,
+            "y": 111.75,
+            "right": 166.53125,
+            "bottom": 121.75,
+            "width": 12.046875,
+            "height": 10,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          }
+        },
+        {
+          "id": "explorerMap-monitoring",
+          "box": {
+            "x": 269.28125,
+            "y": 97.75,
+            "right": 407.078125,
+            "bottom": 130.25,
+            "width": 137.796875,
+            "height": 32.5,
+            "display": "block",
+            "fontSize": 15,
+            "gap": null,
+            "radius": "22px"
+          },
+          "number": {
+            "x": 281.28125,
+            "y": 111.75,
+            "right": 293.328125,
+            "bottom": 121.75,
+            "width": 12.046875,
+            "height": 10,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          }
+        }
+      ],
+      "legendInView": false,
+      "toolbarHeight": 104,
+      "sidebarOverflow": "auto",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "persistence",
+      "rects": {
+        "header": {
+          "x": 0,
+          "y": 141.359375,
+          "right": 390,
+          "bottom": 325.359375,
+          "width": 390,
+          "height": 184,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "primary": {
+          "x": 8,
+          "y": 147.359375,
+          "right": 356.21875,
+          "bottom": 180.359375,
+          "width": 348.21875,
+          "height": 33,
+          "display": "flex",
+          "fontSize": 14,
+          "gap": 3,
+          "radius": "0px"
+        },
+        "advanced": {
+          "x": 272.625,
+          "y": 183.359375,
+          "right": 382,
+          "bottom": 209.359375,
+          "width": 109.375,
+          "height": 26,
+          "display": "block",
+          "fontSize": 10,
+          "gap": null,
+          "radius": "18px"
+        },
+        "local": {
+          "x": 8,
+          "y": 209.359375,
+          "right": 225,
+          "bottom": 264.359375,
+          "width": 217,
+          "height": 55,
+          "display": "flex",
+          "fontSize": 9,
+          "gap": 3,
+          "radius": "0px"
+        },
+        "legend": {
+          "x": 232,
+          "y": 239.359375,
+          "right": 382,
+          "bottom": 337.09375,
+          "width": 150,
+          "height": 97.734375,
+          "display": "block",
+          "fontSize": 9,
+          "gap": null,
+          "radius": "2px"
+        },
+        "view": {
+          "x": 0,
+          "y": 325.359375,
+          "right": 390,
+          "bottom": 782.796875,
+          "width": 390,
+          "height": 457.4375,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "canvas": {
+          "x": 0,
+          "y": 325.359375,
+          "right": 390,
+          "bottom": 782.359375,
+          "width": 390,
+          "height": 457,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "dock": {
+          "x": 14,
+          "y": 666.796875,
+          "right": 376,
+          "bottom": 770.796875,
+          "width": 362,
+          "height": 104,
+          "display": "grid",
+          "fontSize": 10,
+          "gap": 3,
+          "radius": "27px"
+        },
+        "heading": {
+          "x": 25,
+          "y": 674.796875,
+          "right": 365,
+          "bottom": 692.796875,
+          "width": 340,
+          "height": 18,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 6,
+          "radius": "0px"
+        },
+        "timeline": {
+          "x": 25,
+          "y": 692.796875,
+          "right": 365,
+          "bottom": 716.796875,
+          "width": 340,
+          "height": 24,
+          "display": "block",
+          "fontSize": 10,
+          "gap": null,
+          "radius": "0px"
+        },
+        "controls": {
+          "x": 25,
+          "y": 716.796875,
+          "right": 365,
+          "bottom": 748.796875,
+          "width": 340,
+          "height": 32,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 8,
+          "radius": "0px"
+        },
+        "transport": null,
+        "settings": null,
+        "sidebar": {
+          "x": 0,
+          "y": 782.796875,
+          "right": 390,
+          "bottom": 1711.59375,
+          "width": 390,
+          "height": 928.796875,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        }
+      },
+      "controls": [
+        {
+          "id": "explorerMap-persistence",
+          "tag": "BUTTON",
+          "box": {
+            "x": 8,
+            "y": 147.859375,
+            "right": 140.234375,
+            "bottom": 179.859375,
+            "width": 132.234375,
+            "height": 32,
+            "display": "block",
+            "fontSize": 13,
+            "gap": null,
+            "radius": "22px"
+          },
+          "name": "Persistence",
+          "hit": true,
+          "scrollWidth": 130,
+          "clientWidth": 130
+        },
+        {
+          "id": "explorerMap-uncertainty",
+          "tag": "BUTTON",
+          "box": {
+            "x": 143.234375,
+            "y": 147.859375,
+            "right": 250.390625,
+            "bottom": 179.859375,
+            "width": 107.15625,
+            "height": 32,
+            "display": "block",
+            "fontSize": 13,
+            "gap": null,
+            "radius": "22px"
+          },
+          "name": "Uncertainty",
+          "hit": true,
+          "scrollWidth": 105,
+          "clientWidth": 105
+        },
+        {
+          "id": "explorerMap-monitoring",
+          "tag": "BUTTON",
+          "box": {
+            "x": 253.390625,
+            "y": 147.859375,
+            "right": 356.21875,
+            "bottom": 179.859375,
+            "width": 102.828125,
+            "height": 32,
+            "display": "block",
+            "fontSize": 13,
+            "gap": null,
+            "radius": "22px"
+          },
+          "name": "Monitoring",
+          "hit": true,
+          "scrollWidth": 101,
+          "clientWidth": 101
+        },
+        {
+          "id": "openAdvanced",
+          "tag": "BUTTON",
+          "box": {
+            "x": 272.625,
+            "y": 183.359375,
+            "right": 382,
+            "bottom": 209.359375,
+            "width": 109.375,
+            "height": 26,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "18px"
+          },
+          "name": "Advanced simulation",
+          "hit": true,
+          "scrollWidth": 107,
+          "clientWidth": 107
+        },
+        {
+          "id": "v102PersistenceMode",
+          "tag": "SELECT",
+          "box": {
+            "x": 8,
+            "y": 209.359375,
+            "right": 176,
+            "bottom": 235.359375,
+            "width": 168,
+            "height": 26,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "15px"
+          },
+          "name": "Investigation",
+          "hit": true,
+          "scrollWidth": 166,
+          "clientWidth": 166
+        },
+        {
+          "id": "v102PersistenceView",
+          "tag": "SELECT",
+          "box": {
+            "x": 8,
+            "y": 238.359375,
+            "right": 133,
+            "bottom": 264.359375,
+            "width": 125,
+            "height": 26,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "15px"
+          },
+          "name": "Map",
+          "hit": true,
+          "scrollWidth": 123,
+          "clientWidth": 123
+        },
+        {
+          "id": "v102Timeline",
+          "tag": "INPUT",
+          "box": {
+            "x": 25,
+            "y": 692.796875,
+            "right": 365,
+            "bottom": 716.796875,
+            "width": 340,
+            "height": 24,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Research frame",
+          "hit": true,
+          "scrollWidth": 340,
+          "clientWidth": 340
+        },
+        {
+          "id": "v102PlayPause",
+          "tag": "BUTTON",
+          "box": {
+            "x": 59.296875,
+            "y": 716.796875,
+            "right": 91.296875,
+            "bottom": 748.796875,
+            "width": 32,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "50%"
+          },
+          "name": "Play playback",
+          "hit": true,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Previous",
+          "tag": "BUTTON",
+          "box": {
+            "x": 99.296875,
+            "y": 718.796875,
+            "right": 129.296875,
+            "bottom": 746.796875,
+            "width": 30,
+            "height": 28,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "50%"
+          },
+          "name": "Previous frame",
+          "hit": true,
+          "scrollWidth": 28,
+          "clientWidth": 28
+        },
+        {
+          "id": "v102Next",
+          "tag": "BUTTON",
+          "box": {
+            "x": 137.296875,
+            "y": 718.796875,
+            "right": 167.296875,
+            "bottom": 746.796875,
+            "width": 30,
+            "height": 28,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "50%"
+          },
+          "name": "Next frame",
+          "hit": true,
+          "scrollWidth": 28,
+          "clientWidth": 28
+        },
+        {
+          "id": "v102Restart",
+          "tag": "BUTTON",
+          "box": {
+            "x": 175.296875,
+            "y": 718.796875,
+            "right": 203.296875,
+            "bottom": 746.796875,
+            "width": 28,
+            "height": 28,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "50%"
+          },
+          "name": "Restart",
+          "hit": true,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        },
+        {
+          "id": "v102Speed",
+          "tag": "SELECT",
+          "box": {
+            "x": 215.296875,
+            "y": 718.796875,
+            "right": 270.296875,
+            "bottom": 746.796875,
+            "width": 55,
+            "height": 28,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "15px"
+          },
+          "name": "Playback speed",
+          "hit": true,
+          "scrollWidth": 53,
+          "clientWidth": 53
+        },
+        {
+          "id": "v102Loop",
+          "tag": "INPUT",
+          "box": {
+            "x": 278.296875,
+            "y": 723.796875,
+            "right": 308.296875,
+            "bottom": 741.796875,
+            "width": 30,
+            "height": 18,
+            "display": "block",
+            "fontSize": 8,
+            "gap": null,
+            "radius": "10px"
+          },
+          "name": "Loop",
+          "hit": true,
+          "scrollWidth": 28,
+          "clientWidth": 28
+        }
+      ],
+      "stages": [
+        {
+          "id": "explorerMap-persistence",
+          "box": {
+            "x": 8,
+            "y": 147.859375,
+            "right": 140.234375,
+            "bottom": 179.859375,
+            "width": 132.234375,
+            "height": 32,
+            "display": "block",
+            "fontSize": 13,
+            "gap": null,
+            "radius": "22px"
+          },
+          "number": {
+            "x": 18,
+            "y": 160.703125,
+            "right": 30.046875,
+            "bottom": 170.703125,
+            "width": 12.046875,
+            "height": 10,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          }
+        },
+        {
+          "id": "explorerMap-uncertainty",
+          "box": {
+            "x": 143.234375,
+            "y": 147.859375,
+            "right": 250.390625,
+            "bottom": 179.859375,
+            "width": 107.15625,
+            "height": 32,
+            "display": "block",
+            "fontSize": 13,
+            "gap": null,
+            "radius": "22px"
+          },
+          "number": {
+            "x": 153.234375,
+            "y": 160.703125,
+            "right": 165.28125,
+            "bottom": 170.703125,
+            "width": 12.046875,
+            "height": 10,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          }
+        },
+        {
+          "id": "explorerMap-monitoring",
+          "box": {
+            "x": 253.390625,
+            "y": 147.859375,
+            "right": 356.21875,
+            "bottom": 179.859375,
+            "width": 102.828125,
+            "height": 32,
+            "display": "block",
+            "fontSize": 13,
+            "gap": null,
+            "radius": "22px"
+          },
+          "number": {
+            "x": 263.390625,
+            "y": 160.703125,
+            "right": 275.4375,
+            "bottom": 170.703125,
+            "width": 12.046875,
+            "height": 10,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          }
+        }
+      ],
+      "legendInView": false,
+      "toolbarHeight": 184,
+      "sidebarOverflow": "visible",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "uncertainty",
+      "rects": {
+        "header": {
+          "x": 0,
+          "y": 141.359375,
+          "right": 390,
+          "bottom": 325.359375,
+          "width": 390,
+          "height": 184,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "primary": {
+          "x": 8,
+          "y": 147.359375,
+          "right": 356.25,
+          "bottom": 180.359375,
+          "width": 348.25,
+          "height": 33,
+          "display": "flex",
+          "fontSize": 14,
+          "gap": 3,
+          "radius": "0px"
+        },
+        "advanced": {
+          "x": 272.625,
+          "y": 183.359375,
+          "right": 382,
+          "bottom": 209.359375,
+          "width": 109.375,
+          "height": 26,
+          "display": "block",
+          "fontSize": 10,
+          "gap": null,
+          "radius": "18px"
+        },
+        "local": {
+          "x": 8,
+          "y": 239.359375,
+          "right": 225,
+          "bottom": 294.359375,
+          "width": 217,
+          "height": 55,
+          "display": "flex",
+          "fontSize": 9,
+          "gap": 3,
+          "radius": "0px"
+        },
+        "legend": {
+          "x": 232,
+          "y": 239.359375,
+          "right": 382,
+          "bottom": 359.140625,
+          "width": 150,
+          "height": 119.78125,
+          "display": "block",
+          "fontSize": 9,
+          "gap": null,
+          "radius": "2px"
+        },
+        "view": {
+          "x": 0,
+          "y": 325.359375,
+          "right": 390,
+          "bottom": 782.796875,
+          "width": 390,
+          "height": 457.4375,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "canvas": {
+          "x": 0,
+          "y": 325.359375,
+          "right": 390,
+          "bottom": 782.359375,
+          "width": 390,
+          "height": 457,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "dock": {
+          "x": 14,
+          "y": 666.796875,
+          "right": 376,
+          "bottom": 770.796875,
+          "width": 362,
+          "height": 104,
+          "display": "grid",
+          "fontSize": 10,
+          "gap": 3,
+          "radius": "27px"
+        },
+        "heading": {
+          "x": 25,
+          "y": 674.796875,
+          "right": 365,
+          "bottom": 692.796875,
+          "width": 340,
+          "height": 18,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 6,
+          "radius": "0px"
+        },
+        "timeline": {
+          "x": 25,
+          "y": 692.796875,
+          "right": 365,
+          "bottom": 716.796875,
+          "width": 340,
+          "height": 24,
+          "display": "block",
+          "fontSize": 10,
+          "gap": null,
+          "radius": "0px"
+        },
+        "controls": {
+          "x": 25,
+          "y": 716.796875,
+          "right": 365,
+          "bottom": 748.796875,
+          "width": 340,
+          "height": 32,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 8,
+          "radius": "0px"
+        },
+        "transport": null,
+        "settings": null,
+        "sidebar": {
+          "x": 0,
+          "y": 782.796875,
+          "right": 390,
+          "bottom": 1730.5,
+          "width": 390,
+          "height": 947.703125,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        }
+      },
+      "controls": [
+        {
+          "id": "explorerMap-persistence",
+          "tag": "BUTTON",
+          "box": {
+            "x": 8,
+            "y": 147.859375,
+            "right": 116.625,
+            "bottom": 179.859375,
+            "width": 108.625,
+            "height": 32,
+            "display": "block",
+            "fontSize": 13,
+            "gap": null,
+            "radius": "22px"
+          },
+          "name": "Persistence",
+          "hit": true,
+          "scrollWidth": 107,
+          "clientWidth": 107
+        },
+        {
+          "id": "explorerMap-uncertainty",
+          "tag": "BUTTON",
+          "box": {
+            "x": 119.625,
+            "y": 147.859375,
+            "right": 250.421875,
+            "bottom": 179.859375,
+            "width": 130.796875,
+            "height": 32,
+            "display": "block",
+            "fontSize": 13,
+            "gap": null,
+            "radius": "22px"
+          },
+          "name": "Uncertainty",
+          "hit": true,
+          "scrollWidth": 129,
+          "clientWidth": 129
+        },
+        {
+          "id": "explorerMap-monitoring",
+          "tag": "BUTTON",
+          "box": {
+            "x": 253.421875,
+            "y": 147.859375,
+            "right": 356.25,
+            "bottom": 179.859375,
+            "width": 102.828125,
+            "height": 32,
+            "display": "block",
+            "fontSize": 13,
+            "gap": null,
+            "radius": "22px"
+          },
+          "name": "Monitoring",
+          "hit": true,
+          "scrollWidth": 101,
+          "clientWidth": 101
+        },
+        {
+          "id": "openAdvanced",
+          "tag": "BUTTON",
+          "box": {
+            "x": 272.625,
+            "y": 183.359375,
+            "right": 382,
+            "bottom": 209.359375,
+            "width": 109.375,
+            "height": 26,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "18px"
+          },
+          "name": "Advanced simulation",
+          "hit": true,
+          "scrollWidth": 107,
+          "clientWidth": 107
+        },
+        {
+          "id": "v102Source-models",
+          "tag": "BUTTON",
+          "box": {
+            "x": 8,
+            "y": 209.359375,
+            "right": 111.9375,
+            "bottom": 235.359375,
+            "width": 103.9375,
+            "height": 26,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Climate Model",
+          "hit": true,
+          "scrollWidth": 104,
+          "clientWidth": 104
+        },
+        {
+          "id": "v102Source-scenarios",
+          "tag": "BUTTON",
+          "box": {
+            "x": 116.9375,
+            "y": 209.359375,
+            "right": 162.328125,
+            "bottom": 235.359375,
+            "width": 45.390625,
+            "height": 26,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Scenario",
+          "hit": true,
+          "scrollWidth": 45,
+          "clientWidth": 45
+        },
+        {
+          "id": "v102Source-parameters",
+          "tag": "BUTTON",
+          "box": {
+            "x": 167.328125,
+            "y": 209.359375,
+            "right": 225.765625,
+            "bottom": 235.359375,
+            "width": 58.4375,
+            "height": 26,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Parameters",
+          "hit": true,
+          "scrollWidth": 58,
+          "clientWidth": 58
+        },
+        {
+          "id": "v102Source-temporal",
+          "tag": "BUTTON",
+          "box": {
+            "x": 230.765625,
+            "y": 209.359375,
+            "right": 256.8125,
+            "bottom": 235.359375,
+            "width": 26.046875,
+            "height": 26,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Time",
+          "hit": true,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        },
+        {
+          "id": "v102Source-threshold",
+          "tag": "BUTTON",
+          "box": {
+            "x": 261.8125,
+            "y": 209.359375,
+            "right": 312.515625,
+            "bottom": 235.359375,
+            "width": 50.703125,
+            "height": 26,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Threshold",
+          "hit": true,
+          "scrollWidth": 51,
+          "clientWidth": 51
+        },
+        {
+          "id": "v102ModelScenario",
+          "tag": "SELECT",
+          "box": {
+            "x": 8,
+            "y": 239.359375,
+            "right": 99,
+            "bottom": 265.359375,
+            "width": 91,
+            "height": 26,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "15px"
+          },
+          "name": "Scenario",
+          "hit": true,
+          "scrollWidth": 89,
+          "clientWidth": 89
+        },
+        {
+          "id": "v102ModelPeriod",
+          "tag": "SELECT",
+          "box": {
+            "x": 105,
+            "y": 239.359375,
+            "right": 202,
+            "bottom": 265.359375,
+            "width": 97,
+            "height": 26,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "15px"
+          },
+          "name": "Pooled period",
+          "hit": true,
+          "scrollWidth": 95,
+          "clientWidth": 95
+        },
+        {
+          "id": "v102ExperimentView",
+          "tag": "SELECT",
+          "box": {
+            "x": 8,
+            "y": 268.359375,
+            "right": 188,
+            "bottom": 294.359375,
+            "width": 180,
+            "height": 26,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "15px"
+          },
+          "name": "Map",
+          "hit": true,
+          "scrollWidth": 178,
+          "clientWidth": 178
+        },
+        {
+          "id": "v102Timeline",
+          "tag": "INPUT",
+          "box": {
+            "x": 25,
+            "y": 692.796875,
+            "right": 365,
+            "bottom": 716.796875,
+            "width": 340,
+            "height": 24,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Research frame",
+          "hit": true,
+          "scrollWidth": 340,
+          "clientWidth": 340
+        },
+        {
+          "id": "v102PlayPause",
+          "tag": "BUTTON",
+          "box": {
+            "x": 59.296875,
+            "y": 716.796875,
+            "right": 91.296875,
+            "bottom": 748.796875,
+            "width": 32,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "50%"
+          },
+          "name": "Play playback",
+          "hit": true,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Previous",
+          "tag": "BUTTON",
+          "box": {
+            "x": 99.296875,
+            "y": 718.796875,
+            "right": 129.296875,
+            "bottom": 746.796875,
+            "width": 30,
+            "height": 28,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "50%"
+          },
+          "name": "Previous frame",
+          "hit": true,
+          "scrollWidth": 28,
+          "clientWidth": 28
+        },
+        {
+          "id": "v102Next",
+          "tag": "BUTTON",
+          "box": {
+            "x": 137.296875,
+            "y": 718.796875,
+            "right": 167.296875,
+            "bottom": 746.796875,
+            "width": 30,
+            "height": 28,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "50%"
+          },
+          "name": "Next frame",
+          "hit": true,
+          "scrollWidth": 28,
+          "clientWidth": 28
+        },
+        {
+          "id": "v102Restart",
+          "tag": "BUTTON",
+          "box": {
+            "x": 175.296875,
+            "y": 718.796875,
+            "right": 203.296875,
+            "bottom": 746.796875,
+            "width": 28,
+            "height": 28,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "50%"
+          },
+          "name": "Restart",
+          "hit": true,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        },
+        {
+          "id": "v102Speed",
+          "tag": "SELECT",
+          "box": {
+            "x": 215.296875,
+            "y": 718.796875,
+            "right": 270.296875,
+            "bottom": 746.796875,
+            "width": 55,
+            "height": 28,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "15px"
+          },
+          "name": "Playback speed",
+          "hit": true,
+          "scrollWidth": 53,
+          "clientWidth": 53
+        },
+        {
+          "id": "v102Loop",
+          "tag": "INPUT",
+          "box": {
+            "x": 278.296875,
+            "y": 723.796875,
+            "right": 308.296875,
+            "bottom": 741.796875,
+            "width": 30,
+            "height": 18,
+            "display": "block",
+            "fontSize": 8,
+            "gap": null,
+            "radius": "10px"
+          },
+          "name": "Loop",
+          "hit": true,
+          "scrollWidth": 28,
+          "clientWidth": 28
+        }
+      ],
+      "stages": [
+        {
+          "id": "explorerMap-persistence",
+          "box": {
+            "x": 8,
+            "y": 147.859375,
+            "right": 116.625,
+            "bottom": 179.859375,
+            "width": 108.625,
+            "height": 32,
+            "display": "block",
+            "fontSize": 13,
+            "gap": null,
+            "radius": "22px"
+          },
+          "number": {
+            "x": 18,
+            "y": 160.703125,
+            "right": 30.046875,
+            "bottom": 170.703125,
+            "width": 12.046875,
+            "height": 10,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          }
+        },
+        {
+          "id": "explorerMap-uncertainty",
+          "box": {
+            "x": 119.625,
+            "y": 147.859375,
+            "right": 250.421875,
+            "bottom": 179.859375,
+            "width": 130.796875,
+            "height": 32,
+            "display": "block",
+            "fontSize": 13,
+            "gap": null,
+            "radius": "22px"
+          },
+          "number": {
+            "x": 129.625,
+            "y": 160.703125,
+            "right": 141.671875,
+            "bottom": 170.703125,
+            "width": 12.046875,
+            "height": 10,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          }
+        },
+        {
+          "id": "explorerMap-monitoring",
+          "box": {
+            "x": 253.421875,
+            "y": 147.859375,
+            "right": 356.25,
+            "bottom": 179.859375,
+            "width": 102.828125,
+            "height": 32,
+            "display": "block",
+            "fontSize": 13,
+            "gap": null,
+            "radius": "22px"
+          },
+          "number": {
+            "x": 263.421875,
+            "y": 160.703125,
+            "right": 275.46875,
+            "bottom": 170.703125,
+            "width": 12.046875,
+            "height": 10,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          }
+        }
+      ],
+      "legendInView": false,
+      "toolbarHeight": 184,
+      "sidebarOverflow": "visible",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "monitoring",
+      "rects": {
+        "header": {
+          "x": 0,
+          "y": 141.359375,
+          "right": 390,
+          "bottom": 325.359375,
+          "width": 390,
+          "height": 184,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "primary": {
+          "x": 8,
+          "y": 147.359375,
+          "right": 356.21875,
+          "bottom": 180.359375,
+          "width": 348.21875,
+          "height": 33,
+          "display": "flex",
+          "fontSize": 14,
+          "gap": 3,
+          "radius": "0px"
+        },
+        "advanced": {
+          "x": 272.625,
+          "y": 183.359375,
+          "right": 382,
+          "bottom": 209.359375,
+          "width": 109.375,
+          "height": 26,
+          "display": "block",
+          "fontSize": 10,
+          "gap": null,
+          "radius": "18px"
+        },
+        "local": {
+          "x": 8,
+          "y": 209.359375,
+          "right": 225,
+          "bottom": 259.140625,
+          "width": 217,
+          "height": 49.78125,
+          "display": "flex",
+          "fontSize": 9,
+          "gap": 3,
+          "radius": "0px"
+        },
+        "legend": {
+          "x": 232,
+          "y": 239.359375,
+          "right": 382,
+          "bottom": 323.03125,
+          "width": 150,
+          "height": 83.671875,
+          "display": "block",
+          "fontSize": 9,
+          "gap": null,
+          "radius": "2px"
+        },
+        "view": {
+          "x": 0,
+          "y": 325.359375,
+          "right": 390,
+          "bottom": 782.796875,
+          "width": 390,
+          "height": 457.4375,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "canvas": {
+          "x": 0,
+          "y": 325.359375,
+          "right": 390,
+          "bottom": 782.359375,
+          "width": 390,
+          "height": 457,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        },
+        "dock": {
+          "x": 14,
+          "y": 666.796875,
+          "right": 376,
+          "bottom": 770.796875,
+          "width": 362,
+          "height": 104,
+          "display": "grid",
+          "fontSize": 10,
+          "gap": 3,
+          "radius": "27px"
+        },
+        "heading": {
+          "x": 25,
+          "y": 674.796875,
+          "right": 365,
+          "bottom": 692.796875,
+          "width": 340,
+          "height": 18,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 6,
+          "radius": "0px"
+        },
+        "timeline": {
+          "x": 25,
+          "y": 692.796875,
+          "right": 365,
+          "bottom": 716.796875,
+          "width": 340,
+          "height": 24,
+          "display": "block",
+          "fontSize": 10,
+          "gap": null,
+          "radius": "0px"
+        },
+        "controls": {
+          "x": 25,
+          "y": 716.796875,
+          "right": 365,
+          "bottom": 748.796875,
+          "width": 340,
+          "height": 32,
+          "display": "flex",
+          "fontSize": 10,
+          "gap": 8,
+          "radius": "0px"
+        },
+        "transport": null,
+        "settings": null,
+        "sidebar": {
+          "x": 0,
+          "y": 782.796875,
+          "right": 390,
+          "bottom": 2119.59375,
+          "width": 390,
+          "height": 1336.796875,
+          "display": "block",
+          "fontSize": 14,
+          "gap": null,
+          "radius": "0px"
+        }
+      },
+      "controls": [
+        {
+          "id": "explorerMap-persistence",
+          "tag": "BUTTON",
+          "box": {
+            "x": 8,
+            "y": 147.859375,
+            "right": 116.625,
+            "bottom": 179.859375,
+            "width": 108.625,
+            "height": 32,
+            "display": "block",
+            "fontSize": 13,
+            "gap": null,
+            "radius": "22px"
+          },
+          "name": "Persistence",
+          "hit": true,
+          "scrollWidth": 107,
+          "clientWidth": 107
+        },
+        {
+          "id": "explorerMap-uncertainty",
+          "tag": "BUTTON",
+          "box": {
+            "x": 119.625,
+            "y": 147.859375,
+            "right": 226.78125,
+            "bottom": 179.859375,
+            "width": 107.15625,
+            "height": 32,
+            "display": "block",
+            "fontSize": 13,
+            "gap": null,
+            "radius": "22px"
+          },
+          "name": "Uncertainty",
+          "hit": true,
+          "scrollWidth": 105,
+          "clientWidth": 105
+        },
+        {
+          "id": "explorerMap-monitoring",
+          "tag": "BUTTON",
+          "box": {
+            "x": 229.78125,
+            "y": 147.859375,
+            "right": 356.21875,
+            "bottom": 179.859375,
+            "width": 126.4375,
+            "height": 32,
+            "display": "block",
+            "fontSize": 13,
+            "gap": null,
+            "radius": "22px"
+          },
+          "name": "Monitoring",
+          "hit": true,
+          "scrollWidth": 124,
+          "clientWidth": 124
+        },
+        {
+          "id": "openAdvanced",
+          "tag": "BUTTON",
+          "box": {
+            "x": 272.625,
+            "y": 183.359375,
+            "right": 382,
+            "bottom": 209.359375,
+            "width": 109.375,
+            "height": 26,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "18px"
+          },
+          "name": "Advanced simulation",
+          "hit": true,
+          "scrollWidth": 107,
+          "clientWidth": 107
+        },
+        {
+          "id": "v102MonitoringMode",
+          "tag": "SELECT",
+          "box": {
+            "x": 8,
+            "y": 209.359375,
+            "right": 179,
+            "bottom": 235.359375,
+            "width": 171,
+            "height": 26,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "15px"
+          },
+          "name": "Investigation",
+          "hit": true,
+          "scrollWidth": 169,
+          "clientWidth": 169
+        },
+        {
+          "id": "v102Timeline",
+          "tag": "INPUT",
+          "box": {
+            "x": 25,
+            "y": 692.796875,
+            "right": 365,
+            "bottom": 716.796875,
+            "width": 340,
+            "height": 24,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          },
+          "name": "Research frame",
+          "hit": true,
+          "scrollWidth": 340,
+          "clientWidth": 340
+        },
+        {
+          "id": "v102PlayPause",
+          "tag": "BUTTON",
+          "box": {
+            "x": 59.296875,
+            "y": 716.796875,
+            "right": 91.296875,
+            "bottom": 748.796875,
+            "width": 32,
+            "height": 32,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "50%"
+          },
+          "name": "Play playback",
+          "hit": true,
+          "scrollWidth": 30,
+          "clientWidth": 30
+        },
+        {
+          "id": "v102Previous",
+          "tag": "BUTTON",
+          "box": {
+            "x": 99.296875,
+            "y": 718.796875,
+            "right": 129.296875,
+            "bottom": 746.796875,
+            "width": 30,
+            "height": 28,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "50%"
+          },
+          "name": "Previous frame",
+          "hit": true,
+          "scrollWidth": 28,
+          "clientWidth": 28
+        },
+        {
+          "id": "v102Next",
+          "tag": "BUTTON",
+          "box": {
+            "x": 137.296875,
+            "y": 718.796875,
+            "right": 167.296875,
+            "bottom": 746.796875,
+            "width": 30,
+            "height": 28,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "50%"
+          },
+          "name": "Next frame",
+          "hit": true,
+          "scrollWidth": 28,
+          "clientWidth": 28
+        },
+        {
+          "id": "v102Restart",
+          "tag": "BUTTON",
+          "box": {
+            "x": 175.296875,
+            "y": 718.796875,
+            "right": 203.296875,
+            "bottom": 746.796875,
+            "width": 28,
+            "height": 28,
+            "display": "block",
+            "fontSize": 0,
+            "gap": null,
+            "radius": "50%"
+          },
+          "name": "Restart",
+          "hit": true,
+          "scrollWidth": 26,
+          "clientWidth": 26
+        },
+        {
+          "id": "v102Speed",
+          "tag": "SELECT",
+          "box": {
+            "x": 215.296875,
+            "y": 718.796875,
+            "right": 270.296875,
+            "bottom": 746.796875,
+            "width": 55,
+            "height": 28,
+            "display": "block",
+            "fontSize": 11,
+            "gap": null,
+            "radius": "15px"
+          },
+          "name": "Playback speed",
+          "hit": true,
+          "scrollWidth": 53,
+          "clientWidth": 53
+        },
+        {
+          "id": "v102Loop",
+          "tag": "INPUT",
+          "box": {
+            "x": 278.296875,
+            "y": 723.796875,
+            "right": 308.296875,
+            "bottom": 741.796875,
+            "width": 30,
+            "height": 18,
+            "display": "block",
+            "fontSize": 8,
+            "gap": null,
+            "radius": "10px"
+          },
+          "name": "Loop",
+          "hit": true,
+          "scrollWidth": 28,
+          "clientWidth": 28
+        }
+      ],
+      "stages": [
+        {
+          "id": "explorerMap-persistence",
+          "box": {
+            "x": 8,
+            "y": 147.859375,
+            "right": 116.625,
+            "bottom": 179.859375,
+            "width": 108.625,
+            "height": 32,
+            "display": "block",
+            "fontSize": 13,
+            "gap": null,
+            "radius": "22px"
+          },
+          "number": {
+            "x": 18,
+            "y": 160.703125,
+            "right": 30.046875,
+            "bottom": 170.703125,
+            "width": 12.046875,
+            "height": 10,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          }
+        },
+        {
+          "id": "explorerMap-uncertainty",
+          "box": {
+            "x": 119.625,
+            "y": 147.859375,
+            "right": 226.78125,
+            "bottom": 179.859375,
+            "width": 107.15625,
+            "height": 32,
+            "display": "block",
+            "fontSize": 13,
+            "gap": null,
+            "radius": "22px"
+          },
+          "number": {
+            "x": 129.625,
+            "y": 160.703125,
+            "right": 141.671875,
+            "bottom": 170.703125,
+            "width": 12.046875,
+            "height": 10,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          }
+        },
+        {
+          "id": "explorerMap-monitoring",
+          "box": {
+            "x": 229.78125,
+            "y": 147.859375,
+            "right": 356.21875,
+            "bottom": 179.859375,
+            "width": 126.4375,
+            "height": 32,
+            "display": "block",
+            "fontSize": 13,
+            "gap": null,
+            "radius": "22px"
+          },
+          "number": {
+            "x": 239.78125,
+            "y": 160.703125,
+            "right": 251.828125,
+            "bottom": 170.703125,
+            "width": 12.046875,
+            "height": 10,
+            "display": "block",
+            "fontSize": 10,
+            "gap": null,
+            "radius": "0px"
+          }
+        }
+      ],
+      "legendInView": false,
+      "toolbarHeight": 184,
+      "sidebarOverflow": "visible",
+      "overflow": false
+    }
+  ],
+  "passed": true,
+  "finishedUtc": "2026-12-18T00:01:51.757Z"
+}
