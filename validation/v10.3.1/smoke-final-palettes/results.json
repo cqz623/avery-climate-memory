@@ -1,0 +1,2267 @@
+{
+  "schemaVersion": "avery-v10.3.1-native/1.0",
+  "stage": "after",
+  "base": "http://127.0.0.1:8791/avery-climate-memory/",
+  "beforeCommit": "ccbe02fbe4b9591488b12265e43d18cc3bea8add",
+  "startedUtc": "2026-12-18T01:09:09.872Z",
+  "sourceHashes": {
+    "index.html": "6fc807fcd87ca7669e5bd052dee1b426ef3e349b2d85441fe070d74285832476",
+    "explorer-research-panel.js": "c402e2cd142faeafbfa63c0e1adcd5db02e11a63d00f4e0b671569525507bf02",
+    "explorer-research-panel.css": "b56dbef12819f3f895af29cdf5222bf30c3e2543b15b64732d29c9fa21854a95",
+    "explorer-research.js": "82d5ee4532fd24d01b5ffdc3ca900af08404c523f8fa1be6371834f93c65c7d1",
+    "explorer-playback.js": "c3de4e9e06e958cb7fd270787f2149c4c90e827abf5c886211429915e7468050",
+    "explorer-playback.css": "5e731aae6f3c80351b0186a8080e3fa38f6f27e7e8a4ea049861a8a9482ec6ee",
+    "explorer-ui-v102.js": "d1218321e35631ab8a15ef958977a4fca91e6e5548ebc6842350f559c33f2b8e",
+    "explorer-v102.css": "0b9f1893aeb65a5f35a3e78db9fbe3410b242db329fb43b47d390b2ce8384d09",
+    "explorer-help.js": "414367827c226a6dfc34c94d715bc96a5afd62be5f72bdd055734f15aba650b7",
+    "explorer-help.css": "37ae4093fbd1b971878bffd7d53eb766171420fe65a6e47ea575336bfa3729c1",
+    "explorer-context.js": "b114d0cd9c7cc9182b2be3c55c478427d46ff893909230bd1a922f926f990f0d",
+    "explorer-temporal.js": "c1df6d5e341c57d812abb3dc8bbb3c951d6f26613b685f060a86cd6db32e1ca7",
+    "explorer-spatial.js": "7e278e8302eff8541e0bcf115fc4602cf358469e99a1106bb05ecf249fee8b1e",
+    "explorer-candidate-labels.js": "9be52322058e75611b1ea1d73ca8c77af1948fead3f1241b52d1a2fd2f51e131",
+    "explorer-candidate-labels.css": "566c96e386b4b23dbf30e8651b84a3139009e8c3bd1f3f1ab81330f3c8fd1578",
+    "publication.css": "d4e919a9cc67217fb7f001ec1463f96f9e6777f8510676ffe83d0795a0b69473",
+    "publication.js": "7b22dbae140d4970acfc8288f512c1be9dfc1314aa7a4ab618b4f0e7a1d3438c",
+    "findings.css": "5c079ff5fa3227517a170de6b50e3d87349f170b8e008d215e1f9f7398a243f1",
+    "methodology.css": "ece55a9b7b94f38c1aa7674a45df733549d2a68c752d79758631a8a956a24732",
+    "findings.html": "74383ec9610f753a135dd3f83cfde14678d13bc0358a127fd20395c10045fbb5",
+    "methodology.html": "5ed237d75cb0939dce3373c7d5e6bc78deaa3eb36eab36151157f8f6578e4e5c",
+    "scientific-palettes.js": "60808a9bbe6e8459eced3fedec6413d84c1d15b0835bb6a8364b440366f4ba35",
+    "research-instrument.css": "ed187713abdcdf3e54c9a4834ddc55f904597229db19e165dc55bb68ac9bbe37",
+    "layout-refinement.css": "0798cb1c16924156ed7883b260a91b23a0be3ec8a68cc9fa292b761a1004c88d"
+  },
+  "checks": [
+    {
+      "name": "annual-response",
+      "passed": true,
+      "family": "sequential-response",
+      "config": {
+        "min": 0,
+        "max": 100,
+        "units": "%",
+        "palette": [
+          "#E8FAFC",
+          "#A0EDF3",
+          "#04DDF0",
+          "#0097B0",
+          "#00465D"
+        ],
+        "paletteId": "response-cyan",
+        "paletteType": "sequential-response",
+        "structuralZeroColor": "#C7C7C7",
+        "missingColor": "#50565B",
+        "zeroColor": "#E8FAFC",
+        "nonAnalyticalColor": "#F1F1F1"
+      },
+      "background": {
+        "scene": "ffffff",
+        "clear": "000000",
+        "toneMapping": 0
+      },
+      "visibleAnalysisSamples": 40,
+      "actualPixelMatches": 36,
+      "actualWhitePixels": 74184,
+      "maximumVertexColorError": 0.000007501856913449956,
+      "realValueExamples": [
+        {
+          "faceId": 21229,
+          "value": 0,
+          "structural": true,
+          "xCSS": 699.9750000000004,
+          "yCSS": 570.6400000000001,
+          "expected": [
+            199,
+            199,
+            199
+          ],
+          "actual": [
+            199,
+            199,
+            199
+          ],
+          "maximumError": 0
+        },
+        {
+          "faceId": 2029,
+          "value": 31.232876712328768,
+          "structural": false,
+          "xCSS": 627.3850000000003,
+          "yCSS": 520.5200000000002,
+          "expected": [
+            121.1068493150685,
+            233.0109589041096,
+            242.25205479452055
+          ],
+          "actual": [
+            120,
+            233,
+            242
+          ],
+          "maximumError": 1.1068493150685015
+        },
+        {
+          "faceId": 23283,
+          "value": 40.273972602739725,
+          "structural": false,
+          "xCSS": 228.14000000000004,
+          "yCSS": 545.5800000000002,
+          "expected": [
+            64.6904109589041,
+            227.22465753424657,
+            241.16712328767125
+          ],
+          "actual": [
+            65,
+            227,
+            241
+          ],
+          "maximumError": 0.30958904109590435
+        }
+      ],
+      "structuralMatches": 3,
+      "zeroMatches": 0,
+      "method": "Read actual visible original face IDs/values, compare vertex buffer with an independent stop-interpolation calculation and same-location PNG WebGL pixels; no source values are changed.",
+      "pixelClearance": {
+        "file": "validation/v10.3.1/smoke-final-palettes/palette-annual-response-silhouette.png",
+        "legendCoveredPixels": 0,
+        "dockCoveredPixels": 0,
+        "legendBox": {
+          "x": 872.796875,
+          "y": 192,
+          "width": 152,
+          "height": 60.34375,
+          "bottom": 252.34375,
+          "right": 1024.796875,
+          "position": "absolute",
+          "borderRadius": "6px"
+        },
+        "canvasBox": {
+          "x": 0,
+          "y": 184,
+          "width": 1037,
+          "height": 716,
+          "bottom": 900,
+          "right": 1037,
+          "position": "static",
+          "borderRadius": "0px"
+        },
+        "widthCSS": 765,
+        "heightCSS": 540,
+        "actualPixels": 275002,
+        "boundsPixels": [
+          136,
+          24,
+          900,
+          563
+        ],
+        "meshScale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "relative-rank",
+      "passed": true,
+      "family": "sequential-response",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "units": "area-weighted relative rank",
+        "palette": [
+          "#E8FAFC",
+          "#A0EDF3",
+          "#04DDF0",
+          "#0097B0",
+          "#00465D"
+        ],
+        "paletteId": "response-cyan",
+        "paletteType": "sequential-response",
+        "structuralZeroColor": "#C7C7C7",
+        "missingColor": "#50565B",
+        "zeroColor": "#E8FAFC",
+        "nonAnalyticalColor": "#F1F1F1"
+      },
+      "background": {
+        "scene": "ffffff",
+        "clear": "000000",
+        "toneMapping": 0
+      },
+      "visibleAnalysisSamples": 40,
+      "actualPixelMatches": 35,
+      "actualWhitePixels": 75682,
+      "maximumVertexColorError": 0.000007578923856499387,
+      "realValueExamples": [
+        {
+          "faceId": 21229,
+          "value": 0,
+          "structural": false,
+          "xCSS": 699.9750000000004,
+          "yCSS": 570.6400000000001,
+          "expected": [
+            232,
+            250,
+            252
+          ],
+          "actual": [
+            232,
+            250,
+            252
+          ],
+          "maximumError": 0
+        },
+        {
+          "faceId": 1740,
+          "value": 0.6341274749061443,
+          "structural": false,
+          "xCSS": 554.7950000000003,
+          "yCSS": 520.5200000000002,
+          "expected": [
+            1.8539604015016913,
+            183.4443070262796,
+            205.66336642402706
+          ],
+          "actual": [
+            2,
+            183,
+            206
+          ],
+          "maximumError": 0.4443070262796027
+        },
+        {
+          "faceId": 23283,
+          "value": 0.8223412079753099,
+          "structural": false,
+          "xCSS": 228.14000000000004,
+          "yCSS": 545.5800000000002,
+          "expected": [
+            0,
+            127.56144861599961,
+            151.98271895219713
+          ],
+          "actual": [
+            0,
+            128,
+            152
+          ],
+          "maximumError": 0.43855138400039095
+        }
+      ],
+      "structuralMatches": 0,
+      "zeroMatches": 3,
+      "method": "Read actual visible original face IDs/values, compare vertex buffer with an independent stop-interpolation calculation and same-location PNG WebGL pixels; no source values are changed.",
+      "pixelClearance": {
+        "file": "validation/v10.3.1/smoke-final-palettes/palette-relative-rank-silhouette.png",
+        "legendCoveredPixels": 0,
+        "dockCoveredPixels": 0,
+        "legendBox": {
+          "x": 872.796875,
+          "y": 192,
+          "width": 152,
+          "height": 70.6875,
+          "bottom": 262.6875,
+          "right": 1024.796875,
+          "position": "absolute",
+          "borderRadius": "6px"
+        },
+        "canvasBox": {
+          "x": 0,
+          "y": 184,
+          "width": 1037,
+          "height": 716,
+          "bottom": 900,
+          "right": 1037,
+          "position": "static",
+          "borderRadius": "0px"
+        },
+        "widthCSS": 765,
+        "heightCSS": 540,
+        "actualPixels": 275002,
+        "boundsPixels": [
+          136,
+          24,
+          900,
+          563
+        ],
+        "meshScale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "annual-signed-change",
+      "passed": true,
+      "family": "signed-diverging",
+      "config": {
+        "min": -100,
+        "max": 100,
+        "units": "pp",
+        "palette": [
+          "#007C88",
+          "#04DDF0",
+          "#FFFFFF",
+          "#FEB3E2",
+          "#B52275"
+        ],
+        "paletteId": "signed-cyan-white-magenta",
+        "paletteType": "signed-diverging",
+        "structuralZeroColor": "#C7C7C7",
+        "missingColor": "#50565B",
+        "zeroColor": "#FFFFFF",
+        "nonAnalyticalColor": "#F1F1F1"
+      },
+      "background": {
+        "scene": "ffffff",
+        "clear": "000000",
+        "toneMapping": 0
+      },
+      "visibleAnalysisSamples": 40,
+      "actualPixelMatches": 38,
+      "actualWhitePixels": 81415,
+      "maximumVertexColorError": 0.00000745351999853483,
+      "realValueExamples": [
+        {
+          "faceId": 20659,
+          "value": -3.5616438356164437,
+          "structural": false,
+          "xCSS": 337.0250000000001,
+          "yCSS": 670.8800000000003,
+          "expected": [
+            237.12054794520543,
+            252.57808219178082,
+            253.93150684931507
+          ],
+          "actual": [
+            237,
+            253,
+            254
+          ],
+          "maximumError": 0.42191780821917746
+        },
+        {
+          "faceId": 2029,
+          "value": -1.0958904109589014,
+          "structural": false,
+          "xCSS": 627.3850000000003,
+          "yCSS": 520.5200000000002,
+          "expected": [
+            249.49863013698632,
+            254.25479452054793,
+            254.67123287671234
+          ],
+          "actual": [
+            250,
+            255,
+            255
+          ],
+          "maximumError": 0.7452054794520677
+        },
+        {
+          "faceId": 973,
+          "value": 6.301369863013698,
+          "structural": false,
+          "xCSS": 228.14000000000004,
+          "yCSS": 570.6400000000001,
+          "expected": [
+            254.8739726027397,
+            245.42191780821918,
+            251.34520547945206
+          ],
+          "actual": [
+            255,
+            245,
+            251
+          ],
+          "maximumError": 0.42191780821917746
+        }
+      ],
+      "structuralMatches": 0,
+      "zeroMatches": 3,
+      "method": "Read actual visible original face IDs/values, compare vertex buffer with an independent stop-interpolation calculation and same-location PNG WebGL pixels; no source values are changed.",
+      "pixelClearance": {
+        "file": "validation/v10.3.1/smoke-final-palettes/palette-annual-signed-change-silhouette.png",
+        "legendCoveredPixels": 0,
+        "dockCoveredPixels": 0,
+        "legendBox": {
+          "x": 872.796875,
+          "y": 192,
+          "width": 152,
+          "height": 70.6875,
+          "bottom": 262.6875,
+          "right": 1024.796875,
+          "position": "absolute",
+          "borderRadius": "6px"
+        },
+        "canvasBox": {
+          "x": 0,
+          "y": 184,
+          "width": 1037,
+          "height": 716,
+          "bottom": 900,
+          "right": 1037,
+          "position": "static",
+          "borderRadius": "0px"
+        },
+        "widthCSS": 765,
+        "heightCSS": 540,
+        "actualPixels": 275002,
+        "boundsPixels": [
+          136,
+          24,
+          900,
+          563
+        ],
+        "meshScale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "model-spread",
+      "passed": true,
+      "family": "sequential-magnitude",
+      "config": {
+        "min": 0,
+        "max": 100,
+        "units": "pp",
+        "palette": [
+          "#FDECF7",
+          "#FEB3E2",
+          "#EF77BD",
+          "#C3388A",
+          "#77134F"
+        ],
+        "paletteId": "magnitude-pink",
+        "paletteType": "sequential-magnitude",
+        "structuralZeroColor": "#C7C7C7",
+        "missingColor": "#50565B",
+        "zeroColor": "#FDECF7",
+        "nonAnalyticalColor": "#F1F1F1"
+      },
+      "background": {
+        "scene": "ffffff",
+        "clear": "000000",
+        "toneMapping": 0
+      },
+      "visibleAnalysisSamples": 40,
+      "actualPixelMatches": 40,
+      "actualWhitePixels": 74192,
+      "maximumVertexColorError": 0.000007557451141337879,
+      "realValueExamples": [
+        {
+          "faceId": 21229,
+          "value": 0,
+          "structural": false,
+          "xCSS": 699.9750000000004,
+          "yCSS": 570.6400000000001,
+          "expected": [
+            253,
+            236,
+            247
+          ],
+          "actual": [
+            253,
+            236,
+            247
+          ],
+          "maximumError": 0
+        },
+        {
+          "faceId": 1740,
+          "value": 3.0941949616648436,
+          "structural": false,
+          "xCSS": 554.7950000000003,
+          "yCSS": 520.5200000000002,
+          "expected": [
+            253.1237677984666,
+            228.94523548740415,
+            244.40087623220154
+          ],
+          "actual": [
+            253,
+            229,
+            244
+          ],
+          "maximumError": 0.40087623220154
+        },
+        {
+          "faceId": 21529,
+          "value": 3.285870755750274,
+          "structural": false,
+          "xCSS": 772.5650000000005,
+          "yCSS": 495.4600000000001,
+          "expected": [
+            253.13143483023,
+            228.50821467688937,
+            244.23986856516976
+          ],
+          "actual": [
+            253,
+            229,
+            244
+          ],
+          "maximumError": 0.4917853231106335
+        }
+      ],
+      "structuralMatches": 0,
+      "zeroMatches": 3,
+      "method": "Read actual visible original face IDs/values, compare vertex buffer with an independent stop-interpolation calculation and same-location PNG WebGL pixels; no source values are changed.",
+      "pixelClearance": {
+        "file": "validation/v10.3.1/smoke-final-palettes/palette-model-spread-silhouette.png",
+        "legendCoveredPixels": 0,
+        "dockCoveredPixels": 0,
+        "legendBox": {
+          "x": 872.796875,
+          "y": 192,
+          "width": 152,
+          "height": 60.34375,
+          "bottom": 252.34375,
+          "right": 1024.796875,
+          "position": "absolute",
+          "borderRadius": "6px"
+        },
+        "canvasBox": {
+          "x": 0,
+          "y": 184,
+          "width": 1037,
+          "height": 716,
+          "bottom": 900,
+          "right": 1037,
+          "position": "static",
+          "borderRadius": "0px"
+        },
+        "widthCSS": 765,
+        "heightCSS": 540,
+        "actualPixels": 275002,
+        "boundsPixels": [
+          136,
+          24,
+          900,
+          563
+        ],
+        "meshScale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "direction-classes",
+      "passed": true,
+      "family": "categorical",
+      "config": {
+        "min": 0,
+        "max": 3,
+        "units": "categorical",
+        "palette": [
+          "#007C88",
+          "#FFFFFF",
+          "#B52275",
+          "#D9AC4C"
+        ],
+        "paletteId": "model-direction",
+        "paletteType": "categorical",
+        "categorical": true,
+        "structuralZeroColor": "#C7C7C7",
+        "missingColor": "#50565B",
+        "zeroColor": null,
+        "nonAnalyticalColor": "#F1F1F1",
+        "legendEntries": [
+          {
+            "value": 0,
+            "label": "All three decrease",
+            "color": "#007C88",
+            "sourceValue": -1
+          },
+          {
+            "value": 1,
+            "label": "All numerically unchanged",
+            "color": "#FFFFFF",
+            "sourceValue": 0
+          },
+          {
+            "value": 2,
+            "label": "All three increase",
+            "color": "#B52275",
+            "sourceValue": 1
+          },
+          {
+            "value": 3,
+            "label": "Mixed model directions",
+            "color": "#D9AC4C",
+            "sourceValue": 2
+          }
+        ]
+      },
+      "background": {
+        "scene": "ffffff",
+        "clear": "000000",
+        "toneMapping": 0
+      },
+      "visibleAnalysisSamples": 40,
+      "actualPixelMatches": 38,
+      "actualWhitePixels": 77681,
+      "maximumVertexColorError": 0.000007092952728271484,
+      "realValueExamples": [
+        {
+          "faceId": 20659,
+          "value": 0,
+          "structural": false,
+          "xCSS": 337.0250000000001,
+          "yCSS": 670.8800000000003,
+          "expected": [
+            0,
+            124,
+            136
+          ],
+          "actual": [
+            0,
+            124,
+            136
+          ],
+          "maximumError": 0
+        },
+        {
+          "faceId": 2029,
+          "value": 3,
+          "structural": false,
+          "xCSS": 627.3850000000003,
+          "yCSS": 520.5200000000002,
+          "expected": [
+            217,
+            172,
+            76
+          ],
+          "actual": [
+            217,
+            172,
+            76
+          ],
+          "maximumError": 0
+        },
+        {
+          "faceId": 20795,
+          "value": 3,
+          "structural": false,
+          "xCSS": 409.6150000000001,
+          "yCSS": 620.7600000000002,
+          "expected": [
+            217,
+            172,
+            76
+          ],
+          "actual": [
+            217,
+            172,
+            76
+          ],
+          "maximumError": 0
+        }
+      ],
+      "structuralMatches": 0,
+      "zeroMatches": 20,
+      "method": "Read actual visible original face IDs/values, compare vertex buffer with an independent stop-interpolation calculation and same-location PNG WebGL pixels; no source values are changed.",
+      "pixelClearance": {
+        "file": "validation/v10.3.1/smoke-final-palettes/palette-direction-classes-silhouette.png",
+        "legendCoveredPixels": 0,
+        "dockCoveredPixels": 0,
+        "legendBox": {
+          "x": 872.796875,
+          "y": 192,
+          "width": 152,
+          "height": 56.6875,
+          "bottom": 248.6875,
+          "right": 1024.796875,
+          "position": "absolute",
+          "borderRadius": "6px"
+        },
+        "canvasBox": {
+          "x": 0,
+          "y": 184,
+          "width": 1037,
+          "height": 716,
+          "bottom": 900,
+          "right": 1037,
+          "position": "static",
+          "borderRadius": "0px"
+        },
+        "widthCSS": 765,
+        "heightCSS": 540,
+        "actualPixels": 275002,
+        "boundsPixels": [
+          136,
+          24,
+          900,
+          563
+        ],
+        "meshScale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "scenario-signed-change",
+      "passed": true,
+      "family": "signed-diverging",
+      "config": {
+        "min": -100,
+        "max": 100,
+        "units": "pp",
+        "palette": [
+          "#007C88",
+          "#04DDF0",
+          "#FFFFFF",
+          "#FEB3E2",
+          "#B52275"
+        ],
+        "paletteId": "signed-cyan-white-magenta",
+        "paletteType": "signed-diverging",
+        "structuralZeroColor": "#C7C7C7",
+        "missingColor": "#50565B",
+        "zeroColor": "#FFFFFF",
+        "nonAnalyticalColor": "#F1F1F1"
+      },
+      "background": {
+        "scene": "ffffff",
+        "clear": "000000",
+        "toneMapping": 0
+      },
+      "visibleAnalysisSamples": 40,
+      "actualPixelMatches": 39,
+      "actualWhitePixels": 122701,
+      "maximumVertexColorError": 0.000007544981826868025,
+      "realValueExamples": [
+        {
+          "faceId": 21229,
+          "value": 0,
+          "structural": false,
+          "xCSS": 699.9750000000004,
+          "yCSS": 570.6400000000001,
+          "expected": [
+            255,
+            255,
+            255
+          ],
+          "actual": [
+            255,
+            255,
+            255
+          ],
+          "maximumError": 0
+        },
+        {
+          "faceId": 1740,
+          "value": 2.957283680175248,
+          "structural": false,
+          "xCSS": 554.7950000000003,
+          "yCSS": 520.5200000000002,
+          "expected": [
+            254.9408543263965,
+            250.50492880613362,
+            253.28477546549834
+          ],
+          "actual": [
+            255,
+            251,
+            253
+          ],
+          "maximumError": 0.4950711938663801
+        },
+        {
+          "faceId": 2287,
+          "value": 3.1215772179627557,
+          "structural": false,
+          "xCSS": 736.2700000000004,
+          "yCSS": 470.4000000000001,
+          "expected": [
+            254.93756845564076,
+            250.25520262869662,
+            253.1894852135816
+          ],
+          "actual": [
+            255,
+            250,
+            253
+          ],
+          "maximumError": 0.25520262869662247
+        }
+      ],
+      "structuralMatches": 0,
+      "zeroMatches": 3,
+      "method": "Read actual visible original face IDs/values, compare vertex buffer with an independent stop-interpolation calculation and same-location PNG WebGL pixels; no source values are changed.",
+      "pixelClearance": {
+        "file": "validation/v10.3.1/smoke-final-palettes/palette-scenario-signed-change-silhouette.png",
+        "legendCoveredPixels": 0,
+        "dockCoveredPixels": 0,
+        "legendBox": {
+          "x": 872.796875,
+          "y": 192,
+          "width": 152,
+          "height": 70.6875,
+          "bottom": 262.6875,
+          "right": 1024.796875,
+          "position": "absolute",
+          "borderRadius": "6px"
+        },
+        "canvasBox": {
+          "x": 0,
+          "y": 184,
+          "width": 1037,
+          "height": 716,
+          "bottom": 900,
+          "right": 1037,
+          "position": "static",
+          "borderRadius": "0px"
+        },
+        "widthCSS": 765,
+        "heightCSS": 540,
+        "actualPixels": 275002,
+        "boundsPixels": [
+          136,
+          24,
+          900,
+          563
+        ],
+        "meshScale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "parameter-range",
+      "passed": true,
+      "family": "sequential-magnitude",
+      "config": {
+        "min": 0,
+        "max": 100,
+        "units": "pp",
+        "palette": [
+          "#FDECF7",
+          "#FEB3E2",
+          "#EF77BD",
+          "#C3388A",
+          "#77134F"
+        ],
+        "paletteId": "magnitude-pink",
+        "paletteType": "sequential-magnitude",
+        "structuralZeroColor": "#C7C7C7",
+        "missingColor": "#50565B",
+        "zeroColor": "#FDECF7",
+        "nonAnalyticalColor": "#F1F1F1"
+      },
+      "background": {
+        "scene": "ffffff",
+        "clear": "000000",
+        "toneMapping": 0
+      },
+      "visibleAnalysisSamples": 40,
+      "actualPixelMatches": 37,
+      "actualWhitePixels": 75023,
+      "maximumVertexColorError": 0.0000074043665847511875,
+      "realValueExamples": [
+        {
+          "faceId": 21229,
+          "value": 0,
+          "structural": false,
+          "xCSS": 699.9750000000004,
+          "yCSS": 570.6400000000001,
+          "expected": [
+            253,
+            236,
+            247
+          ],
+          "actual": [
+            253,
+            236,
+            247
+          ],
+          "maximumError": 0
+        },
+        {
+          "faceId": 2029,
+          "value": 30.684931506849313,
+          "structural": false,
+          "xCSS": 627.3850000000003,
+          "yCSS": 520.5200000000002,
+          "expected": [
+            250.58904109589042,
+            165.35616438356166,
+            217.586301369863
+          ],
+          "actual": [
+            251,
+            166,
+            218
+          ],
+          "maximumError": 0.6438356164383379
+        },
+        {
+          "faceId": 23283,
+          "value": 32.328767123287676,
+          "structural": false,
+          "xCSS": 228.14000000000004,
+          "yCSS": 545.5800000000002,
+          "expected": [
+            249.60273972602738,
+            161.41095890410958,
+            215.15342465753423
+          ],
+          "actual": [
+            250,
+            161,
+            215
+          ],
+          "maximumError": 0.41095890410957736
+        }
+      ],
+      "structuralMatches": 0,
+      "zeroMatches": 3,
+      "method": "Read actual visible original face IDs/values, compare vertex buffer with an independent stop-interpolation calculation and same-location PNG WebGL pixels; no source values are changed.",
+      "pixelClearance": {
+        "file": "validation/v10.3.1/smoke-final-palettes/palette-parameter-range-silhouette.png",
+        "legendCoveredPixels": 0,
+        "dockCoveredPixels": 0,
+        "legendBox": {
+          "x": 872.796875,
+          "y": 192,
+          "width": 152,
+          "height": 70.6875,
+          "bottom": 262.6875,
+          "right": 1024.796875,
+          "position": "absolute",
+          "borderRadius": "6px"
+        },
+        "canvasBox": {
+          "x": 0,
+          "y": 184,
+          "width": 1037,
+          "height": 716,
+          "bottom": 900,
+          "right": 1037,
+          "position": "static",
+          "borderRadius": "0px"
+        },
+        "widthCSS": 765,
+        "heightCSS": 540,
+        "actualPixels": 275002,
+        "boundsPixels": [
+          136,
+          24,
+          900,
+          563
+        ],
+        "meshScale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "membership-transitions",
+      "passed": true,
+      "family": "categorical",
+      "config": {
+        "min": 0,
+        "max": 3,
+        "units": "categorical",
+        "palette": [
+          "#DADADA",
+          "#E85AA6",
+          "#007C88",
+          "#657481"
+        ],
+        "paletteId": "membership-transition",
+        "paletteType": "categorical",
+        "categorical": true,
+        "structuralZeroColor": "#C7C7C7",
+        "missingColor": "#50565B",
+        "zeroColor": null,
+        "nonAnalyticalColor": "#F1F1F1",
+        "legendEntries": [
+          {
+            "value": 0,
+            "label": "Below upper class in both",
+            "color": "#DADADA",
+            "sourceValue": 0
+          },
+          {
+            "value": 1,
+            "label": "Enters upper class",
+            "color": "#E85AA6",
+            "sourceValue": 1
+          },
+          {
+            "value": 2,
+            "label": "Leaves upper class",
+            "color": "#007C88",
+            "sourceValue": 2
+          },
+          {
+            "value": 3,
+            "label": "Upper class in both",
+            "color": "#657481",
+            "sourceValue": 3
+          }
+        ]
+      },
+      "background": {
+        "scene": "ffffff",
+        "clear": "000000",
+        "toneMapping": 0
+      },
+      "visibleAnalysisSamples": 40,
+      "actualPixelMatches": 39,
+      "actualWhitePixels": 110934,
+      "maximumVertexColorError": 0.000007510185241699219,
+      "realValueExamples": [
+        {
+          "faceId": 20659,
+          "value": 0,
+          "structural": false,
+          "xCSS": 337.0250000000001,
+          "yCSS": 670.8800000000003,
+          "expected": [
+            218,
+            218,
+            218
+          ],
+          "actual": [
+            218,
+            218,
+            218
+          ],
+          "maximumError": 0
+        },
+        {
+          "faceId": 1740,
+          "value": 0,
+          "structural": false,
+          "xCSS": 554.7950000000003,
+          "yCSS": 520.5200000000002,
+          "expected": [
+            218,
+            218,
+            218
+          ],
+          "actual": [
+            218,
+            218,
+            218
+          ],
+          "maximumError": 0
+        },
+        {
+          "faceId": 23283,
+          "value": 3,
+          "structural": false,
+          "xCSS": 228.14000000000004,
+          "yCSS": 545.5800000000002,
+          "expected": [
+            101,
+            116,
+            129
+          ],
+          "actual": [
+            101,
+            116,
+            129
+          ],
+          "maximumError": 0
+        }
+      ],
+      "structuralMatches": 0,
+      "zeroMatches": 38,
+      "method": "Read actual visible original face IDs/values, compare vertex buffer with an independent stop-interpolation calculation and same-location PNG WebGL pixels; no source values are changed.",
+      "pixelClearance": {
+        "file": "validation/v10.3.1/smoke-final-palettes/palette-membership-transitions-silhouette.png",
+        "legendCoveredPixels": 0,
+        "dockCoveredPixels": 0,
+        "legendBox": {
+          "x": 872.796875,
+          "y": 192,
+          "width": 152,
+          "height": 56.6875,
+          "bottom": 248.6875,
+          "right": 1024.796875,
+          "position": "absolute",
+          "borderRadius": "6px"
+        },
+        "canvasBox": {
+          "x": 0,
+          "y": 184,
+          "width": 1037,
+          "height": 716,
+          "bottom": 900,
+          "right": 1037,
+          "position": "static",
+          "borderRadius": "0px"
+        },
+        "widthCSS": 765,
+        "heightCSS": 540,
+        "actualPixels": 275002,
+        "boundsPixels": [
+          136,
+          24,
+          900,
+          563
+        ],
+        "meshScale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "sequences": [],
+  "screenshots": [
+    {
+      "file": "validation/v10.3.1/smoke-final-palettes/palette-annual-response.png",
+      "bytes": 192378,
+      "sha256": "a7590ec82af782c54a2b78213418818c6ec119311d425142a2272ce1b33e9178"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-final-palettes/palette-relative-rank.png",
+      "bytes": 201672,
+      "sha256": "9513d3451ff55c8092f997d23b41afbb4aed25e436c1365c4816b7122e865425"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-final-palettes/palette-annual-signed-change.png",
+      "bytes": 187260,
+      "sha256": "681a28cbf3deff77d84eb4b7220b2487a7a73eae0964b3293da00df7c2d603b1"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-final-palettes/palette-model-spread.png",
+      "bytes": 183310,
+      "sha256": "e81d10bdb25817909f45b0baab03d832ded8ceaa209522f61439df7139dc6d4d"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-final-palettes/palette-direction-classes.png",
+      "bytes": 186785,
+      "sha256": "9b3933fc995ab65d989105f0c7b12c24a271d7c477555bd61148ed0767173f06"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-final-palettes/palette-scenario-signed-change.png",
+      "bytes": 199847,
+      "sha256": "2b68d671d1d36f5747b9207621fc28fd5f85a84e7f327a498830455a2fb6467c"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-final-palettes/palette-parameter-range.png",
+      "bytes": 202760,
+      "sha256": "52a3d4698df50a8c64dfc8c9b422ed782fe9dc4192db993306af35d52b997d3b"
+    },
+    {
+      "file": "validation/v10.3.1/smoke-final-palettes/palette-membership-transitions.png",
+      "bytes": 192318,
+      "sha256": "0e1804513483f0f130524d88c878d2ea04e6a5a0157b0d1a3331e7f3c065631b"
+    }
+  ],
+  "videos": [],
+  "errors": [],
+  "groups": [
+    "palette"
+  ],
+  "viewportFilter": null,
+  "scope": "Native installed Google Chrome; production real timers, authoritative arrays and original geometry. Only observation hooks are appended to served HTML. Before runtime overlays are pinned to V10.3 implementation23360c8. No data responses are substituted except documented held/error response tests.",
+  "browser": "159.0.8154.112",
+  "paletteEvidence": [
+    {
+      "name": "annual-response",
+      "family": "sequential-response",
+      "config": {
+        "min": 0,
+        "max": 100,
+        "units": "%",
+        "palette": [
+          "#E8FAFC",
+          "#A0EDF3",
+          "#04DDF0",
+          "#0097B0",
+          "#00465D"
+        ],
+        "paletteId": "response-cyan",
+        "paletteType": "sequential-response",
+        "structuralZeroColor": "#C7C7C7",
+        "missingColor": "#50565B",
+        "zeroColor": "#E8FAFC",
+        "nonAnalyticalColor": "#F1F1F1"
+      },
+      "background": {
+        "scene": "ffffff",
+        "clear": "000000",
+        "toneMapping": 0
+      },
+      "visibleAnalysisSamples": 40,
+      "actualPixelMatches": 36,
+      "actualWhitePixels": 74184,
+      "maximumVertexColorError": 0.000007501856913449956,
+      "realValueExamples": [
+        {
+          "faceId": 21229,
+          "value": 0,
+          "structural": true,
+          "xCSS": 699.9750000000004,
+          "yCSS": 570.6400000000001,
+          "expected": [
+            199,
+            199,
+            199
+          ],
+          "actual": [
+            199,
+            199,
+            199
+          ],
+          "maximumError": 0
+        },
+        {
+          "faceId": 2029,
+          "value": 31.232876712328768,
+          "structural": false,
+          "xCSS": 627.3850000000003,
+          "yCSS": 520.5200000000002,
+          "expected": [
+            121.1068493150685,
+            233.0109589041096,
+            242.25205479452055
+          ],
+          "actual": [
+            120,
+            233,
+            242
+          ],
+          "maximumError": 1.1068493150685015
+        },
+        {
+          "faceId": 23283,
+          "value": 40.273972602739725,
+          "structural": false,
+          "xCSS": 228.14000000000004,
+          "yCSS": 545.5800000000002,
+          "expected": [
+            64.6904109589041,
+            227.22465753424657,
+            241.16712328767125
+          ],
+          "actual": [
+            65,
+            227,
+            241
+          ],
+          "maximumError": 0.30958904109590435
+        }
+      ],
+      "structuralMatches": 3,
+      "zeroMatches": 0,
+      "method": "Read actual visible original face IDs/values, compare vertex buffer with an independent stop-interpolation calculation and same-location PNG WebGL pixels; no source values are changed.",
+      "pixelClearance": {
+        "file": "validation/v10.3.1/smoke-final-palettes/palette-annual-response-silhouette.png",
+        "legendCoveredPixels": 0,
+        "dockCoveredPixels": 0,
+        "legendBox": {
+          "x": 872.796875,
+          "y": 192,
+          "width": 152,
+          "height": 60.34375,
+          "bottom": 252.34375,
+          "right": 1024.796875,
+          "position": "absolute",
+          "borderRadius": "6px"
+        },
+        "canvasBox": {
+          "x": 0,
+          "y": 184,
+          "width": 1037,
+          "height": 716,
+          "bottom": 900,
+          "right": 1037,
+          "position": "static",
+          "borderRadius": "0px"
+        },
+        "widthCSS": 765,
+        "heightCSS": 540,
+        "actualPixels": 275002,
+        "boundsPixels": [
+          136,
+          24,
+          900,
+          563
+        ],
+        "meshScale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "relative-rank",
+      "family": "sequential-response",
+      "config": {
+        "min": 0,
+        "max": 1,
+        "units": "area-weighted relative rank",
+        "palette": [
+          "#E8FAFC",
+          "#A0EDF3",
+          "#04DDF0",
+          "#0097B0",
+          "#00465D"
+        ],
+        "paletteId": "response-cyan",
+        "paletteType": "sequential-response",
+        "structuralZeroColor": "#C7C7C7",
+        "missingColor": "#50565B",
+        "zeroColor": "#E8FAFC",
+        "nonAnalyticalColor": "#F1F1F1"
+      },
+      "background": {
+        "scene": "ffffff",
+        "clear": "000000",
+        "toneMapping": 0
+      },
+      "visibleAnalysisSamples": 40,
+      "actualPixelMatches": 35,
+      "actualWhitePixels": 75682,
+      "maximumVertexColorError": 0.000007578923856499387,
+      "realValueExamples": [
+        {
+          "faceId": 21229,
+          "value": 0,
+          "structural": false,
+          "xCSS": 699.9750000000004,
+          "yCSS": 570.6400000000001,
+          "expected": [
+            232,
+            250,
+            252
+          ],
+          "actual": [
+            232,
+            250,
+            252
+          ],
+          "maximumError": 0
+        },
+        {
+          "faceId": 1740,
+          "value": 0.6341274749061443,
+          "structural": false,
+          "xCSS": 554.7950000000003,
+          "yCSS": 520.5200000000002,
+          "expected": [
+            1.8539604015016913,
+            183.4443070262796,
+            205.66336642402706
+          ],
+          "actual": [
+            2,
+            183,
+            206
+          ],
+          "maximumError": 0.4443070262796027
+        },
+        {
+          "faceId": 23283,
+          "value": 0.8223412079753099,
+          "structural": false,
+          "xCSS": 228.14000000000004,
+          "yCSS": 545.5800000000002,
+          "expected": [
+            0,
+            127.56144861599961,
+            151.98271895219713
+          ],
+          "actual": [
+            0,
+            128,
+            152
+          ],
+          "maximumError": 0.43855138400039095
+        }
+      ],
+      "structuralMatches": 0,
+      "zeroMatches": 3,
+      "method": "Read actual visible original face IDs/values, compare vertex buffer with an independent stop-interpolation calculation and same-location PNG WebGL pixels; no source values are changed.",
+      "pixelClearance": {
+        "file": "validation/v10.3.1/smoke-final-palettes/palette-relative-rank-silhouette.png",
+        "legendCoveredPixels": 0,
+        "dockCoveredPixels": 0,
+        "legendBox": {
+          "x": 872.796875,
+          "y": 192,
+          "width": 152,
+          "height": 70.6875,
+          "bottom": 262.6875,
+          "right": 1024.796875,
+          "position": "absolute",
+          "borderRadius": "6px"
+        },
+        "canvasBox": {
+          "x": 0,
+          "y": 184,
+          "width": 1037,
+          "height": 716,
+          "bottom": 900,
+          "right": 1037,
+          "position": "static",
+          "borderRadius": "0px"
+        },
+        "widthCSS": 765,
+        "heightCSS": 540,
+        "actualPixels": 275002,
+        "boundsPixels": [
+          136,
+          24,
+          900,
+          563
+        ],
+        "meshScale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "annual-signed-change",
+      "family": "signed-diverging",
+      "config": {
+        "min": -100,
+        "max": 100,
+        "units": "pp",
+        "palette": [
+          "#007C88",
+          "#04DDF0",
+          "#FFFFFF",
+          "#FEB3E2",
+          "#B52275"
+        ],
+        "paletteId": "signed-cyan-white-magenta",
+        "paletteType": "signed-diverging",
+        "structuralZeroColor": "#C7C7C7",
+        "missingColor": "#50565B",
+        "zeroColor": "#FFFFFF",
+        "nonAnalyticalColor": "#F1F1F1"
+      },
+      "background": {
+        "scene": "ffffff",
+        "clear": "000000",
+        "toneMapping": 0
+      },
+      "visibleAnalysisSamples": 40,
+      "actualPixelMatches": 38,
+      "actualWhitePixels": 81415,
+      "maximumVertexColorError": 0.00000745351999853483,
+      "realValueExamples": [
+        {
+          "faceId": 20659,
+          "value": -3.5616438356164437,
+          "structural": false,
+          "xCSS": 337.0250000000001,
+          "yCSS": 670.8800000000003,
+          "expected": [
+            237.12054794520543,
+            252.57808219178082,
+            253.93150684931507
+          ],
+          "actual": [
+            237,
+            253,
+            254
+          ],
+          "maximumError": 0.42191780821917746
+        },
+        {
+          "faceId": 2029,
+          "value": -1.0958904109589014,
+          "structural": false,
+          "xCSS": 627.3850000000003,
+          "yCSS": 520.5200000000002,
+          "expected": [
+            249.49863013698632,
+            254.25479452054793,
+            254.67123287671234
+          ],
+          "actual": [
+            250,
+            255,
+            255
+          ],
+          "maximumError": 0.7452054794520677
+        },
+        {
+          "faceId": 973,
+          "value": 6.301369863013698,
+          "structural": false,
+          "xCSS": 228.14000000000004,
+          "yCSS": 570.6400000000001,
+          "expected": [
+            254.8739726027397,
+            245.42191780821918,
+            251.34520547945206
+          ],
+          "actual": [
+            255,
+            245,
+            251
+          ],
+          "maximumError": 0.42191780821917746
+        }
+      ],
+      "structuralMatches": 0,
+      "zeroMatches": 3,
+      "method": "Read actual visible original face IDs/values, compare vertex buffer with an independent stop-interpolation calculation and same-location PNG WebGL pixels; no source values are changed.",
+      "pixelClearance": {
+        "file": "validation/v10.3.1/smoke-final-palettes/palette-annual-signed-change-silhouette.png",
+        "legendCoveredPixels": 0,
+        "dockCoveredPixels": 0,
+        "legendBox": {
+          "x": 872.796875,
+          "y": 192,
+          "width": 152,
+          "height": 70.6875,
+          "bottom": 262.6875,
+          "right": 1024.796875,
+          "position": "absolute",
+          "borderRadius": "6px"
+        },
+        "canvasBox": {
+          "x": 0,
+          "y": 184,
+          "width": 1037,
+          "height": 716,
+          "bottom": 900,
+          "right": 1037,
+          "position": "static",
+          "borderRadius": "0px"
+        },
+        "widthCSS": 765,
+        "heightCSS": 540,
+        "actualPixels": 275002,
+        "boundsPixels": [
+          136,
+          24,
+          900,
+          563
+        ],
+        "meshScale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "model-spread",
+      "family": "sequential-magnitude",
+      "config": {
+        "min": 0,
+        "max": 100,
+        "units": "pp",
+        "palette": [
+          "#FDECF7",
+          "#FEB3E2",
+          "#EF77BD",
+          "#C3388A",
+          "#77134F"
+        ],
+        "paletteId": "magnitude-pink",
+        "paletteType": "sequential-magnitude",
+        "structuralZeroColor": "#C7C7C7",
+        "missingColor": "#50565B",
+        "zeroColor": "#FDECF7",
+        "nonAnalyticalColor": "#F1F1F1"
+      },
+      "background": {
+        "scene": "ffffff",
+        "clear": "000000",
+        "toneMapping": 0
+      },
+      "visibleAnalysisSamples": 40,
+      "actualPixelMatches": 40,
+      "actualWhitePixels": 74192,
+      "maximumVertexColorError": 0.000007557451141337879,
+      "realValueExamples": [
+        {
+          "faceId": 21229,
+          "value": 0,
+          "structural": false,
+          "xCSS": 699.9750000000004,
+          "yCSS": 570.6400000000001,
+          "expected": [
+            253,
+            236,
+            247
+          ],
+          "actual": [
+            253,
+            236,
+            247
+          ],
+          "maximumError": 0
+        },
+        {
+          "faceId": 1740,
+          "value": 3.0941949616648436,
+          "structural": false,
+          "xCSS": 554.7950000000003,
+          "yCSS": 520.5200000000002,
+          "expected": [
+            253.1237677984666,
+            228.94523548740415,
+            244.40087623220154
+          ],
+          "actual": [
+            253,
+            229,
+            244
+          ],
+          "maximumError": 0.40087623220154
+        },
+        {
+          "faceId": 21529,
+          "value": 3.285870755750274,
+          "structural": false,
+          "xCSS": 772.5650000000005,
+          "yCSS": 495.4600000000001,
+          "expected": [
+            253.13143483023,
+            228.50821467688937,
+            244.23986856516976
+          ],
+          "actual": [
+            253,
+            229,
+            244
+          ],
+          "maximumError": 0.4917853231106335
+        }
+      ],
+      "structuralMatches": 0,
+      "zeroMatches": 3,
+      "method": "Read actual visible original face IDs/values, compare vertex buffer with an independent stop-interpolation calculation and same-location PNG WebGL pixels; no source values are changed.",
+      "pixelClearance": {
+        "file": "validation/v10.3.1/smoke-final-palettes/palette-model-spread-silhouette.png",
+        "legendCoveredPixels": 0,
+        "dockCoveredPixels": 0,
+        "legendBox": {
+          "x": 872.796875,
+          "y": 192,
+          "width": 152,
+          "height": 60.34375,
+          "bottom": 252.34375,
+          "right": 1024.796875,
+          "position": "absolute",
+          "borderRadius": "6px"
+        },
+        "canvasBox": {
+          "x": 0,
+          "y": 184,
+          "width": 1037,
+          "height": 716,
+          "bottom": 900,
+          "right": 1037,
+          "position": "static",
+          "borderRadius": "0px"
+        },
+        "widthCSS": 765,
+        "heightCSS": 540,
+        "actualPixels": 275002,
+        "boundsPixels": [
+          136,
+          24,
+          900,
+          563
+        ],
+        "meshScale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "direction-classes",
+      "family": "categorical",
+      "config": {
+        "min": 0,
+        "max": 3,
+        "units": "categorical",
+        "palette": [
+          "#007C88",
+          "#FFFFFF",
+          "#B52275",
+          "#D9AC4C"
+        ],
+        "paletteId": "model-direction",
+        "paletteType": "categorical",
+        "categorical": true,
+        "structuralZeroColor": "#C7C7C7",
+        "missingColor": "#50565B",
+        "zeroColor": null,
+        "nonAnalyticalColor": "#F1F1F1",
+        "legendEntries": [
+          {
+            "value": 0,
+            "label": "All three decrease",
+            "color": "#007C88",
+            "sourceValue": -1
+          },
+          {
+            "value": 1,
+            "label": "All numerically unchanged",
+            "color": "#FFFFFF",
+            "sourceValue": 0
+          },
+          {
+            "value": 2,
+            "label": "All three increase",
+            "color": "#B52275",
+            "sourceValue": 1
+          },
+          {
+            "value": 3,
+            "label": "Mixed model directions",
+            "color": "#D9AC4C",
+            "sourceValue": 2
+          }
+        ]
+      },
+      "background": {
+        "scene": "ffffff",
+        "clear": "000000",
+        "toneMapping": 0
+      },
+      "visibleAnalysisSamples": 40,
+      "actualPixelMatches": 38,
+      "actualWhitePixels": 77681,
+      "maximumVertexColorError": 0.000007092952728271484,
+      "realValueExamples": [
+        {
+          "faceId": 20659,
+          "value": 0,
+          "structural": false,
+          "xCSS": 337.0250000000001,
+          "yCSS": 670.8800000000003,
+          "expected": [
+            0,
+            124,
+            136
+          ],
+          "actual": [
+            0,
+            124,
+            136
+          ],
+          "maximumError": 0
+        },
+        {
+          "faceId": 2029,
+          "value": 3,
+          "structural": false,
+          "xCSS": 627.3850000000003,
+          "yCSS": 520.5200000000002,
+          "expected": [
+            217,
+            172,
+            76
+          ],
+          "actual": [
+            217,
+            172,
+            76
+          ],
+          "maximumError": 0
+        },
+        {
+          "faceId": 20795,
+          "value": 3,
+          "structural": false,
+          "xCSS": 409.6150000000001,
+          "yCSS": 620.7600000000002,
+          "expected": [
+            217,
+            172,
+            76
+          ],
+          "actual": [
+            217,
+            172,
+            76
+          ],
+          "maximumError": 0
+        }
+      ],
+      "structuralMatches": 0,
+      "zeroMatches": 20,
+      "method": "Read actual visible original face IDs/values, compare vertex buffer with an independent stop-interpolation calculation and same-location PNG WebGL pixels; no source values are changed.",
+      "pixelClearance": {
+        "file": "validation/v10.3.1/smoke-final-palettes/palette-direction-classes-silhouette.png",
+        "legendCoveredPixels": 0,
+        "dockCoveredPixels": 0,
+        "legendBox": {
+          "x": 872.796875,
+          "y": 192,
+          "width": 152,
+          "height": 56.6875,
+          "bottom": 248.6875,
+          "right": 1024.796875,
+          "position": "absolute",
+          "borderRadius": "6px"
+        },
+        "canvasBox": {
+          "x": 0,
+          "y": 184,
+          "width": 1037,
+          "height": 716,
+          "bottom": 900,
+          "right": 1037,
+          "position": "static",
+          "borderRadius": "0px"
+        },
+        "widthCSS": 765,
+        "heightCSS": 540,
+        "actualPixels": 275002,
+        "boundsPixels": [
+          136,
+          24,
+          900,
+          563
+        ],
+        "meshScale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "scenario-signed-change",
+      "family": "signed-diverging",
+      "config": {
+        "min": -100,
+        "max": 100,
+        "units": "pp",
+        "palette": [
+          "#007C88",
+          "#04DDF0",
+          "#FFFFFF",
+          "#FEB3E2",
+          "#B52275"
+        ],
+        "paletteId": "signed-cyan-white-magenta",
+        "paletteType": "signed-diverging",
+        "structuralZeroColor": "#C7C7C7",
+        "missingColor": "#50565B",
+        "zeroColor": "#FFFFFF",
+        "nonAnalyticalColor": "#F1F1F1"
+      },
+      "background": {
+        "scene": "ffffff",
+        "clear": "000000",
+        "toneMapping": 0
+      },
+      "visibleAnalysisSamples": 40,
+      "actualPixelMatches": 39,
+      "actualWhitePixels": 122701,
+      "maximumVertexColorError": 0.000007544981826868025,
+      "realValueExamples": [
+        {
+          "faceId": 21229,
+          "value": 0,
+          "structural": false,
+          "xCSS": 699.9750000000004,
+          "yCSS": 570.6400000000001,
+          "expected": [
+            255,
+            255,
+            255
+          ],
+          "actual": [
+            255,
+            255,
+            255
+          ],
+          "maximumError": 0
+        },
+        {
+          "faceId": 1740,
+          "value": 2.957283680175248,
+          "structural": false,
+          "xCSS": 554.7950000000003,
+          "yCSS": 520.5200000000002,
+          "expected": [
+            254.9408543263965,
+            250.50492880613362,
+            253.28477546549834
+          ],
+          "actual": [
+            255,
+            251,
+            253
+          ],
+          "maximumError": 0.4950711938663801
+        },
+        {
+          "faceId": 2287,
+          "value": 3.1215772179627557,
+          "structural": false,
+          "xCSS": 736.2700000000004,
+          "yCSS": 470.4000000000001,
+          "expected": [
+            254.93756845564076,
+            250.25520262869662,
+            253.1894852135816
+          ],
+          "actual": [
+            255,
+            250,
+            253
+          ],
+          "maximumError": 0.25520262869662247
+        }
+      ],
+      "structuralMatches": 0,
+      "zeroMatches": 3,
+      "method": "Read actual visible original face IDs/values, compare vertex buffer with an independent stop-interpolation calculation and same-location PNG WebGL pixels; no source values are changed.",
+      "pixelClearance": {
+        "file": "validation/v10.3.1/smoke-final-palettes/palette-scenario-signed-change-silhouette.png",
+        "legendCoveredPixels": 0,
+        "dockCoveredPixels": 0,
+        "legendBox": {
+          "x": 872.796875,
+          "y": 192,
+          "width": 152,
+          "height": 70.6875,
+          "bottom": 262.6875,
+          "right": 1024.796875,
+          "position": "absolute",
+          "borderRadius": "6px"
+        },
+        "canvasBox": {
+          "x": 0,
+          "y": 184,
+          "width": 1037,
+          "height": 716,
+          "bottom": 900,
+          "right": 1037,
+          "position": "static",
+          "borderRadius": "0px"
+        },
+        "widthCSS": 765,
+        "heightCSS": 540,
+        "actualPixels": 275002,
+        "boundsPixels": [
+          136,
+          24,
+          900,
+          563
+        ],
+        "meshScale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "parameter-range",
+      "family": "sequential-magnitude",
+      "config": {
+        "min": 0,
+        "max": 100,
+        "units": "pp",
+        "palette": [
+          "#FDECF7",
+          "#FEB3E2",
+          "#EF77BD",
+          "#C3388A",
+          "#77134F"
+        ],
+        "paletteId": "magnitude-pink",
+        "paletteType": "sequential-magnitude",
+        "structuralZeroColor": "#C7C7C7",
+        "missingColor": "#50565B",
+        "zeroColor": "#FDECF7",
+        "nonAnalyticalColor": "#F1F1F1"
+      },
+      "background": {
+        "scene": "ffffff",
+        "clear": "000000",
+        "toneMapping": 0
+      },
+      "visibleAnalysisSamples": 40,
+      "actualPixelMatches": 37,
+      "actualWhitePixels": 75023,
+      "maximumVertexColorError": 0.0000074043665847511875,
+      "realValueExamples": [
+        {
+          "faceId": 21229,
+          "value": 0,
+          "structural": false,
+          "xCSS": 699.9750000000004,
+          "yCSS": 570.6400000000001,
+          "expected": [
+            253,
+            236,
+            247
+          ],
+          "actual": [
+            253,
+            236,
+            247
+          ],
+          "maximumError": 0
+        },
+        {
+          "faceId": 2029,
+          "value": 30.684931506849313,
+          "structural": false,
+          "xCSS": 627.3850000000003,
+          "yCSS": 520.5200000000002,
+          "expected": [
+            250.58904109589042,
+            165.35616438356166,
+            217.586301369863
+          ],
+          "actual": [
+            251,
+            166,
+            218
+          ],
+          "maximumError": 0.6438356164383379
+        },
+        {
+          "faceId": 23283,
+          "value": 32.328767123287676,
+          "structural": false,
+          "xCSS": 228.14000000000004,
+          "yCSS": 545.5800000000002,
+          "expected": [
+            249.60273972602738,
+            161.41095890410958,
+            215.15342465753423
+          ],
+          "actual": [
+            250,
+            161,
+            215
+          ],
+          "maximumError": 0.41095890410957736
+        }
+      ],
+      "structuralMatches": 0,
+      "zeroMatches": 3,
+      "method": "Read actual visible original face IDs/values, compare vertex buffer with an independent stop-interpolation calculation and same-location PNG WebGL pixels; no source values are changed.",
+      "pixelClearance": {
+        "file": "validation/v10.3.1/smoke-final-palettes/palette-parameter-range-silhouette.png",
+        "legendCoveredPixels": 0,
+        "dockCoveredPixels": 0,
+        "legendBox": {
+          "x": 872.796875,
+          "y": 192,
+          "width": 152,
+          "height": 70.6875,
+          "bottom": 262.6875,
+          "right": 1024.796875,
+          "position": "absolute",
+          "borderRadius": "6px"
+        },
+        "canvasBox": {
+          "x": 0,
+          "y": 184,
+          "width": 1037,
+          "height": 716,
+          "bottom": 900,
+          "right": 1037,
+          "position": "static",
+          "borderRadius": "0px"
+        },
+        "widthCSS": 765,
+        "heightCSS": 540,
+        "actualPixels": 275002,
+        "boundsPixels": [
+          136,
+          24,
+          900,
+          563
+        ],
+        "meshScale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "membership-transitions",
+      "family": "categorical",
+      "config": {
+        "min": 0,
+        "max": 3,
+        "units": "categorical",
+        "palette": [
+          "#DADADA",
+          "#E85AA6",
+          "#007C88",
+          "#657481"
+        ],
+        "paletteId": "membership-transition",
+        "paletteType": "categorical",
+        "categorical": true,
+        "structuralZeroColor": "#C7C7C7",
+        "missingColor": "#50565B",
+        "zeroColor": null,
+        "nonAnalyticalColor": "#F1F1F1",
+        "legendEntries": [
+          {
+            "value": 0,
+            "label": "Below upper class in both",
+            "color": "#DADADA",
+            "sourceValue": 0
+          },
+          {
+            "value": 1,
+            "label": "Enters upper class",
+            "color": "#E85AA6",
+            "sourceValue": 1
+          },
+          {
+            "value": 2,
+            "label": "Leaves upper class",
+            "color": "#007C88",
+            "sourceValue": 2
+          },
+          {
+            "value": 3,
+            "label": "Upper class in both",
+            "color": "#657481",
+            "sourceValue": 3
+          }
+        ]
+      },
+      "background": {
+        "scene": "ffffff",
+        "clear": "000000",
+        "toneMapping": 0
+      },
+      "visibleAnalysisSamples": 40,
+      "actualPixelMatches": 39,
+      "actualWhitePixels": 110934,
+      "maximumVertexColorError": 0.000007510185241699219,
+      "realValueExamples": [
+        {
+          "faceId": 20659,
+          "value": 0,
+          "structural": false,
+          "xCSS": 337.0250000000001,
+          "yCSS": 670.8800000000003,
+          "expected": [
+            218,
+            218,
+            218
+          ],
+          "actual": [
+            218,
+            218,
+            218
+          ],
+          "maximumError": 0
+        },
+        {
+          "faceId": 1740,
+          "value": 0,
+          "structural": false,
+          "xCSS": 554.7950000000003,
+          "yCSS": 520.5200000000002,
+          "expected": [
+            218,
+            218,
+            218
+          ],
+          "actual": [
+            218,
+            218,
+            218
+          ],
+          "maximumError": 0
+        },
+        {
+          "faceId": 23283,
+          "value": 3,
+          "structural": false,
+          "xCSS": 228.14000000000004,
+          "yCSS": 545.5800000000002,
+          "expected": [
+            101,
+            116,
+            129
+          ],
+          "actual": [
+            101,
+            116,
+            129
+          ],
+          "maximumError": 0
+        }
+      ],
+      "structuralMatches": 0,
+      "zeroMatches": 38,
+      "method": "Read actual visible original face IDs/values, compare vertex buffer with an independent stop-interpolation calculation and same-location PNG WebGL pixels; no source values are changed.",
+      "pixelClearance": {
+        "file": "validation/v10.3.1/smoke-final-palettes/palette-membership-transitions-silhouette.png",
+        "legendCoveredPixels": 0,
+        "dockCoveredPixels": 0,
+        "legendBox": {
+          "x": 872.796875,
+          "y": 192,
+          "width": 152,
+          "height": 56.6875,
+          "bottom": 248.6875,
+          "right": 1024.796875,
+          "position": "absolute",
+          "borderRadius": "6px"
+        },
+        "canvasBox": {
+          "x": 0,
+          "y": 184,
+          "width": 1037,
+          "height": 716,
+          "bottom": 900,
+          "right": 1037,
+          "position": "static",
+          "borderRadius": "0px"
+        },
+        "widthCSS": 765,
+        "heightCSS": 540,
+        "actualPixels": 275002,
+        "boundsPixels": [
+          136,
+          24,
+          900,
+          563
+        ],
+        "meshScale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "passed": false,
+  "failure": "AssertionError [ERR_ASSERTION]: archive-scenario-signed-change compact closed legend clears actual architecture\n\n72 !== 0\n\n    at test (${CHECKOUT}/tests/v1031-palettes.cjs:13:814)\n    at async module.exports.palettes (${CHECKOUT}/tests/v1031-palettes.cjs:18:181)\n    at async ${CHECKOUT}/tests/v1031-native.cjs:55:930",
+  "finishedUtc": "2026-12-18T01:09:41.502Z"
+}

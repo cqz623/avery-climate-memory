@@ -1,0 +1,62 @@
+V10.3.1 FINAL VALIDATION
+Baseline: ccbe02fbe4b9591488b12265e43d18cc3bea8add, merged PR24 / actual V10.3.
+Development branch: feature/v10-3-1-layout-refinement. No merge/deploy.
+
+EXECUTED FINAL CHECKS
+- 132 existing Node tests passed; zero failed/skipped. Scientific, palette, publication, playback and selected-history coverage retained.
+- Installed macOS headless Chrome 159.0.8154.112: 82 main checks passed; zero page errors.
+- All9 complete playback cycles: 64 frames x29,468 original values =1,885,952 exact comparisons. Dock footprint/loading/chart-anchor/numeric-column displacement all0 in each cycle.
+- Independent domain audit:402maps,11,846,136 exact face values,64 protected frames,1,608 registered-color probes. Complete configs/colors/units/masks/legends match V10.3 with no color-field exclusions.
+- All5,935 baseline tracked files/modes checked:5,929 exact;6 explicitly reviewed layout paths. 28 protected code checks pass;8 runtime/build hashes pinned. Palette registry, V10.3 stylesheet, spatial JSON, geometry/registration, six climate datasets, all original outputs/tests/figures and scientific code remain exact.
+- Selected daily face3359 at2046-10-03: actual Float32 UI0.3449286 versus Grasshopper0.344929, residual−4e−7 within unchanged5e−7. Actual365-day curve and path hash retained. Aggregate Grasshopper fixtures remain original archived outputs, max residual4.2967396041149186e−7 within5e−7; no fresh full campaign.
+- Supplemental Advanced/Explore transitions passed. Extra Time layout:21years at1440/768/390 DPR2 (63 committed frames), including unavailable2036 comparator; zero anchor displacement.
+
+ACTUAL LAYOUT AND PIXELS
+- Six viewport sizes:1920x1080,1440x900,1280x800,1024x768,768x900,390x844; DPR1 and2. All3stages=36cases.
+- Main reference masks12 plus additional Persistence/Uncertainty masks24: zero collapsed-legend and controller-covered architecture pixels in every tested stage; all views uncropped/dominant. Existing renderer/camera-fit code and mesh scale are unchanged.
+- Actual controls/labels/icons/arrows, primary38px navigation with12px desktop gaps, contextual wrapping, three timeline rows, full-width track, semantic left/right groups, sidebar scrolling and no horizontal overflow checked. Desktop dock680x108; narrow/tablet widths adapt. Mobile relative viewport placement remains stable while content-sized toolbar moves the whole viewer in document flow.
+- Additional12 narrow source/axis cases: source camera state stays stable within original1e−7 tolerance, including all6uncertainty sources at768px. Native select-arrow width is accommodated without shrinking text.
+- Native keyboard/touch slider endpoints, PlaybackInfo click/Enter/Escape/outside/offscreen dismissal and viewport bounds passed. True errors remain visible with original live status and retry.
+
+EXACT ACTUAL-PNG BUILDING BOUNDS (CSS px; original -> refined)
+  1920 DPR1: [1022, 726] -> [1006, 714]
+  1920 DPR2: [1023, 727] -> [1006, 714]
+  1440 DPR1: [781, 554] -> [765, 540]
+  1440 DPR2: [782, 554] -> [765, 541]
+  1280 DPR1: [648, 458] -> [630, 444]
+  1280 DPR2: [648.5, 458] -> [631, 445]
+  1024 DPR1: [532, 376] -> [587, 414]
+  1024 DPR2: [533, 376] -> [588, 414]
+  768 DPR1: [382, 266] -> [382, 266]
+  768 DPR2: [383, 266] -> [383, 266]
+  390 DPR1: [318, 221] -> [318, 222]
+  390 DPR2: [319, 222] -> [319, 222]
+
+The requested108px three-row dock replaces88px. At1920/1440/1280 the original automatic fit yields about2–3% smaller dimensions while remaining dominant and uncropped; the shorter header recovers part of the added control space. At1024 the recovered toolbar area enlarges the building;768/mobile retain original width. No geometry or camera-fit formula is altered to force a screenshot match.
+
+FUNCTIONAL COVERAGE
+- All original response/rank/change/pooled views; model/scenario/wetting/drying/matrix/Time/threshold comparisons; independent completion/wait/restart/scrub/loop; reduced motion; stale/racing requests; original face picking; all6candidate callbacks and two real orbits; reset/contextual return; original JSON/CSV exports; held-response and intentionally simulated404 recovery.
+- Original45help definitions byte-preserved. Browser observed/focused36distinct keys, covering all30required active concepts; not a claim that all45catalog entries were individually exercised. Hover/focus/click/Escape/touch retained. Scrollable legend scope is actually scrolled to reach lower concepts, including unavailable evidence.
+- Full original source label/unit/scope/structural-zero qualification/enhanced-clipping explanation remains accessible. Four known long units have conventional collapsed abbreviations; raw configuration units remain exact and are visible in expanded scope/title. No scientific scale, normalization or data-to-color change.
+- Actual WebGL palettes and matching legend stops tested in10semantic views, plus actual Chrome color-vision diagnostic screenshots. Fixed scientific mappings remain exact; ordinary PNG edge/occlusion probe limitations remain documented by the native report. No image-wide before/after RGB equality is expected for intentional UI/position changes.
+- Repository subpath /avery-climate-memory/ tested for spatial JSON and all relative static assets. No required backend, key, build or new scientific campaign.
+
+MEDIA
+- 77 baseline main +18baseline composition screenshots; 152 final main +6selected-chart detail captures. Full pages, nav/dock closeups and all3stages across6sizes are indexed in MEDIA.md.
+- One actual 23.96s interaction recording, decoded1440x900. Native controls and real original scientific frames/timers; no synthetic scene or simulated intermediate scientific states.
+
+DEVELOPMENT FIXES / TEST ADAPTATIONS
+- Real issues resolved: crowded icon/arrow space; small-screen captions inherited hidden styling; tablet model dropdown wrapping caused source camera refits; normal/rank/archived legend heights covered real roof pixels; default status line competed with controls. Fixed via DOM composition, native-arrow padding, compact units/full scope and measured responsive legend positions.
+- Existing ResizeObserver settles new content dimensions within two animation frames. Measurements wait for actual settled rendering; a transient immediately-after-reflow buffer mismatch is not called a persistent Retina regression.
+- Mobile document-level dock y changes intentionally with wrapped toolbar height; assertions use stable offsets within the actual viewer. Original scientific, timing and numerical checks are retained. Legend tests scroll the real bounded disclosure rather than treating offscreen entries as missing.
+
+LIMITATIONS / NOT EXECUTED
+- Installed headless macOS Chrome with viewport/DPR/touch/color-vision emulation; no physical MacBook/Retina/Windows/mobile device or browser-UI zoom automation.
+- Installed Playwright WebKit failed before site load with Bus error10/exit138. No Safari/WebKit pass.
+- No formal accessibility certification, screen-reader session, display calibration or participant study. Compact scientific type and category/color-vision limitations remain; exact values and labels are available.
+- Expanded scopes/popovers temporarily annotate the viewer. Zero obstruction applies to collapsed standard fits, not arbitrary user camera positions or intentional expanded annotations.
+
+FINAL EVIDENCE GATES
+source-guard.json: current24runtime assets,8reviewed build/runtime sources, screenshot/video/mask hashes and exact original geometry/candidate anchors.
+public-evidence-audit.json: only new diagnostics normalized; no private paths/tokens or broken report links; original archives, CSV/media bytes untouched.
+git diff --check before commit. PR review only; no automatic merge or deployment.

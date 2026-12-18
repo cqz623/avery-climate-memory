@@ -1,0 +1,156 @@
+{
+  "startedUtc": "2026-12-18T01:20:01.772Z",
+  "sourceHashes": {
+    "index.html": "6fc807fcd87ca7669e5bd052dee1b426ef3e349b2d85441fe070d74285832476",
+    "explorer-research-panel.js": "c402e2cd142faeafbfa63c0e1adcd5db02e11a63d00f4e0b671569525507bf02",
+    "explorer-research-panel.css": "b56dbef12819f3f895af29cdf5222bf30c3e2543b15b64732d29c9fa21854a95",
+    "explorer-research.js": "82d5ee4532fd24d01b5ffdc3ca900af08404c523f8fa1be6371834f93c65c7d1",
+    "explorer-playback.js": "c3de4e9e06e958cb7fd270787f2149c4c90e827abf5c886211429915e7468050",
+    "explorer-playback.css": "5e731aae6f3c80351b0186a8080e3fa38f6f27e7e8a4ea049861a8a9482ec6ee",
+    "explorer-ui-v102.js": "d1218321e35631ab8a15ef958977a4fca91e6e5548ebc6842350f559c33f2b8e",
+    "explorer-v102.css": "0b9f1893aeb65a5f35a3e78db9fbe3410b242db329fb43b47d390b2ce8384d09",
+    "explorer-help.js": "414367827c226a6dfc34c94d715bc96a5afd62be5f72bdd055734f15aba650b7",
+    "explorer-help.css": "37ae4093fbd1b971878bffd7d53eb766171420fe65a6e47ea575336bfa3729c1",
+    "explorer-context.js": "b114d0cd9c7cc9182b2be3c55c478427d46ff893909230bd1a922f926f990f0d",
+    "explorer-temporal.js": "c1df6d5e341c57d812abb3dc8bbb3c951d6f26613b685f060a86cd6db32e1ca7",
+    "explorer-spatial.js": "7e278e8302eff8541e0bcf115fc4602cf358469e99a1106bb05ecf249fee8b1e",
+    "explorer-candidate-labels.js": "9be52322058e75611b1ea1d73ca8c77af1948fead3f1241b52d1a2fd2f51e131",
+    "explorer-candidate-labels.css": "566c96e386b4b23dbf30e8651b84a3139009e8c3bd1f3f1ab81330f3c8fd1578",
+    "publication.css": "d4e919a9cc67217fb7f001ec1463f96f9e6777f8510676ffe83d0795a0b69473",
+    "publication.js": "7b22dbae140d4970acfc8288f512c1be9dfc1314aa7a4ab618b4f0e7a1d3438c",
+    "findings.css": "5c079ff5fa3227517a170de6b50e3d87349f170b8e008d215e1f9f7398a243f1",
+    "methodology.css": "ece55a9b7b94f38c1aa7674a45df733549d2a68c752d79758631a8a956a24732",
+    "findings.html": "74383ec9610f753a135dd3f83cfde14678d13bc0358a127fd20395c10045fbb5",
+    "methodology.html": "5ed237d75cb0939dce3373c7d5e6bc78deaa3eb36eab36151157f8f6578e4e5c",
+    "scientific-palettes.js": "60808a9bbe6e8459eced3fedec6413d84c1d15b0835bb6a8364b440366f4ba35",
+    "research-instrument.css": "ed187713abdcdf3e54c9a4834ddc55f904597229db19e165dc55bb68ac9bbe37",
+    "layout-refinement.css": "874d3d1df372d7dca9a823da707795a4508abcc270fef9f28bd231a1724e1286"
+  },
+  "checks": [
+    {
+      "name": "Actual Advanced navigation restores original context material and legacy layer checkbox; hides help",
+      "passed": true,
+      "advanced": {
+        "context": {
+          "visible": false,
+          "groundVisible": false,
+          "objects": [
+            {
+              "type": "Mesh",
+              "visible": true,
+              "attributes": [
+                "position",
+                "normal"
+              ],
+              "positionCount": 54839,
+              "material": [
+                {
+                  "type": "MeshStandardMaterial",
+                  "color": "999791",
+                  "vertexColors": false,
+                  "opacity": 1,
+                  "transparent": false,
+                  "depthWrite": true
+                }
+              ]
+            },
+            {
+              "type": "LineSegments",
+              "visible": true,
+              "attributes": [
+                "position"
+              ],
+              "positionCount": 15728,
+              "material": [
+                {
+                  "type": "LineBasicMaterial",
+                  "color": "77756f",
+                  "vertexColors": false,
+                  "opacity": 0.35,
+                  "transparent": true,
+                  "depthWrite": true
+                }
+              ]
+            }
+          ],
+          "sourceVertexCount": 54839,
+          "sourceTriangleCount": 69511,
+          "contextSnapshot": {
+            "source": "index.html#geomData.context",
+            "coordinateSystem": "Rhino Z-up",
+            "units": "feet",
+            "displayOnly": true,
+            "analytical": false,
+            "explorePresentation": false,
+            "visible": false,
+            "groundVisible": false,
+            "nonPickable": false,
+            "geometryReused": true,
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "quaternion": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "ground": {
+              "radius": 1400,
+              "z": -0.15,
+              "renderOrder": 0
+            },
+            "objects": [
+              {
+                "type": "Mesh",
+                "vertices": 54839,
+                "triangles": 68609,
+                "material": "MeshStandardMaterial",
+                "color": "#999791",
+                "renderOrder": 0,
+                "depthWrite": true,
+                "transparent": false,
+                "pickExcluded": false
+              },
+              {
+                "type": "LineSegments",
+                "vertices": 15728,
+                "triangles": 0,
+                "material": "LineBasicMaterial",
+                "color": "#77756f",
+                "renderOrder": 0,
+                "depthWrite": true,
+                "transparent": true,
+                "pickExcluded": false
+              }
+            ]
+          }
+        },
+        "legacyChecked": false,
+        "help": {
+          "activeKey": null,
+          "visiblePopover": false,
+          "markerCount": 0,
+          "explanationCount": 45,
+          "disposed": false
+        }
+      }
+    },
+    {
+      "name": "Actual return to Explore restores muted nonpickable context and exact original geometry, IDs and29,468 values",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "finishedUtc": "2026-12-18T01:20:07.784Z"
+}

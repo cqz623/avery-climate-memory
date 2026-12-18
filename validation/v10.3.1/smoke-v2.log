@@ -1,0 +1,22 @@
+PASS Archived enhanced0–50% legend retains exact domain, clipping disclosure, structural distinction and values
+PASS Actual full-page and close-up composition; three-level timeline, semantic groups and viewport legend
+PASS All uncertainty sources and both parameter axes fit narrow/tablet header with unobstructed native targets
+RASTER {"w":1920,"h":1080,"dpr":1,"n":470110,"png":[1382,896],"bounds":[191,27,1190,736],"span":[0.723589001447178,0.7924107142857143],"centroid":[0.48746870555682675,0.3737434243163454],"occlusion":0,"guard":2}
+PASS Actual pixels and layout 1920 DPR1
+RASTER {"w":1920,"h":1080,"dpr":2,"n":1882589,"png":[2764,1792],"bounds":[381,54,2382,1473],"span":[0.7243125904486252,0.7924107142857143],"centroid":[0.48766930719977897,0.37401096469457373],"occlusion":0,"guard":4}
+PASS Actual pixels and layout 1920 DPR2
+RASTER {"w":1440,"h":900,"dpr":1,"n":271247,"png":[1037,716],"bounds":[139,24,897,559],"span":[0.7319189971070396,0.7486033519553073],"centroid":[0.48786632034847993,0.35934168764485264],"occlusion":0,"guard":2}
+PASS Actual pixels and layout 1440 DPR1
+RASTER {"w":1440,"h":900,"dpr":2,"n":1086691,"png":[2074,1432],"bounds":[277,47,1796,1120],"span":[0.7328833172613307,0.75],"centroid":[0.48812288311304597,0.35968265590488274],"occlusion":0,"guard":4}
+PASS Actual pixels and layout 1440 DPR2
+RASTER {"w":1280,"h":800,"dpr":1,"n":184181,"png":[922,616],"bounds":[148,22,772,461],"span":[0.6778741865509761,0.7142857142857143],"centroid":[0.48914520931092487,0.3475502852678023],"occlusion":0,"guard":2}
+AssertionError [ERR_ASSERTION]: Building fills width or limiting height
+    at layouts (${CHECKOUT}/tests/v1031-native.cjs:39:1667)
+    at async ${CHECKOUT}/tests/v1031-native.cjs:55:1280 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

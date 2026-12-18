@@ -94,7 +94,7 @@
   const legend = el('section', {id:'explorerLegend',class:'explorer-legend','aria-label':'Research map legend'});
   const navigationNote = p('Drag to orbit · Scroll to zoom · Right-drag to pan', 'explorer-navigation-note');
   const workspaceHeader=el('div',{id:'v102WorkspaceHeader',class:'v102-workspace-header'},mapBar,viewerInstruction);
-  main.prepend(workspaceHeader);workspaceHeader.append(legend);main.append(navigationNote);
+  main.prepend(workspaceHeader);$('view').append(legend);main.append(navigationNote);
   // V10.2.4: numbered annotations project existing candidates; no source positions change.
   const candidateLabels=window.AveryCandidateLabels.create({host:$('view'),bridge,onSelect:face=>bridge.select(face,{focus:false})});
   function syncCandidateLabels(current){
@@ -479,7 +479,7 @@
       onArchiveReveal:()=>{archiveDetails.open=true;requestAnimationFrame(()=>{$('v101PeriodBlend')?.focus();archiveControls.scrollIntoView({block:'nearest'});});},
       onFrame:current=>{updateReferenceAction();syncCandidateLabels(current);state.paintIdentity=current.map.config.field;legend.replaceChildren(current.archived?state.spatialController.legendElement:controller.legendElement);if(current.monitoring){const input=$('v101Cutoff');if(Number(input.value)!==current.monitoring.cutoff){state.syncLegacy=true;input.value=current.monitoring.cutoff;input.dispatchEvent(new Event('input',{bubbles:true}));state.syncLegacy=false;}}},
     });
-    state.researchController=controller;workspaceHeader.append(controller.controlsElement,controller.frameLabel);researchHolder.append(controller.panelElement);main.append(controller.playerElement);legend.replaceChildren(controller.legendElement);
+    state.researchController=controller;workspaceHeader.append(controller.controlsElement,controller.frameLabel);researchHolder.append(controller.panelElement);$('view').append(controller.playerElement);legend.replaceChildren(controller.legendElement);
     await controller.started;if(state.disposed||!state.reference||state.spatial.inputSource!=='bundled')return;if(!state.advancedEntered)bridge.resetView('iso');await bridge.afterRender();if(!state.disposed&&state.reference)state.researchReady=true;
   }
   moveHeader(state.reference);

@@ -1,0 +1,22 @@
+PASS Actual WebGL value-to-color and legend correspondence: annual-response
+PASS Actual WebGL value-to-color and legend correspondence: relative-rank
+PASS Actual WebGL value-to-color and legend correspondence: annual-signed-change
+PASS Actual WebGL value-to-color and legend correspondence: model-spread
+PASS Actual WebGL value-to-color and legend correspondence: direction-classes
+PASS Actual WebGL value-to-color and legend correspondence: scenario-signed-change
+PASS Actual WebGL value-to-color and legend correspondence: parameter-range
+PASS Actual WebGL value-to-color and legend correspondence: membership-transitions
+AssertionError [ERR_ASSERTION]: archive-scenario-signed-change compact closed legend clears actual architecture
+
+72 !== 0
+
+    at test (${CHECKOUT}/tests/v1031-palettes.cjs:13:814)
+    at async module.exports.palettes (${CHECKOUT}/tests/v1031-palettes.cjs:18:181)
+    at async ${CHECKOUT}/tests/v1031-native.cjs:55:930 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 72,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

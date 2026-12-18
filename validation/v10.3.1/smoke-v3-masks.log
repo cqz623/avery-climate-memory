@@ -1,0 +1,21 @@
+RASTER {"w":1920,"h":1080,"dpr":1,"n":474812,"png":[1382,896],"bounds":[188,27,1193,740],"span":[0.7279305354558611,0.796875],"centroid":[0.4873393199066812,0.3755260775768695],"occlusion":0,"guard":2}
+PASS Actual pixels and layout 1920 DPR1
+RASTER {"w":1920,"h":1080,"dpr":2,"n":1901538,"png":[2764,1792],"bounds":[376,54,2387,1481],"span":[0.7279305354558611,0.796875],"centroid":[0.48754588522363584,0.37579248467931897],"occlusion":0,"guard":4}
+PASS Actual pixels and layout 1920 DPR2
+RASTER {"w":1440,"h":900,"dpr":1,"n":274795,"png":[1037,716],"bounds":[136,24,900,563],"span":[0.7377049180327869,0.7541899441340782],"centroid":[0.4876942596096401,0.36160759147931604],"occlusion":0,"guard":2}
+PASS Actual pixels and layout 1440 DPR1
+RASTER {"w":1440,"h":900,"dpr":2,"n":1100930,"png":[2074,1432],"bounds":[272,47,1801,1128],"span":[0.7377049180327869,0.755586592178771],"centroid":[0.487969215489515,0.36194807011055713],"occlusion":0,"guard":4}
+PASS Actual pixels and layout 1440 DPR2
+AssertionError [ERR_ASSERTION]: Closed uncertainty legend does not cover actual architecture pixels at 1280 DPR1
+
+21 !== 0
+
+    at layouts (${CHECKOUT}/tests/v1031-native.cjs:38:2688)
+    at async ${CHECKOUT}/tests/v1031-native.cjs:55:1280 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 21,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
